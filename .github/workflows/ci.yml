@@ -42,10 +42,10 @@ jobs:
               env:
                   HUSKY: 0
 
-            # src/generated/ and src/routeTree.gen.ts are gitignored; generate
-            # static data and route types so type-check succeeds.
+            # src/generated/ and src/routeTree.gen.ts are gitignored; run the
+            # build so generated data and route types exist before type-check.
             - name: Generate static assets and route types
-              run: bun run generate:assets && bunx tsr generate
+              run: bun run build
 
             - name: Healthcheck
               run: bun run healthcheck
