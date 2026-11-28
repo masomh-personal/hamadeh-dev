@@ -2,6 +2,21 @@
 
 Notable changes to hamadeh.io are documented here by release.
 
+## 4.0.0 - 2026-11-28
+
+### Changed
+
+- Migrated the site from Next.js 16 (App Router) to TanStack Start 1.0 and Vite 8 with static prerendering to `dist/client/` deployed on Vercel via `vercel.json`, reducing client JS transfer size by ~20–25% (162–164 KB gzipped) and bringing mobile TBT to 0ms across audited routes.
+- Replaced `react-markdown`, `rehype-highlight`, and `highlight.js` with a build-time `unified` and Shiki (`@shikijs/rehype`, `github-dark-default`) compilation pipeline (`src/server/markdown.ts` and `scripts/generate-static-assets.ts`), shipping zero Markdown parser or syntax highlighter JavaScript to the browser while preserving heading anchors and delegated copy-code buttons.
+- Replaced `@tailwindcss/postcss` and `postcss` with `@tailwindcss/vite`, switched Google Fonts from `next/font` to self-hosted `@fontsource` packages, and replaced `next/og` with build-time Satori + Resvg PNG generation (`lib/og.tsx`).
+- Moved `/blog` and `/problems` URL filters, search queries, and pagination onto TanStack Router file-based routes with Valibot `validateSearch` schemas and static `import.meta.glob` per-slug data loaders (`src/data/content.ts`).
+- Converted homepage and about avatars to retina-sized WebP assets (`public/images/avatar_prof.webp` and `public/images/about.webp`), reducing image payload by over 90%.
+- Updated CI workflows (`.github/workflows/ci.yml`), Playwright static preview serving (`scripts/serve-static.ts`), architecture documentation, README, rules, and skills to reflect the TanStack Start + Vite stack.
+
+### Security
+
+- Preserved strict Content-Security-Policy, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy, and `nosniff` response headers in `vercel.json` (mirrored locally by `scripts/serve-static.ts`) and pinned `fflate` (`^0.7.5`) alongside `postcss-selector-parser` (`^7.1.6`) to keep `bun audit` at zero vulnerabilities.
+
 ## 3.14.1 - 2026-11-28
 
 ### Added

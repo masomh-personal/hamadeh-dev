@@ -42,9 +42,10 @@ jobs:
               env:
                   HUSKY: 0
 
-            # next-env.d.ts is gitignored; generate it and route types so type-check succeeds
-            - name: Generate Next.js types
-              run: bun run typegen
+            # src/generated/ and src/routeTree.gen.ts are gitignored; run the
+            # build so generated data and route types exist before type-check.
+            - name: Generate static assets and route types
+              run: bun run build
 
             - name: Healthcheck
               run: bun run healthcheck
@@ -84,11 +85,11 @@ jobs:
             - name: Build
               run: bun run build
 
-            - name: Upload Next.js build artifact
+            - name: Upload static build artifact
               uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
               with:
-                  name: next-build
-                  path: .next
+                  name: static-build
+                  path: dist/client
                   include-hidden-files: true
                   retention-days: 1
 
@@ -121,11 +122,11 @@ jobs:
               env:
                   HUSKY: 0
 
-            - name: Download Next.js build artifact
+            - name: Download static build artifact
               uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
               with:
-                  name: next-build
-                  path: .next
+                  name: static-build
+                  path: dist/client
 
             - name: Cache Playwright Chromium
               id: playwright-cache
