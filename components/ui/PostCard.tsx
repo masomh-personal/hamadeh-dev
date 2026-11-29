@@ -61,14 +61,16 @@ export function PostCard({
 
             <Heading
                 className={cn(
-                    "font-heading mt-2 text-xl font-semibold text-white transition-colors duration-200 group-hover:text-sky-200",
+                    "font-heading mt-2 text-xl font-semibold text-heading transition-colors duration-200 group-hover:text-primary",
                     titleClassName
                 )}
             >
                 {title}
             </Heading>
 
-            <p className="text-content-subtle mt-2 line-clamp-3 text-sm leading-relaxed">
+            <div className="my-2.5 border-b border-zinc-200/80" />
+
+            <p className="text-content-subtle line-clamp-3 text-sm leading-relaxed">
                 {excerpt}
             </p>
 

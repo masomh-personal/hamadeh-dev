@@ -21,16 +21,16 @@ type IconSize = "xs" | "sm" | "md" | "lg";
 
 const variantClasses: Record<ButtonVariant, string> = {
     primary:
-        "bg-primary-solid border border-[#89b4fa] hover:border-[#a6c5fb] hover:bg-primary-solid-hover text-[#11111b] font-heading",
+        "bg-primary-solid border border-[#1d4ed8] hover:border-[#1e40af] hover:bg-primary-solid-hover text-white font-body",
     secondary:
-        "bg-secondary-solid border border-[#94e2d5] hover:border-[#b0ebe1] hover:bg-secondary-solid-hover text-[#11111b] font-heading",
+        "bg-secondary-solid border border-[#065f46] hover:border-[#064e3b] hover:bg-secondary-solid-hover text-white font-body",
     tertiary:
-        "bg-tertiary-solid border border-[#fab387] hover:border-[#fbc4a1] hover:bg-tertiary-solid-hover text-[#11111b] font-heading",
+        "bg-tertiary-solid border border-[#9a3412] hover:border-[#7c2d12] hover:bg-tertiary-solid-hover text-white font-body",
     outline:
-        "border border-[#363640] bg-[#1b1b21] text-zinc-100 hover:border-[#89b4fa]/75 hover:bg-[#23232b] hover:text-white font-heading",
-    danger: "bg-[#f38ba8] border border-[#f38ba8] hover:border-[#f6a6bc] hover:bg-[#f6a6bc] text-[#11111b] font-heading",
+        "border border-zinc-300 bg-white text-zinc-800 hover:border-primary/70 hover:bg-blue-50/70 hover:text-primary font-body",
+    danger: "bg-red-700 border border-red-800 hover:border-red-900 hover:bg-red-800 text-white font-body",
     "danger-soft":
-        "bg-[#f38ba8]/15 border border-[#f38ba8]/55 text-[#f8b4c7] hover:border-[#f38ba8] hover:bg-[#f38ba8]/25 hover:text-white font-heading",
+        "bg-red-50 border border-red-300 text-red-700 hover:border-red-400 hover:bg-red-100 hover:text-red-800 font-body",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -82,7 +82,7 @@ export interface ThoughtfulButtonProps extends Omit<
 const baseClasses = `relative rounded-md font-bold uppercase transition-colors duration-150 inline-flex items-center justify-center
 [&_svg]:block [&_svg]:shrink-0
 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60
-focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111114]`;
+focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white`;
 
 function getButtonClasses({
     variant,

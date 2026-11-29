@@ -39,7 +39,7 @@ export function NotFoundContent(): React.ReactElement {
                 </div>
 
                 <div className="mb-8 max-w-2xl space-y-4">
-                    <h2 className="font-bold text-white">
+                    <h2 className="font-bold text-heading">
                         Oops! Page Not Found
                     </h2>
                     <p className="text-content text-lg">
@@ -52,16 +52,16 @@ export function NotFoundContent(): React.ReactElement {
                         </div>
                         <div className="mt-1">
                             <span className="text-secondary">const</span>{" "}
-                            <span className="text-sky-300">error</span> ={" "}
-                            <span className="text-amber-400">
+                            <span className="text-primary">error</span> ={" "}
+                            <span className="text-tertiary">
                                 &quot;Page not found&quot;
                             </span>
                             ;
                         </div>
                         <div className="mt-1">
                             <span className="text-secondary">const</span>{" "}
-                            <span className="text-sky-300">suggestion</span> ={" "}
-                            <span className="text-amber-400">
+                            <span className="text-primary">suggestion</span> ={" "}
+                            <span className="text-tertiary">
                                 &quot;Try going back home?&quot;
                             </span>
                             ;
@@ -102,7 +102,7 @@ function RootErrorComponent({
                 role="alert"
                 className="surface-card radius-card mx-auto max-w-xl p-8 text-center"
             >
-                <h1 className="font-bold text-white">Something went wrong</h1>
+                <h1 className="font-bold text-heading">Something went wrong</h1>
                 <p className="text-content mt-3">
                     The page could not be rendered. You can retry without losing
                     your place.
@@ -123,11 +123,11 @@ function RootDocument({
             <head>
                 <HeadContent />
             </head>
-            <body className="min-h-screen antialiased dark">
+            <body className="min-h-screen antialiased">
                 <div className="flex min-h-screen flex-col">
                     <a
                         href="#main-content"
-                        className="fixed top-3 left-3 z-[100] -translate-y-20 rounded-md bg-sky-500 px-4 py-2 font-bold text-slate-950 transition-transform focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-white"
+                        className="fixed top-3 left-3 z-[100] -translate-y-20 rounded-md bg-primary px-4 py-2 font-bold text-white transition-transform focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-primary/50"
                     >
                         Skip to main content
                     </a>
@@ -164,8 +164,8 @@ export const Route = createRootRoute({
             { name: "application-name", content: SITE_NAME },
             { name: "author", content: AUTHOR_NAME },
             { name: "creator", content: AUTHOR_NAME },
-            { name: "color-scheme", content: "dark" },
-            { name: "theme-color", content: "#111114" },
+            { name: "color-scheme", content: "light" },
+            { name: "theme-color", content: "#f3f4f6" },
             { name: "contact:email", content: AUTHOR_EMAIL },
             { property: "og:type", content: "website" },
             { property: "og:url", content: absoluteUrl("/") },

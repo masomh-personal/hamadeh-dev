@@ -16,7 +16,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { buildPageHead } from "@/lib/site";
 
 const triggerBaseClasses =
-    "shrink-0 justify-center rounded-md border border-transparent px-3 py-1.5 text-sm data-[state=active]:border-primary/70 data-[state=active]:bg-primary/12 data-[state=active]:text-primary data-[state=active]:[&_span.tab-trigger-subtitle]:text-zinc-200 md:relative md:w-full md:justify-start md:px-4 md:py-2 md:pl-7 md:text-left md:text-base md:before:pointer-events-none md:before:absolute md:before:left-2 md:before:top-1/2 md:before:h-6 md:before:w-1 md:before:-translate-y-1/2 md:before:rounded-full md:before:bg-primary md:before:opacity-0 md:data-[state=active]:before:opacity-100";
+    "shrink-0 justify-center rounded-md border border-transparent px-3 py-1.5 text-sm data-[state=active]:border-primary/40 data-[state=active]:bg-blue-50 data-[state=active]:text-primary data-[state=active]:[&_span.tab-trigger-subtitle]:text-zinc-600 md:relative md:w-full md:justify-start md:px-4 md:py-2 md:pl-7 md:text-left md:text-base md:before:pointer-events-none md:before:absolute md:before:left-2 md:before:top-1/2 md:before:h-6 md:before:w-1 md:before:-translate-y-1/2 md:before:rounded-full md:before:bg-primary md:before:opacity-0 md:data-[state=active]:before:opacity-100";
 
 const showcaseSections = [
     { value: "button", label: "Button", subtitle: "Actions and states" },
@@ -59,7 +59,7 @@ function ComponentsPage(): React.ReactElement {
             >
                 <TabsList
                     aria-label="Component showcase sections"
-                    className="flex w-full items-center gap-2 overflow-x-auto rounded-lg border border-surface-card bg-[#16161a] p-2 md:sticky md:top-20 md:h-auto md:self-start md:flex-col md:items-stretch md:justify-start md:gap-2 md:rounded-xl md:border md:border-surface-card md:bg-[#16161a] md:p-3"
+                    className="flex w-full items-center gap-2 overflow-x-auto rounded-lg border border-surface-card bg-white p-2 md:sticky md:top-20 md:h-auto md:self-start md:flex-col md:items-stretch md:justify-start md:gap-2 md:rounded-xl md:border md:border-surface-card md:bg-white md:p-3"
                 >
                     {showcaseSections.map((section) => (
                         <TabsTrigger

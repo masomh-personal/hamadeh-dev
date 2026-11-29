@@ -47,8 +47,8 @@ function AboutPage(): React.ReactElement {
 
             <PageSection className="grid gap-4 md:grid-cols-2">
                 <article className="surface-card radius-card p-5">
-                    <h2 className="inline-flex items-center gap-2 font-bold text-white">
-                        <HiUser className="h-4 w-4 text-sky-300" />
+                    <h2 className="inline-flex items-center gap-2 font-bold text-heading">
+                        <HiUser className="h-4 w-4 text-primary" />
                         Professional Snapshot
                     </h2>
                     <div className={SECTION_DIVIDER} />
@@ -64,8 +64,8 @@ function AboutPage(): React.ReactElement {
                 </article>
 
                 <article className="surface-card radius-card p-5">
-                    <h2 className="inline-flex items-center gap-2 font-bold text-white">
-                        <HiLightningBolt className="h-4 w-4 text-amber-300" />
+                    <h2 className="inline-flex items-center gap-2 font-bold text-heading">
+                        <HiLightningBolt className="h-4 w-4 text-tertiary" />
                         Current Focus
                     </h2>
                     <div className={SECTION_DIVIDER} />
@@ -81,17 +81,17 @@ function AboutPage(): React.ReactElement {
             </PageSection>
 
             <PageSection className="surface-card radius-card p-6">
-                <h2 className="inline-flex items-center gap-2 font-bold text-white">
-                    <HiCode className="h-4 w-4 text-emerald-300" />
+                <h2 className="inline-flex items-center gap-2 font-bold text-heading">
+                    <HiCode className="h-4 w-4 text-secondary" />
                     Experience Highlights
                 </h2>
                 <div className={SECTION_DIVIDER} />
                 <div className="mt-4 space-y-5">
                     <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-white">
+                        <h3 className="flex items-center gap-2 font-semibold text-heading">
                             <span
                                 aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-sky-300/70"
+                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
                             />
                             Senior Software Engineer, Stord
                         </h3>
@@ -107,10 +107,10 @@ function AboutPage(): React.ReactElement {
                     </article>
 
                     <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-white">
+                        <h3 className="flex items-center gap-2 font-semibold text-heading">
                             <span
                                 aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-sky-300/70"
+                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
                             />
                             Senior Software Engineer, Converse (Nike)
                         </h3>
@@ -134,10 +134,10 @@ function AboutPage(): React.ReactElement {
                     </article>
 
                     <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-white">
+                        <h3 className="flex items-center gap-2 font-semibold text-heading">
                             <span
                                 aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-sky-300/70"
+                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
                             />
                             Freelance Software Engineer, MHDesigns
                         </h3>
@@ -157,10 +157,10 @@ function AboutPage(): React.ReactElement {
                     </article>
 
                     <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-white">
+                        <h3 className="flex items-center gap-2 font-semibold text-heading">
                             <span
                                 aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-sky-300/70"
+                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
                             />
                             Software Engineer I, Uber Technologies (via
                             Routematch acquisition)
@@ -184,10 +184,10 @@ function AboutPage(): React.ReactElement {
                     </article>
 
                     <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-white">
+                        <h3 className="flex items-center gap-2 font-semibold text-heading">
                             <span
                                 aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-sky-300/70"
+                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
                             />
                             Software Engineer, Routematch (Acquired by Uber)
                         </h3>
@@ -205,10 +205,10 @@ function AboutPage(): React.ReactElement {
                     </article>
 
                     <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-white">
+                        <h3 className="flex items-center gap-2 font-semibold text-heading">
                             <span
                                 aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-sky-300/70"
+                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
                             />
                             Associate Software Engineer, Connecture/DRX
                         </h3>
@@ -226,8 +226,8 @@ function AboutPage(): React.ReactElement {
 
             <PageSection className="grid gap-4 md:grid-cols-2">
                 <article className="surface-card radius-card p-5">
-                    <h2 className="inline-flex items-center gap-2 font-bold text-white">
-                        <HiAcademicCap className="h-4 w-4 text-sky-300" />
+                    <h2 className="inline-flex items-center gap-2 font-bold text-heading">
+                        <HiAcademicCap className="h-4 w-4 text-primary" />
                         Education
                     </h2>
                     <div className={SECTION_DIVIDER} />
@@ -235,7 +235,7 @@ function AboutPage(): React.ReactElement {
                         <li className="flex items-start gap-2">
                             <span
                                 aria-hidden="true"
-                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-sky-300/70"
+                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-primary/70"
                             />
                             <span>
                                 <strong>M.S. Software Engineering</strong> (in
@@ -246,7 +246,7 @@ function AboutPage(): React.ReactElement {
                         <li className="flex items-start gap-2">
                             <span
                                 aria-hidden="true"
-                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-sky-300/70"
+                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-primary/70"
                             />
                             <span>
                                 <strong>
@@ -260,7 +260,7 @@ function AboutPage(): React.ReactElement {
                         <li className="flex items-start gap-2">
                             <span
                                 aria-hidden="true"
-                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-sky-300/70"
+                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-primary/70"
                             />
                             <span>
                                 <strong>B.S. Computer Science</strong>, Kennesaw
@@ -271,8 +271,8 @@ function AboutPage(): React.ReactElement {
                 </article>
 
                 <article className="surface-card radius-card p-5">
-                    <h2 className="inline-flex items-center gap-2 font-bold text-white">
-                        <HiChip className="h-4 w-4 text-emerald-300" />
+                    <h2 className="inline-flex items-center gap-2 font-bold text-heading">
+                        <HiChip className="h-4 w-4 text-secondary" />
                         Technical Strengths
                     </h2>
                     <div className={SECTION_DIVIDER} />
@@ -280,7 +280,7 @@ function AboutPage(): React.ReactElement {
                         <li className="flex items-start gap-2">
                             <span
                                 aria-hidden="true"
-                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-300/70"
+                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-secondary/70"
                             />
                             <span>
                                 <strong>Languages:</strong> TypeScript,
@@ -290,7 +290,7 @@ function AboutPage(): React.ReactElement {
                         <li className="flex items-start gap-2">
                             <span
                                 aria-hidden="true"
-                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-300/70"
+                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-secondary/70"
                             />
                             <span>
                                 <strong>Runtimes &amp; Frameworks:</strong>{" "}
@@ -300,7 +300,7 @@ function AboutPage(): React.ReactElement {
                         <li className="flex items-start gap-2">
                             <span
                                 aria-hidden="true"
-                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-300/70"
+                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-secondary/70"
                             />
                             <span>
                                 <strong>Systems:</strong> REST API design,
@@ -311,7 +311,7 @@ function AboutPage(): React.ReactElement {
                         <li className="flex items-start gap-2">
                             <span
                                 aria-hidden="true"
-                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-300/70"
+                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-secondary/70"
                             />
                             <span>
                                 <strong>Testing:</strong> Vitest, bun:test,
@@ -321,7 +321,7 @@ function AboutPage(): React.ReactElement {
                         <li className="flex items-start gap-2">
                             <span
                                 aria-hidden="true"
-                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-300/70"
+                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-secondary/70"
                             />
                             <span>
                                 <strong>Workflow:</strong> spec-driven

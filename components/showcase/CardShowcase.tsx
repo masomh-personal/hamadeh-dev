@@ -4,7 +4,7 @@ import { Card } from "@/components/ui";
 export function CardShowcase() {
     return (
         <section>
-            <h2 className="font-bold text-white">Card</h2>
+            <h2 className="font-bold text-heading">Card</h2>
             <p className="text-content-muted mb-4">
                 Container hierarchy, information density, and action placement
                 with polished rhythm and interaction states.

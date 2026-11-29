@@ -76,7 +76,7 @@ function ProblemPostPage(): React.ReactElement {
                         <span className="text-content-subtle inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide">
                             <HiDocumentText
                                 aria-hidden="true"
-                                className="h-4 w-4 shrink-0 text-sky-300"
+                                className="h-4 w-4 shrink-0 text-primary"
                             />
                             <span>
                                 {formatReadingTime(problem.readingTimeMinutes)}
@@ -93,7 +93,7 @@ function ProblemPostPage(): React.ReactElement {
                         <div className="grid gap-6 md:grid-cols-[3fr_1fr]">
                             <div>
                                 <div className="inline-flex items-center gap-3">
-                                    <h1 className="font-heading inline-block text-xl font-bold tracking-tight text-white md:text-2xl">
+                                    <h1 className="font-heading inline-block text-xl font-bold tracking-tight text-heading md:text-2xl">
                                         {problem.title}
                                     </h1>
                                     <Badge

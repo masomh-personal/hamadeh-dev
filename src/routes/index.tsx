@@ -80,7 +80,7 @@ function HomePage(): React.ReactElement {
 
             <PageSection className="grid gap-8 md:grid-cols-[1fr_260px] md:items-center">
                 <div>
-                    <h1 className="text-center font-bold leading-tight text-white md:text-left">
+                    <h1 className="text-center font-bold leading-tight text-heading md:text-left">
                         Hi! I&apos;m Masom.
                         <br />I love building thoughtful software.
                     </h1>
@@ -106,7 +106,7 @@ function HomePage(): React.ReactElement {
                 </div>
 
                 <div className="mx-auto w-full max-w-[240px]">
-                    <div className="shadow-elevated overflow-hidden rounded-2xl border-2 border-slate-700 bg-slate-900/60 p-2">
+                    <div className="shadow-elevated overflow-hidden rounded-2xl border border-zinc-200 bg-white p-2">
                         <img
                             src="/images/avatar_prof.webp"
                             alt="Masom Hamadeh"
@@ -123,7 +123,7 @@ function HomePage(): React.ReactElement {
             {showcasePosts.length > 0 ? (
                 <PageSection>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h2 className="font-bold text-white">
+                        <h2 className="font-bold text-heading">
                             Featured Writing
                         </h2>
                         <Button
@@ -135,11 +135,11 @@ function HomePage(): React.ReactElement {
                             }
                             iconPosition="right"
                             enforceMinWidth={false}
-                            className="group border-primary/50 bg-slate-800/80 px-3.5 text-slate-100 hover:border-primary hover:bg-primary/15 hover:text-white"
+                            className="group border-zinc-300 bg-white px-3.5 text-zinc-800 hover:border-primary hover:bg-blue-50/70 hover:text-primary"
                         >
                             <span className="inline-flex items-center gap-1.5">
                                 <span>View all</span>
-                                <span className="rounded bg-primary/20 px-1.5 py-0.5 font-mono text-xs font-extrabold text-primary-hover">
+                                <span className="rounded bg-blue-100 px-1.5 py-0.5 font-mono text-xs font-bold text-primary-hover">
                                     {totalPosts}
                                 </span>
                                 <span>posts</span>
@@ -161,7 +161,7 @@ function HomePage(): React.ReactElement {
             {showcaseProblems.length > 0 ? (
                 <PageSection>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h2 className="font-bold text-white">
+                        <h2 className="font-bold text-heading">
                             Featured Code Problems
                         </h2>
                         <Button
@@ -173,11 +173,11 @@ function HomePage(): React.ReactElement {
                             }
                             iconPosition="right"
                             enforceMinWidth={false}
-                            className="group border-secondary/50 bg-slate-800/80 px-3.5 text-slate-100 hover:border-secondary hover:bg-secondary/15 hover:text-white"
+                            className="group border-zinc-300 bg-white px-3.5 text-zinc-800 hover:border-secondary hover:bg-emerald-50/70 hover:text-secondary"
                         >
                             <span className="inline-flex items-center gap-1.5">
                                 <span>View all</span>
-                                <span className="rounded bg-secondary/20 px-1.5 py-0.5 font-mono text-xs font-extrabold text-secondary-hover">
+                                <span className="rounded bg-emerald-100 px-1.5 py-0.5 font-mono text-xs font-bold text-secondary">
                                     {totalProblems}
                                 </span>
                                 <span>problems</span>
@@ -197,7 +197,7 @@ function HomePage(): React.ReactElement {
             ) : null}
 
             <PageSection>
-                <h2 className="font-bold text-white">About Me</h2>
+                <h2 className="font-bold text-heading">About Me</h2>
                 <div className="surface-card radius-card mt-4 p-5">
                     <p className="text-content">
                         I&apos;m a full-stack software engineer at Stord,
@@ -244,7 +244,7 @@ function HomePage(): React.ReactElement {
             </PageSection>
 
             <PageSection>
-                <h2 className="font-bold text-white">
+                <h2 className="font-bold text-heading">
                     What&apos;s On This Site
                 </h2>
                 <div className="mt-5 grid gap-4 md:grid-cols-3">

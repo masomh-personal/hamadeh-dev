@@ -27,20 +27,20 @@
         var(--font-mono-fira), ui-monospace, SFMono-Regular, "SF Mono", Menlo,
         Consolas, monospace;
 
-    /* Custom Semantic Colors - Carbon Mocha (Catppuccin Pastel Accents) */
-    --color-primary: #89b4fa; /* Catppuccin Mocha Blue (links, active nav, .io) */
-    --color-primary-hover: #b4d0fb;
-    --color-primary-solid: #89b4fa; /* Solid Catppuccin Blue CTA (8.9:1 with #11111b) */
-    --color-primary-solid-hover: #a6c5fb;
-    --color-secondary: #94e2d5; /* Catppuccin Mocha Teal (secondary accent) */
-    --color-secondary-hover: #b7ece3;
-    --color-secondary-solid: #94e2d5; /* Solid Catppuccin Teal CTA (12.6:1 with #11111b) */
-    --color-secondary-solid-hover: #b0ebe1;
-    --color-tertiary: #fab387; /* Catppuccin Mocha Peach (inline code, warm accent) */
-    --color-tertiary-hover: #fcc9a8;
-    --color-tertiary-solid: #fab387; /* Solid Catppuccin Peach CTA (10.3:1 with #11111b) */
-    --color-tertiary-solid-hover: #fbc4a1;
-    --color-muted: #a1a1aa; /* Muted text (inactive, secondary) */
+    /* Custom Semantic Colors - Crisp Editorial Light (Cobalt / Emerald / Burnt Orange) */
+    --color-primary: #2563eb; /* Cobalt Blue (links, active nav, .io, primary CTA) */
+    --color-primary-hover: #1d4ed8;
+    --color-primary-solid: #2563eb; /* 5.17:1 with white */
+    --color-primary-solid-hover: #1d4ed8;
+    --color-secondary: #047857; /* Emerald Green (secondary accent & CTA, 5.48:1 with white) */
+    --color-secondary-hover: #065f46;
+    --color-secondary-solid: #047857;
+    --color-secondary-solid-hover: #065f46;
+    --color-tertiary: #c2410c; /* Burnt Orange (warm accent & CTA, 5.18:1 with white) */
+    --color-tertiary-hover: #9a3412;
+    --color-tertiary-solid: #c2410c;
+    --color-tertiary-solid-hover: #9a3412;
+    --color-muted: #52525b; /* Zinc 600 — readable muted text on light */
 
     /* Color Palette - Slate (Primary/Neutral) */
     --color-slate-50: #f8fafc;
@@ -111,19 +111,21 @@
    ============================================ */
 @layer base {
     :root {
-        /* Dark Mode Only - Carbon Mocha */
-        --background: #111114;
-        --surface: #16161a;
-        --foreground: #e4e4e7;
-        --muted: #1e1e24;
-        --muted-foreground: #a1a1aa;
-        --border: #27272e;
+        /* Crisp Editorial Light */
+        --background: #f3f4f6;
+        --surface: #ffffff;
+        --heading: #09090b;
+        --foreground: #27272a;
+        --muted: #e5e7eb;
+        --muted-foreground: #52525b;
+        --subtle-foreground: #52525b;
+        --border: rgba(15, 23, 42, 0.1);
         --accent: var(--color-primary);
-        --accent-foreground: #e4e8f7;
+        --accent-foreground: #ffffff;
         --secondary: var(--color-secondary);
-        --secondary-foreground: #e4f4f1;
+        --secondary-foreground: #ffffff;
         --tertiary: var(--color-tertiary);
-        --tertiary-foreground: #fde7d9;
+        --tertiary-foreground: #ffffff;
 
         /* Component-specific variables */
         --icon-size-header: 1rem;
@@ -131,7 +133,7 @@
     }
 
     html {
-        color-scheme: dark;
+        color-scheme: light;
         font-feature-settings:
             "rlig" 1,
             "calt" 1;
@@ -222,6 +224,10 @@
 }
 
 @layer utilities {
+    .text-heading {
+        color: var(--heading);
+    }
+
     .text-content {
         color: var(--foreground);
     }
@@ -231,12 +237,15 @@
     }
 
     .text-content-subtle {
-        color: var(--color-slate-400);
+        color: var(--subtle-foreground);
     }
 
     .surface-card {
         border: 1px solid var(--border);
-        background-color: #16161a;
+        background-color: var(--surface);
+        box-shadow:
+            0 1px 3px rgba(15, 23, 42, 0.08),
+            0 4px 12px rgba(15, 23, 42, 0.05);
     }
 
     .border-surface-card {
@@ -244,7 +253,7 @@
     }
 
     .surface-outline {
-        border: 1px solid #2e2e36;
+        border: 1px solid #d4d4d8;
     }
 
     .radius-card {
@@ -252,7 +261,9 @@
     }
 
     .shadow-elevated {
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        box-shadow:
+            0 4px 10px rgba(15, 23, 42, 0.08),
+            0 12px 28px rgba(15, 23, 42, 0.1);
     }
 
     .card-chrome {
@@ -266,14 +277,18 @@
         transition:
             transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
             border-color 180ms ease-out,
+            box-shadow 180ms ease-out,
             background-color 180ms ease-out;
     }
 
     .card-hover:hover,
     .card-hover:focus-visible {
         transform: translateY(-2px);
-        border-color: rgba(137, 180, 250, 0.48);
-        background-color: #1b1b21;
+        border-color: rgba(37, 99, 235, 0.45);
+        background-color: #ffffff;
+        box-shadow:
+            0 6px 16px rgba(15, 23, 42, 0.1),
+            0 14px 30px rgba(15, 23, 42, 0.08);
     }
 
     .card-hover:focus-visible {
@@ -286,15 +301,15 @@
    Prose / Content Overrides
    ============================================ */
 .prose {
-    --tw-prose-headings: var(--foreground);
+    --tw-prose-body: var(--foreground);
+    --tw-prose-headings: var(--heading);
     --tw-prose-links: var(--accent);
-    --tw-prose-bold: white;
+    --tw-prose-bold: var(--heading);
+    --tw-prose-bullets: #71717a;
+    --tw-prose-counters: #52525b;
     --tw-prose-quote-borders: var(--accent);
-    --tw-prose-invert-headings: var(--foreground);
-    --tw-prose-invert-links: var(--accent);
-    --tw-prose-invert-bold: white;
-    --tw-prose-invert-quote-borders: var(--accent);
-    --tw-prose-invert-hr: var(--border);
+    --tw-prose-quotes: var(--foreground);
+    --tw-prose-hr: var(--border);
 }
 
 .prose.prose-content h2,
@@ -388,10 +403,8 @@
 }
 
 .problem-post-intro .prose.prose-content {
-    --tw-prose-body: var(--color-slate-300);
-    --tw-prose-invert-body: var(--color-slate-300);
-    --tw-prose-headings: white;
-    --tw-prose-invert-headings: white;
+    --tw-prose-body: var(--foreground);
+    --tw-prose-headings: var(--heading);
     font-size: 1rem;
     line-height: 1.75;
 }
@@ -456,15 +469,14 @@
 
 /* Inline code styling */
 .prose code:not(pre code) {
-    border: 1px solid color-mix(in srgb, var(--color-tertiary) 55%, transparent);
-    background: color-mix(in srgb, var(--color-slate-900) 65%, transparent);
-    color: var(--color-tertiary);
-    padding: 0.24rem 0.5rem;
+    border: 1px solid #e4e4e7;
+    background: #f4f4f5;
+    color: #9a3412;
+    padding: 0.2rem 0.45rem;
     border-radius: 0.35rem;
     font-size: 0.875em;
     font-weight: 500;
     font-family: var(--font-mono);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .prose code:not(pre code)::before,
@@ -503,12 +515,7 @@ samp {
 }
 
 .skeleton-shimmer {
-    background: linear-gradient(
-        90deg,
-        var(--color-slate-700) 25%,
-        var(--color-slate-600) 50%,
-        var(--color-slate-700) 75%
-    );
+    background: linear-gradient(90deg, #e4e4e7 25%, #f4f4f5 50%, #e4e4e7 75%);
     background-size: 200% 100%;
     animation: shimmer 1.8s ease-in-out infinite;
 }

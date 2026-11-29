@@ -2,6 +2,16 @@
 
 Notable changes to hamadeh.io are documented here by release.
 
+## 4.2.0 - 2026-11-29
+
+### Changed
+
+- Redesigned hamadeh.io into a **Crisp Editorial Light** theme (`#f3f4f6` soft-gray canvas, elevated `#ffffff` cards with layered drop shadows, `#09090b` headings, `#27272a` body text, and pure white header/footer) paired with dark `#0b0b0e` Shiki `catppuccin-mocha` code blocks.
+- Updated the semantic accent hierarchy to Cobalt Blue (`#2563eb`) primary, Emerald Green (`#047857`) secondary, and Burnt Orange (`#c2410c`) tertiary with crisp white text (`font-body font-bold`) on solid buttons and consistent `font-baloo font-semibold` weight across badges and filter pills, maintaining 100/100/100/100 Lighthouse scores across `/`, `/about`, `/blog`, and `/problems`.
+- Added a subtle hairline divider between card titles and excerpts in `components/ui/PostCard.tsx` across Featured Writing, Blog, and Code Problems cards.
+- Upgraded the footer GitHub badge (`components/layout/Footer.tsx`) to a split GitHub repository badge with a dark `#24292f` Octocat cap and monospace version/branch/SHA metadata segment.
+- Updated all 23 blog tag colors (`components/blog/blog-tags.ts`), problem difficulty filters (`components/problems/difficulty-filter.ts`), `Badge` tones, `Tabs`, `SearchInput`, `BackButton`, `public/branding/favicon.svg`, `theme-color`, and Open Graph cards (`lib/og.tsx`) for WCAG AA+ light-mode contrast.
+
 ## 4.1.0 - 2026-11-28
 
 ### Changed

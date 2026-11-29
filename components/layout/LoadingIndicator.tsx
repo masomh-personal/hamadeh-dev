@@ -65,26 +65,15 @@ export function LoadingIndicator({
                     showSkeletonBackground && "px-4 py-3"
                 )}
             >
-                <span
-                    className={cn(
-                        showSkeletonBackground &&
-                            "drop-shadow-[0_2px_8px_rgba(2,6,23,0.98)]"
-                    )}
-                >
+                <span>
                     {icon ?? (
                         <HiTerminal
-                            className="h-8 w-8 animate-[spin_1.2s_linear_infinite] text-sky-300 motion-reduce:animate-none"
+                            className="h-8 w-8 animate-[spin_1.2s_linear_infinite] text-primary motion-reduce:animate-none"
                             aria-hidden="true"
                         />
                     )}
                 </span>
-                <p
-                    className={cn(
-                        "font-baloo text-xl font-black uppercase tracking-wide text-white leading-tight",
-                        showSkeletonBackground &&
-                            "[text-shadow:0_1px_0_rgba(15,23,42,1),0_0_1px_rgba(15,23,42,1),0_4px_14px_rgba(2,6,23,0.98)]"
-                    )}
-                >
+                <p className="font-baloo text-xl font-bold uppercase tracking-wide text-heading leading-tight">
                     {message}
                 </p>
             </div>
