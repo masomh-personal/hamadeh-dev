@@ -35,7 +35,7 @@ export const BLOG_TAG_COLOR_MAP: Record<BlogTag, BlogTagColorDefinition> = {
     cost: { color: "#FDE047" },
     dependencies: { color: "#818CF8" },
     react: { color: "#67E8F9" },
-    security: { color: "#F43F5E" },
+    security: { color: "#F38BA8" },
     dsa: { color: "#93C5FD" },
     methodology: { color: "#C4B5FD" },
     fundamentals: { color: "#6EE7B7" },

@@ -228,9 +228,8 @@ function rehypeCodeBlocks() {
                         "overflow-hidden",
                         "rounded-lg",
                         "border",
-                        "border-(--border)",
-                        "bg-slate-900/75",
-                        "shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
+                        "border-[#27272e]",
+                        "bg-[#0b0b0e]",
                     ],
                     "data-code-block": "",
                 },
@@ -245,8 +244,8 @@ function rehypeCodeBlocks() {
                                 "justify-between",
                                 "gap-3",
                                 "border-b",
-                                "border-slate-700/70",
-                                "bg-slate-900/95",
+                                "border-[#27272e]",
+                                "bg-[#141418]",
                                 "px-4",
                                 "py-1.5",
                             ],
@@ -343,7 +342,7 @@ function createProcessor() {
         .use(remarkRehype)
         .use(rehypeHeadingAnchors)
         .use(rehypeShiki, {
-            theme: "github-dark-default",
+            theme: "catppuccin-mocha",
             langs: ["bash", "http", "javascript", "json", "typescript"],
             fallbackLanguage: "text",
             transformers: [

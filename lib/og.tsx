@@ -91,9 +91,9 @@ export async function renderOgImagePng({
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
-                backgroundColor: "#0f172a",
+                backgroundColor: "#111114",
                 padding: "72px",
-                borderTop: "16px solid #0ea5e9",
+                borderTop: "16px solid #89b4fa",
                 fontFamily: "Baloo 2",
             }}
         >
@@ -104,7 +104,7 @@ export async function renderOgImagePng({
                         fontSize: 28,
                         letterSpacing: "0.18em",
                         textTransform: "uppercase",
-                        color: "#38bdf8",
+                        color: "#89b4fa",
                     }}
                 >
                     {eyebrow}
@@ -116,7 +116,7 @@ export async function renderOgImagePng({
                         fontSize: title.length > 60 ? 64 : 76,
                         fontWeight: 700,
                         lineHeight: 1.15,
-                        color: "#f8fafc",
+                        color: "#f4f4f5",
                     }}
                 >
                     {title}
@@ -131,7 +131,7 @@ export async function renderOgImagePng({
                 }}
             >
                 <div
-                    style={{ display: "flex", fontSize: 30, color: "#94a3b8" }}
+                    style={{ display: "flex", fontSize: 30, color: "#a1a1aa" }}
                 >
                     {SITE_NAME}
                 </div>
@@ -143,9 +143,9 @@ export async function renderOgImagePng({
                                 display: "flex",
                                 padding: "10px 22px",
                                 borderRadius: 999,
-                                border: "2px solid #334155",
+                                border: "2px solid #27272e",
                                 fontSize: 26,
-                                color: "#cbd5e1",
+                                color: "#e4e4e7",
                             }}
                         >
                             {entry.text}

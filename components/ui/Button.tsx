@@ -21,16 +21,16 @@ type IconSize = "xs" | "sm" | "md" | "lg";
 
 const variantClasses: Record<ButtonVariant, string> = {
     primary:
-        "bg-primary-solid border border-blue-400/55 shadow-[0_0_0_1px_rgba(59,130,246,0.22)] hover:border-blue-300 hover:bg-primary-solid-hover text-white font-heading",
+        "bg-primary-solid border border-[#89b4fa] hover:border-[#a6c5fb] hover:bg-primary-solid-hover text-[#11111b] font-heading",
     secondary:
-        "bg-secondary-solid border border-teal-400/50 shadow-[0_0_0_1px_rgba(20,184,166,0.24)] hover:border-teal-300 hover:bg-secondary-solid-hover text-white font-heading",
+        "bg-secondary-solid border border-[#94e2d5] hover:border-[#b0ebe1] hover:bg-secondary-solid-hover text-[#11111b] font-heading",
     tertiary:
-        "bg-tertiary-solid border border-indigo-400/55 shadow-[0_0_0_1px_rgba(99,102,241,0.24)] hover:border-indigo-300 hover:bg-tertiary-solid-hover text-white font-heading",
+        "bg-tertiary-solid border border-[#fab387] hover:border-[#fbc4a1] hover:bg-tertiary-solid-hover text-[#11111b] font-heading",
     outline:
-        "border border-slate-300/70 bg-slate-900/30 shadow-[0_0_0_1px_rgba(148,163,184,0.2)] text-slate-200 hover:border-primary hover:bg-primary/10 hover:text-primary font-heading",
-    danger: "bg-red-700 border border-red-400/60 shadow-[0_0_0_1px_rgba(239,68,68,0.24)] hover:border-red-300 hover:bg-red-600 text-white font-heading",
+        "border border-[#363640] bg-[#1b1b21] text-zinc-100 hover:border-[#89b4fa]/75 hover:bg-[#23232b] hover:text-white font-heading",
+    danger: "bg-[#f38ba8] border border-[#f38ba8] hover:border-[#f6a6bc] hover:bg-[#f6a6bc] text-[#11111b] font-heading",
     "danger-soft":
-        "bg-red-500/20 border border-red-300/70 shadow-[0_0_0_1px_rgba(248,113,113,0.24)] text-red-300 hover:border-red-200 hover:bg-red-500/30 font-heading",
+        "bg-[#f38ba8]/15 border border-[#f38ba8]/55 text-[#f8b4c7] hover:border-[#f38ba8] hover:bg-[#f38ba8]/25 hover:text-white font-heading",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -79,12 +79,10 @@ export interface ThoughtfulButtonProps extends Omit<
     onClick?: (event: ButtonClickEvent) => void;
 }
 
-const baseClasses = `relative rounded-sm font-black uppercase transition-all duration-200 inline-flex items-center justify-center transform-gpu
-hover:scale-[1.015] active:scale-[0.99] motion-reduce:transform-none data-[disabled]:hover:scale-100 data-[disabled]:active:scale-100
+const baseClasses = `relative rounded-md font-bold uppercase transition-colors duration-150 inline-flex items-center justify-center
 [&_svg]:block [&_svg]:shrink-0
-after:pointer-events-none after:absolute after:inset-[-1px] after:rounded-[inherit] after:opacity-0 after:transition-[opacity,box-shadow] after:duration-200 after:content-[''] hover:after:opacity-100 hover:after:shadow-[0_0_0_1px_rgba(125,211,252,0.55),0_0_14px_rgba(56,189,248,0.24)] data-[disabled]:hover:after:opacity-0
 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60
-focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-400 focus-visible:ring-offset-1 focus-visible:ring-offset-slate-900`;
+focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111114]`;
 
 function getButtonClasses({
     variant,

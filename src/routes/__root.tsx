@@ -165,7 +165,7 @@ export const Route = createRootRoute({
             { name: "author", content: AUTHOR_NAME },
             { name: "creator", content: AUTHOR_NAME },
             { name: "color-scheme", content: "dark" },
-            { name: "theme-color", content: "#0f172a" },
+            { name: "theme-color", content: "#111114" },
             { name: "contact:email", content: AUTHOR_EMAIL },
             { property: "og:type", content: "website" },
             { property: "og:url", content: absoluteUrl("/") },

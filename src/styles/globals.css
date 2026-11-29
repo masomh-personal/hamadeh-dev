@@ -27,34 +27,20 @@
         var(--font-mono-fira), ui-monospace, SFMono-Regular, "SF Mono", Menlo,
         Consolas, monospace;
 
-    /* Custom Semantic Colors - Use these in Tailwind classes! */
-    --color-primary: var(
-        --color-blue-400
-    ); /* Primary accent (links, active states) */
-    --color-primary-hover: var(--color-blue-300); /* Primary hover state */
-    --color-primary-solid: var(
-        --color-blue-600
-    ); /* Filled primary button surface (5.2:1 with white) */
-    --color-primary-solid-hover: var(--color-blue-500);
-    --color-secondary: var(
-        --color-teal-400
-    ); /* Secondary accent (success, positive) */
-    --color-secondary-hover: var(--color-teal-300); /* Secondary hover state */
-    --color-secondary-solid: var(
-        --color-teal-700
-    ); /* Filled secondary button surface (5.4:1 with white) */
-    --color-secondary-solid-hover: var(--color-teal-600);
-    --color-tertiary: var(
-        --color-indigo-400
-    ); /* Tertiary accent (highlights, inline code, badges) */
-    --color-tertiary-hover: var(--color-indigo-300); /* Tertiary hover state */
-    --color-tertiary-solid: var(
-        --color-indigo-600
-    ); /* Filled tertiary button surface (6.3:1 with white) */
-    --color-tertiary-solid-hover: var(--color-indigo-500);
-    --color-muted: var(
-        --color-slate-400
-    ); /* Muted text (inactive, secondary) */
+    /* Custom Semantic Colors - Carbon Mocha (Catppuccin Pastel Accents) */
+    --color-primary: #89b4fa; /* Catppuccin Mocha Blue (links, active nav, .io) */
+    --color-primary-hover: #b4d0fb;
+    --color-primary-solid: #89b4fa; /* Solid Catppuccin Blue CTA (8.9:1 with #11111b) */
+    --color-primary-solid-hover: #a6c5fb;
+    --color-secondary: #94e2d5; /* Catppuccin Mocha Teal (secondary accent) */
+    --color-secondary-hover: #b7ece3;
+    --color-secondary-solid: #94e2d5; /* Solid Catppuccin Teal CTA (12.6:1 with #11111b) */
+    --color-secondary-solid-hover: #b0ebe1;
+    --color-tertiary: #fab387; /* Catppuccin Mocha Peach (inline code, warm accent) */
+    --color-tertiary-hover: #fcc9a8;
+    --color-tertiary-solid: #fab387; /* Solid Catppuccin Peach CTA (10.3:1 with #11111b) */
+    --color-tertiary-solid-hover: #fbc4a1;
+    --color-muted: #a1a1aa; /* Muted text (inactive, secondary) */
 
     /* Color Palette - Slate (Primary/Neutral) */
     --color-slate-50: #f8fafc;
@@ -125,22 +111,19 @@
    ============================================ */
 @layer base {
     :root {
-        /* Dark Mode Only - Slate background */
-        --background: var(--color-slate-900);
-        --foreground: var(--color-slate-300);
-        --muted: var(--color-slate-800);
-        --muted-foreground: color-mix(
-            in srgb,
-            var(--color-slate-300) 88%,
-            var(--color-slate-400)
-        );
-        --border: color-mix(in srgb, var(--color-slate-500) 88%, transparent);
+        /* Dark Mode Only - Carbon Mocha */
+        --background: #111114;
+        --surface: #16161a;
+        --foreground: #e4e4e7;
+        --muted: #1e1e24;
+        --muted-foreground: #a1a1aa;
+        --border: #27272e;
         --accent: var(--color-primary);
-        --accent-foreground: white;
+        --accent-foreground: #e4e8f7;
         --secondary: var(--color-secondary);
-        --secondary-foreground: white;
+        --secondary-foreground: #e4f4f1;
         --tertiary: var(--color-tertiary);
-        --tertiary-foreground: white;
+        --tertiary-foreground: #fde7d9;
 
         /* Component-specific variables */
         --icon-size-header: 1rem;
@@ -253,11 +236,7 @@
 
     .surface-card {
         border: 1px solid var(--border);
-        background-color: color-mix(
-            in srgb,
-            var(--color-slate-800) 80%,
-            transparent
-        );
+        background-color: #16161a;
     }
 
     .border-surface-card {
@@ -265,7 +244,7 @@
     }
 
     .surface-outline {
-        border: 2px solid var(--color-slate-700);
+        border: 1px solid #2e2e36;
     }
 
     .radius-card {
@@ -273,99 +252,33 @@
     }
 
     .shadow-elevated {
-        box-shadow: 0 10px 35px rgba(2, 6, 23, 0.45);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
     .card-chrome {
         position: relative;
         overflow: hidden;
-        box-shadow: 0 10px 26px rgba(2, 6, 23, 0.32);
-    }
-
-    .card-chrome::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        pointer-events: none;
-        background: linear-gradient(
-            to bottom,
-            color-mix(in srgb, white 4.5%, transparent),
-            transparent
-        );
-        opacity: 0.9;
-    }
-
-    .card-chrome::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        pointer-events: none;
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
     }
 
     .card-hover {
         position: relative;
         isolation: isolate;
         transition:
-            transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-            box-shadow 200ms ease-out,
-            border-color 200ms ease-out,
-            background-color 200ms ease-out;
-    }
-
-    .card-hover::before {
-        content: "";
-        position: absolute;
-        inset: -1px;
-        border-radius: inherit;
-        pointer-events: none;
-        z-index: 0;
-        opacity: 0;
-        transition: opacity 200ms ease-out;
-        background: radial-gradient(
-            120% 70% at 50% 0%,
-            color-mix(in srgb, var(--color-sky-500) 5%, transparent) 0%,
-            transparent 72%
-        );
+            transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 180ms ease-out,
+            background-color 180ms ease-out;
     }
 
     .card-hover:hover,
     .card-hover:focus-visible {
         transform: translateY(-2px);
-        border-color: color-mix(in srgb, var(--color-sky-400) 82%, transparent);
-        background-color: color-mix(
-            in srgb,
-            var(--color-sky-950) 26%,
-            var(--color-slate-900)
-        );
-        box-shadow:
-            0 16px 34px rgba(2, 6, 23, 0.42),
-            inset 0 0 0 1px
-                color-mix(in srgb, var(--color-sky-500) 34%, transparent);
-    }
-
-    .card-hover:hover::before,
-    .card-hover:focus-visible::before {
-        opacity: 1;
+        border-color: rgba(137, 180, 250, 0.48);
+        background-color: #1b1b21;
     }
 
     .card-hover:focus-visible {
-        outline: none;
-    }
-
-    .card-hover:focus-visible::after {
-        content: "";
-        position: absolute;
-        left: 0.65rem;
-        right: 0.65rem;
-        top: 0.55rem;
-        height: 2px;
-        border-radius: 999px;
-        background: color-mix(in srgb, var(--color-sky-300) 90%, transparent);
-        opacity: 0.95;
-        pointer-events: none;
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
     }
 }
 
