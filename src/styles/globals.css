@@ -29,19 +29,29 @@
 
     /* Custom Semantic Colors - Use these in Tailwind classes! */
     --color-primary: var(
-        --color-sky-500
+        --color-blue-400
     ); /* Primary accent (links, active states) */
-    --color-primary-hover: var(--color-sky-400); /* Primary hover state */
+    --color-primary-hover: var(--color-blue-300); /* Primary hover state */
+    --color-primary-solid: var(
+        --color-blue-600
+    ); /* Filled primary button surface (5.2:1 with white) */
+    --color-primary-solid-hover: var(--color-blue-500);
     --color-secondary: var(
-        --color-emerald-500
+        --color-teal-400
     ); /* Secondary accent (success, positive) */
-    --color-secondary-hover: var(
-        --color-emerald-400
-    ); /* Secondary hover state */
+    --color-secondary-hover: var(--color-teal-300); /* Secondary hover state */
+    --color-secondary-solid: var(
+        --color-teal-700
+    ); /* Filled secondary button surface (5.4:1 with white) */
+    --color-secondary-solid-hover: var(--color-teal-600);
     --color-tertiary: var(
-        --color-amber-600
-    ); /* Tertiary accent (highlights, badges) */
-    --color-tertiary-hover: var(--color-amber-500); /* Tertiary hover state */
+        --color-indigo-400
+    ); /* Tertiary accent (highlights, inline code, badges) */
+    --color-tertiary-hover: var(--color-indigo-300); /* Tertiary hover state */
+    --color-tertiary-solid: var(
+        --color-indigo-600
+    ); /* Filled tertiary button surface (6.3:1 with white) */
+    --color-tertiary-solid-hover: var(--color-indigo-500);
     --color-muted: var(
         --color-slate-400
     ); /* Muted text (inactive, secondary) */
@@ -83,10 +93,25 @@
     --color-emerald-800: #065f46;
     --color-emerald-900: #064e3b;
 
-    /* Color Palette - Sky Blue (Primary Accent) */
+    /* Color Palette - Cobalt Blue (Primary) */
+    --color-blue-300: #93c5fd;
+    --color-blue-400: #60a5fa;
+    --color-blue-500: #3b82f6;
+    --color-blue-600: #2563eb;
+    --color-blue-700: #1d4ed8;
+
+    /* Color Palette - Teal (Secondary) */
+    --color-teal-300: #5eead4;
+    --color-teal-400: #2dd4bf;
+    --color-teal-500: #14b8a6;
+    --color-teal-600: #0d9488;
+    --color-teal-700: #0f766e;
+
+    /* Color Palette - Sky Blue */
     --color-sky-400: #38bdf8;
     --color-sky-500: #0ea5e9;
     --color-sky-600: #0284c7;
+    --color-sky-700: #0369a1;
     --color-sky-950: #082f49;
 
     /* Color Palette - Amber (Tertiary) */
@@ -110,12 +135,12 @@
             var(--color-slate-400)
         );
         --border: color-mix(in srgb, var(--color-slate-500) 88%, transparent);
-        --accent: var(--color-sky-500);
-        --accent-foreground: var(--color-slate-950);
-        --secondary: var(--color-emerald-500);
-        --secondary-foreground: var(--color-slate-950);
+        --accent: var(--color-primary);
+        --accent-foreground: white;
+        --secondary: var(--color-secondary);
+        --secondary-foreground: white;
         --tertiary: var(--color-tertiary);
-        --tertiary-foreground: var(--color-slate-950);
+        --tertiary-foreground: white;
 
         /* Component-specific variables */
         --icon-size-header: 1rem;
@@ -481,7 +506,7 @@
    ============================================ */
 .prose pre {
     margin: 1.5rem 0;
-    padding: 2.75rem 1.3rem 1.1rem;
+    padding: 1rem 1.25rem;
     border-radius: 0.5rem;
     overflow: hidden;
     border: 1px solid var(--border);
@@ -491,6 +516,15 @@
         transparent
     ) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.prose [data-code-block] pre {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent !important;
 }
 
 .prose pre code {
