@@ -16,7 +16,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { buildPageHead } from "@/lib/site";
 
 const triggerBaseClasses =
-    "shrink-0 justify-center rounded-md border border-transparent px-3 py-1.5 text-sm data-[state=active]:border-sky-400 data-[state=active]:bg-sky-500/10 data-[state=active]:text-sky-300 data-[state=active]:[&_span.tab-trigger-subtitle]:text-sky-100/80 md:relative md:w-full md:justify-start md:px-4 md:py-2 md:pl-7 md:text-left md:text-base md:before:pointer-events-none md:before:absolute md:before:left-2 md:before:top-1/2 md:before:h-6 md:before:w-1 md:before:-translate-y-1/2 md:before:rounded-full md:before:bg-sky-400 md:before:opacity-0 md:data-[state=active]:before:opacity-100 md:data-[state=active]:before:shadow-[0_0_8px_rgba(56,189,248,0.45)]";
+    "shrink-0 justify-center rounded-md border border-transparent px-3 py-1.5 text-sm data-[state=active]:border-primary/70 data-[state=active]:bg-primary/12 data-[state=active]:text-primary data-[state=active]:[&_span.tab-trigger-subtitle]:text-zinc-200 md:relative md:w-full md:justify-start md:px-4 md:py-2 md:pl-7 md:text-left md:text-base md:before:pointer-events-none md:before:absolute md:before:left-2 md:before:top-1/2 md:before:h-6 md:before:w-1 md:before:-translate-y-1/2 md:before:rounded-full md:before:bg-primary md:before:opacity-0 md:data-[state=active]:before:opacity-100";
 
 const showcaseSections = [
     { value: "button", label: "Button", subtitle: "Actions and states" },
@@ -59,7 +59,7 @@ function ComponentsPage(): React.ReactElement {
             >
                 <TabsList
                     aria-label="Component showcase sections"
-                    className="flex w-full items-center gap-2 overflow-x-auto rounded-lg border border-surface-card bg-slate-900/40 p-2 md:sticky md:top-20 md:h-auto md:self-start md:flex-col md:items-stretch md:justify-start md:gap-2 md:rounded-xl md:border md:border-surface-card md:bg-linear-to-b md:from-slate-800/90 md:to-slate-900/90 md:p-3 md:shadow-[0_8px_20px_rgba(2,6,23,0.35)]"
+                    className="flex w-full items-center gap-2 overflow-x-auto rounded-lg border border-surface-card bg-[#16161a] p-2 md:sticky md:top-20 md:h-auto md:self-start md:flex-col md:items-stretch md:justify-start md:gap-2 md:rounded-xl md:border md:border-surface-card md:bg-[#16161a] md:p-3"
                 >
                     {showcaseSections.map((section) => (
                         <TabsTrigger

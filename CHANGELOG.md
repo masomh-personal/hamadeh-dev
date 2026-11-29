@@ -2,6 +2,18 @@
 
 Notable changes to hamadeh.io are documented here by release.
 
+## 4.1.0 - 2026-11-28
+
+### Changed
+
+- Redesigned the site-wide dark theme to **Carbon Mocha** (`#111114` canvas, `#16161a` flat hairline cards, `#0b0b0e` recessed code blocks) paired with solid Catppuccin Mocha pastel buttons (`Blue #89b4fa`, `Teal #94e2d5`, `Peach #fab387`, `Red #f38ba8` with `#11111b` uppercase labels) delivering WCAG AAA contrast without glossy button glare.
+- Switched Shiki syntax highlighting in `src/server/markdown.ts` to the built-in `catppuccin-mocha` theme so code blocks harmonize directly with page surfaces and accents.
+- Updated `src/routes/components.tsx` sidebar tabs, `components/layout/BackButton.tsx`, `public/branding/favicon.svg`, `src/routes/__root.tsx` `theme-color`, and Open Graph cards (`lib/og.tsx`) to match the Carbon Mocha palette.
+
+### Fixed
+
+- Updated the `security` blog tag color in `components/blog/blog-tags.ts` to Catppuccin Red (`#F38BA8`) so all tag badges pass WCAG AA contrast on Carbon Mocha card surfaces.
+
 ## 4.0.2 - 2026-11-28
 
 ### Changed
