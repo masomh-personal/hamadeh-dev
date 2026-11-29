@@ -1,8 +1,8 @@
 @import "@fontsource-variable/quicksand";
 @import "@fontsource-variable/lexend";
-@import "@fontsource/baloo-2/400.css";
-@import "@fontsource/baloo-2/600.css";
-@import "@fontsource/baloo-2/700.css";
+@import "@fontsource/baloo-2/latin-400.css";
+@import "@fontsource/baloo-2/latin-600.css";
+@import "@fontsource/baloo-2/latin-700.css";
 @import "@fontsource-variable/fira-code";
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
@@ -111,11 +111,11 @@
         );
         --border: color-mix(in srgb, var(--color-slate-500) 88%, transparent);
         --accent: var(--color-sky-500);
-        --accent-foreground: white;
+        --accent-foreground: var(--color-slate-950);
         --secondary: var(--color-emerald-500);
-        --secondary-foreground: white;
+        --secondary-foreground: var(--color-slate-950);
         --tertiary: var(--color-tertiary);
-        --tertiary-foreground: white;
+        --tertiary-foreground: var(--color-slate-950);
 
         /* Component-specific variables */
         --icon-size-header: 1rem;

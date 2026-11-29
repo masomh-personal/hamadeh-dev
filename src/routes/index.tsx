@@ -16,12 +16,25 @@ import { loadHomePageData } from "@/src/data/content";
 
 export const Route = createFileRoute("/")({
     loader: () => loadHomePageData(),
-    head: () =>
-        buildPageHead({
+    head: () => {
+        const pageHead = buildPageHead({
             title: `${SITE_NAME} | ${AUTHOR_NAME}`,
             description: SITE_DESCRIPTION,
             path: "/",
-        }),
+        });
+        return {
+            ...pageHead,
+            links: [
+                ...pageHead.links,
+                {
+                    rel: "preload",
+                    as: "image",
+                    href: "/images/avatar_prof.webp",
+                    fetchPriority: "high",
+                },
+            ],
+        };
+    },
     component: HomePage,
 });
 

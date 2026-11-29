@@ -147,7 +147,7 @@ export function FilterList({
                                     )}
                                     {label}
                                 </span>
-                                <span className="font-mono text-[0.65rem] opacity-70">
+                                <span className="font-mono text-[0.65rem] opacity-90">
                                     {count}
                                 </span>
                             </RouterLink>

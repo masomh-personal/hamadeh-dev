@@ -32,9 +32,11 @@ export function Footer() {
                         target="_blank"
                         rel="noopener noreferrer"
                         title={title || "View repository"}
-                        aria-label="View GitHub repository"
                         className="inline-flex max-w-full flex-wrap items-center justify-center gap-1 rounded-md border-[0.5px] border-white/95 bg-[color-mix(in_srgb,var(--color-slate-800)_80%,transparent)] px-3 py-1.5 font-baloo text-[0.75rem] font-semibold tracking-[0.02em] text-content shadow-[0_2px_10px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.08)] transform-gpu transition-[transform,box-shadow] duration-200 ease-out hover:scale-[1.01] hover:shadow-[0_4px_14px_rgba(0,0,0,0.34),0_0_12px_rgba(56,189,248,0.16),inset_0_1px_0_rgba(255,255,255,0.12)] active:scale-[0.995] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
                     >
+                        <span className="sr-only">
+                            View GitHub repository —{" "}
+                        </span>
                         <SiGithub
                             className="relative -top-px size-3.5 shrink-0 text-slate-200"
                             aria-hidden
