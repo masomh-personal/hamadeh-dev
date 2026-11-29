@@ -5,7 +5,7 @@ import { Link } from "@/components/ui";
 export function LinkShowcase() {
     return (
         <section>
-            <h2 className="font-bold text-white">Link</h2>
+            <h2 className="font-bold text-heading">Link</h2>
             <p className="text-content-muted mb-4">
                 Internal/external navigation with consistent visual intent.
             </p>

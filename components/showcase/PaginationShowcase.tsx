@@ -7,7 +7,7 @@ function mockHref(_page: number): string {
 export function PaginationShowcase() {
     return (
         <section>
-            <h2 className="font-bold text-white">Pagination</h2>
+            <h2 className="font-bold text-heading">Pagination</h2>
             <p className="text-content-muted mb-4">
                 Server-rendered nav used on listing pages. Previous and Next use
                 Button variants; page slots are inline links with active

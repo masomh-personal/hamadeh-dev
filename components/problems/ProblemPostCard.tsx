@@ -21,7 +21,7 @@ export function ProblemPostCard({ problem, headingAs }: ProblemPostCardProps) {
             icon={
                 <HiCode
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-sky-300"
+                    className="h-4 w-4 shrink-0 text-secondary"
                 />
             }
             readingTimeMinutes={problem.readingTimeMinutes}

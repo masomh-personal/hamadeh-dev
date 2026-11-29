@@ -69,7 +69,7 @@ const showcaseDifficultyOptions: FilterOption[] = [
 export function BlogShowcase() {
     return (
         <section>
-            <h2 className="font-bold text-white">Blog</h2>
+            <h2 className="font-bold text-heading">Blog</h2>
             <p className="text-content-muted mb-4">
                 Blog-specific components for list cards and post headers,
                 including metadata states.

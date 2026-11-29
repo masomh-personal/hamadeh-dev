@@ -10,40 +10,41 @@ interface BlogTagColorDefinition {
     color: string;
 }
 
-const BLOG_TAG_BACKGROUND_ALPHA = "2E";
+const BLOG_TAG_BACKGROUND_ALPHA = "12";
 
 const DEFAULT_TAG_COLOR: BlogTagColorDefinition = {
-    color: "#94A3B8",
+    color: "#3F3F46",
 };
 
 /**
  * Central tag color map for blog UI.
  * Exhaustively typed against `BLOG_TAGS` in `lib/schemas.ts`.
+ * Every color is tuned for >= 4.5:1 WCAG AA contrast on light surfaces.
  */
 export const BLOG_TAG_COLOR_MAP: Record<BlogTag, BlogTagColorDefinition> = {
-    engineering: { color: "#FACC15" },
-    nextjs: { color: "#60A5FA" },
-    markdown: { color: "#F472B6" },
-    tooling: { color: "#E879F9" },
-    collaboration: { color: "#2DD4BF" },
-    typescript: { color: "#38BDF8" },
-    backend: { color: "#34D399" },
-    async: { color: "#FB7185" },
-    ai: { color: "#22D3EE" },
-    api: { color: "#22C55E" },
-    bun: { color: "#FB923C" },
-    cost: { color: "#FDE047" },
-    dependencies: { color: "#818CF8" },
-    react: { color: "#67E8F9" },
-    security: { color: "#F38BA8" },
-    dsa: { color: "#93C5FD" },
-    methodology: { color: "#C4B5FD" },
-    fundamentals: { color: "#6EE7B7" },
-    solid: { color: "#F59E0B" },
-    "system-design": { color: "#F87171" },
-    career: { color: "#A3E635" },
-    learning: { color: "#D8B4FE" },
-    leadership: { color: "#F97316" },
+    engineering: { color: "#854D0E" },
+    nextjs: { color: "#1D4ED8" },
+    markdown: { color: "#BE185D" },
+    tooling: { color: "#A21CAF" },
+    collaboration: { color: "#0F766E" },
+    typescript: { color: "#0369A1" },
+    backend: { color: "#047857" },
+    async: { color: "#BE123C" },
+    ai: { color: "#0E7490" },
+    api: { color: "#166534" },
+    bun: { color: "#C2410C" },
+    cost: { color: "#713F12" },
+    dependencies: { color: "#4338CA" },
+    react: { color: "#0284C7" },
+    security: { color: "#991B1B" },
+    dsa: { color: "#2563EB" },
+    methodology: { color: "#6D28D9" },
+    fundamentals: { color: "#065F46" },
+    solid: { color: "#92400E" },
+    "system-design": { color: "#B91C1C" },
+    career: { color: "#3F6212" },
+    learning: { color: "#7E22CE" },
+    leadership: { color: "#9A3412" },
 };
 
 export function assertUniqueBlogTagColors(

@@ -45,8 +45,8 @@ export function Logo({
             />
             {/* Text Logo */}
             <span className="flex items-baseline">
-                {/* "hamadeh" - Baloo 2, lighter weight (brand) */}
-                <span className="font-baloo font-medium text-slate-50">
+                {/* "hamadeh" - Baloo 2, medium weight (brand) */}
+                <span className="font-baloo font-semibold text-heading">
                     hamadeh
                 </span>
                 {/* ".io" - Monospace, bold weight (domain) */}
@@ -62,7 +62,7 @@ export function Logo({
     return (
         <Link
             to="/"
-            className="inline-flex rounded-lg px-2 py-1 transition-[background-color,transform] duration-200 ease-out hover:bg-slate-700/50 active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+            className="inline-flex rounded-lg px-2 py-1 transition-[background-color,transform] duration-200 ease-out hover:bg-zinc-100 active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white"
             aria-label="hamadeh.io Home"
         >
             {logoContent}

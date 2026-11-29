@@ -38,9 +38,9 @@ interface FilterListProps {
 }
 
 const itemBase =
-    "group inline-flex shrink-0 snap-start items-center gap-2 rounded-full border px-3 py-2 font-baloo text-xs font-semibold uppercase leading-none tracking-[0.03em] whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900";
+    "group inline-flex shrink-0 snap-start items-center gap-2 rounded-full border px-3 py-2 font-baloo text-xs font-semibold uppercase leading-none tracking-[0.03em] whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white";
 const itemIdle =
-    "border-surface-outline/60 text-content-subtle hover:bg-white/5 hover:text-content";
+    "border-zinc-300 text-content-subtle hover:bg-zinc-100 hover:text-heading";
 
 /**
  * Single-select filter made of real links, so the selection lives in the URL.
@@ -91,14 +91,21 @@ export function FilterList({
                             itemBase,
                             itemLayout,
                             isAllActive
-                                ? "border-white/30 bg-white/10 text-white"
+                                ? "border-zinc-900/25 bg-zinc-900 text-white"
                                 : cn(itemIdle, idleLayout)
                         )}
                     >
                         <span className="transition-transform duration-150 lg:group-hover:translate-x-0.5 motion-reduce:transform-none">
                             All
                         </span>
-                        <span className="text-content-subtle font-mono text-[0.65rem]">
+                        <span
+                            className={cn(
+                                "font-mono text-[0.65rem]",
+                                isAllActive
+                                    ? "text-zinc-200"
+                                    : "text-content-subtle"
+                            )}
+                        >
                             {totalCount}
                         </span>
                     </RouterLink>

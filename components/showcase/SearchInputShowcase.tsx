@@ -37,7 +37,7 @@ export function SearchInputShowcase(): React.ReactElement {
                     {lastSubmitted ? (
                         <p className="text-content-subtle text-xs">
                             Submitted:{" "}
-                            <span className="font-mono text-white">
+                            <span className="font-mono text-heading">
                                 {lastSubmitted}
                             </span>
                         </p>

@@ -35,7 +35,7 @@ function SearchingIndicator({
         return (
             <HiTerminal
                 aria-hidden="true"
-                className="h-3.5 w-3.5 animate-[spin_1.2s_linear_infinite] text-sky-300 motion-reduce:animate-none"
+                className="h-3.5 w-3.5 animate-[spin_1.2s_linear_infinite] text-primary motion-reduce:animate-none"
             />
         );
     }
@@ -48,7 +48,7 @@ function SearchingIndicator({
             {EQUALIZER_DELAYS_MS.map((delay) => (
                 <span
                     key={delay}
-                    className="search-equalizer-bar h-full w-[2.5px] rounded-full bg-sky-300"
+                    className="search-equalizer-bar h-full w-[2.5px] rounded-full bg-primary"
                     style={{ animationDelay: `${delay}ms` }}
                 />
             ))}
@@ -125,8 +125,8 @@ export function SearchInput({
                 }}
                 onKeyDown={handleKeyDown}
                 className={cn(
-                    "w-full rounded-md border border-surface-outline/60 bg-slate-900/50 py-2 pr-8 pl-8 font-sans text-xs text-content placeholder:text-content-subtle transition-colors duration-150",
-                    "hover:border-surface-outline focus-visible:border-primary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+                    "w-full rounded-md border border-zinc-300 bg-white py-2 pr-8 pl-8 font-sans text-xs text-heading placeholder:text-zinc-500 transition-colors duration-150",
+                    "hover:border-zinc-400 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25",
                     "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
                     disabled && "cursor-not-allowed opacity-60"
                 )}

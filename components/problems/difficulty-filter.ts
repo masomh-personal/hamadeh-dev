@@ -6,14 +6,14 @@ interface DifficultyPresentation {
     bgColor: string;
 }
 
-const DIFFICULTY_BACKGROUND_ALPHA = "2E";
+const DIFFICULTY_BACKGROUND_ALPHA = "18";
 
 // Foreground colors match the `leetcode-*` Badge variants so a card's badge
 // and the filter pill that selects it read as the same thing.
 const DIFFICULTY_COLORS: Record<Difficulty, DifficultyPresentation["color"]> = {
-    easy: "#00D3BC",
-    medium: "#FFD35E",
-    hard: "#FF6B88",
+    easy: "#047857",
+    medium: "#B45309",
+    hard: "#BE123C",
 };
 
 export function getDifficultyPresentation(

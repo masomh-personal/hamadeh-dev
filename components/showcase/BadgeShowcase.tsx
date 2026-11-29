@@ -13,7 +13,7 @@ export function BadgeShowcase() {
 
     return (
         <section>
-            <h2 className="font-bold text-white">Badge</h2>
+            <h2 className="font-bold text-heading">Badge</h2>
             <p className="text-content-muted mb-4">
                 Label density, color clarity, and context usage.
             </p>

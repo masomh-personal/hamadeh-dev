@@ -56,7 +56,7 @@ export function Card({
     return (
         <article className={cn(baseClasses, className)} {...props}>
             <header className="relative z-10 shrink-0">
-                <h3 className="font-heading flex items-center gap-1 text-xl font-semibold text-white">
+                <h3 className="font-heading flex items-center gap-1 text-xl font-semibold text-heading">
                     {icon ? (
                         <span
                             aria-hidden="true"

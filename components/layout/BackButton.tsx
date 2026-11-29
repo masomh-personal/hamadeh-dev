@@ -28,7 +28,7 @@ export function BackButton({
             }
             iconPosition="left"
             className={cn(
-                "group border-[#2e2e36] bg-[#16161a] px-3 text-zinc-200 hover:border-[#89b4fa]/60 hover:bg-[#1e1e24] hover:text-white",
+                "group border-zinc-300 bg-white px-3 text-zinc-700 hover:border-primary/70 hover:bg-blue-50/70 hover:text-primary",
                 className
             )}
         >

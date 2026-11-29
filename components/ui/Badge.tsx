@@ -20,44 +20,34 @@ type BadgeTone = "soft" | "outline" | "solid";
 
 const colorClassesByTone = {
     soft: {
-        primary: "border-sky-500/80 text-sky-300 bg-sky-500/12",
-        secondary: "border-emerald-500/80 text-emerald-300 bg-emerald-500/12",
-        tertiary: "border-amber-400/85 text-amber-300 bg-amber-400/14",
-        brand: "border-slate-500/80 text-slate-300 bg-slate-500/12",
-        error: "border-rose-500/80 text-rose-300 bg-rose-500/12",
-        "tag-primary":
-            "border-sky-400/70 text-sky-200 bg-sky-500/8 shadow-[inset_0_0_0_1px_rgba(56,189,248,0.16)]",
-        "tag-secondary":
-            "border-emerald-400/70 text-emerald-200 bg-emerald-500/8 shadow-[inset_0_0_0_1px_rgba(16,185,129,0.16)]",
-        "tag-tertiary":
-            "border-amber-400/70 text-amber-200 bg-amber-500/8 shadow-[inset_0_0_0_1px_rgba(245,158,11,0.16)]",
-        "tag-brand":
-            "border-slate-400/70 text-slate-200 bg-slate-400/8 shadow-[inset_0_0_0_1px_rgba(148,163,184,0.16)]",
-        "tag-error":
-            "border-rose-400/70 text-rose-200 bg-rose-500/8 shadow-[inset_0_0_0_1px_rgba(244,63,94,0.16)]",
-        "leetcode-easy": "border-[#00B8A3]/80 text-[#00D3BC] bg-[#00B8A3]/14",
-        "leetcode-medium": "border-[#FFC01E]/80 text-[#FFD35E] bg-[#FFC01E]/14",
-        "leetcode-hard": "border-[#FF375F]/80 text-[#FF6B88] bg-[#FF375F]/14",
+        primary: "border-blue-300 text-blue-700 bg-blue-50",
+        secondary: "border-emerald-300 text-emerald-700 bg-emerald-50",
+        tertiary: "border-orange-300 text-orange-800 bg-orange-50",
+        brand: "border-zinc-300 text-zinc-700 bg-zinc-100",
+        error: "border-red-300 text-red-700 bg-red-50",
+        "tag-primary": "border-blue-300 text-blue-700 bg-blue-50",
+        "tag-secondary": "border-emerald-300 text-emerald-700 bg-emerald-50",
+        "tag-tertiary": "border-orange-300 text-orange-800 bg-orange-50",
+        "tag-brand": "border-zinc-300 text-zinc-700 bg-zinc-100",
+        "tag-error": "border-red-300 text-red-700 bg-red-50",
+        "leetcode-easy": "border-emerald-300 text-emerald-800 bg-emerald-50",
+        "leetcode-medium": "border-amber-300 text-amber-800 bg-amber-50",
+        "leetcode-hard": "border-rose-300 text-rose-800 bg-rose-50",
     },
     outline: {
-        primary: "border-sky-500/90 text-sky-300 bg-transparent",
-        secondary: "border-emerald-500/90 text-emerald-300 bg-transparent",
-        tertiary: "border-amber-400/95 text-amber-300 bg-transparent",
-        brand: "border-slate-500/90 text-slate-300 bg-transparent",
-        error: "border-rose-500/90 text-rose-300 bg-transparent",
-        "tag-primary":
-            "border-sky-400/80 text-sky-200 bg-transparent shadow-[inset_0_0_0_1px_rgba(56,189,248,0.1)]",
-        "tag-secondary":
-            "border-emerald-400/80 text-emerald-200 bg-transparent shadow-[inset_0_0_0_1px_rgba(16,185,129,0.1)]",
-        "tag-tertiary":
-            "border-amber-400/80 text-amber-200 bg-transparent shadow-[inset_0_0_0_1px_rgba(245,158,11,0.1)]",
-        "tag-brand":
-            "border-slate-400/80 text-slate-200 bg-transparent shadow-[inset_0_0_0_1px_rgba(148,163,184,0.1)]",
-        "tag-error":
-            "border-rose-400/80 text-rose-200 bg-transparent shadow-[inset_0_0_0_1px_rgba(244,63,94,0.1)]",
-        "leetcode-easy": "border-[#00B8A3]/90 text-[#00D3BC] bg-transparent",
-        "leetcode-medium": "border-[#FFC01E]/90 text-[#FFD35E] bg-transparent",
-        "leetcode-hard": "border-[#FF375F]/90 text-[#FF6B88] bg-transparent",
+        primary: "border-blue-500 text-blue-700 bg-transparent",
+        secondary: "border-emerald-600 text-emerald-700 bg-transparent",
+        tertiary: "border-orange-600 text-orange-800 bg-transparent",
+        brand: "border-zinc-400 text-zinc-700 bg-transparent",
+        error: "border-red-500 text-red-700 bg-transparent",
+        "tag-primary": "border-blue-500 text-blue-700 bg-transparent",
+        "tag-secondary": "border-emerald-600 text-emerald-700 bg-transparent",
+        "tag-tertiary": "border-orange-600 text-orange-800 bg-transparent",
+        "tag-brand": "border-zinc-400 text-zinc-700 bg-transparent",
+        "tag-error": "border-red-500 text-red-700 bg-transparent",
+        "leetcode-easy": "border-emerald-600 text-emerald-800 bg-transparent",
+        "leetcode-medium": "border-amber-600 text-amber-800 bg-transparent",
+        "leetcode-hard": "border-rose-600 text-rose-800 bg-transparent",
     },
     solid: {
         primary: "border-sky-300/70 bg-sky-500/90 text-slate-950",

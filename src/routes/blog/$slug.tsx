@@ -100,7 +100,7 @@ function BlogPostPage(): React.ReactElement {
                                     />
                                     Previous
                                 </span>
-                                <span className="font-heading mt-1 text-sm font-semibold text-white group-hover:text-primary">
+                                <span className="font-heading mt-1 text-sm font-semibold text-heading group-hover:text-primary">
                                     {seriesNav.previous.title}
                                 </span>
                             </RouterLink>
@@ -120,7 +120,7 @@ function BlogPostPage(): React.ReactElement {
                                         className="h-3.5 w-3.5"
                                     />
                                 </span>
-                                <span className="font-heading mt-1 text-sm font-semibold text-white group-hover:text-primary">
+                                <span className="font-heading mt-1 text-sm font-semibold text-heading group-hover:text-primary">
                                     {seriesNav.next.title}
                                 </span>
                             </RouterLink>
@@ -131,7 +131,7 @@ function BlogPostPage(): React.ReactElement {
 
             {relatedPosts.length > 0 ? (
                 <section aria-label="Related posts" className="mt-8">
-                    <h2 className="font-bold text-white">Related Posts</h2>
+                    <h2 className="font-bold text-heading">Related Posts</h2>
                     <div className="mt-4 grid gap-4 md:grid-cols-3">
                         {relatedPosts.map((related) => (
                             <BlogPostCard

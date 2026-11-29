@@ -91,7 +91,7 @@ export function LoadingShowcase() {
 
     return (
         <section>
-            <h2 className="font-bold text-white">Loading Overlay</h2>
+            <h2 className="font-bold text-heading">Loading Overlay</h2>
             <p className="text-content-muted mb-4">
                 Full-area overlay scoped to the main content region. Supports
                 custom messages, icons, and optional skeleton-backed panel

@@ -91,9 +91,9 @@ export async function renderOgImagePng({
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
-                backgroundColor: "#111114",
+                backgroundColor: "#fafafa",
                 padding: "72px",
-                borderTop: "16px solid #89b4fa",
+                borderTop: "16px solid #2563eb",
                 fontFamily: "Baloo 2",
             }}
         >
@@ -104,7 +104,7 @@ export async function renderOgImagePng({
                         fontSize: 28,
                         letterSpacing: "0.18em",
                         textTransform: "uppercase",
-                        color: "#89b4fa",
+                        color: "#2563eb",
                     }}
                 >
                     {eyebrow}
@@ -116,7 +116,7 @@ export async function renderOgImagePng({
                         fontSize: title.length > 60 ? 64 : 76,
                         fontWeight: 700,
                         lineHeight: 1.15,
-                        color: "#f4f4f5",
+                        color: "#09090b",
                     }}
                 >
                     {title}
@@ -131,7 +131,7 @@ export async function renderOgImagePng({
                 }}
             >
                 <div
-                    style={{ display: "flex", fontSize: 30, color: "#a1a1aa" }}
+                    style={{ display: "flex", fontSize: 30, color: "#52525b" }}
                 >
                     {SITE_NAME}
                 </div>
@@ -143,9 +143,10 @@ export async function renderOgImagePng({
                                 display: "flex",
                                 padding: "10px 22px",
                                 borderRadius: 999,
-                                border: "2px solid #27272e",
+                                border: "2px solid #d4d4d8",
+                                backgroundColor: "#ffffff",
                                 fontSize: 26,
-                                color: "#e4e4e7",
+                                color: "#27272a",
                             }}
                         >
                             {entry.text}

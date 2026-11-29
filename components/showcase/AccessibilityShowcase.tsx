@@ -3,7 +3,9 @@ import { HiCheckCircle } from "react-icons/hi";
 export function AccessibilityShowcase() {
     return (
         <section>
-            <h2 className="font-bold text-white">Accessibility QA Checklist</h2>
+            <h2 className="font-bold text-heading">
+                Accessibility QA Checklist
+            </h2>
             <p className="text-content-muted mb-4">
                 Quick manual checks for every component polish pass.
             </p>

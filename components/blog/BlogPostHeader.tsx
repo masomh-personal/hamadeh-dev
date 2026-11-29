@@ -17,7 +17,7 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
             <div className="text-content-subtle font-mono mb-3 flex flex-wrap items-center gap-x-1.5 gap-y-2 text-xs uppercase tracking-wide">
                 <HiDocumentText
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-sky-300"
+                    className="h-4 w-4 shrink-0 text-primary"
                 />
                 <span>{formatReadingTime(readingTimeMinutes)}</span>
                 <BackButton
@@ -27,7 +27,7 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
                 />
             </div>
 
-            <h1 className="font-heading text-xl font-extrabold tracking-tight text-white md:text-2xl lg:text-3xl">
+            <h1 className="font-heading text-xl font-extrabold tracking-tight text-heading md:text-2xl lg:text-3xl">
                 {title}
             </h1>
 
@@ -49,7 +49,6 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
                                 isBlogTag
                                 tagColor={color}
                                 tagBackgroundColor={bgColor}
-                                className="font-baloo font-normal"
                             />
                         );
                     })}

@@ -13,7 +13,7 @@ export function ButtonShowcase() {
 
     return (
         <section>
-            <h2 className="font-bold text-white">Button</h2>
+            <h2 className="font-bold text-heading">Button</h2>
             <p className="text-content-muted mb-4">
                 Variants, sizing rhythm, action semantics, and edge states.
             </p>

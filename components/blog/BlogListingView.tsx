@@ -88,7 +88,7 @@ export function BlogListingView({
                     <div className="surface-card radius-card animate-reveal p-8">
                         <p className="text-content">
                             No posts match{" "}
-                            <span className="font-semibold text-white">
+                            <span className="font-semibold text-heading">
                                 &ldquo;{listing.searchQuery}&rdquo;
                             </span>
                             .
