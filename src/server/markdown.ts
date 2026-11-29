@@ -47,7 +47,9 @@ function getLanguageLabel(language: string): string {
 }
 
 function extractCodeLanguage(preNode: Element): string | undefined {
-    const dataLang = preNode.properties?.dataLanguage;
+    const dataLang =
+        preNode.properties?.["data-language"] ??
+        preNode.properties?.dataLanguage;
     if (typeof dataLang === "string" && dataLang && dataLang !== "text") {
         return dataLang;
     }
@@ -195,31 +197,41 @@ function rehypeCodeBlocks() {
             }
 
             const language = extractCodeLanguage(node);
-            const label = language ? getLanguageLabel(language) : undefined;
+            const label = language ? getLanguageLabel(language) : "code";
 
-            const buttonChildren: ElementContent[] = [];
-            if (label) {
-                buttonChildren.push({
+            const buttonChildren: ElementContent[] = [
+                createClipboardSvg(),
+                createCheckSvg(),
+                {
                     type: "element",
                     tagName: "span",
                     properties: {
+                        "data-copy-label": "",
                         className: [
                             "font-mono",
                             "text-[0.7rem]",
+                            "font-medium",
                             "tracking-wide",
                             "select-none",
                         ],
                     },
-                    children: [{ type: "text", value: label }],
-                });
-            }
-            buttonChildren.push(createClipboardSvg(), createCheckSvg());
+                    children: [{ type: "text", value: "Copy" }],
+                },
+            ];
 
             const wrapper: Element = {
                 type: "element",
                 tagName: "div",
                 properties: {
-                    className: ["relative"],
+                    className: [
+                        "my-6",
+                        "overflow-hidden",
+                        "rounded-lg",
+                        "border",
+                        "border-(--border)",
+                        "bg-slate-900/75",
+                        "shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
+                    ],
                     "data-code-block": "",
                 },
                 children: [
@@ -228,60 +240,88 @@ function rehypeCodeBlocks() {
                         tagName: "div",
                         properties: {
                             className: [
-                                "absolute",
-                                "top-2.5",
-                                "right-2.5",
-                                "z-10",
+                                "flex",
+                                "items-center",
+                                "justify-between",
+                                "gap-3",
+                                "border-b",
+                                "border-slate-700/70",
+                                "bg-slate-900/95",
+                                "px-4",
+                                "py-1.5",
                             ],
                         },
                         children: [
                             {
                                 type: "element",
-                                tagName: "button",
+                                tagName: "span",
                                 properties: {
-                                    type: "button",
-                                    "data-copy-code": "",
-                                    ariaLabel: "Copy code",
                                     className: [
-                                        "flex",
-                                        "min-h-9",
-                                        "cursor-pointer",
-                                        "items-center",
-                                        "gap-1.5",
-                                        "rounded-md",
-                                        "border",
-                                        "border-transparent",
-                                        "px-2",
-                                        "py-1.5",
+                                        "font-mono",
+                                        "text-[0.7rem]",
+                                        "font-semibold",
+                                        "uppercase",
+                                        "tracking-wider",
                                         "text-slate-400",
-                                        "transition-[transform,color,background-color,border-color]",
-                                        "duration-300",
-                                        "ease-[cubic-bezier(0.34,1.56,0.64,1)]",
-                                        "hover:scale-105",
-                                        "hover:border-primary/40",
-                                        "hover:bg-primary/10",
-                                        "hover:text-primary-hover",
-                                        "active:scale-90",
-                                        "active:duration-150",
-                                        "motion-reduce:transform-none",
-                                        "focus-visible:outline-none",
-                                        "focus-visible:ring-2",
-                                        "focus-visible:ring-primary/60",
-                                        "focus-visible:ring-offset-2",
-                                        "focus-visible:ring-offset-slate-900",
+                                        "select-none",
                                     ],
                                 },
-                                children: buttonChildren,
+                                children: [{ type: "text", value: label }],
                             },
                             {
                                 type: "element",
-                                tagName: "output",
+                                tagName: "div",
                                 properties: {
-                                    ariaLive: "polite",
-                                    "data-copy-status": "",
-                                    className: ["sr-only"],
+                                    className: ["flex", "items-center"],
                                 },
-                                children: [],
+                                children: [
+                                    {
+                                        type: "element",
+                                        tagName: "button",
+                                        properties: {
+                                            type: "button",
+                                            "data-copy-code": "",
+                                            ariaLabel: "Copy code",
+                                            className: [
+                                                "inline-flex",
+                                                "min-h-7",
+                                                "cursor-pointer",
+                                                "items-center",
+                                                "gap-1.5",
+                                                "rounded-md",
+                                                "border",
+                                                "border-transparent",
+                                                "px-2",
+                                                "py-1",
+                                                "text-slate-300",
+                                                "transition-[transform,color,background-color,border-color]",
+                                                "duration-200",
+                                                "ease-out",
+                                                "hover:border-primary/40",
+                                                "hover:bg-primary/10",
+                                                "hover:text-primary-hover",
+                                                "active:scale-95",
+                                                "motion-reduce:transform-none",
+                                                "focus-visible:outline-none",
+                                                "focus-visible:ring-2",
+                                                "focus-visible:ring-primary/60",
+                                                "focus-visible:ring-offset-2",
+                                                "focus-visible:ring-offset-slate-900",
+                                            ],
+                                        },
+                                        children: buttonChildren,
+                                    },
+                                    {
+                                        type: "element",
+                                        tagName: "output",
+                                        properties: {
+                                            ariaLive: "polite",
+                                            "data-copy-status": "",
+                                            className: ["sr-only"],
+                                        },
+                                        children: [],
+                                    },
+                                ],
                             },
                         ],
                     },

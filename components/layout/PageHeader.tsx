@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { BackToHomeLink } from "./BackToHomeLink";
+import { BackButton } from "./BackButton";
 
 interface PageHeaderProps {
     /** Main page title (h1) */
@@ -61,7 +61,11 @@ export function PageHeader({
             )}
             {(showBackLink || actions != null) && (
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-4 text-sm font-semibold">
-                    {showBackLink ? <BackToHomeLink /> : <span />}
+                    {showBackLink ? (
+                        <BackButton href="/" label="Back to Home" />
+                    ) : (
+                        <span />
+                    )}
                     {actions}
                 </div>
             )}

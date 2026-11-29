@@ -2,6 +2,19 @@
 
 Notable changes to hamadeh.io are documented here by release.
 
+## 4.0.2 - 2026-11-28
+
+### Changed
+
+- Updated the site-wide semantic color palette in `src/styles/globals.css` and `components/ui/Button.tsx` to a Cobalt / Teal / Indigo cool triad with crisp white text on solid buttons while maintaining 100 Lighthouse Accessibility (WCAG AA+).
+- Consolidated `BackToHomeLink`, `Back to Blog`, and `Back to Problems` into a single shared `BackButton` component (`components/layout/BackButton.tsx`) used across page headers and detail views.
+- Upgraded the homepage "View all posts" and "View all problems" links (`src/routes/index.tsx`) to `sm` buttons with bold count badges and trailing arrows.
+- Replaced floating code-block copy overlays with a slim top header bar (`src/server/markdown.ts`, `components/markdown/RichMarkdownContent.tsx`, `src/styles/globals.css`) displaying the language label (or `CODE` for plain monospace blocks) and a compact Copy/Copied button, removing the extra top blank line.
+
+### Fixed
+
+- Fixed Shiki `data-language` attribute lookup in `src/server/markdown.ts` so fenced language labels (`TYPESCRIPT`, `BASH`, `HTTP`, `JSON`, `JAVASCRIPT`) render consistently in code-block headers.
+
 ## 4.0.1 - 2026-11-28
 
 ### Fixed

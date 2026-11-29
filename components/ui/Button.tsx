@@ -21,14 +21,14 @@ type IconSize = "xs" | "sm" | "md" | "lg";
 
 const variantClasses: Record<ButtonVariant, string> = {
     primary:
-        "bg-primary/95 border border-primary/55 shadow-[0_0_0_1px_rgba(56,189,248,0.2)] hover:border-primary hover:bg-primary text-slate-950 font-heading",
+        "bg-primary-solid border border-blue-400/55 shadow-[0_0_0_1px_rgba(59,130,246,0.22)] hover:border-blue-300 hover:bg-primary-solid-hover text-white font-heading",
     secondary:
-        "bg-secondary/95 border border-secondary/55 shadow-[0_0_0_1px_rgba(16,185,129,0.24)] hover:border-secondary hover:bg-secondary text-slate-950 font-heading",
+        "bg-secondary-solid border border-teal-400/50 shadow-[0_0_0_1px_rgba(20,184,166,0.24)] hover:border-teal-300 hover:bg-secondary-solid-hover text-white font-heading",
     tertiary:
-        "bg-tertiary/95 border border-tertiary/60 shadow-[0_0_0_1px_rgba(245,158,11,0.24)] hover:border-tertiary hover:bg-tertiary text-slate-950 font-heading",
+        "bg-tertiary-solid border border-indigo-400/55 shadow-[0_0_0_1px_rgba(99,102,241,0.24)] hover:border-indigo-300 hover:bg-tertiary-solid-hover text-white font-heading",
     outline:
         "border border-slate-300/70 bg-slate-900/30 shadow-[0_0_0_1px_rgba(148,163,184,0.2)] text-slate-200 hover:border-primary hover:bg-primary/10 hover:text-primary font-heading",
-    danger: "bg-red-500 border border-red-200/80 shadow-[0_0_0_1px_rgba(239,68,68,0.24)] hover:border-red-100 hover:bg-red-400 text-slate-950 font-heading",
+    danger: "bg-red-700 border border-red-400/60 shadow-[0_0_0_1px_rgba(239,68,68,0.24)] hover:border-red-300 hover:bg-red-600 text-white font-heading",
     "danger-soft":
         "bg-red-500/20 border border-red-300/70 shadow-[0_0_0_1px_rgba(248,113,113,0.24)] text-red-300 hover:border-red-200 hover:bg-red-500/30 font-heading",
 };

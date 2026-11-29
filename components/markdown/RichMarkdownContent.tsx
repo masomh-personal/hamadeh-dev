@@ -42,6 +42,8 @@ export function RichMarkdownContent({
                 button.querySelector<SVGElement>("[data-copy-icon]");
             const copiedIcon =
                 button.querySelector<SVGElement>("[data-copied-icon]");
+            const copyLabel =
+                button.querySelector<HTMLSpanElement>("[data-copy-label]");
             const statusOutput =
                 block?.querySelector<HTMLOutputElement>("[data-copy-status]");
 
@@ -50,6 +52,9 @@ export function RichMarkdownContent({
                     button.setAttribute("aria-label", "Copied");
                     copyIcon?.classList.add("hidden");
                     copiedIcon?.classList.remove("hidden");
+                    if (copyLabel) {
+                        copyLabel.textContent = "Copied";
+                    }
                     if (statusOutput) {
                         statusOutput.textContent = "Code copied to clipboard";
                     }
@@ -61,6 +66,9 @@ export function RichMarkdownContent({
                     copyIcon?.classList.remove("hidden");
                     copyIcon?.classList.add("text-red-300");
                     copiedIcon?.classList.add("hidden");
+                    if (copyLabel) {
+                        copyLabel.textContent = "Retry";
+                    }
                     if (statusOutput) {
                         statusOutput.textContent = "Copy failed, try again";
                     }
@@ -70,6 +78,9 @@ export function RichMarkdownContent({
                 button.setAttribute("aria-label", "Copy code");
                 copyIcon?.classList.remove("hidden", "text-red-300");
                 copiedIcon?.classList.add("hidden");
+                if (copyLabel) {
+                    copyLabel.textContent = "Copy";
+                }
                 if (statusOutput) {
                     statusOutput.textContent = "";
                 }

@@ -1,5 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { HiCode, HiCollection, HiDocumentText, HiUser } from "react-icons/hi";
+import {
+    HiArrowRight,
+    HiCode,
+    HiCollection,
+    HiDocumentText,
+    HiUser,
+} from "react-icons/hi";
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageSection } from "@/components/layout/PageSection";
@@ -123,10 +129,21 @@ function HomePage(): React.ReactElement {
                         <Button
                             href="/blog"
                             variant="outline"
-                            size="xs"
+                            size="sm"
+                            icon={
+                                <HiArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+                            }
+                            iconPosition="right"
                             enforceMinWidth={false}
+                            className="group border-primary/50 bg-slate-800/80 px-3.5 text-slate-100 hover:border-primary hover:bg-primary/15 hover:text-white"
                         >
-                            All {totalPosts} posts
+                            <span className="inline-flex items-center gap-1.5">
+                                <span>View all</span>
+                                <span className="rounded bg-primary/20 px-1.5 py-0.5 font-mono text-xs font-extrabold text-primary-hover">
+                                    {totalPosts}
+                                </span>
+                                <span>posts</span>
+                            </span>
                         </Button>
                     </div>
                     <div className="mt-4 grid gap-4 md:grid-cols-3">
@@ -150,10 +167,21 @@ function HomePage(): React.ReactElement {
                         <Button
                             href="/problems"
                             variant="outline"
-                            size="xs"
+                            size="sm"
+                            icon={
+                                <HiArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+                            }
+                            iconPosition="right"
                             enforceMinWidth={false}
+                            className="group border-secondary/50 bg-slate-800/80 px-3.5 text-slate-100 hover:border-secondary hover:bg-secondary/15 hover:text-white"
                         >
-                            All {totalProblems} problems
+                            <span className="inline-flex items-center gap-1.5">
+                                <span>View all</span>
+                                <span className="rounded bg-secondary/20 px-1.5 py-0.5 font-mono text-xs font-extrabold text-secondary-hover">
+                                    {totalProblems}
+                                </span>
+                                <span>problems</span>
+                            </span>
                         </Button>
                     </div>
                     <div className="mt-4 grid gap-4 md:grid-cols-3">

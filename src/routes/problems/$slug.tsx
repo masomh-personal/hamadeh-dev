@@ -1,8 +1,9 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { HiArrowLeft, HiDocumentText } from "react-icons/hi";
+import { HiDocumentText } from "react-icons/hi";
+import { BackButton } from "@/components/layout/BackButton";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { RichMarkdownContent } from "@/components/markdown/RichMarkdownContent";
-import { Badge, Button } from "@/components/ui";
+import { Badge } from "@/components/ui";
 import { formatReadingTime } from "@/lib/reading-time";
 import { absoluteUrl, AUTHOR_NAME, buildPageHead } from "@/lib/site";
 import { hasProblemSlug, loadProblemDetailData } from "@/src/data/content";
@@ -81,17 +82,11 @@ function ProblemPostPage(): React.ReactElement {
                                 {formatReadingTime(problem.readingTimeMinutes)}
                             </span>
                         </span>
-                        <Button
+                        <BackButton
                             href="/problems"
-                            variant="secondary"
-                            size="xs"
-                            icon={<HiArrowLeft className="h-3.5 w-3.5" />}
-                            iconPosition="left"
-                            enforceMinWidth={false}
+                            label="Back to Problems"
                             className="mt-3 basis-full justify-center px-4 sm:mt-0 sm:ml-auto sm:basis-auto sm:justify-start sm:px-3"
-                        >
-                            Back to Problems
-                        </Button>
+                        />
                     </div>
 
                     <div className="mt-4 pb-3">
