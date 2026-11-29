@@ -2,6 +2,17 @@
 
 Notable changes to hamadeh.io are documented here by release.
 
+## 4.0.1 - 2026-11-28
+
+### Fixed
+
+- Improved button text contrast on filled `primary`, `secondary`, `tertiary`, and `danger` variants in `components/ui/Button.tsx` by switching foreground text to `text-slate-950` (WCAG AAA on accent fills) and raised filter count badge opacity in `components/ui/FilterList.tsx` to `opacity-90`, bringing Lighthouse Accessibility to 100 across `/`, `/blog`, and `/problems`.
+- Resolved the Lighthouse `label-content-name-mismatch` warning on the footer GitHub badge (`components/layout/Footer.tsx`) by replacing `aria-label` with visually hidden `sr-only` prefix text so the accessible name includes the visible version and branch label.
+
+### Changed
+
+- Preloaded the homepage hero WebP avatar (`/images/avatar_prof.webp`) in `src/routes/index.tsx` and narrowed `@fontsource/baloo-2` imports in `src/styles/globals.css` to Latin subsets to trim render-blocking CSS and improve mobile LCP.
+
 ## 4.0.0 - 2026-11-28
 
 ### Changed
