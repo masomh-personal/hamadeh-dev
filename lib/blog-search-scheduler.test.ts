@@ -203,5 +203,63 @@ describe("createBlogSearchScheduler", () => {
             expect(events).toEqual(expected);
             expect(clock.pendingCount()).toBe(0);
         });
+
+        test("waits for both the minimum delay and slow prepare() before committing", async () => {
+            const clock = createFakeClock();
+            const events: string[] = [];
+            let resolvePrepare: (() => void) | undefined;
+
+            const scheduler = createBlogSearchScheduler({
+                timers: clock.timers,
+                prepare: () =>
+                    new Promise<void>((resolve) => {
+                        resolvePrepare = resolve;
+                    }),
+                onSearchingChange: (searching) =>
+                    events.push(`searching:${searching}`),
+                onCommit: (query) => events.push(`commit:${query}`),
+            });
+
+            scheduler.submitImmediate("lru");
+            expect(events).toEqual(["searching:true"]);
+
+            clock.advanceBy(SEARCH_DELAY_MS);
+            await Promise.resolve();
+            expect(events).toEqual(["searching:true"]);
+
+            resolvePrepare?.();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(events).toEqual([
+                "searching:true",
+                "searching:false",
+                "commit:lru",
+            ]);
+        });
+
+        test("ignores a stale prepare() resolution after cancel or a newer query", async () => {
+            const clock = createFakeClock();
+            const events: string[] = [];
+            const resolvers: Array<() => void> = [];
+
+            const scheduler = createBlogSearchScheduler({
+                timers: clock.timers,
+                prepare: () =>
+                    new Promise<void>((resolve) => {
+                        resolvers.push(resolve);
+                    }),
+                onSearchingChange: (searching) =>
+                    events.push(`searching:${searching}`),
+                onCommit: (query) => events.push(`commit:${query}`),
+            });
+
+            scheduler.submitImmediate("first");
+            clock.advanceBy(SEARCH_DELAY_MS);
+            scheduler.cancel();
+
+            resolvers[0]?.();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+
+            expect(events).toEqual(["searching:true", "searching:false"]);
+        });
     });
 });

@@ -73,9 +73,9 @@ export interface UseListingSearchResult {
 
 /**
  * Shared client search state for URL-driven static listing pages (`/blog`,
- * `/problems`). Handles 400ms debounce, 1000ms searching beat (overlapping with
- * the lazy search-index fetch), and canceling pending searches when a filter
- * is clicked.
+ * `/problems`). Handles 400ms debounce and a 650ms minimum searching floor
+ * synced with the lazy search-index fetch, plus canceling pending searches
+ * when a filter is clicked.
  */
 export function useListingSearch({
     indexUrl,
@@ -94,6 +94,7 @@ export function useListingSearch({
     );
     const [isSearching, setIsSearching] = useState(false);
 
+    const indexUrlRef = useRef(indexUrl);
     const urlQueryRef = useRef(urlQuery);
     const buildSearchParamsRef = useRef(buildSearchParams);
     const prevFilterRef = useRef(rawUrlFilter);
@@ -106,26 +107,33 @@ export function useListingSearch({
     }
 
     useEffect(() => {
+        indexUrlRef.current = indexUrl;
         urlQueryRef.current = urlQuery;
         buildSearchParamsRef.current = buildSearchParams;
-    }, [urlQuery, buildSearchParams]);
+    }, [indexUrl, urlQuery, buildSearchParams]);
 
-    const ensureBodyIndex = useCallback(() => {
-        const cached = cachedIndexes.get(indexUrl);
+    const loadAndStoreBodyIndex = useCallback(async (): Promise<void> => {
+        const targetUrl = indexUrlRef.current;
+        const cached = cachedIndexes.get(targetUrl);
         if (cached) {
             setBodyIndex(cached);
             return;
         }
 
-        void (async () => {
-            const loaded = await loadSearchIndex(indexUrl);
+        const loaded = await loadSearchIndex(targetUrl);
+        if (indexUrlRef.current === targetUrl) {
             setBodyIndex(loaded);
-        })();
-    }, [indexUrl]);
+        }
+    }, []);
+
+    const ensureBodyIndex = useCallback(() => {
+        void loadAndStoreBodyIndex();
+    }, [loadAndStoreBodyIndex]);
 
     const getScheduler = useCallback((): BlogSearchScheduler => {
         if (!schedulerRef.current) {
             schedulerRef.current = createBlogSearchScheduler({
+                prepare: loadAndStoreBodyIndex,
                 onSearchingChange: setIsSearching,
                 onCommit: (normalizedQuery) => {
                     if (normalizedQuery === urlQueryRef.current) {
@@ -144,7 +152,7 @@ export function useListingSearch({
             });
         }
         return schedulerRef.current;
-    }, [navigate]);
+    }, [loadAndStoreBodyIndex, navigate]);
 
     useEffect(() => {
         getScheduler();

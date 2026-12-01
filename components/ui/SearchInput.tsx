@@ -24,6 +24,27 @@ export interface SearchInputProps extends Omit<
 
 const EQUALIZER_DELAYS_MS = [0, 140, 280] as const;
 
+export function SearchEqualizer({
+    className,
+}: {
+    className?: string;
+}): React.ReactElement {
+    return (
+        <span
+            aria-hidden="true"
+            className={cn("inline-flex h-3.5 items-end gap-[2px]", className)}
+        >
+            {EQUALIZER_DELAYS_MS.map((delay) => (
+                <span
+                    key={delay}
+                    className="search-equalizer-bar h-full w-[2.5px] rounded-full bg-primary"
+                    style={{ animationDelay: `${delay}ms` }}
+                />
+            ))}
+        </span>
+    );
+}
+
 function SearchingIndicator({
     variant,
 }: {
@@ -38,20 +59,7 @@ function SearchingIndicator({
         );
     }
 
-    return (
-        <span
-            aria-hidden="true"
-            className="inline-flex h-3.5 items-end gap-[2px]"
-        >
-            {EQUALIZER_DELAYS_MS.map((delay) => (
-                <span
-                    key={delay}
-                    className="search-equalizer-bar h-full w-[2.5px] rounded-full bg-primary"
-                    style={{ animationDelay: `${delay}ms` }}
-                />
-            ))}
-        </span>
-    );
+    return <SearchEqualizer />;
 }
 
 /**

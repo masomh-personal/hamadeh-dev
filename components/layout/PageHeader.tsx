@@ -16,7 +16,7 @@ interface PageHeaderProps {
     descriptionClassName?: string;
     /** Whether to show the Back to Home link (default true) */
     showBackLink?: boolean;
-    /** Optional actions (e.g. buttons/links). Rendered below the description and Back to Home link, inside the main content flow. */
+    /** Optional actions (e.g. buttons/links). Rendered below the description inside the main content flow. */
     actions?: React.ReactNode;
     /** Whether to render a subtle divider below the header content */
     showDivider?: boolean;
@@ -41,14 +41,23 @@ export function PageHeader({
 }: PageHeaderProps) {
     const content = (
         <>
-            <h1
-                className={cn(
-                    titleSizeClasses[titleSize],
-                    "text-center md:text-left"
-                )}
-            >
-                {title}
-            </h1>
+            <div className="flex flex-col items-center gap-3 md:flex-row md:items-center md:justify-between">
+                <h1
+                    className={cn(
+                        titleSizeClasses[titleSize],
+                        "text-center md:text-left"
+                    )}
+                >
+                    {title}
+                </h1>
+                {showBackLink ? (
+                    <BackButton
+                        href="/"
+                        label="Back to Home"
+                        className="shrink-0"
+                    />
+                ) : null}
+            </div>
             {description != null && (
                 <p
                     className={cn(
@@ -59,13 +68,8 @@ export function PageHeader({
                     {description}
                 </p>
             )}
-            {(showBackLink || actions != null) && (
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-4 text-sm font-semibold">
-                    {showBackLink ? (
-                        <BackButton href="/" label="Back to Home" />
-                    ) : (
-                        <span />
-                    )}
+            {actions != null && (
+                <div className="mt-4 flex flex-wrap items-center gap-4 text-sm font-semibold">
                     {actions}
                 </div>
             )}

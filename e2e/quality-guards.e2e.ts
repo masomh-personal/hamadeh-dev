@@ -70,12 +70,16 @@ test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
 
             const metrics = await page.evaluate((checkProse) => {
                 const h1Count = document.querySelectorAll("h1").length;
+                const bodyFontSize = Number.parseFloat(
+                    window.getComputedStyle(document.body).fontSize
+                );
                 const cardExcerpts = Array.from(
                     document.querySelectorAll("a p.font-body")
                 ).map((el) => window.getComputedStyle(el).fontFamily);
 
                 let proseParagraphFonts: string[] = [];
                 let proseParagraphMinSize: number | null = null;
+                let proseParagraphMaxSize: number | null = null;
                 let proseListMaxSize: number | null = null;
 
                 if (checkProse) {
@@ -89,13 +93,13 @@ test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
                         (el) => window.getComputedStyle(el).fontFamily
                     );
                     if (prosePs.length > 0) {
-                        proseParagraphMinSize = Math.min(
-                            ...prosePs.map((el) =>
-                                Number.parseFloat(
-                                    window.getComputedStyle(el).fontSize
-                                )
+                        const prosePSizes = prosePs.map((el) =>
+                            Number.parseFloat(
+                                window.getComputedStyle(el).fontSize
                             )
                         );
+                        proseParagraphMinSize = Math.min(...prosePSizes);
+                        proseParagraphMaxSize = Math.max(...prosePSizes);
                     }
                     if (proseLis.length > 0) {
                         proseListMaxSize = Math.max(
@@ -110,9 +114,11 @@ test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
 
                 return {
                     h1Count,
+                    bodyFontSize,
                     cardExcerpts,
                     proseParagraphFonts,
                     proseParagraphMinSize,
+                    proseParagraphMaxSize,
                     proseListMaxSize,
                 };
             }, hasProse);
@@ -128,13 +134,18 @@ test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
                 for (const font of metrics.proseParagraphFonts) {
                     expect(font).toContain("Lexend");
                 }
-                if (
-                    metrics.proseParagraphMinSize !== null &&
-                    metrics.proseListMaxSize !== null
-                ) {
-                    expect(
-                        metrics.proseParagraphMinSize
-                    ).toBeGreaterThanOrEqual(metrics.proseListMaxSize);
+                if (metrics.proseParagraphMinSize !== null) {
+                    expect(metrics.proseParagraphMinSize).toBe(
+                        metrics.bodyFontSize
+                    );
+                }
+                if (metrics.proseParagraphMaxSize !== null) {
+                    expect(metrics.proseParagraphMaxSize).toBe(
+                        metrics.bodyFontSize
+                    );
+                }
+                if (metrics.proseListMaxSize !== null) {
+                    expect(metrics.proseListMaxSize).toBe(metrics.bodyFontSize);
                 }
             }
         }

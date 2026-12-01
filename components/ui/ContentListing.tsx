@@ -1,5 +1,4 @@
 import { type ReactNode, useSyncExternalStore } from "react";
-import { LoadingIndicator } from "@/components/layout/LoadingIndicator";
 import {
     Button,
     FilterList,
@@ -7,7 +6,8 @@ import {
     PaginationNav,
 } from "@/components/ui";
 import type { BlogBodyIndex } from "@/lib/blog-search";
-import { SearchInput } from "./SearchInput";
+import { cn } from "@/lib/utils";
+import { SearchEqualizer, SearchInput } from "./SearchInput";
 import { useListingSearch } from "./use-listing-search";
 
 const emptySubscribe = (): (() => void) => () => {};
@@ -65,8 +65,8 @@ interface ContentListingProps<TItem extends { slug: string }> {
 
 /**
  * Shared URL-driven listing layout for `/blog` and `/problems`:
- * sticky search + filter sidebar, live status count, searching skeleton,
- * empty-state reset, staggered grid, and pagination.
+ * sticky search + filter sidebar, live status count, frosted searching pill
+ * over a blurred grid, empty-state reset, staggered grid, and pagination.
  */
 export function ContentListing<TItem extends { slug: string }>({
     totalItemsCount,
@@ -162,68 +162,93 @@ export function ContentListing<TItem extends { slug: string }>({
             >
                 <p
                     aria-live="polite"
-                    className="text-content-subtle mb-4 font-mono text-xs uppercase tracking-widest"
+                    className={cn(
+                        "mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-widest transition-colors duration-150",
+                        isSearching ? "text-primary" : "text-content-subtle"
+                    )}
                 >
-                    {isSearching
-                        ? searchingMessage
-                        : `${heading} · ${listing.total} ${listing.total === 1 ? singularNoun : pluralNoun}`}
+                    {isSearching ? (
+                        <>
+                            <span
+                                aria-hidden="true"
+                                className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary motion-reduce:animate-none"
+                            />
+                            {searchingMessage}
+                        </>
+                    ) : (
+                        `${heading} · ${listing.total} ${listing.total === 1 ? singularNoun : pluralNoun}`
+                    )}
                 </p>
 
-                {isSearching ? (
-                    <LoadingIndicator
-                        message={searchingMessage}
-                        showSkeletonBackground
-                        className="animate-panel-in w-full py-14"
-                    />
-                ) : listing.items.length === 0 ? (
-                    <div className="surface-card radius-card animate-reveal p-8">
-                        <p className="text-content">
-                            No {pluralNoun} match{" "}
-                            <span className="font-semibold text-heading">
-                                &ldquo;{listing.searchQuery}&rdquo;
-                            </span>
-                            .
-                        </p>
-                        <p className="text-content-subtle mt-1 text-sm">
-                            {emptyFilterHint}
-                        </p>
-                        <div className="mt-4">
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={handleClearSearch}
-                            >
-                                Clear search
-                            </Button>
-                        </div>
-                    </div>
-                ) : (
+                <div className="relative min-h-40">
                     <div
-                        key={`${listing.activeFilter ?? "all"}-${listing.searchQuery}-${listing.page}`}
-                        className="grid gap-4 md:grid-cols-2"
+                        className={cn(
+                            "transition-[opacity,filter] duration-200 motion-reduce:transition-none",
+                            isSearching &&
+                                "pointer-events-none opacity-40 blur-[2px]"
+                        )}
                     >
-                        {listing.items.map((item, index) => (
-                            <div
-                                key={item.slug}
-                                className="animate-reveal h-full"
-                                style={{
-                                    animationDelay: `${Math.min(index, 5) * 25}ms`,
-                                }}
-                            >
-                                {renderCard(item)}
+                        {listing.items.length === 0 ? (
+                            <div className="surface-card radius-card animate-reveal p-8">
+                                <p className="text-content">
+                                    No {pluralNoun} match{" "}
+                                    <span className="font-semibold text-heading">
+                                        &ldquo;{listing.searchQuery}&rdquo;
+                                    </span>
+                                    .
+                                </p>
+                                <p className="text-content-subtle mt-1 text-sm">
+                                    {emptyFilterHint}
+                                </p>
+                                <div className="mt-4">
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        onClick={handleClearSearch}
+                                    >
+                                        Clear search
+                                    </Button>
+                                </div>
                             </div>
-                        ))}
-                    </div>
-                )}
+                        ) : (
+                            <div
+                                key={`${listing.activeFilter ?? "all"}-${listing.searchQuery}-${listing.page}`}
+                                className="grid gap-4 md:grid-cols-2"
+                            >
+                                {listing.items.map((item, index) => (
+                                    <div
+                                        key={item.slug}
+                                        className="animate-reveal h-full"
+                                        style={{
+                                            animationDelay: `${Math.min(index, 5) * 25}ms`,
+                                        }}
+                                    >
+                                        {renderCard(item)}
+                                    </div>
+                                ))}
+                            </div>
+                        )}
 
-                {!isSearching ? (
-                    <PaginationNav
-                        className="mt-8"
-                        currentPage={listing.page}
-                        totalPages={listing.totalPages}
-                        getPageHref={(page) => getPageHref(listing, page)}
-                    />
-                ) : null}
+                        <PaginationNav
+                            className="mt-8"
+                            currentPage={listing.page}
+                            totalPages={listing.totalPages}
+                            getPageHref={(page) => getPageHref(listing, page)}
+                        />
+                    </div>
+
+                    {isSearching ? (
+                        <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 z-10 flex items-start justify-center pt-16 sm:pt-20"
+                        >
+                            <div className="animate-panel-in inline-flex items-center gap-3 rounded-full border border-primary/45 bg-[#24252a]/92 px-5 py-2.5 font-heading text-sm font-bold tracking-wide text-heading shadow-[0_0_0_1px_rgba(142,202,230,0.14),0_0_24px_-4px_rgba(142,202,230,0.35),0_12px_28px_rgba(0,0,0,0.5)] backdrop-blur-md">
+                                <SearchEqualizer className="h-4 gap-[2.5px] [&>span]:w-[3px]" />
+                                <span>{searchingMessage}</span>
+                            </div>
+                        </div>
+                    ) : null}
+                </div>
             </section>
         </div>
     );
