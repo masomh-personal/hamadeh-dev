@@ -113,7 +113,7 @@ export function Link({
     ...props
 }: ThoughtfulLinkProps) {
     const baseClasses =
-        "relative inline-flex items-center gap-0.75 rounded-sm px-0.5 -mx-0.5 underline-offset-2 transition-[color,background-color,transform,box-shadow] duration-200 ease-out transform-gpu hover:scale-[1.02] active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white";
+        "relative inline-flex items-center gap-0.75 rounded-sm px-0.5 -mx-0.5 underline-offset-2 transition-[color,background-color,transform,box-shadow] duration-200 ease-out transform-gpu hover:scale-[1.02] active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
     const classes = cn(variantClasses[variant], baseClasses, className);
     if (asChild) {
         return (

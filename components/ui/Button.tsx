@@ -21,16 +21,16 @@ type IconSize = "xs" | "sm" | "md" | "lg";
 
 const variantClasses: Record<ButtonVariant, string> = {
     primary:
-        "bg-primary-solid border border-[#1d4ed8] hover:border-[#1e40af] hover:bg-primary-solid-hover text-white font-body",
+        "bg-primary-solid border border-[#8ecae6]/45 shadow-[0_0_0_1px_rgba(142,202,230,0.12),0_0_16px_-4px_rgba(142,202,230,0.28),0_2px_6px_rgba(0,0,0,0.35)] hover:border-[#8ecae6]/80 hover:bg-primary-solid-hover hover:shadow-[0_0_0_1px_rgba(142,202,230,0.24),0_0_22px_-2px_rgba(142,202,230,0.45),0_6px_16px_rgba(0,0,0,0.45)] text-white font-body",
     secondary:
-        "bg-secondary-solid border border-[#065f46] hover:border-[#064e3b] hover:bg-secondary-solid-hover text-white font-body",
+        "bg-secondary-solid border border-[#95d5b2]/45 shadow-[0_0_0_1px_rgba(149,213,178,0.12),0_0_16px_-4px_rgba(149,213,178,0.28),0_2px_6px_rgba(0,0,0,0.35)] hover:border-[#95d5b2]/80 hover:bg-secondary-solid-hover hover:shadow-[0_0_0_1px_rgba(149,213,178,0.24),0_0_22px_-2px_rgba(149,213,178,0.45),0_6px_16px_rgba(0,0,0,0.45)] text-white font-body",
     tertiary:
-        "bg-tertiary-solid border border-[#9a3412] hover:border-[#7c2d12] hover:bg-tertiary-solid-hover text-white font-body",
+        "bg-tertiary-solid border border-[#f2c57c]/45 shadow-[0_0_0_1px_rgba(242,197,124,0.12),0_0_16px_-4px_rgba(242,197,124,0.28),0_2px_6px_rgba(0,0,0,0.35)] hover:border-[#f2c57c]/80 hover:bg-tertiary-solid-hover hover:shadow-[0_0_0_1px_rgba(242,197,124,0.24),0_0_22px_-2px_rgba(242,197,124,0.45),0_6px_16px_rgba(0,0,0,0.45)] text-white font-body",
     outline:
-        "border border-zinc-300 bg-white text-zinc-800 hover:border-primary/70 hover:bg-blue-50/70 hover:text-primary font-body",
-    danger: "bg-red-700 border border-red-800 hover:border-red-900 hover:bg-red-800 text-white font-body",
+        "border border-white/20 bg-[#2a2b30] text-[#f4f4f5] shadow-[0_2px_6px_rgba(0,0,0,0.3)] hover:border-primary/75 hover:bg-[#303238] hover:text-primary hover:shadow-[0_0_0_1px_rgba(142,202,230,0.2),0_0_20px_-2px_rgba(142,202,230,0.38),0_6px_14px_rgba(0,0,0,0.42)] font-body",
+    danger: "bg-[#9e3540] border border-[#f29ca3]/45 shadow-[0_0_0_1px_rgba(242,156,163,0.12),0_0_16px_-4px_rgba(242,156,163,0.28),0_2px_6px_rgba(0,0,0,0.35)] hover:border-[#f29ca3]/80 hover:bg-[#862b35] hover:shadow-[0_0_0_1px_rgba(242,156,163,0.24),0_0_22px_-2px_rgba(242,156,163,0.45),0_6px_16px_rgba(0,0,0,0.45)] text-white font-body",
     "danger-soft":
-        "bg-red-50 border border-red-300 text-red-700 hover:border-red-400 hover:bg-red-100 hover:text-red-800 font-body",
+        "bg-[#f29ca3]/14 border border-[#f29ca3]/40 text-[#f6b4ba] shadow-[0_2px_6px_rgba(0,0,0,0.28)] hover:border-[#f29ca3]/80 hover:bg-[#f29ca3]/22 hover:text-white hover:shadow-[0_0_0_1px_rgba(242,156,163,0.2),0_0_20px_-2px_rgba(242,156,163,0.4),0_6px_14px_rgba(0,0,0,0.4)] font-body",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -79,10 +79,11 @@ export interface ThoughtfulButtonProps extends Omit<
     onClick?: (event: ButtonClickEvent) => void;
 }
 
-const baseClasses = `relative rounded-md font-bold uppercase transition-colors duration-150 inline-flex items-center justify-center
+const baseClasses = `relative rounded-md font-bold uppercase transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out inline-flex items-center justify-center
+hover:-translate-y-px active:translate-y-0 motion-reduce:transform-none
 [&_svg]:block [&_svg]:shrink-0
-cursor-pointer disabled:cursor-not-allowed disabled:opacity-60
-focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white`;
+cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0
+focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)`;
 
 function getButtonClasses({
     variant,

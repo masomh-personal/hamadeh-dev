@@ -27,20 +27,20 @@
         var(--font-mono-fira), ui-monospace, SFMono-Regular, "SF Mono", Menlo,
         Consolas, monospace;
 
-    /* Custom Semantic Colors - Crisp Editorial Light (Cobalt / Emerald / Burnt Orange) */
-    --color-primary: #2563eb; /* Cobalt Blue (links, active nav, .io, primary CTA) */
-    --color-primary-hover: #1d4ed8;
-    --color-primary-solid: #2563eb; /* 5.17:1 with white */
-    --color-primary-solid-hover: #1d4ed8;
-    --color-secondary: #047857; /* Emerald Green (secondary accent & CTA, 5.48:1 with white) */
-    --color-secondary-hover: #065f46;
-    --color-secondary-solid: #047857;
-    --color-secondary-solid-hover: #065f46;
-    --color-tertiary: #c2410c; /* Burnt Orange (warm accent & CTA, 5.18:1 with white) */
-    --color-tertiary-hover: #9a3412;
-    --color-tertiary-solid: #c2410c;
-    --color-tertiary-solid-hover: #9a3412;
-    --color-muted: #52525b; /* Zinc 600 — readable muted text on light */
+    /* Custom Semantic Colors - Soft Graphite Dark (Muted Pastel Blue / Green / Amber) */
+    --color-primary: #8ecae6; /* Muted Pastel Blue (links, active nav, .io) */
+    --color-primary-hover: #b0dcf0;
+    --color-primary-solid: #2e6a8e; /* Deep Muted Blue CTA (5.89:1 with white) */
+    --color-primary-solid-hover: #265a79; /* 7.44:1 with white */
+    --color-secondary: #95d5b2; /* Muted Pastel Green (secondary accent) */
+    --color-secondary-hover: #b5e4ca;
+    --color-secondary-solid: #286e52; /* Deep Muted Green CTA (6.10:1 with white) */
+    --color-secondary-solid-hover: #205b43; /* 7.96:1 with white */
+    --color-tertiary: #f2c57c; /* Muted Pastel Amber (inline code, warm accent) */
+    --color-tertiary-hover: #f7d8a3;
+    --color-tertiary-solid: #9a5b13; /* Deep Muted Amber CTA (5.41:1 with white) */
+    --color-tertiary-solid-hover: #824c0f; /* 7.02:1 with white */
+    --color-muted: #a6a8b3; /* Soft gray muted text on dark */
 
     /* Color Palette - Slate (Primary/Neutral) */
     --color-slate-50: #f8fafc;
@@ -111,15 +111,15 @@
    ============================================ */
 @layer base {
     :root {
-        /* Crisp Editorial Light */
-        --background: #f3f4f6;
-        --surface: #ffffff;
-        --heading: #09090b;
-        --foreground: #27272a;
-        --muted: #e5e7eb;
-        --muted-foreground: #52525b;
-        --subtle-foreground: #52525b;
-        --border: rgba(15, 23, 42, 0.1);
+        /* Dark Mode Only - Soft Graphite */
+        --background: #1f2024;
+        --surface: #2a2b30;
+        --heading: #f4f4f5;
+        --foreground: #e4e4e7;
+        --muted: #24252a;
+        --muted-foreground: #a6a8b3;
+        --subtle-foreground: #a6a8b3;
+        --border: rgba(255, 255, 255, 0.09);
         --accent: var(--color-primary);
         --accent-foreground: #ffffff;
         --secondary: var(--color-secondary);
@@ -133,7 +133,7 @@
     }
 
     html {
-        color-scheme: light;
+        color-scheme: dark;
         font-feature-settings:
             "rlig" 1,
             "calt" 1;
@@ -190,6 +190,7 @@
     }
 
     p {
+        font-family: var(--font-body-gf), ui-sans-serif, system-ui, sans-serif;
         font-size: 0.9rem;
         line-height: 1.6;
     }
@@ -244,8 +245,8 @@
         border: 1px solid var(--border);
         background-color: var(--surface);
         box-shadow:
-            0 1px 3px rgba(15, 23, 42, 0.08),
-            0 4px 12px rgba(15, 23, 42, 0.05);
+            0 1px 3px rgba(0, 0, 0, 0.32),
+            0 4px 12px rgba(0, 0, 0, 0.22);
     }
 
     .border-surface-card {
@@ -253,7 +254,7 @@
     }
 
     .surface-outline {
-        border: 1px solid #d4d4d8;
+        border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .radius-card {
@@ -262,8 +263,8 @@
 
     .shadow-elevated {
         box-shadow:
-            0 4px 10px rgba(15, 23, 42, 0.08),
-            0 12px 28px rgba(15, 23, 42, 0.1);
+            0 4px 12px rgba(0, 0, 0, 0.36),
+            0 12px 28px rgba(0, 0, 0, 0.28);
     }
 
     .card-chrome {
@@ -284,11 +285,11 @@
     .card-hover:hover,
     .card-hover:focus-visible {
         transform: translateY(-2px);
-        border-color: rgba(37, 99, 235, 0.45);
-        background-color: #ffffff;
+        border-color: rgba(142, 202, 230, 0.45);
+        background-color: #303238;
         box-shadow:
-            0 6px 16px rgba(15, 23, 42, 0.1),
-            0 14px 30px rgba(15, 23, 42, 0.08);
+            0 6px 16px rgba(0, 0, 0, 0.38),
+            0 14px 30px rgba(0, 0, 0, 0.26);
     }
 
     .card-hover:focus-visible {
@@ -305,11 +306,24 @@
     --tw-prose-headings: var(--heading);
     --tw-prose-links: var(--accent);
     --tw-prose-bold: var(--heading);
-    --tw-prose-bullets: #71717a;
-    --tw-prose-counters: #52525b;
+    --tw-prose-bullets: #8a8d98;
+    --tw-prose-counters: #a6a8b3;
     --tw-prose-quote-borders: var(--accent);
     --tw-prose-quotes: var(--foreground);
     --tw-prose-hr: var(--border);
+    --tw-prose-th-borders: rgba(255, 255, 255, 0.14);
+    --tw-prose-td-borders: rgba(255, 255, 255, 0.09);
+    --tw-prose-invert-body: var(--foreground);
+    --tw-prose-invert-headings: var(--heading);
+    --tw-prose-invert-links: var(--accent);
+    --tw-prose-invert-bold: var(--heading);
+    --tw-prose-invert-bullets: #8a8d98;
+    --tw-prose-invert-counters: #a6a8b3;
+    --tw-prose-invert-quote-borders: var(--accent);
+    --tw-prose-invert-quotes: var(--foreground);
+    --tw-prose-invert-hr: var(--border);
+    --tw-prose-invert-th-borders: rgba(255, 255, 255, 0.14);
+    --tw-prose-invert-td-borders: rgba(255, 255, 255, 0.09);
 }
 
 .prose.prose-content h2,
@@ -436,11 +450,7 @@
     border-radius: 0.5rem;
     overflow: hidden;
     border: 1px solid var(--border);
-    background: color-mix(
-        in srgb,
-        var(--color-slate-900) 65%,
-        transparent
-    ) !important;
+    background: #15161a !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
@@ -469,9 +479,9 @@
 
 /* Inline code styling */
 .prose code:not(pre code) {
-    border: 1px solid #e4e4e7;
-    background: #f4f4f5;
-    color: #9a3412;
+    border: 1px solid rgba(242, 197, 124, 0.32);
+    background: rgba(242, 197, 124, 0.12);
+    color: #f2c57c;
     padding: 0.2rem 0.45rem;
     border-radius: 0.35rem;
     font-size: 0.875em;
@@ -515,7 +525,7 @@ samp {
 }
 
 .skeleton-shimmer {
-    background: linear-gradient(90deg, #e4e4e7 25%, #f4f4f5 50%, #e4e4e7 75%);
+    background: linear-gradient(90deg, #2a2b30 25%, #373941 50%, #2a2b30 75%);
     background-size: 200% 100%;
     animation: shimmer 1.8s ease-in-out infinite;
 }

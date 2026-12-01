@@ -19,7 +19,7 @@ export function LoadingOverlay({
     return (
         <div
             className={cn(
-                "absolute inset-0 z-40 flex items-center justify-center bg-zinc-900/20 backdrop-blur-sm",
+                "absolute inset-0 z-40 flex items-center justify-center bg-[#15161a]/70 backdrop-blur-sm",
                 className
             )}
         >

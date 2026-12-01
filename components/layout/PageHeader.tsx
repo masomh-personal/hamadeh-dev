@@ -76,7 +76,7 @@ export function PageHeader({
         return (
             <header className={cn(PAGE_HEADER_BASE_CLASS, className)}>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-[auto_1fr] md:items-start md:gap-6">
-                    <div className="shrink-0 place-self-center pr-4 md:place-self-start md:border-r-2 md:border-slate-600/80 md:pr-8">
+                    <div className="shrink-0 place-self-center pr-4 md:place-self-start md:border-r-2 md:border-white/14 md:pr-8">
                         {avatar}
                     </div>
                     <div>{content}</div>

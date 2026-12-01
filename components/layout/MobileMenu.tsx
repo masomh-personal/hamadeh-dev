@@ -71,7 +71,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
                             current === pathname ? null : pathname
                         )
                     }
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 text-muted transition-colors hover:bg-zinc-100 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 text-muted transition-colors hover:bg-white/8 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
                     aria-label={
                         isOpen
                             ? "Close navigation menu"
@@ -92,7 +92,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
                 <div
                     ref={menuPanelRef}
                     id="mobile-navigation"
-                    className="absolute inset-x-0 top-16 border-b border-(--border) bg-(--background) px-6 py-4 shadow-lg"
+                    className="absolute inset-x-0 top-16 border-b border-(--border) bg-[#24252a] px-6 py-4 shadow-xl"
                 >
                     <div className="mx-auto flex max-w-6xl flex-col gap-3">
                         {items.map((item) => {

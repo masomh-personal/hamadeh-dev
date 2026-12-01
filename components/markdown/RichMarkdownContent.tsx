@@ -120,7 +120,7 @@ export function RichMarkdownContent({
     return (
         <div
             ref={containerRef}
-            className="prose prose-content max-w-none"
+            className="prose prose-invert prose-content max-w-none"
             dangerouslySetInnerHTML={{ __html: html }}
         />
     );

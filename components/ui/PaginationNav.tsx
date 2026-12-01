@@ -63,7 +63,7 @@ export function PaginationNav({
         "inline-flex items-center justify-center rounded-md text-xs font-extrabold transition-colors duration-150";
     const itemSize = "h-8 min-w-7 px-1.5";
     const itemInteractive =
-        "hover:bg-zinc-200/70 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white";
+        "hover:bg-white/8 hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
     const buttonPadding = "px-3.5";
     const disabledDim = "opacity-40";
 
@@ -104,7 +104,7 @@ export function PaginationNav({
                                 className={cn(
                                     itemBase,
                                     itemSize,
-                                    "cursor-default text-slate-500"
+                                    "cursor-default text-content-muted"
                                 )}
                             >
                                 &hellip;
@@ -129,8 +129,11 @@ export function PaginationNav({
                                     itemBase,
                                     itemSize,
                                     isCurrent
-                                        ? "border border-primary/50 bg-blue-50 text-primary font-bold"
-                                        : cn(itemInteractive, "text-zinc-600")
+                                        ? "border border-primary/45 bg-primary/14 text-primary font-bold"
+                                        : cn(
+                                              itemInteractive,
+                                              "text-content-muted"
+                                          )
                                 )}
                             >
                                 {slot.page}

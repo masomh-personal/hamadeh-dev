@@ -68,9 +68,9 @@ export function PostCard({
                 {title}
             </Heading>
 
-            <div className="my-2.5 border-b border-zinc-200/80" />
+            <div className="my-2.5 border-b border-white/10" />
 
-            <p className="text-content-subtle line-clamp-3 text-sm leading-relaxed">
+            <p className="font-body text-content line-clamp-3 text-sm leading-relaxed">
                 {excerpt}
             </p>
 

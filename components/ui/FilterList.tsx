@@ -38,9 +38,9 @@ interface FilterListProps {
 }
 
 const itemBase =
-    "group inline-flex shrink-0 snap-start items-center gap-2 rounded-full border px-3 py-2 font-baloo text-xs font-semibold uppercase leading-none tracking-[0.03em] whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white";
+    "group inline-flex shrink-0 snap-start items-center gap-2 rounded-full border px-3 py-2 font-baloo text-xs font-semibold uppercase leading-none tracking-[0.03em] whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
 const itemIdle =
-    "border-zinc-300 text-content-subtle hover:bg-zinc-100 hover:text-heading";
+    "border-white/14 text-content-subtle hover:bg-white/6 hover:text-heading";
 
 /**
  * Single-select filter made of real links, so the selection lives in the URL.
@@ -91,7 +91,7 @@ export function FilterList({
                             itemBase,
                             itemLayout,
                             isAllActive
-                                ? "border-zinc-900/25 bg-zinc-900 text-white"
+                                ? "border-primary/45 bg-primary-solid text-white"
                                 : cn(itemIdle, idleLayout)
                         )}
                     >
@@ -102,7 +102,7 @@ export function FilterList({
                             className={cn(
                                 "font-mono text-[0.65rem]",
                                 isAllActive
-                                    ? "text-zinc-200"
+                                    ? "text-white/90"
                                     : "text-content-subtle"
                             )}
                         >

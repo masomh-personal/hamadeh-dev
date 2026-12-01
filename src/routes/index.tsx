@@ -106,7 +106,7 @@ function HomePage(): React.ReactElement {
                 </div>
 
                 <div className="mx-auto w-full max-w-[240px]">
-                    <div className="shadow-elevated overflow-hidden rounded-2xl border border-zinc-200 bg-white p-2">
+                    <div className="shadow-elevated overflow-hidden rounded-2xl border border-white/12 bg-[#2a2b30] p-2">
                         <img
                             src="/images/avatar_prof.webp"
                             alt="Masom Hamadeh"
@@ -135,11 +135,11 @@ function HomePage(): React.ReactElement {
                             }
                             iconPosition="right"
                             enforceMinWidth={false}
-                            className="group border-zinc-300 bg-white px-3.5 text-zinc-800 hover:border-primary hover:bg-blue-50/70 hover:text-primary"
+                            className="group px-3.5"
                         >
                             <span className="inline-flex items-center gap-1.5">
                                 <span>View all</span>
-                                <span className="rounded bg-blue-100 px-1.5 py-0.5 font-mono text-xs font-bold text-primary-hover">
+                                <span className="rounded bg-primary/18 px-1.5 py-0.5 font-mono text-xs font-bold text-primary">
                                     {totalPosts}
                                 </span>
                                 <span>posts</span>
@@ -173,11 +173,11 @@ function HomePage(): React.ReactElement {
                             }
                             iconPosition="right"
                             enforceMinWidth={false}
-                            className="group border-zinc-300 bg-white px-3.5 text-zinc-800 hover:border-secondary hover:bg-emerald-50/70 hover:text-secondary"
+                            className="group px-3.5 hover:border-secondary/75 hover:text-secondary hover:shadow-[0_0_0_1px_rgba(149,213,178,0.2),0_0_20px_-2px_rgba(149,213,178,0.38),0_6px_14px_rgba(0,0,0,0.42)]"
                         >
                             <span className="inline-flex items-center gap-1.5">
                                 <span>View all</span>
-                                <span className="rounded bg-emerald-100 px-1.5 py-0.5 font-mono text-xs font-bold text-secondary">
+                                <span className="rounded bg-secondary/18 px-1.5 py-0.5 font-mono text-xs font-bold text-secondary">
                                     {totalProblems}
                                 </span>
                                 <span>problems</span>
@@ -215,7 +215,7 @@ function HomePage(): React.ReactElement {
                         on tradeoffs, clear requirements, and teams that
                         communicate well.
                     </p>
-                    <p className="text-content-muted mt-3">
+                    <p className="text-content mt-3">
                         AI is changing how we write code, and I think that makes
                         the human side more important: knowing what to build,
                         why it matters, and how to make the right call at the

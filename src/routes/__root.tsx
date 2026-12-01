@@ -127,7 +127,7 @@ function RootDocument({
                 <div className="flex min-h-screen flex-col">
                     <a
                         href="#main-content"
-                        className="fixed top-3 left-3 z-[100] -translate-y-20 rounded-md bg-primary px-4 py-2 font-bold text-white transition-transform focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                        className="fixed top-3 left-3 z-[100] -translate-y-20 rounded-md bg-primary-solid px-4 py-2 font-bold text-white transition-transform focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-primary/50"
                     >
                         Skip to main content
                     </a>
@@ -164,8 +164,8 @@ export const Route = createRootRoute({
             { name: "application-name", content: SITE_NAME },
             { name: "author", content: AUTHOR_NAME },
             { name: "creator", content: AUTHOR_NAME },
-            { name: "color-scheme", content: "light" },
-            { name: "theme-color", content: "#f3f4f6" },
+            { name: "color-scheme", content: "dark" },
+            { name: "theme-color", content: "#1f2024" },
             { name: "contact:email", content: AUTHOR_EMAIL },
             { property: "og:type", content: "website" },
             { property: "og:url", content: absoluteUrl("/") },

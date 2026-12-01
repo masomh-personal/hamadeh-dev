@@ -27,10 +27,7 @@ export function BackButton({
                 <HiArrowLeft className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transform-none" />
             }
             iconPosition="left"
-            className={cn(
-                "group border-zinc-300 bg-white px-3 text-zinc-700 hover:border-primary/70 hover:bg-blue-50/70 hover:text-primary",
-                className
-            )}
+            className={cn("group px-3", className)}
         >
             {label}
         </Button>

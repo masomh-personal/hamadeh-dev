@@ -16,29 +16,29 @@ export function AccessibilityShowcase() {
                 </p>
                 <ul className="text-content space-y-2">
                     <li className="flex items-start gap-2">
-                        <HiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                        <HiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
                         Keyboard-only navigation works for tabs and interactive
                         examples.
                     </li>
                     <li className="flex items-start gap-2">
-                        <HiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                        <HiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
                         Focus indicators remain visible on dark surfaces.
                     </li>
                     <li className="flex items-start gap-2">
-                        <HiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                        <HiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
                         Disabled and loading states are distinguishable from
                         default states.
                     </li>
                     <li className="flex items-start gap-2">
-                        <HiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                        <HiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
                         Icon-only actions include
-                        <code className="rounded bg-slate-800 px-1.5 py-0.5 text-xs">
+                        <code className="rounded border border-white/12 bg-[#15161a] px-1.5 py-0.5 text-xs text-tertiary">
                             aria-label
                         </code>
                         or equivalent text alternatives.
                     </li>
                     <li className="flex items-start gap-2">
-                        <HiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                        <HiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
                         Text contrast is readable against card backgrounds and
                         active tab states.
                     </li>

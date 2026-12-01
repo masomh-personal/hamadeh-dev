@@ -13,7 +13,7 @@ import { Button } from "@/components/ui";
 
 const AUTODISMISS_SECONDS = 10;
 
-const iconClass = "h-8 w-8 animate-[spin_1.2s_linear_infinite] text-sky-300";
+const iconClass = "h-8 w-8 animate-[spin_1.2s_linear_infinite] text-primary";
 
 const examples = [
     {
@@ -100,7 +100,7 @@ export function LoadingShowcase() {
                 early.
             </p>
 
-            <h3 className="border-t border-surface-outline/40 pt-4 font-mono text-sm font-semibold text-slate-300">
+            <h3 className="border-t border-surface-outline/40 pt-4 font-mono text-sm font-semibold text-content">
                 Examples
             </h3>
             <div className="mt-3 flex flex-wrap gap-3">

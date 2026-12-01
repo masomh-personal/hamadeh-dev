@@ -14,7 +14,7 @@ export function CardShowcase() {
                 <Card
                     title="Single Action"
                     subtitle="Single-action cards render one full-width primary button."
-                    icon={<HiCheckCircle className="text-emerald-300" />}
+                    icon={<HiCheckCircle className="text-secondary" />}
                     className="min-h-68"
                     actions={[{ label: "Action", href: "/components" }]}
                 >
@@ -47,7 +47,7 @@ export function CardShowcase() {
                 <Card
                     title="With Icon"
                     subtitle="Icons add a visual anchor to the card header."
-                    icon={<HiLightningBolt className="text-amber-300" />}
+                    icon={<HiLightningBolt className="text-tertiary" />}
                     className="min-h-68"
                 >
                     <p>
@@ -59,7 +59,7 @@ export function CardShowcase() {
                 <Card
                     title="Dense Content"
                     subtitle="Cards handle varying content lengths gracefully."
-                    icon={<HiTemplate className="text-sky-300" />}
+                    icon={<HiTemplate className="text-primary" />}
                     className="min-h-68"
                     actions={[{ label: "View details", href: "/components" }]}
                 >

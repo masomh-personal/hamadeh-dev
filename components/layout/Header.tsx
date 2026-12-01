@@ -51,7 +51,7 @@ export function Header() {
     });
 
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-(--border) bg-white shadow-[0_1px_3px_rgba(15,23,42,0.06)]">
+        <header className="sticky top-0 z-50 w-full border-b border-(--border) bg-[#24252a]/95 backdrop-blur-md shadow-[0_1px_4px_rgba(0,0,0,0.35)]">
             <nav className="relative mx-auto max-w-6xl px-6">
                 <div className="flex h-16 items-center justify-between">
                     <Logo size="default" />
