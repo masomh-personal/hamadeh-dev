@@ -41,6 +41,17 @@ export const SUPPORTED_FENCE_LANGUAGES = new Set<string>([
     "",
 ]);
 
+/**
+ * Ensures every token in Shiki's `vitesse-dark` theme meets >= 4.5:1 WCAG AA
+ * contrast against `#15161a`.
+ */
+const SHIKI_CONTRAST_OVERRIDES: Record<string, string> = {
+    "#666666": "#9094a0",
+    "#758575dd": "#8ca38c",
+    "#b8a96577": "#b8a965",
+    "#c98a7d77": "#c98a7d",
+};
+
 const HEADING_TAGS = new Set(["h2", "h3", "h4"]);
 
 function extractHastText(children: ElementContent[]): string {
@@ -214,6 +225,17 @@ function rehypeCodeBlocks() {
             const language = extractCodeLanguage(node);
             const label = language ? getLanguageLabel(language) : "code";
 
+            const codeChild = node.children.find(
+                (child): child is Element =>
+                    child.type === "element" && child.tagName === "code"
+            );
+            if (codeChild) {
+                codeChild.properties = {
+                    ...codeChild.properties,
+                    tabIndex: 0,
+                };
+            }
+
             const buttonChildren: ElementContent[] = [
                 createClipboardSvg(),
                 createCheckSvg(),
@@ -368,6 +390,18 @@ function createProcessor() {
                                 this.options.lang;
                         }
                         delete node.properties.style;
+                    },
+                    span(node) {
+                        const style = node.properties?.style;
+                        if (typeof style === "string") {
+                            node.properties.style = style.replace(
+                                /#[0-9a-fA-F]{6,8}/g,
+                                (hex) =>
+                                    SHIKI_CONTRAST_OVERRIDES[
+                                        hex.toLowerCase()
+                                    ] ?? hex
+                            );
+                        }
                     },
                 },
             ],

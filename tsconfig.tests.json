@@ -8,6 +8,7 @@
     "include": [
         "playwright.config.ts",
         "e2e/**/*.ts",
+        "components/**/*.test.ts",
         "lib/**/*.test.ts",
         "lib/**/*.ts",
         "src/**/*.test.ts",

@@ -96,6 +96,7 @@ export function useListingSearch({
 
     const urlQueryRef = useRef(urlQuery);
     const buildSearchParamsRef = useRef(buildSearchParams);
+    const prevFilterRef = useRef(rawUrlFilter);
     const schedulerRef = useRef<BlogSearchScheduler | null>(null);
 
     if (urlQuery !== prevUrlQuery || rawUrlFilter !== prevUrlFilter) {
@@ -122,35 +123,47 @@ export function useListingSearch({
         })();
     }, [indexUrl]);
 
-    useEffect(() => {
-        const scheduler = createBlogSearchScheduler({
-            onSearchingChange: setIsSearching,
-            onCommit: (normalizedQuery) => {
-                if (normalizedQuery === urlQueryRef.current) {
-                    return;
-                }
+    const getScheduler = useCallback((): BlogSearchScheduler => {
+        if (!schedulerRef.current) {
+            schedulerRef.current = createBlogSearchScheduler({
+                onSearchingChange: setIsSearching,
+                onCommit: (normalizedQuery) => {
+                    if (normalizedQuery === urlQueryRef.current) {
+                        return;
+                    }
 
-                void navigate({
-                    to: ".",
-                    search: buildSearchParamsRef.current(
-                        normalizedQuery || null
-                    ),
-                    replace: true,
-                    resetScroll: false,
-                });
-            },
-        });
-        schedulerRef.current = scheduler;
-
-        return () => {
-            scheduler.cancel();
-            schedulerRef.current = null;
-        };
+                    void navigate({
+                        to: ".",
+                        search: buildSearchParamsRef.current(
+                            normalizedQuery || null
+                        ),
+                        replace: true,
+                        resetScroll: false,
+                    });
+                },
+            });
+        }
+        return schedulerRef.current;
     }, [navigate]);
 
     useEffect(() => {
-        if (!urlQuery) {
+        getScheduler();
+
+        return () => {
             schedulerRef.current?.cancel();
+            schedulerRef.current = null;
+        };
+    }, [getScheduler]);
+
+    useEffect(() => {
+        if (prevFilterRef.current !== rawUrlFilter) {
+            prevFilterRef.current = rawUrlFilter;
+            if (!urlQuery) {
+                schedulerRef.current?.cancel();
+            }
+        }
+
+        if (!urlQuery) {
             return;
         }
 
@@ -171,19 +184,17 @@ export function useListingSearch({
         (nextValue: string) => {
             setInputValue(nextValue);
             ensureBodyIndex();
-            schedulerRef.current?.schedule(normalizeSearchQuery(nextValue));
+            getScheduler().schedule(normalizeSearchQuery(nextValue));
         },
-        [ensureBodyIndex]
+        [ensureBodyIndex, getScheduler]
     );
 
     const handleSubmitImmediate = useCallback(
         (rawValue: string) => {
             ensureBodyIndex();
-            schedulerRef.current?.submitImmediate(
-                normalizeSearchQuery(rawValue)
-            );
+            getScheduler().submitImmediate(normalizeSearchQuery(rawValue));
         },
-        [ensureBodyIndex]
+        [ensureBodyIndex, getScheduler]
     );
 
     const handleClearSearch = useCallback(() => {

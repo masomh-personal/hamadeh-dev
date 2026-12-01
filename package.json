@@ -9,7 +9,7 @@
         "build": "sh scripts/check-toolchain.sh && bun scripts/generate-static-assets.ts && bun --bun vite build",
         "start": "sh scripts/check-toolchain.sh && bun scripts/serve-static.ts",
         "generate:assets": "bun scripts/generate-static-assets.ts",
-        "check": "oxlint .",
+        "check": "oxlint --deny-warnings .",
         "check:fix": "oxlint --fix . && oxfmt --write .",
         "check:staged": "bun scripts/check-staged.ts",
         "check:toolchain": "sh scripts/check-toolchain.sh",
@@ -48,6 +48,7 @@
     },
     "devDependencies": {
         "@11ty/gray-matter": "^3.0.0",
+        "@axe-core/playwright": "^4.14.1",
         "@playwright/test": "^1.65.1",
         "@resvg/resvg-js": "^2.6.2",
         "@shikijs/rehype": "^4.6.0",

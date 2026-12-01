@@ -30,8 +30,7 @@
         "components/**/*.tsx",
         "lib/**/*.ts",
         "lib/**/*.tsx",
-        "scripts/**/*.ts",
-        "types/**/*.ts"
+        "scripts/**/*.ts"
     ],
     "exclude": [
         "node_modules",
