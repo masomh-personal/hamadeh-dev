@@ -2,6 +2,26 @@
 
 Notable changes to hamadeh.io are documented here by release.
 
+## 4.3.0 - 2026-11-30
+
+### Changed
+
+- Redesigned hamadeh.io into a **Soft Graphite** dark mode theme (`#1f2024` canvas, `#2a2b30` cards, `#24252a` header/footer/inputs, `#15161a` recessed code blocks with `vitesse-dark` highlighting, muted pastel accents `#8ecae6` Blue / `#95d5b2` Green / `#f2c57c` Amber / `#f29ca3` Coral, crisp white labels on deep muted solid buttons with tactile hover lift & ambient glow, and an upgraded pastel-accented GitHub footer badge).
+- Unified `/blog` and `/problems` listings onto a shared `ContentListing` component (`components/ui/ContentListing.tsx`), extracted `JsonLd` (`components/seo/JsonLd.tsx`), removed residual Next.js config/directives/fallbacks, and converted listing JSON imports to dynamic imports (`src/data/content.ts`).
+- Inverted `BackButton` styling (`components/layout/BackButton.tsx`) to pastel blue by default with white hover, moved `PageHeader`'s `Back to Home` button (`components/layout/PageHeader.tsx`) into the top-right header row site-wide, and enabled the header divider on `/components` (`src/routes/components.tsx`).
+- Updated client listing search (`lib/blog-search-scheduler.ts`, `components/ui/use-listing-search.ts`, `components/ui/SearchInput.tsx`, `components/ui/ContentListing.tsx`) to use a `400ms` debounce and `650ms` minimum searching floor synced with the lazy search-index fetch, paired with a frosted-glass `SearchEqualizer` pill over blurred & dimmed results.
+- Added `Cache-Control` headers for images, branding assets, OG PNGs, sitemap, and `robots.txt` in `vercel.json`.
+
+### Fixed
+
+- Added the missing `--color-surface-outline` (`#9499aa`) and `--border` tokens in `src/styles/globals.css`, standardized divider contrast (`components/ui/PostCard.tsx`), and converted `.text-heading`/`.text-content*` classes to Tailwind v4 `@utility` directives.
+- Fixed font weight and body-size drift across cards, prose `<p>`/`<li>` elements (`0.9375rem` `Lexend`), and About sections; boosted four low-contrast Shiki `vitesse-dark` tokens and added keyboard `tabIndex={0}` focus styling to scrollable code blocks (`src/server/markdown.ts`).
+- Fixed WCAG contrast on problem intro metadata (`src/routes/problems/$slug.tsx`) and active `/components` tab subtitles, removed the `package.json` client bundle leak in favor of build-time `VITE_APP_VERSION` (`vite.config.ts`), fixed `404` `noindex, nofollow` (`src/routes/$.tsx`), `robots.txt`, `ProfilePage`/`author` JSON-LD, `180x180` `apple-touch-icon.png` generation, and the mobile search hydration cancel race.
+
+### Added
+
+- Added automated WCAG contrast unit tests (`components/blog/theme-contrast.test.ts`), markdown/Shiki unit tests (`src/server/markdown.test.ts`), component-utils unit tests (`components/ui/component-utils.test.ts`), `@axe-core/playwright` WCAG 2.1 AA + typography/SEO/reduced-motion E2E regression guards (`e2e/quality-guards.e2e.ts`), and `oxlint --deny-warnings`.
+
 ## 4.2.0 - 2026-11-29
 
 ### Changed
