@@ -8,9 +8,6 @@ import type { SeriesNavigation, TagCount } from "@/lib/blog-listing";
 import type { BlogPostSummary } from "@/lib/content/blog";
 import type { ProblemSummary } from "@/lib/content/problems";
 import type { DifficultyCount } from "@/lib/problem-listing";
-import blogListingJson from "../generated/blog-listing.json";
-import homeJson from "../generated/home.json";
-import problemsListingJson from "../generated/problems-listing.json";
 
 export interface HomePageData {
     showcasePosts: BlogPostSummary[];
@@ -52,16 +49,19 @@ const problemDetailModules = import.meta.glob<{ default: ProblemDetailData }>(
     "../generated/problems/*.json"
 );
 
-export function loadHomePageData(): HomePageData {
-    return homeJson as HomePageData;
+export async function loadHomePageData(): Promise<HomePageData> {
+    const mod = await import("../generated/home.json");
+    return mod.default as HomePageData;
 }
 
-export function loadBlogListingData(): BlogListingData {
-    return blogListingJson as BlogListingData;
+export async function loadBlogListingData(): Promise<BlogListingData> {
+    const mod = await import("../generated/blog-listing.json");
+    return mod.default as BlogListingData;
 }
 
-export function loadProblemListingData(): ProblemListingData {
-    return problemsListingJson as ProblemListingData;
+export async function loadProblemListingData(): Promise<ProblemListingData> {
+    const mod = await import("../generated/problems-listing.json");
+    return mod.default as ProblemListingData;
 }
 
 export function hasBlogSlug(slug: string): boolean {

@@ -4,12 +4,12 @@ import {
     HeadContent,
     Outlet,
     Scripts,
+    useRouter,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useEffect } from "react";
-import { HiHome } from "react-icons/hi";
+import { HiArrowLeft, HiHome } from "react-icons/hi";
 import { Footer } from "@/components/layout/Footer";
-import { GoBackButton } from "@/components/layout/GoBackButton";
 import { Header } from "@/components/layout/Header";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { Button, Link } from "@/components/ui";
@@ -25,6 +25,8 @@ import {
 import appCss from "../styles/globals.css?url";
 
 export function NotFoundContent(): React.ReactElement {
+    const router = useRouter();
+
     return (
         <PageContainer className="py-10 md:py-12">
             <div className="flex min-h-[60vh] flex-col items-center justify-center text-center">
@@ -73,7 +75,14 @@ export function NotFoundContent(): React.ReactElement {
                     <Button href="/" icon={<HiHome />} iconSize="lg">
                         Go Home
                     </Button>
-                    <GoBackButton />
+                    <Button
+                        variant="secondary"
+                        icon={<HiArrowLeft />}
+                        iconSize="lg"
+                        onClick={() => router.history.back()}
+                    >
+                        Go Back
+                    </Button>
                 </div>
 
                 <div className="text-content-subtle mt-12 text-sm">

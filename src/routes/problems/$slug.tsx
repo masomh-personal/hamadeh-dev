@@ -3,11 +3,11 @@ import { HiDocumentText } from "react-icons/hi";
 import { BackButton } from "@/components/layout/BackButton";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { RichMarkdownContent } from "@/components/markdown/RichMarkdownContent";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui";
 import { formatReadingTime } from "@/lib/reading-time";
 import { absoluteUrl, AUTHOR_NAME, buildPageHead } from "@/lib/site";
 import { hasProblemSlug, loadProblemDetailData } from "@/src/data/content";
-import { NotFoundContent } from "../__root";
 
 export const Route = createFileRoute("/problems/$slug")({
     beforeLoad: ({ params }) => {
@@ -15,7 +15,13 @@ export const Route = createFileRoute("/problems/$slug")({
             throw notFound();
         }
     },
-    loader: ({ params }) => loadProblemDetailData(params.slug),
+    loader: async ({ params }) => {
+        const data = await loadProblemDetailData(params.slug);
+        if (!data) {
+            throw notFound();
+        }
+        return data;
+    },
     head: ({ loaderData }) => {
         if (!loaderData) {
             return {};
@@ -34,11 +40,8 @@ export const Route = createFileRoute("/problems/$slug")({
 });
 
 function ProblemPostPage(): React.ReactElement {
-    const data = Route.useLoaderData();
-    if (!data) {
-        return <NotFoundContent />;
-    }
-    const { problem, problemHtml, remainingHtml, wordCount } = data;
+    const { problem, problemHtml, remainingHtml, wordCount } =
+        Route.useLoaderData();
     const difficultyVariant = `leetcode-${problem.difficulty}` as const;
 
     const jsonLd = {
@@ -66,12 +69,7 @@ function ProblemPostPage(): React.ReactElement {
 
     return (
         <PageContainer>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-                }}
-            />
+            <JsonLd data={jsonLd} />
             <article className="surface-card radius-card card-chrome p-6 md:p-10">
                 <header>
                     <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">

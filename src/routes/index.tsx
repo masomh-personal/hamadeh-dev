@@ -10,6 +10,7 @@ import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageSection } from "@/components/layout/PageSection";
 import { ProblemPostCard } from "@/components/problems/ProblemPostCard";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Button, Card } from "@/components/ui";
 import {
     absoluteUrl,
@@ -58,12 +59,7 @@ function HomePage(): React.ReactElement {
 
     return (
         <PageContainer>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-                }}
-            />
+            <JsonLd data={jsonLd} />
 
             <PageSection className="grid gap-8 md:grid-cols-[1fr_260px] md:items-center">
                 <div>

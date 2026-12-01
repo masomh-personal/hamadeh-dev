@@ -1,8 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import {
-    createHeadingIdAllocator,
-    slugifyHeading,
-} from "./RichMarkdownContent";
+import { createHeadingIdAllocator, slugifyHeading } from "./heading-id";
 
 describe("slugifyHeading", () => {
     describe("Basics", () => {

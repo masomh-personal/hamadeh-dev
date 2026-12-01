@@ -28,11 +28,9 @@ export function LoadingIndicator({
     className,
 }: LoadingIndicatorProps) {
     return (
-        <div
-            role="status"
-            aria-live="polite"
+        <output
             className={cn(
-                "surface-card radius-card relative mx-auto w-fit px-10 py-8 text-center",
+                "surface-card radius-card relative mx-auto block w-fit px-10 py-8 text-center",
                 showSkeletonBackground && "overflow-hidden",
                 className
             )}
@@ -77,6 +75,6 @@ export function LoadingIndicator({
                     {message}
                 </p>
             </div>
-        </div>
+        </output>
     );
 }

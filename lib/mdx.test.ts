@@ -44,13 +44,8 @@ mock.module("node:fs/promises", () => ({
     },
 }));
 
-const {
-    getAllBlogPosts,
-    getBlogPostBySlug,
-    getAllProblems,
-    getProblemBySlug,
-    isContentNotFoundError,
-} = await import("./mdx");
+const { getAllBlogPosts, getBlogPostBySlug, getAllProblems, getProblemBySlug } =
+    await import("./mdx");
 
 beforeEach(() => {
     mockDirents = [];
@@ -195,21 +190,12 @@ describe("getBlogPostBySlug", () => {
         expect(result.content.trim()).toBe("Beta body.");
     });
 
-    test("throws a ContentNotFoundError for an unknown slug", async () => {
+    test("throws a descriptive error for an unknown slug", async () => {
         mockDirents = [file("alpha-post.md")];
         mockFileMap.set("alpha-post.md", BLOG_ALPHA);
 
         const expected = `Blog post with slug "not-here" not found`;
-        let caught: unknown;
-        try {
-            await getBlogPostBySlug("not-here");
-        } catch (error) {
-            caught = error;
-        }
-
-        expect(isContentNotFoundError(caught)).toBe(true);
-        expect(isContentNotFoundError(new Error("other"))).toBe(false);
-        expect((caught as Error).message).toBe(expected);
+        await expect(getBlogPostBySlug("not-here")).rejects.toThrow(expected);
     });
 });
 

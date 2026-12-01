@@ -8,9 +8,9 @@ import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { BlogPostHeader } from "@/components/blog/BlogPostHeader";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { RichMarkdownContent } from "@/components/markdown/RichMarkdownContent";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { absoluteUrl, AUTHOR_NAME, buildPageHead } from "@/lib/site";
 import { hasBlogSlug, loadBlogDetailData } from "@/src/data/content";
-import { NotFoundContent } from "../__root";
 
 export const Route = createFileRoute("/blog/$slug")({
     beforeLoad: ({ params }) => {
@@ -18,7 +18,13 @@ export const Route = createFileRoute("/blog/$slug")({
             throw notFound();
         }
     },
-    loader: ({ params }) => loadBlogDetailData(params.slug),
+    loader: async ({ params }) => {
+        const data = await loadBlogDetailData(params.slug);
+        if (!data) {
+            throw notFound();
+        }
+        return data;
+    },
     head: ({ loaderData }) => {
         if (!loaderData) {
             return {};
@@ -37,11 +43,8 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 function BlogPostPage(): React.ReactElement {
-    const data = Route.useLoaderData();
-    if (!data) {
-        return <NotFoundContent />;
-    }
-    const { post, html, wordCount, seriesNav, relatedPosts } = data;
+    const { post, html, wordCount, seriesNav, relatedPosts } =
+        Route.useLoaderData();
 
     const jsonLd = {
         "@context": "https://schema.org",
@@ -68,12 +71,7 @@ function BlogPostPage(): React.ReactElement {
 
     return (
         <PageContainer>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-                }}
-            />
+            <JsonLd data={jsonLd} />
             <article className="surface-card radius-card card-chrome p-6 md:p-10">
                 <BlogPostHeader post={post} />
                 <RichMarkdownContent html={html} />

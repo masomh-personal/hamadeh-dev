@@ -25,10 +25,9 @@ import {
 } from "@/lib/problem-markdown";
 import {
     type ProblemFrontmatter,
+    SLUG_REGEX,
     validateProblemFrontmatter,
 } from "@/lib/schemas";
-
-const SLUG_REGEX = /^[a-z0-9-]+$/;
 
 function assertValidSlug(slug: string): void {
     if (!SLUG_REGEX.test(slug)) {

@@ -13,8 +13,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve, sep } from "node:path";
 import * as v from "valibot";
+import { SLUG_REGEX } from "@/lib/schemas";
 
-const SLUG_REGEX = /^[a-z0-9-]+$/;
 const VALID_IDENTIFIER_REGEX = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
 const FETCH_TIMEOUT_MS = 10_000;
 

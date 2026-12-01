@@ -1,7 +1,5 @@
 import { useEffect, useRef } from "react";
 
-export { createHeadingIdAllocator, slugifyHeading } from "@/lib/heading-id";
-
 interface RichMarkdownContentProps {
     html: string;
 }

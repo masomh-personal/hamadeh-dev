@@ -20,6 +20,7 @@ import {
     findTypeScriptFences,
     stripSolutionHeaderComment,
 } from "@/lib/solution-code";
+import { SUPPORTED_FENCE_LANGUAGES } from "@/src/server/markdown";
 
 interface ContentEntry {
     slug: string;
@@ -28,21 +29,6 @@ interface ContentEntry {
 }
 
 const SOLUTIONS_DIR = join(process.cwd(), "solutions");
-
-/**
- * Languages registered in src/server/markdown.ts, plus plain fences. A fence
- * outside this set renders unhighlighted, which is easy to miss in review.
- */
-const SUPPORTED_FENCE_LANGUAGES = new Set([
-    "bash",
-    "http",
-    "javascript",
-    "json",
-    "typescript",
-    "ts",
-    "text",
-    "",
-]);
 
 /**
  * Routes are built from frontmatter `slug`, so a filename that says something
@@ -58,7 +44,7 @@ function checkFilenameMatchesSlug(entries: ContentEntry[]): string[] {
 }
 
 /**
- * app/problems/[slug]/page.tsx splits the body on this heading to build the
+ * src/routes/problems/$slug.tsx splits the body on this heading to build the
  * intro panel. Without it the whole post drops below the header grid.
  */
 function checkProblemHasProblemHeading(problems: ContentEntry[]): string[] {

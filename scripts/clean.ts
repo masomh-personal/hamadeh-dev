@@ -8,7 +8,7 @@ const filesToRemove = [
     "node_modules",
     "dist",
     ".tanstack",
-    ".output",
+    "src/generated",
     "package-lock.json",
     "yarn.lock",
     "pnpm-lock.yaml",

@@ -37,6 +37,8 @@ export const BLOG_TAGS = [
 
 export type BlogTag = (typeof BLOG_TAGS)[number];
 
+export const SLUG_REGEX = /^[a-z0-9-]+$/;
+
 /**
  * Problem Frontmatter Schema
  * Validates required fields for code problem markdown files
@@ -46,10 +48,7 @@ export const ProblemFrontmatterSchema = v.object({
     slug: v.pipe(
         v.string(),
         v.minLength(1, "Slug is required"),
-        v.regex(
-            /^[a-z0-9-]+$/,
-            "Slug must be lowercase alphanumeric with hyphens"
-        )
+        v.regex(SLUG_REGEX, "Slug must be lowercase alphanumeric with hyphens")
     ),
     source: v.picklist(
         ["leetcode", "dsa", "custom"],
@@ -90,10 +89,7 @@ export const BlogFrontmatterSchema = v.object({
     slug: v.pipe(
         v.string(),
         v.minLength(1, "Slug is required"),
-        v.regex(
-            /^[a-z0-9-]+$/,
-            "Slug must be lowercase alphanumeric with hyphens"
-        )
+        v.regex(SLUG_REGEX, "Slug must be lowercase alphanumeric with hyphens")
     ),
     excerpt: v.pipe(
         v.string(),

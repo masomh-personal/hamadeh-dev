@@ -9,7 +9,6 @@ import {
     type BlogSearchScheduler,
     createBlogSearchScheduler,
 } from "@/lib/blog-search-scheduler";
-import { parseInternalHref } from "./component-utils";
 
 const cachedIndexes = new Map<string, BlogBodyIndex>();
 const inFlightRequests = new Map<string, Promise<BlogBodyIndex>>();
@@ -56,13 +55,14 @@ interface UseListingSearchOptions {
     rawUrlQuery: string | null;
     /** Raw companion filter value (e.g. `tag` or `difficulty`) from the URL. */
     rawUrlFilter: string | null;
-    /** Builds the canonical listing URL for a committed search query (or cleared state). */
-    buildSearchPath: (q: string | null) => string;
+    /** Builds the router search object for a committed search query (or cleared state). */
+    buildSearchParams: (
+        q: string | null
+    ) => Record<string, string | number | undefined>;
 }
 
 export interface UseListingSearchResult {
     inputValue: string;
-    rawUrlQuery: string | null;
     bodyIndex: BlogBodyIndex | undefined;
     isSearching: boolean;
     handleSearchChange: (nextValue: string) => void;
@@ -73,14 +73,15 @@ export interface UseListingSearchResult {
 
 /**
  * Shared client search state for URL-driven static listing pages (`/blog`,
- * `/problems`). Handles 400ms debounce, 600ms searching state, lazy index
- * loading, and canceling pending searches when a sidebar filter is clicked.
+ * `/problems`). Handles 400ms debounce, 1000ms searching beat (overlapping with
+ * the lazy search-index fetch), and canceling pending searches when a filter
+ * is clicked.
  */
 export function useListingSearch({
     indexUrl,
     rawUrlQuery,
     rawUrlFilter,
-    buildSearchPath,
+    buildSearchParams,
 }: UseListingSearchOptions): UseListingSearchResult {
     const navigate = useNavigate();
     const urlQuery = normalizeSearchQuery(rawUrlQuery);
@@ -94,9 +95,7 @@ export function useListingSearch({
     const [isSearching, setIsSearching] = useState(false);
 
     const urlQueryRef = useRef(urlQuery);
-    urlQueryRef.current = urlQuery;
-    const buildSearchPathRef = useRef(buildSearchPath);
-    buildSearchPathRef.current = buildSearchPath;
+    const buildSearchParamsRef = useRef(buildSearchParams);
     const schedulerRef = useRef<BlogSearchScheduler | null>(null);
 
     if (urlQuery !== prevUrlQuery || rawUrlFilter !== prevUrlFilter) {
@@ -104,6 +103,11 @@ export function useListingSearch({
         setPrevUrlFilter(rawUrlFilter);
         setInputValue(urlQuery);
     }
+
+    useEffect(() => {
+        urlQueryRef.current = urlQuery;
+        buildSearchParamsRef.current = buildSearchParams;
+    }, [urlQuery, buildSearchParams]);
 
     const ensureBodyIndex = useCallback(() => {
         const cached = cachedIndexes.get(indexUrl);
@@ -126,12 +130,11 @@ export function useListingSearch({
                     return;
                 }
 
-                const next = parseInternalHref(
-                    buildSearchPathRef.current(normalizedQuery || null)
-                );
                 void navigate({
-                    to: next.to,
-                    search: next.search ?? {},
+                    to: ".",
+                    search: buildSearchParamsRef.current(
+                        normalizedQuery || null
+                    ),
                     replace: true,
                     resetScroll: false,
                 });
@@ -146,30 +149,50 @@ export function useListingSearch({
     }, [navigate]);
 
     useEffect(() => {
-        if (urlQuery) {
-            ensureBodyIndex();
-        } else {
+        if (!urlQuery) {
             schedulerRef.current?.cancel();
+            return;
         }
-    }, [urlQuery, rawUrlFilter, ensureBodyIndex]);
 
-    const handleSearchChange = useCallback((nextValue: string) => {
-        setInputValue(nextValue);
-        schedulerRef.current?.schedule(normalizeSearchQuery(nextValue));
-    }, []);
+        let cancelled = false;
+        void (async () => {
+            const loaded = await loadSearchIndex(indexUrl);
+            if (!cancelled) {
+                setBodyIndex(loaded);
+            }
+        })();
 
-    const handleSubmitImmediate = useCallback((rawValue: string) => {
-        schedulerRef.current?.submitImmediate(normalizeSearchQuery(rawValue));
-    }, []);
+        return () => {
+            cancelled = true;
+        };
+    }, [urlQuery, rawUrlFilter, indexUrl]);
+
+    const handleSearchChange = useCallback(
+        (nextValue: string) => {
+            setInputValue(nextValue);
+            ensureBodyIndex();
+            schedulerRef.current?.schedule(normalizeSearchQuery(nextValue));
+        },
+        [ensureBodyIndex]
+    );
+
+    const handleSubmitImmediate = useCallback(
+        (rawValue: string) => {
+            ensureBodyIndex();
+            schedulerRef.current?.submitImmediate(
+                normalizeSearchQuery(rawValue)
+            );
+        },
+        [ensureBodyIndex]
+    );
 
     const handleClearSearch = useCallback(() => {
         schedulerRef.current?.cancel();
         setInputValue("");
         if (urlQueryRef.current) {
-            const next = parseInternalHref(buildSearchPathRef.current(null));
             void navigate({
-                to: next.to,
-                search: next.search ?? {},
+                to: ".",
+                search: buildSearchParamsRef.current(null),
                 replace: true,
                 resetScroll: false,
             });
@@ -178,7 +201,6 @@ export function useListingSearch({
 
     return {
         inputValue,
-        rawUrlQuery,
         bodyIndex,
         isSearching,
         handleSearchChange,

@@ -1,14 +1,14 @@
-import { useSyncExternalStore } from "react";
-import { SearchInput, useListingSearch } from "@/components/ui";
+import { type FilterOption } from "@/components/ui";
+import { ContentListing } from "@/components/ui/ContentListing";
 import type { ProblemSummary } from "@/lib/content/problems";
 import {
     type DifficultyCount,
+    getProblemListing,
     getProblemListingPath,
-    type ProblemListingQuery,
+    isDifficulty,
 } from "@/lib/problem-listing";
-import { ProblemListingView } from "./ProblemListingView";
-
-const emptySubscribe = (): (() => void) => () => {};
+import { getDifficultyPresentation } from "./difficulty-filter";
+import { ProblemPostCard } from "./ProblemPostCard";
 
 interface ProblemListingProps {
     problems: ProblemSummary[];
@@ -25,56 +25,67 @@ export function ProblemListing({
     difficultyCounts,
     search,
 }: ProblemListingProps): React.ReactElement {
-    const isHydrated = useSyncExternalStore(
-        emptySubscribe,
-        () => true,
-        () => false
+    const options: FilterOption[] = difficultyCounts.map(
+        ({ difficulty, count }) => ({
+            value: difficulty,
+            count,
+            ...getDifficultyPresentation(difficulty),
+        })
     );
-    const activeSearch = isHydrated ? search : {};
-    const rawUrlQuery = activeSearch.q ?? null;
-    const rawUrlDifficulty = activeSearch.difficulty ?? null;
-    const {
-        inputValue,
-        bodyIndex,
-        isSearching,
-        handleSearchChange,
-        handleSubmitImmediate,
-        handleClearSearch,
-        ensureBodyIndex,
-    } = useListingSearch({
-        indexUrl: "/problems/search-index.json",
-        rawUrlQuery,
-        rawUrlFilter: rawUrlDifficulty,
-        buildSearchPath: (q) => getProblemListingPath({ q }),
-    });
-
-    const query: ProblemListingQuery = {
-        difficulty: rawUrlDifficulty,
-        q: rawUrlQuery,
-        page: activeSearch.page ?? null,
-    };
 
     return (
-        <ProblemListingView
-            problems={problems}
-            difficultyCounts={difficultyCounts}
-            query={query}
-            bodyIndex={bodyIndex}
-            isSearching={isSearching}
-            onClearSearch={handleClearSearch}
-            searchSlot={
-                <SearchInput
-                    id="problem-search-input"
-                    label="Search all code problems"
-                    placeholder="Search all problems..."
-                    value={inputValue}
-                    onValueChange={handleSearchChange}
-                    onSubmitImmediate={handleSubmitImmediate}
-                    onClear={handleClearSearch}
-                    onPrepareIndex={ensureBodyIndex}
-                    isSearching={isSearching}
-                />
+        <ContentListing
+            totalItemsCount={problems.length}
+            rawQuery={search.q}
+            rawFilter={search.difficulty}
+            rawPage={search.page}
+            indexUrl="/problems/search-index.json"
+            searchInputId="problem-search-input"
+            searchLabel="Search all code problems"
+            searchPlaceholder="Search all problems..."
+            filterAriaLabel="Filter by difficulty"
+            filterMarker="dot"
+            filterOptions={options}
+            getListing={({ filter, q, page }, bodyIndex) => {
+                const res = getProblemListing(
+                    problems,
+                    { difficulty: filter, q, page },
+                    undefined,
+                    bodyIndex
+                );
+                return {
+                    ...res,
+                    activeFilter: res.activeDifficulty,
+                };
+            }}
+            getHeading={(listing) =>
+                listing.searchQuery
+                    ? `All problems matching "${listing.searchQuery}"`
+                    : isDifficulty(listing.activeFilter)
+                      ? getDifficultyPresentation(listing.activeFilter).label
+                      : "All problems"
             }
+            getFilterHref={(value) =>
+                getProblemListingPath({
+                    difficulty: isDifficulty(value) ? value : null,
+                })
+            }
+            getPageHref={(listing, page) =>
+                getProblemListingPath({
+                    difficulty: isDifficulty(listing.activeFilter)
+                        ? listing.activeFilter
+                        : null,
+                    q: listing.searchQuery || null,
+                    page,
+                })
+            }
+            buildSearchParams={(q) => (q ? { q } : {})}
+            resultsAriaLabel="Code problems"
+            singularNoun="problem"
+            pluralNoun="problems"
+            searchingMessage="Searching problems..."
+            emptyFilterHint="Try a different keyword or browse by difficulty on the left."
+            renderCard={(problem) => <ProblemPostCard problem={problem} />}
         />
     );
 }

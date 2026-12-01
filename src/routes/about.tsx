@@ -9,6 +9,7 @@ import {
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageSection } from "@/components/layout/PageSection";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageHead, absoluteUrl, AUTHOR_NAME } from "@/lib/site";
 
 const SECTION_DIVIDER = "my-3 border-b border-surface-outline/80";
@@ -46,12 +47,7 @@ function AboutPage(): React.ReactElement {
 
     return (
         <PageContainer>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-                }}
-            />
+            <JsonLd data={jsonLd} />
             <PageHeader
                 avatar={
                     <img

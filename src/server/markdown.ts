@@ -15,6 +15,14 @@ import { unified } from "unified";
 import { visit } from "unist-util-visit";
 import { createHeadingIdAllocator } from "@/lib/heading-id";
 
+export const SUPPORTED_CODE_LANGUAGES = [
+    "bash",
+    "http",
+    "javascript",
+    "json",
+    "typescript",
+] as const;
+
 const LANGUAGE_LABELS: Record<string, string> = {
     ts: "typescript",
     js: "javascript",
@@ -25,6 +33,13 @@ const LANGUAGE_LABELS: Record<string, string> = {
     javascript: "javascript",
     typescript: "typescript",
 };
+
+export const SUPPORTED_FENCE_LANGUAGES = new Set<string>([
+    ...SUPPORTED_CODE_LANGUAGES,
+    ...Object.keys(LANGUAGE_LABELS),
+    "text",
+    "",
+]);
 
 const HEADING_TAGS = new Set(["h2", "h3", "h4"]);
 
@@ -333,7 +348,7 @@ function rehypeCodeBlocks() {
     };
 }
 
-let processorPromise: Promise<ReturnType<typeof createProcessor>> | undefined;
+let cachedProcessor: ReturnType<typeof createProcessor> | undefined;
 
 function createProcessor() {
     return unified()
@@ -343,7 +358,7 @@ function createProcessor() {
         .use(rehypeHeadingAnchors)
         .use(rehypeShiki, {
             theme: "vitesse-dark",
-            langs: ["bash", "http", "javascript", "json", "typescript"],
+            langs: [...SUPPORTED_CODE_LANGUAGES],
             fallbackLanguage: "text",
             transformers: [
                 {
@@ -362,10 +377,10 @@ function createProcessor() {
 }
 
 function getProcessor() {
-    if (!processorPromise) {
-        processorPromise = Promise.resolve(createProcessor());
+    if (!cachedProcessor) {
+        cachedProcessor = createProcessor();
     }
-    return processorPromise;
+    return cachedProcessor;
 }
 
 /**
@@ -377,7 +392,7 @@ export async function renderMarkdownToHtml(markdown: string): Promise<string> {
         return "";
     }
 
-    const processor = await getProcessor();
+    const processor = getProcessor();
     const file = await processor.process(markdown);
     return String(file);
 }

@@ -16,8 +16,6 @@ export const OG_SIZE = {
     height: 630,
 } as const;
 
-export const OG_CONTENT_TYPE = "image/png";
-
 /** A chip in the image footer. `id` is a stable identity, since `text` can repeat. */
 export interface OgMetaItem {
     id: string;

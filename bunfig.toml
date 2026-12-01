@@ -9,7 +9,6 @@ coverageSkipTestFiles = true
 coveragePathIgnorePatterns = [
     "dist/**",
     "node_modules/**",
-    ".next/**",
     "e2e/**",
     "**/*.config.ts",
     "**/*.config.js",

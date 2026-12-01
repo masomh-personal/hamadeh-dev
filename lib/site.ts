@@ -8,11 +8,7 @@ function readPublicEnv(key: string): string | undefined {
             ? (import.meta.env as Record<string, string | undefined>)
             : undefined;
 
-    return (
-        viteEnv?.[`VITE_${key}`] ??
-        process.env[`VITE_${key}`] ??
-        process.env[`NEXT_PUBLIC_${key}`]
-    );
+    return viteEnv?.[`VITE_${key}`] ?? process.env[`VITE_${key}`];
 }
 
 function resolveSiteUrl(value: string | undefined): URL {

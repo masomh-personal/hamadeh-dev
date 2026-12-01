@@ -25,16 +25,10 @@ import {
     getSeriesNavigation,
     getTagCounts,
 } from "@/lib/blog-listing";
-import {
-    getPublishedBlogPostBySlug,
-    listBlogSearchIndex,
-    listPublishedBlogPosts,
-} from "@/lib/content/blog";
-import {
-    getPublishedProblemBySlug,
-    listProblemSearchIndex,
-    listPublishedProblems,
-} from "@/lib/content/problems";
+import { stripMarkdownForSearch } from "@/lib/blog-search";
+import { toBlogPostSummary } from "@/lib/content/blog";
+import { toProblemSummary } from "@/lib/content/problems";
+import { getAllBlogPosts, getAllProblems } from "@/lib/mdx";
 import { renderOgImagePng } from "@/lib/og";
 import { getDifficultyCounts } from "@/lib/problem-listing";
 import { splitProblemSections } from "@/lib/problem-markdown";
@@ -68,9 +62,7 @@ async function writeFileEnsured(
     await writeFile(fullPath, contents);
 }
 
-function buildRssXml(
-    posts: Awaited<ReturnType<typeof listPublishedBlogPosts>>
-): string {
+function buildRssXml(posts: ReturnType<typeof toBlogPostSummary>[]): string {
     const items = posts
         .map((post) => {
             const url = escapeXml(absoluteUrl(`/blog/${post.slug}`));
@@ -100,8 +92,8 @@ ${items}
 }
 
 function buildSitemapXml(
-    posts: Awaited<ReturnType<typeof listPublishedBlogPosts>>,
-    problems: Awaited<ReturnType<typeof listPublishedProblems>>
+    posts: ReturnType<typeof toBlogPostSummary>[],
+    problems: ReturnType<typeof toProblemSummary>[]
 ): string {
     const entries: Array<{
         url: string;
@@ -174,13 +166,25 @@ async function generateStaticAssets(): Promise<void> {
     const start = performance.now();
     await rm(GENERATED_DIR, { recursive: true, force: true });
 
-    const [posts, problems, blogSearchIndex, problemSearchIndex] =
-        await Promise.all([
-            listPublishedBlogPosts(),
-            listPublishedProblems(),
-            listBlogSearchIndex(),
-            listProblemSearchIndex(),
-        ]);
+    const [fullPosts, fullProblems] = await Promise.all([
+        getAllBlogPosts(),
+        getAllProblems(),
+    ]);
+
+    const posts = fullPosts.map(toBlogPostSummary);
+    const problems = fullProblems.map(toProblemSummary);
+    const blogSearchIndex = Object.fromEntries(
+        fullPosts.map((post) => [
+            post.slug,
+            stripMarkdownForSearch(post.content),
+        ])
+    );
+    const problemSearchIndex = Object.fromEntries(
+        fullProblems.map((problem) => [
+            problem.slug,
+            stripMarkdownForSearch(problem.content),
+        ])
+    );
 
     const featuredPosts = posts.filter((post) => post.featured).slice(0, 3);
     const showcasePosts =
@@ -243,8 +247,8 @@ async function generateStaticAssets(): Promise<void> {
     // Precompile every blog post and problem Markdown body with Shiki so zero
     // Markdown/highlighter code ever enters the client or SSR bundle.
     await Promise.all([
-        ...posts.map(async (summary) => {
-            const fullPost = await getPublishedBlogPostBySlug(summary.slug);
+        ...fullPosts.map(async (fullPost) => {
+            const summary = toBlogPostSummary(fullPost);
             const html = await renderMarkdownToHtml(fullPost.content);
             const seriesNav = getSeriesNavigation(posts, summary);
             const relatedPosts = getRelatedPosts(posts, summary, 3);
@@ -265,8 +269,8 @@ async function generateStaticAssets(): Promise<void> {
                 })
             );
         }),
-        ...problems.map(async (summary) => {
-            const fullProblem = await getPublishedProblemBySlug(summary.slug);
+        ...fullProblems.map(async (fullProblem) => {
+            const summary = toProblemSummary(fullProblem);
             const { problemContent, remainingContent } = splitProblemSections(
                 fullProblem.content
             );

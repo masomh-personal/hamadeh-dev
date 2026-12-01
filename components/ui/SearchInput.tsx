@@ -1,5 +1,3 @@
-"use client";
-
 import type { ComponentProps, KeyboardEvent } from "react";
 import { useId } from "react";
 import { FaMagnifyingGlass, FaXmark } from "react-icons/fa6";
@@ -97,7 +95,7 @@ export function SearchInput({
     }
 
     return (
-        <div role="search" className={cn("relative", className)}>
+        <search className={cn("relative block", className)}>
             <label htmlFor={inputId} className="sr-only">
                 {label}
             </label>
@@ -132,13 +130,12 @@ export function SearchInput({
                 )}
             />
             {isSearching && !disabled ? (
-                <span
-                    role="status"
+                <output
                     aria-label="Searching"
                     className="pointer-events-none absolute top-1/2 right-1.5 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center"
                 >
                     <SearchingIndicator variant={loadingIndicator} />
-                </span>
+                </output>
             ) : value && !disabled ? (
                 <button
                     type="button"
@@ -149,6 +146,6 @@ export function SearchInput({
                     <FaXmark aria-hidden="true" className="h-3 w-3" />
                 </button>
             ) : null}
-        </div>
+        </search>
     );
 }

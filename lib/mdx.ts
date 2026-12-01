@@ -1,9 +1,8 @@
 /**
- * Markdown content processing utilities
+ * Markdown content processing utilities.
  * Reads, parses, and validates content files with frontmatter.
  */
 
-import { cache } from "react";
 import { readdir, readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import matter from "@11ty/gray-matter";
@@ -15,67 +14,53 @@ import {
     validateProblemFrontmatter,
 } from "./schemas";
 
-export class ContentNotFoundError extends Error {
-    constructor(message: string) {
-        super(message);
-        this.name = "ContentNotFoundError";
-    }
-}
-
-export function isContentNotFoundError(
-    error: unknown
-): error is ContentNotFoundError {
-    return error instanceof ContentNotFoundError;
-}
-
 export interface ProblemPost extends ProblemFrontmatter {
     content: string;
     readingTimeMinutes: number;
     filePath: string;
 }
+
 export interface BlogPost extends BlogFrontmatter {
     content: string;
     readingTimeMinutes: number;
     filePath: string;
 }
 
-/**
- * Holds the parsed corpus for the life of the process in production.
- *
- * Every slug page loads the full corpus to find one post, so a static build of
- * N pages re-reads N files N times. Development and tests opt out so editor
- * saves and mocked filesystems stay visible.
- */
-function memoizeInProduction<T>(load: () => Promise<T>): () => Promise<T> {
-    if (process.env.NODE_ENV !== "production") {
-        return load;
-    }
-
-    let pending: Promise<T> | undefined;
-
-    return () => {
-        if (!pending) {
-            pending = (async () => {
-                try {
-                    return await load();
-                } catch (error) {
-                    pending = undefined;
-                    throw error;
-                }
-            })();
+async function readContentCollection<
+    TFrontmatter extends { title: string; slug: string },
+>(
+    subdir: "blog" | "problems",
+    validate: (data: unknown) => TFrontmatter,
+    contentType: "blog" | "problem"
+): Promise<
+    Array<
+        TFrontmatter & {
+            content: string;
+            readingTimeMinutes: number;
+            filePath: string;
         }
-        return pending;
-    };
-}
-
-async function readAllProblems(): Promise<ProblemPost[]> {
-    const contentDir = join(process.cwd(), "content", "problems");
+    >
+> {
+    const contentDir = join(process.cwd(), "content", subdir);
 
     try {
         const files = await findContentFiles(contentDir, [".md"]);
-        const posts = await Promise.all(files.map(getProblemByPath));
+        const posts = await Promise.all(
+            files.map(async (filePath) => {
+                const fileContents = await readFile(filePath, "utf-8");
+                const { data, content } = matter(fileContents);
+                const frontmatter = validate(data);
 
-        assertUniqueSlugs(posts, "problem");
+                return {
+                    ...frontmatter,
+                    content,
+                    readingTimeMinutes: getReadingTimeMinutes(content),
+                    filePath,
+                };
+            })
+        );
+
+        assertUniqueSlugs(posts, contentType);
         return posts.sort((a, b) => a.title.localeCompare(b.title));
     } catch (error) {
         if ((error as NodeJS.ErrnoException).code === "ENOENT") {
@@ -87,85 +72,42 @@ async function readAllProblems(): Promise<ProblemPost[]> {
 
 /**
  * Returns all parsed problem posts, sorted alphabetically by title.
- * Deduped per request via React cache() so multiple callers within one
- * render pass (e.g. generateMetadata + page component) share a single parse.
  */
-export const getAllProblems = cache(memoizeInProduction(readAllProblems));
+export async function getAllProblems(): Promise<ProblemPost[]> {
+    return readContentCollection(
+        "problems",
+        validateProblemFrontmatter,
+        "problem"
+    );
+}
 
 export async function getProblemBySlug(slug: string): Promise<ProblemPost> {
     const posts = await getAllProblems();
     const post = posts.find((entry) => entry.slug === slug);
 
     if (!post) {
-        throw new ContentNotFoundError(
-            `Problem post with slug "${slug}" not found`
-        );
+        throw new Error(`Problem post with slug "${slug}" not found`);
     }
 
     return post;
 }
 
-async function getProblemByPath(filePath: string): Promise<ProblemPost> {
-    const fileContents = await readFile(filePath, "utf-8");
-    const { data, content } = matter(fileContents);
-    const frontmatter = validateProblemFrontmatter(data);
-
-    return {
-        ...frontmatter,
-        content,
-        readingTimeMinutes: getReadingTimeMinutes(content),
-        filePath,
-    };
-}
-
-async function readAllBlogPosts(): Promise<BlogPost[]> {
-    const contentDir = join(process.cwd(), "content", "blog");
-
-    try {
-        const files = await findContentFiles(contentDir, [".md"]);
-        const posts = await Promise.all(files.map(getBlogPostByPath));
-
-        assertUniqueSlugs(posts, "blog");
-        return posts.sort((a, b) => a.title.localeCompare(b.title));
-    } catch (error) {
-        if ((error as NodeJS.ErrnoException).code === "ENOENT") {
-            return [];
-        }
-        throw error;
-    }
-}
-
 /**
  * Returns all parsed blog posts, sorted alphabetically by title.
- * Deduped per request via React cache() so multiple callers within one
- * render pass (e.g. generateMetadata + page component) share a single parse.
  */
-export const getAllBlogPosts = cache(memoizeInProduction(readAllBlogPosts));
+export async function getAllBlogPosts(): Promise<BlogPost[]> {
+    return readContentCollection("blog", validateBlogFrontmatter, "blog");
+}
 
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost> {
     const posts = await getAllBlogPosts();
     const post = posts.find((entry) => entry.slug === slug);
 
     if (!post) {
-        throw new ContentNotFoundError(
-            `Blog post with slug "${slug}" not found`
-        );
+        throw new Error(`Blog post with slug "${slug}" not found`);
     }
 
     return post;
-}
-
-async function getBlogPostByPath(filePath: string): Promise<BlogPost> {
-    const fileContents = await readFile(filePath, "utf-8");
-    const { data, content } = matter(fileContents);
-    const frontmatter = validateBlogFrontmatter(data);
-
-    return {
-        ...frontmatter,
-        content,
-        readingTimeMinutes: getReadingTimeMinutes(content),
-        filePath,
-    };
 }
 
 async function findContentFiles(

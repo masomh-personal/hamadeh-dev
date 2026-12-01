@@ -1,14 +1,13 @@
-import { useSyncExternalStore } from "react";
-import { SearchInput, useListingSearch } from "@/components/ui";
+import { type FilterOption } from "@/components/ui";
+import { ContentListing } from "@/components/ui/ContentListing";
 import {
-    type BlogListingQuery,
+    getBlogListing,
     getBlogListingPath,
     type TagCount,
 } from "@/lib/blog-listing";
 import type { BlogPostSummary } from "@/lib/content/blog";
-import { BlogListingView } from "./BlogListingView";
-
-const emptySubscribe = (): (() => void) => () => {};
+import { BlogPostCard } from "./BlogPostCard";
+import { getBlogTagPresentation } from "./blog-tags";
 
 interface BlogListingProps {
     posts: BlogPostSummary[];
@@ -25,59 +24,57 @@ export function BlogListing({
     tagCounts,
     search,
 }: BlogListingProps): React.ReactElement {
-    // Match the prerendered static HTML on the initial hydration pass so
-    // deep-linked query strings (?q=, ?tag=, ?page=) never cause a hydration
-    // mismatch, then immediately apply the URL search params on the client.
-    const isHydrated = useSyncExternalStore(
-        emptySubscribe,
-        () => true,
-        () => false
-    );
-    const activeSearch = isHydrated ? search : {};
-    const rawUrlQuery = activeSearch.q ?? null;
-    const rawUrlTag = activeSearch.tag ?? null;
-    const {
-        inputValue,
-        bodyIndex,
-        isSearching,
-        handleSearchChange,
-        handleSubmitImmediate,
-        handleClearSearch,
-        ensureBodyIndex,
-    } = useListingSearch({
-        indexUrl: "/blog/search-index.json",
-        rawUrlQuery,
-        rawUrlFilter: rawUrlTag,
-        buildSearchPath: (q) => getBlogListingPath({ q }),
+    const tagOptions: FilterOption[] = tagCounts.map(({ tag, count }) => {
+        const { text, color, bgColor } = getBlogTagPresentation(tag);
+        return { value: tag, label: text, color, bgColor, count };
     });
 
-    const query: BlogListingQuery = {
-        tag: rawUrlTag,
-        q: rawUrlQuery,
-        page: activeSearch.page ?? null,
-    };
-
     return (
-        <BlogListingView
-            posts={posts}
-            tagCounts={tagCounts}
-            query={query}
-            bodyIndex={bodyIndex}
-            isSearching={isSearching}
-            onClearSearch={handleClearSearch}
-            searchSlot={
-                <SearchInput
-                    id="blog-search-input"
-                    label="Search all blog posts"
-                    placeholder="Search all posts..."
-                    value={inputValue}
-                    onValueChange={handleSearchChange}
-                    onSubmitImmediate={handleSubmitImmediate}
-                    onClear={handleClearSearch}
-                    onPrepareIndex={ensureBodyIndex}
-                    isSearching={isSearching}
-                />
+        <ContentListing
+            totalItemsCount={posts.length}
+            rawQuery={search.q}
+            rawFilter={search.tag}
+            rawPage={search.page}
+            indexUrl="/blog/search-index.json"
+            searchInputId="blog-search-input"
+            searchLabel="Search all blog posts"
+            searchPlaceholder="Search all posts..."
+            filterAriaLabel="Filter by topic"
+            filterOptions={tagOptions}
+            getListing={({ filter, q, page }, bodyIndex) => {
+                const res = getBlogListing(
+                    posts,
+                    { tag: filter, q, page },
+                    undefined,
+                    bodyIndex
+                );
+                return {
+                    ...res,
+                    activeFilter: res.activeTag,
+                };
+            }}
+            getHeading={(listing) =>
+                listing.searchQuery
+                    ? `All posts matching "${listing.searchQuery}"`
+                    : listing.activeFilter
+                      ? getBlogTagPresentation(listing.activeFilter).text
+                      : "All posts"
             }
+            getFilterHref={(tag) => getBlogListingPath({ tag })}
+            getPageHref={(listing, page) =>
+                getBlogListingPath({
+                    tag: listing.activeFilter,
+                    q: listing.searchQuery || null,
+                    page,
+                })
+            }
+            buildSearchParams={(q) => (q ? { q } : {})}
+            resultsAriaLabel="Blog posts"
+            singularNoun="post"
+            pluralNoun="posts"
+            searchingMessage="Searching posts..."
+            emptyFilterHint="Try a different keyword or browse by topic on the left."
+            renderCard={(post) => <BlogPostCard post={post} />}
         />
     );
 }
