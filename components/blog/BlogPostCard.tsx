@@ -6,7 +6,7 @@ import { getBlogTagPresentation } from "./blog-tags";
 
 interface BlogPostCardProps {
     post: BlogPostSummary;
-    headingAs?: "h2" | "h3";
+    headingAs?: "h2" | "h3" | "h4";
 }
 
 export function BlogPostCard({ post, headingAs }: BlogPostCardProps) {

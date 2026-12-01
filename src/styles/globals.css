@@ -40,70 +40,18 @@
     --color-tertiary-hover: #f7d8a3;
     --color-tertiary-solid: #9a5b13; /* Deep Muted Amber CTA (5.41:1 with white) */
     --color-tertiary-solid-hover: #824c0f; /* 7.02:1 with white */
+    --color-danger: #f29ca3; /* Muted Soft Coral-Red (errors, alerts) */
+    --color-danger-solid: #9e3540; /* Deep Muted Crimson CTA (6.91:1 with white) */
+    --color-danger-solid-hover: #862b35; /* 8.71:1 with white */
     --color-muted: #a6a8b3; /* Soft gray muted text on dark */
 
-    /* Color Palette - Slate (Primary/Neutral) */
-    --color-slate-50: #f8fafc;
-    --color-slate-100: #f1f5f9;
-    --color-slate-200: #e2e8f0;
-    --color-slate-300: #cbd5e1;
-    --color-slate-400: #94a3b8;
-    --color-slate-500: #64748b;
-    --color-slate-600: #475569;
-    --color-slate-700: #334155;
-    --color-slate-800: #1e293b;
-    --color-slate-900: #0f172a;
-    --color-slate-950: #020617;
-
-    /* Color Palette - Indigo (Secondary/Accent) */
-    --color-indigo-50: #eef2ff;
-    --color-indigo-100: #e0e7ff;
-    --color-indigo-200: #c7d2fe;
-    --color-indigo-300: #a5b4fc;
-    --color-indigo-400: #818cf8;
-    --color-indigo-500: #6366f1;
-    --color-indigo-600: #4f46e5;
-    --color-indigo-700: #4338ca;
-    --color-indigo-800: #3730a3;
-    --color-indigo-900: #312e81;
-
-    /* Color Palette - Emerald (Secondary/Success) */
-    --color-emerald-50: #ecfdf5;
-    --color-emerald-100: #d1fae5;
-    --color-emerald-200: #a7f3d0;
-    --color-emerald-300: #6ee7b7;
-    --color-emerald-400: #34d399;
-    --color-emerald-500: #10b981;
-    --color-emerald-600: #059669;
-    --color-emerald-700: #047857;
-    --color-emerald-800: #065f46;
-    --color-emerald-900: #064e3b;
-
-    /* Color Palette - Cobalt Blue (Primary) */
-    --color-blue-300: #93c5fd;
-    --color-blue-400: #60a5fa;
-    --color-blue-500: #3b82f6;
-    --color-blue-600: #2563eb;
-    --color-blue-700: #1d4ed8;
-
-    /* Color Palette - Teal (Secondary) */
-    --color-teal-300: #5eead4;
-    --color-teal-400: #2dd4bf;
-    --color-teal-500: #14b8a6;
-    --color-teal-600: #0d9488;
-    --color-teal-700: #0f766e;
-
-    /* Color Palette - Sky Blue */
-    --color-sky-400: #38bdf8;
-    --color-sky-500: #0ea5e9;
-    --color-sky-600: #0284c7;
-    --color-sky-700: #0369a1;
-    --color-sky-950: #082f49;
-
-    /* Color Palette - Amber (Tertiary) */
-    --color-amber-500: #f59e0b;
-    --color-amber-600: #d97706;
-    --color-amber-700: #b45309;
+    /* Surface & Border Tokens */
+    --color-surface: #2a2b30;
+    --color-surface-elevated: #303238;
+    --color-surface-bar: #24252a;
+    --color-surface-outline: #585c68;
+    --color-code-bg: #15161a;
+    --color-code-header: #1c1d22;
 }
 
 /* ============================================
@@ -116,20 +64,15 @@
         --surface: #2a2b30;
         --heading: #f4f4f5;
         --foreground: #e4e4e7;
-        --muted: #24252a;
         --muted-foreground: #a6a8b3;
         --subtle-foreground: #a6a8b3;
         --border: rgba(255, 255, 255, 0.09);
         --accent: var(--color-primary);
-        --accent-foreground: #ffffff;
         --secondary: var(--color-secondary);
-        --secondary-foreground: #ffffff;
         --tertiary: var(--color-tertiary);
-        --tertiary-foreground: #ffffff;
 
         /* Component-specific variables */
         --icon-size-header: 1rem;
-        --icon-size-footer: 1.4rem;
     }
 
     html {
@@ -153,7 +96,6 @@
     h4,
     h5,
     h6,
-    a,
     button {
         font-family:
             var(--font-heading-gf), ui-sans-serif, system-ui, sans-serif;
@@ -191,7 +133,6 @@
 
     p {
         font-family: var(--font-body-gf), ui-sans-serif, system-ui, sans-serif;
-        font-size: 0.9rem;
         line-height: 1.6;
     }
 
@@ -207,20 +148,6 @@
         h3 {
             font-size: 1.125rem;
         }
-    }
-
-    .font-heading {
-        font-family:
-            var(--font-heading-gf), ui-sans-serif, system-ui, sans-serif;
-    }
-
-    .font-body {
-        font-family: var(--font-body-gf), ui-sans-serif, system-ui, sans-serif;
-    }
-
-    .font-baloo {
-        font-family:
-            var(--font-accent-gf), ui-sans-serif, system-ui, sans-serif;
     }
 }
 
@@ -333,11 +260,25 @@
 }
 
 .prose.prose-content a {
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    transition:
+        color 150ms ease-out,
+        text-decoration-color 150ms ease-out;
 }
 
-.prose.prose-content a:hover {
-    text-decoration: underline;
+.prose.prose-content a:hover,
+.prose.prose-content a:focus-visible {
+    color: var(--color-primary-hover);
+    text-decoration-color: var(--accent);
+}
+
+.prose.prose-content a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 0.15rem;
 }
 
 .prose.prose-content {
@@ -450,7 +391,7 @@
     border-radius: 0.5rem;
     overflow: hidden;
     border: 1px solid var(--border);
-    background: #15161a !important;
+    background: var(--color-code-bg);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
@@ -460,7 +401,7 @@
     border: 0;
     border-radius: 0;
     box-shadow: none;
-    background: transparent !important;
+    background: transparent;
 }
 
 .prose pre code {
@@ -469,7 +410,7 @@
     border-radius: 0;
     overflow-x: auto;
     background: transparent;
-    color: var(--color-slate-100);
+    color: var(--foreground);
     font-size: 0.875rem;
     line-height: 1.7;
     border: 0;

@@ -1,6 +1,7 @@
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { BlogPostHeader } from "@/components/blog/BlogPostHeader";
 import { getBlogTagPresentation } from "@/components/blog/blog-tags";
+import { getDifficultyPresentation } from "@/components/problems/difficulty-filter";
 import { FilterList, type FilterOption } from "@/components/ui";
 import type { PublishedBlogPost } from "@/lib/content/blog";
 
@@ -42,29 +43,17 @@ const showcaseTagOptions: FilterOption[] = [
     };
 });
 
-const showcaseDifficultyOptions: FilterOption[] = [
-    {
-        value: "easy",
-        label: "Easy",
-        color: "#00D3BC",
-        bgColor: "#00D3BC2E",
-        count: 14,
-    },
-    {
-        value: "medium",
-        label: "Medium",
-        color: "#FFD35E",
-        bgColor: "#FFD35E2E",
-        count: 6,
-    },
-    {
-        value: "hard",
-        label: "Hard",
-        color: "#FF6B88",
-        bgColor: "#FF6B882E",
-        count: 2,
-    },
-];
+const showcaseDifficultyOptions: FilterOption[] = (
+    [
+        ["easy", 14],
+        ["medium", 6],
+        ["hard", 2],
+    ] as const
+).map(([difficulty, count]) => ({
+    value: difficulty,
+    count,
+    ...getDifficultyPresentation(difficulty),
+}));
 
 export function BlogShowcase() {
     return (
@@ -81,8 +70,8 @@ export function BlogShowcase() {
                         BlogPostCard examples
                     </h3>
                     <div className="grid gap-4 lg:grid-cols-2">
-                        <BlogPostCard post={publishedBlogPost} />
-                        <BlogPostCard post={secondaryBlogPost} />
+                        <BlogPostCard post={publishedBlogPost} headingAs="h4" />
+                        <BlogPostCard post={secondaryBlogPost} headingAs="h4" />
                     </div>
                 </div>
 
@@ -96,7 +85,7 @@ export function BlogShowcase() {
                         options={showcaseTagOptions}
                         activeValue="dsa"
                         totalCount={30}
-                        getHref={() => "#"}
+                        getHref={() => "/components"}
                     />
                 </div>
 
@@ -111,7 +100,7 @@ export function BlogShowcase() {
                         options={showcaseDifficultyOptions}
                         activeValue="medium"
                         totalCount={22}
-                        getHref={() => "#"}
+                        getHref={() => "/components"}
                     />
                 </div>
 
@@ -120,8 +109,14 @@ export function BlogShowcase() {
                         BlogPostHeader examples
                     </h3>
                     <div className="space-y-4">
-                        <BlogPostHeader post={publishedBlogPost} />
-                        <BlogPostHeader post={secondaryBlogPost} />
+                        <BlogPostHeader
+                            post={publishedBlogPost}
+                            headingAs="h4"
+                        />
+                        <BlogPostHeader
+                            post={secondaryBlogPost}
+                            headingAs="h4"
+                        />
                     </div>
                 </div>
             </div>

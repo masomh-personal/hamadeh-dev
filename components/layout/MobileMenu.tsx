@@ -1,8 +1,13 @@
-import { useRouterState } from "@tanstack/react-router";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import {
+    type FocusEvent,
+    type ReactNode,
+    useEffect,
+    useRef,
+    useState,
+} from "react";
 import { HiMenu, HiX } from "react-icons/hi";
 import { Link } from "@/components/ui/Link";
-import { isNavRouteActive } from "./NavLink";
+import { isNavRouteActive, useActivePathname } from "./NavLink";
 
 export interface MobileNavItem {
     name: string;
@@ -16,13 +21,22 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ items }: MobileMenuProps) {
-    const pathname = useRouterState({
-        select: (state) => state.location.pathname,
-    });
+    const pathname = useActivePathname();
     const [openForPathname, setOpenForPathname] = useState<string | null>(null);
-    const isOpen = openForPathname !== null && openForPathname === pathname;
+    const isOpen =
+        openForPathname !== null &&
+        pathname !== null &&
+        openForPathname === pathname;
+    const containerRef = useRef<HTMLDivElement>(null);
     const menuButtonRef = useRef<HTMLButtonElement>(null);
     const menuPanelRef = useRef<HTMLDivElement>(null);
+
+    function handleContainerBlur(event: FocusEvent<HTMLDivElement>): void {
+        const nextFocus = event.relatedTarget as Node | null;
+        if (isOpen && nextFocus && !containerRef.current?.contains(nextFocus)) {
+            setOpenForPathname(null);
+        }
+    }
 
     useEffect(() => {
         if (!isOpen) {
@@ -61,7 +75,11 @@ export function MobileMenu({ items }: MobileMenuProps) {
     }, [isOpen]);
 
     return (
-        <div className="md:hidden">
+        <div
+            ref={containerRef}
+            onBlur={handleContainerBlur}
+            className="md:hidden"
+        >
             <div className="flex items-center gap-2">
                 <button
                     ref={menuButtonRef}

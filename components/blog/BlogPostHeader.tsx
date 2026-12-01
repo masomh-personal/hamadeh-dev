@@ -7,10 +7,15 @@ import { getBlogTagPresentation } from "./blog-tags";
 
 interface BlogPostHeaderProps {
     post: BlogPostSummary;
+    headingAs?: "h1" | "h2" | "h3" | "h4";
 }
 
-export function BlogPostHeader({ post }: BlogPostHeaderProps) {
+export function BlogPostHeader({
+    post,
+    headingAs = "h1",
+}: BlogPostHeaderProps) {
     const { readingTimeMinutes, title, excerpt, tags = [] } = post;
+    const Heading = headingAs;
 
     return (
         <header className="mb-8">
@@ -27,9 +32,9 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
                 />
             </div>
 
-            <h1 className="font-heading text-xl font-extrabold tracking-tight text-heading md:text-2xl lg:text-3xl">
+            <Heading className="font-heading text-xl font-bold tracking-tight text-heading md:text-2xl lg:text-3xl">
                 {title}
-            </h1>
+            </Heading>
 
             <p className="text-content-muted mt-3 max-w-3xl text-base leading-relaxed md:text-lg">
                 {excerpt}

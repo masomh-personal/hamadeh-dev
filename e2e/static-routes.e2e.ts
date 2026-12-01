@@ -71,8 +71,15 @@ test.describe("Static pages and machine-readable routes", () => {
         const robots = await request.get("/robots.txt");
         expect(robots.status()).toBe(200);
         const robotsBody = await robots.text();
-        expect(robotsBody).toContain("Disallow: /components");
+        expect(robotsBody).toContain("Allow: /");
+        expect(robotsBody).not.toContain("Disallow: /components");
         expect(robotsBody).toContain("Sitemap:");
+
+        const componentsPage = await request.get("/components");
+        expect(componentsPage.status()).toBe(200);
+        expect(await componentsPage.text()).toContain(
+            'content="noindex, nofollow"'
+        );
 
         const sitemap = await request.get("/sitemap.xml");
         expect(sitemap.status()).toBe(200);

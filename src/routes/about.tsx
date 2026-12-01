@@ -9,7 +9,7 @@ import {
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageSection } from "@/components/layout/PageSection";
-import { buildPageHead } from "@/lib/site";
+import { buildPageHead, absoluteUrl, AUTHOR_NAME } from "@/lib/site";
 
 const SECTION_DIVIDER = "my-3 border-b border-surface-outline/80";
 
@@ -25,8 +25,33 @@ export const Route = createFileRoute("/about")({
 });
 
 function AboutPage(): React.ReactElement {
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        mainEntity: {
+            "@type": "Person",
+            name: AUTHOR_NAME,
+            url: absoluteUrl("/about"),
+            jobTitle: "Senior Software Engineer",
+            worksFor: {
+                "@type": "Organization",
+                name: "Stord",
+            },
+            sameAs: [
+                "https://www.linkedin.com/in/masomh/",
+                "https://github.com/masomh-personal",
+            ],
+        },
+    };
+
     return (
         <PageContainer>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+                }}
+            />
             <PageHeader
                 avatar={
                     <img

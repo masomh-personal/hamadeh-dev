@@ -115,7 +115,7 @@ function rehypeHeadingAnchors() {
                         "focus-visible:ring-2",
                         "focus-visible:ring-primary/60",
                         "focus-visible:ring-offset-2",
-                        "focus-visible:ring-offset-slate-900",
+                        "focus-visible:ring-offset-(--surface)",
                     ],
                 },
                 children: [{ type: "text", value: "#" }],
@@ -165,7 +165,7 @@ function createCheckSvg(): Element {
             viewBox: "0 0 20 20",
             fill: "currentColor",
             ariaHidden: "true",
-            className: ["hidden", "h-3.5", "w-3.5", "text-green-400"],
+            className: ["hidden", "h-3.5", "w-3.5", "text-secondary"],
         },
         children: [
             {
@@ -352,6 +352,7 @@ function createProcessor() {
                             node.properties["data-language"] =
                                 this.options.lang;
                         }
+                        delete node.properties.style;
                     },
                 },
             ],

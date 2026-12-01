@@ -23,8 +23,8 @@ interface PageHeaderProps {
 }
 
 const titleSizeClasses = {
-    default: "font-extrabold text-heading",
-    large: "font-heading text-3xl font-extrabold leading-tight tracking-tight text-heading md:text-4xl",
+    default: "font-bold text-heading",
+    large: "font-heading text-3xl font-bold leading-tight tracking-tight text-heading md:text-4xl",
 };
 const PAGE_HEADER_BASE_CLASS = "mb-8 md:mb-10";
 

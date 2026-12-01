@@ -8,15 +8,18 @@ import { buildPageHead } from "@/lib/site";
 import { loadBlogListingData } from "@/src/data/content";
 
 const BlogSearchSchema = v.object({
-    tag: v.optional(v.string()),
-    q: v.optional(v.string()),
-    page: v.optional(
-        v.pipe(
-            v.union([v.number(), v.string()]),
-            v.transform((val) => Number(val)),
-            v.number(),
-            v.finite()
-        )
+    tag: v.fallback(v.optional(v.string()), undefined),
+    q: v.fallback(v.optional(v.string()), undefined),
+    page: v.fallback(
+        v.optional(
+            v.pipe(
+                v.union([v.number(), v.string()]),
+                v.transform((val) => Number(val)),
+                v.number(),
+                v.finite()
+            )
+        ),
+        undefined
     ),
 });
 

@@ -16,7 +16,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { buildPageHead } from "@/lib/site";
 
 const triggerBaseClasses =
-    "shrink-0 justify-center rounded-md border border-transparent px-3 py-1.5 text-sm data-[state=active]:border-primary/40 data-[state=active]:bg-primary/14 data-[state=active]:text-primary data-[state=active]:[&_span.tab-trigger-subtitle]:text-content-muted md:relative md:w-full md:justify-start md:px-4 md:py-2 md:pl-7 md:text-left md:text-base md:before:pointer-events-none md:before:absolute md:before:left-2 md:before:top-1/2 md:before:h-6 md:before:w-1 md:before:-translate-y-1/2 md:before:rounded-full md:before:bg-primary md:before:opacity-0 md:data-[state=active]:before:opacity-100";
+    "shrink-0 justify-center rounded-md border border-transparent px-3 py-1.5 text-sm data-[state=active]:border-primary/40 data-[state=active]:bg-primary/14 data-[state=active]:text-primary data-[state=active]:[&_span.tab-trigger-subtitle]:text-content md:relative md:w-full md:justify-start md:px-4 md:py-2 md:pl-7 md:text-left md:text-base md:before:pointer-events-none md:before:absolute md:before:left-2 md:before:top-1/2 md:before:h-6 md:before:w-1 md:before:-translate-y-1/2 md:before:rounded-full md:before:bg-primary md:before:opacity-0 md:data-[state=active]:before:opacity-100";
 
 const showcaseSections = [
     { value: "button", label: "Button", subtitle: "Actions and states" },

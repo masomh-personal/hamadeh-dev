@@ -1,10 +1,9 @@
 import { SiGithub } from "react-icons/si";
-import packageJson from "@/package.json";
 
 const GITHUB_REPO = "masomh-personal/hamadeh-io";
 
 export function Footer() {
-    const version = packageJson.version ?? "?.?.?";
+    const version = import.meta.env.VITE_APP_VERSION ?? "?.?.?";
     const gitBranch = import.meta.env.VITE_GIT_BRANCH;
     const gitSha = import.meta.env.VITE_GIT_SHA;
     const shaShort = gitSha ? gitSha.slice(0, 7) : null;
@@ -52,7 +51,7 @@ export function Footer() {
                                 /
                             </span>
                             <span className="font-medium text-[#f4f4f5]">
-                                {gitBranch ?? "---"}
+                                {gitBranch || "---"}
                             </span>
                             <span className="text-[#8a8d98]" aria-hidden>
                                 @

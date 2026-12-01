@@ -13,7 +13,8 @@ import { Button } from "@/components/ui";
 
 const AUTODISMISS_SECONDS = 10;
 
-const iconClass = "h-8 w-8 animate-[spin_1.2s_linear_infinite] text-primary";
+const iconClass =
+    "h-8 w-8 animate-[spin_1.2s_linear_infinite] text-primary motion-reduce:animate-none";
 
 const examples = [
     {

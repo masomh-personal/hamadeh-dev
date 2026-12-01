@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -39,10 +39,22 @@ function getGitInfo(): { branch: string; sha: string } {
         branchFromEnv || runGitCommand(["rev-parse", "--abbrev-ref", "HEAD"]);
     const sha = shaFromEnv || runGitCommand(["rev-parse", "HEAD"]);
 
-    return { branch: branch || "---", sha: sha || "" };
+    return { branch, sha };
+}
+
+function getAppVersion(): string {
+    try {
+        const pkg = JSON.parse(
+            readFileSync(join(process.cwd(), "package.json"), "utf-8")
+        ) as { version?: string };
+        return pkg.version ?? "?.?.?";
+    } catch {
+        return "?.?.?";
+    }
 }
 
 const { branch, sha } = getGitInfo();
+const appVersion = getAppVersion();
 
 export default defineConfig({
     server: {
@@ -52,6 +64,7 @@ export default defineConfig({
         tsconfigPaths: true,
     },
     define: {
+        "import.meta.env.VITE_APP_VERSION": JSON.stringify(appVersion),
         "import.meta.env.VITE_GIT_BRANCH": JSON.stringify(branch),
         "import.meta.env.VITE_GIT_SHA": JSON.stringify(sha),
     },

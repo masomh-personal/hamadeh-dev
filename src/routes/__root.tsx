@@ -127,12 +127,16 @@ function RootDocument({
                 <div className="flex min-h-screen flex-col">
                     <a
                         href="#main-content"
-                        className="fixed top-3 left-3 z-[100] -translate-y-20 rounded-md bg-primary-solid px-4 py-2 font-bold text-white transition-transform focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                        className="fixed top-3 left-3 z-[100] -translate-y-20 rounded-md bg-primary-solid px-4 py-2 font-bold text-white transition-transform motion-reduce:transition-none focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-primary/50"
                     >
                         Skip to main content
                     </a>
                     <Header />
-                    <main id="main-content" className="relative flex-1">
+                    <main
+                        id="main-content"
+                        tabIndex={-1}
+                        className="relative flex-1 focus:outline-none"
+                    >
                         {children}
                     </main>
                     <Footer />
@@ -144,11 +148,7 @@ function RootDocument({
 }
 
 function RootComponent(): React.ReactElement {
-    return (
-        <RootDocument>
-            <Outlet />
-        </RootDocument>
-    );
+    return <Outlet />;
 }
 
 export const Route = createRootRoute({
@@ -177,6 +177,8 @@ export const Route = createRootRoute({
                 content: absoluteUrl(DEFAULT_OG_IMAGE_PATH),
             },
             { property: "og:image:alt", content: DEFAULT_OG_IMAGE_ALT },
+            { property: "og:image:width", content: "1200" },
+            { property: "og:image:height", content: "630" },
             { name: "twitter:card", content: "summary_large_image" },
             {
                 name: "twitter:title",
@@ -192,7 +194,11 @@ export const Route = createRootRoute({
             { rel: "stylesheet", href: appCss },
             { rel: "icon", href: "/branding/favicon.svg" },
             { rel: "shortcut icon", href: "/branding/favicon.svg" },
-            { rel: "apple-touch-icon", href: "/branding/favicon.svg" },
+            {
+                rel: "apple-touch-icon",
+                sizes: "180x180",
+                href: "/branding/apple-touch-icon.png",
+            },
             {
                 rel: "alternate",
                 type: "application/rss+xml",
@@ -201,6 +207,7 @@ export const Route = createRootRoute({
             },
         ],
     }),
+    shellComponent: RootDocument,
     component: RootComponent,
     notFoundComponent: NotFoundContent,
     errorComponent: RootErrorComponent,

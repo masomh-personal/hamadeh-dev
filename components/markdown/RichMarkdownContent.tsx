@@ -64,7 +64,7 @@ export function RichMarkdownContent({
                 if (status === "failed") {
                     button.setAttribute("aria-label", "Copy failed, try again");
                     copyIcon?.classList.remove("hidden");
-                    copyIcon?.classList.add("text-red-300");
+                    copyIcon?.classList.add("text-danger");
                     copiedIcon?.classList.add("hidden");
                     if (copyLabel) {
                         copyLabel.textContent = "Retry";
@@ -76,7 +76,7 @@ export function RichMarkdownContent({
                 }
 
                 button.setAttribute("aria-label", "Copy code");
-                copyIcon?.classList.remove("hidden", "text-red-300");
+                copyIcon?.classList.remove("hidden", "text-danger");
                 copiedIcon?.classList.add("hidden");
                 if (copyLabel) {
                     copyLabel.textContent = "Copy";

@@ -17,8 +17,9 @@
  * - src/generated/problems/<slug>.json
  */
 
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { Resvg } from "@resvg/resvg-js";
 import {
     getRelatedPosts,
     getSeriesNavigation,
@@ -147,11 +148,26 @@ ${urlNodes}
 function buildRobotsTxt(): string {
     return `User-Agent: *
 Allow: /
-Disallow: /components
 
-Host: ${absoluteUrl("/")}
 Sitemap: ${absoluteUrl("/sitemap.xml")}
 `;
+}
+
+async function generateAppleTouchIconPng(): Promise<Uint8Array> {
+    const faviconSvg = await readFile(
+        join(PUBLIC_DIR, "branding", "favicon.svg"),
+        "utf-8"
+    );
+    const wrappedSvg = `<svg width="180" height="180" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+  <rect width="180" height="180" rx="36" fill="#1f2024"/>
+  <g transform="translate(26, 26) scale(5.3333)">
+    ${faviconSvg.replace(/^[\s\S]*?<svg[^>]*>/i, "").replace(/<\/svg>[\s\S]*$/i, "")}
+  </g>
+</svg>`;
+    const resvg = new Resvg(wrappedSvg, {
+        fitTo: { mode: "width", value: 180 },
+    });
+    return resvg.render().asPng();
 }
 
 async function generateStaticAssets(): Promise<void> {
@@ -193,6 +209,9 @@ async function generateStaticAssets(): Promise<void> {
             buildSitemapXml(posts, problems)
         ),
         writeFileEnsured(PUBLIC_DIR, "robots.txt", buildRobotsTxt()),
+        generateAppleTouchIconPng().then((png) =>
+            writeFileEnsured(PUBLIC_DIR, "branding/apple-touch-icon.png", png)
+        ),
         writeFileEnsured(
             GENERATED_DIR,
             "home.json",

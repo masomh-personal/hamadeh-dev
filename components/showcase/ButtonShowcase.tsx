@@ -139,7 +139,7 @@ export function ButtonShowcase() {
                             isLoading
                             loadingText="Refreshing..."
                             loadingIcon={
-                                <HiRefresh className="h-4 w-4 animate-[spin_1.6s_linear_infinite]" />
+                                <HiRefresh className="h-4 w-4 animate-[spin_1.6s_linear_infinite] motion-reduce:animate-none" />
                             }
                         />
                         <Button
@@ -147,7 +147,7 @@ export function ButtonShowcase() {
                             isLoading
                             loadingText="Building..."
                             loadingIcon={
-                                <HiCog className="h-4 w-4 animate-[spin_1.6s_linear_infinite]" />
+                                <HiCog className="h-4 w-4 animate-[spin_1.6s_linear_infinite] motion-reduce:animate-none" />
                             }
                         />
                         <Button
@@ -155,7 +155,7 @@ export function ButtonShowcase() {
                             isLoading
                             loadingText="Processing..."
                             loadingIcon={
-                                <HiCode className="h-4 w-4 animate-[spin_1.6s_linear_infinite]" />
+                                <HiCode className="h-4 w-4 animate-[spin_1.6s_linear_infinite] motion-reduce:animate-none" />
                             }
                         />
                     </div>

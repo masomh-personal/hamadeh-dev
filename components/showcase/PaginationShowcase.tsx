@@ -1,7 +1,7 @@
 import { PaginationNav } from "@/components/ui";
 
 function mockHref(_page: number): string {
-    return "#";
+    return "/components";
 }
 
 export function PaginationShowcase() {

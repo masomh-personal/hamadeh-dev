@@ -53,10 +53,12 @@ function ProblemPostPage(): React.ReactElement {
         author: {
             "@type": "Person",
             name: AUTHOR_NAME,
+            url: absoluteUrl("/"),
         },
         publisher: {
             "@type": "Person",
             name: AUTHOR_NAME,
+            url: absoluteUrl("/"),
         },
         mainEntityOfPage: absoluteUrl(`/problems/${problem.slug}`),
         url: absoluteUrl(`/problems/${problem.slug}`),
@@ -112,7 +114,7 @@ function ProblemPostPage(): React.ReactElement {
                             </div>
                             <div className="border-t border-surface-outline/60 pt-4 md:flex md:flex-col md:justify-center md:border-t-0 md:border-l md:pl-5 md:pt-0">
                                 <div>
-                                    <p className="text-content-subtle text-xs uppercase tracking-wide opacity-75">
+                                    <p className="text-content-subtle text-xs uppercase tracking-wide">
                                         Time Complexity
                                     </p>
                                     <p className="text-content mt-2 text-xl font-bold">
@@ -120,7 +122,7 @@ function ProblemPostPage(): React.ReactElement {
                                     </p>
                                 </div>
                                 <div className="mt-5 border-t border-surface-outline/60 pt-5">
-                                    <p className="text-content-subtle text-xs uppercase tracking-wide opacity-75">
+                                    <p className="text-content-subtle text-xs uppercase tracking-wide">
                                         Space Complexity
                                     </p>
                                     <p className="text-content mt-2 text-xl font-bold">

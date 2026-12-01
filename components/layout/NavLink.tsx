@@ -21,8 +21,8 @@ interface NavLinkProps {
     children: ReactNode;
 }
 
-export function NavLink({ href, icon, children }: NavLinkProps) {
-    const pathname = useRouterState({
+export function useActivePathname(): string | null {
+    return useRouterState({
         select: (state) => {
             const isNotFound = state.matches.some(
                 (match) =>
@@ -33,6 +33,10 @@ export function NavLink({ href, icon, children }: NavLinkProps) {
             return isNotFound ? null : state.location.pathname;
         },
     });
+}
+
+export function NavLink({ href, icon, children }: NavLinkProps) {
+    const pathname = useActivePathname();
     const isActive = isNavRouteActive(pathname, href);
 
     return (

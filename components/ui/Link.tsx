@@ -132,7 +132,13 @@ export function Link({
     const isInternalNavigation = !useNativeAnchor;
     const shouldRenderIcon = showIcon && !asChild;
     const resolvedIcon =
-        icon ?? getDefaultLinkIcon({ openInNewTab, isInternalNavigation });
+        icon !== undefined ? (
+            <span aria-hidden="true" className="inline-flex shrink-0">
+                {icon}
+            </span>
+        ) : (
+            getDefaultLinkIcon({ openInNewTab, isInternalNavigation })
+        );
     const content = getLinkContent({
         children,
         icon: resolvedIcon,

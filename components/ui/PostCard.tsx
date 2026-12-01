@@ -21,7 +21,7 @@ interface PostCardProps {
      */
     titleClassName?: string;
     /** Heading level for the card title. Defaults to `h2`. */
-    headingAs?: "h2" | "h3";
+    headingAs?: "h2" | "h3" | "h4";
 }
 
 /**

@@ -7,7 +7,7 @@
  */
 
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { extname, join, normalize } from "node:path";
+import { extname, join, normalize, sep } from "node:path";
 
 const DIST_DIR = join(process.cwd(), "dist", "client");
 const PORT = Number(process.env.PORT ?? 3000);
@@ -51,10 +51,14 @@ const MIME_TYPES: Record<string, string> = {
 };
 
 function resolveFilePath(pathname: string): string | null {
-    const safePath = normalize(decodeURIComponent(pathname)).replace(
-        /^(\.\.(\/|\\|$))+/,
-        ""
-    );
+    let decoded: string;
+    try {
+        decoded = decodeURIComponent(pathname);
+    } catch {
+        return null;
+    }
+
+    const safePath = normalize(decoded).replace(/^(\.\.(\/|\\|$))+/, "");
     const trimmed = safePath.replace(/^\/+/, "").replace(/\/+$/, "");
 
     const candidates =
@@ -68,7 +72,8 @@ function resolveFilePath(pathname: string): string | null {
 
     for (const candidate of candidates) {
         if (
-            candidate.startsWith(DIST_DIR) &&
+            (candidate === DIST_DIR ||
+                candidate.startsWith(`${DIST_DIR}${sep}`)) &&
             existsSync(candidate) &&
             statSync(candidate).isFile()
         ) {

@@ -247,21 +247,24 @@ export function Button({
         );
     }
 
+    const anchorProps = props as Omit<ComponentProps<"a">, "href" | "children">;
+
     if (href && isDisabled) {
         return (
-            <span
-                role="link"
+            <a
                 aria-disabled="true"
                 aria-busy={isLoading || undefined}
                 data-disabled=""
+                {...anchorProps}
                 className={classes}
             >
                 {content}
-            </span>
+            </a>
         );
     }
 
     const linkProps = {
+        ...anchorProps,
         "aria-busy": isLoading || undefined,
         ...(target !== undefined && { target }),
         ...(resolvedRel !== undefined && { rel: resolvedRel }),
@@ -277,8 +280,8 @@ export function Button({
                 to={to}
                 search={search}
                 hash={hash}
-                className={classes}
                 {...linkProps}
+                className={classes}
             >
                 {content}
             </RouterLink>
@@ -287,7 +290,7 @@ export function Button({
 
     if (href) {
         return (
-            <a href={href} className={classes} {...linkProps}>
+            <a href={href} {...linkProps} className={classes}>
                 {content}
             </a>
         );

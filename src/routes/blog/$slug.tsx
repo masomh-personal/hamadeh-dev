@@ -54,10 +54,12 @@ function BlogPostPage(): React.ReactElement {
         author: {
             "@type": "Person",
             name: AUTHOR_NAME,
+            url: absoluteUrl("/"),
         },
         publisher: {
             "@type": "Person",
             name: AUTHOR_NAME,
+            url: absoluteUrl("/"),
         },
         mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
         url: absoluteUrl(`/blog/${post.slug}`),
