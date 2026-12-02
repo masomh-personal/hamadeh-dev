@@ -82,8 +82,13 @@ function HomePage(): React.ReactElement {
                         >
                             Read the blog
                         </Button>
-                        <Button href="/practice" size="md" variant="secondary">
-                            View Coding Practice
+                        <Button
+                            href="/practice"
+                            size="md"
+                            variant="secondary"
+                            icon={<HiCode />}
+                        >
+                            Coding Practice
                         </Button>
                     </div>
                 </div>
