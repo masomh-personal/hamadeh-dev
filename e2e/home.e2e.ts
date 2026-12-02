@@ -39,7 +39,10 @@ test.describe("Homepage", () => {
         ).toBeVisible();
 
         await page.goto("/");
-        await page.getByRole("link", { name: "View Coding Practice" }).click();
+        await page
+            .locator("main")
+            .getByRole("link", { name: "Coding Practice" })
+            .click();
         await expect(page).toHaveURL(/\/practice$/);
         await expect(
             page.getByRole("heading", { level: 1, name: "Coding Practice" })

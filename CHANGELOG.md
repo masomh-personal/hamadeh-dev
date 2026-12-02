@@ -2,6 +2,12 @@
 
 Notable changes to hamadeh.io are documented here by release.
 
+## 4.6.1 - 2026-12-02
+
+### Changed
+
+- Added a code icon (`HiCode`) to the homepage secondary hero CTA button and shortened its label from **View Coding Practice** to **Coding Practice** (`src/routes/index.tsx`) for balanced button widths.
+
 ## 4.6.0 - 2026-12-02
 
 ### Changed
