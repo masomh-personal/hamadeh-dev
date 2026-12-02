@@ -6,6 +6,7 @@ difficulty: "easy"
 timeComplexity: "O(n)"
 spaceComplexity: "O(n)"
 excerpt: "Given two strings s and t, return true if t is an anagram of s, and false otherwise."
+publishedAt: "2026-02-26"
 ---
 
 # Problem

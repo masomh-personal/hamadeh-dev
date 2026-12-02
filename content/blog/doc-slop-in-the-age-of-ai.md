@@ -3,6 +3,7 @@ title: "Doc Slop in the Age of AI"
 slug: "doc-slop-in-the-age-of-ai"
 excerpt: "AI made writing effortless, and it shows in every unread doc, PR description, and Slack wall of text. Here is how to keep documentation short, clear, and useful."
 tags: ["ai", "engineering", "collaboration"]
+publishedAt: "2026-12-02"
 ---
 
 Writing used to have friction, and honestly, that friction was doing us a favor.

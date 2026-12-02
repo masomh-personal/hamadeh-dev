@@ -5,6 +5,7 @@ excerpt: "How load balancers work, where they sit in a distributed system, and t
 tags: ["system-design", "career", "learning"]
 series: "Grokking the System Design Interview"
 seriesOrder: 3
+publishedAt: "2026-03-18"
 ---
 
 In [part two](/blog/grokking-system-design-interview-part-2-key-characteristics), I covered the five core properties that every distributed system is measured against: scalability, reliability, availability, efficiency, and manageability.

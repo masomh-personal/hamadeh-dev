@@ -3,6 +3,7 @@ title: "Engineers Are Problem Solvers, Not Just Coders"
 slug: "engineers-are-problem-solvers-not-just-coders"
 excerpt: "Why strong engineers think beyond tickets and pixel-perfect output to focus on business value, collaboration, and solving the right problem."
 tags: ["engineering", "career", "leadership"]
+publishedAt: "2026-03-06"
 ---
 
 There is a mindset trap I think a lot of engineers fall into:

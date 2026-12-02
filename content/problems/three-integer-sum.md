@@ -6,6 +6,7 @@ difficulty: "medium"
 timeComplexity: "O(n^2)"
 spaceComplexity: "O(n)"
 excerpt: "Given an integer array, return all unique triplets where the three values sum to zero."
+publishedAt: "2026-05-14"
 ---
 
 # Problem

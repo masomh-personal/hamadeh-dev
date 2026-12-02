@@ -5,6 +5,7 @@ excerpt: "How caching improves resource utilization and how data partitioning en
 tags: ["system-design", "career", "learning"]
 series: "Grokking the System Design Interview"
 seriesOrder: 4
+publishedAt: "2026-03-20"
 ---
 
 In [part three](/blog/grokking-system-design-interview-part-3-load-balancing), I covered load balancing and the nine algorithms that distribute traffic across servers.

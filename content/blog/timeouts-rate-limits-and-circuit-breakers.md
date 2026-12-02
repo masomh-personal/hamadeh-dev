@@ -3,6 +3,7 @@ title: "Timeouts, Rate Limits, and Circuit Breakers: Designing for Slow Failures
 slug: "timeouts-rate-limits-and-circuit-breakers"
 excerpt: "Slow dependencies hurt more than dead ones. How timeouts, rate limits, and circuit breakers keep cascading failures from taking down the whole system."
 tags: ["system-design", "backend", "api"]
+publishedAt: "2026-11-27"
 ---
 
 In [Why System Architecture Matters More in the Age of AI](/blog/system-architecture-in-the-age-of-ai), I mentioned drawing failure boundaries before writing code. This post zooms into three of the most practical tools for holding those boundaries when production gets messy: timeouts, rate limits, and circuit breakers.

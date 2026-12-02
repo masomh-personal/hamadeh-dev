@@ -3,6 +3,7 @@ title: "TypeScript 7 and the Native Compiler Shift"
 slug: "typescript-7-native-compiler"
 excerpt: "TypeScript 7 matters because the compiler is moving to a native Go foundation, making type checking faster while keeping the migration path practical."
 tags: ["engineering", "tooling", "typescript"]
+publishedAt: "2026-04-26"
 ---
 
 TypeScript 7 is one of the most important TypeScript releases in years.

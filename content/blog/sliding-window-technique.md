@@ -3,6 +3,7 @@ title: "The Sliding Window Technique: How an Invariant Turns O(n²) into O(n)"
 slug: "sliding-window-technique"
 excerpt: "Sliding window is not just two pointers moving together. It's a window that holds an invariant, and understanding that invariant is what makes the O(n) bound make sense."
 tags: ["dsa", "fundamentals", "engineering"]
+publishedAt: "2026-06-09"
 ---
 
 A lot of problems that look quadratic at first glance turn out to be linear once you notice the right pattern. Sliding window is one of the cleanest examples of that.

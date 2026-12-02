@@ -3,6 +3,7 @@ title: "Recursion vs. Iteration on Trees: The Call Stack Is Just a Stack"
 slug: "recursion-vs-iteration-on-trees"
 excerpt: "Every recursive tree walk already uses a stack. Knowing what the call stack is holding for you tells you when a loop is a mechanical rewrite and when it needs a different idea."
 tags: ["dsa", "fundamentals", "typescript"]
+publishedAt: "2026-09-27"
 ---
 
 I just solved [Validate Binary Search Tree](/problems/validate-binary-search-tree) twice, once recursively and once with a loop, and the interesting part wasn't either solution. It was noticing that the "iterative" version wasn't a translation of the recursive one at all. It was a different idea wearing a `while` loop.

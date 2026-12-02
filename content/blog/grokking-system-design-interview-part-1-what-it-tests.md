@@ -5,6 +5,7 @@ excerpt: "My first takeaway from Grokking the System Design Interview: this inte
 tags: ["system-design", "career", "learning"]
 series: "Grokking the System Design Interview"
 seriesOrder: 1
+publishedAt: "2026-03-10"
 ---
 
 I am starting a short series where I read through _Grokking the System Design Interview_ and write down what I want to retain from each section.

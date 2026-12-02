@@ -6,6 +6,7 @@ export type BlogPostSummary = Omit<PublishedBlogPost, "content">;
 export function toBlogPostSummary({
     excerpt,
     featured,
+    publishedAt,
     readingTimeMinutes,
     series,
     seriesOrder,
@@ -16,6 +17,7 @@ export function toBlogPostSummary({
     return {
         excerpt,
         featured,
+        publishedAt,
         readingTimeMinutes,
         series,
         seriesOrder,

@@ -2,6 +2,13 @@
 
 Notable changes to hamadeh.io are documented here by release.
 
+## 4.5.0 - 2026-12-02
+
+### Changed
+
+- Updated the homepage (`src/routes/index.tsx`, `scripts/generate-static-assets.ts`) to automatically surface the 3 most recent blog posts (**Recent Writing**) and 3 most recent code problems (**Recent Code Problems**) instead of manually pinned featured items.
+- Added internal `publishedAt` (`YYYY-MM-DD`) metadata support in `lib/schemas.ts`, `lib/content/blog.ts`, `lib/content/problems.ts`, and `lib/problem-markdown.ts`, backfilled all existing blog posts and code problems from git history, and added deterministic recency sorting (`lib/recent-content.ts`, `lib/recent-content.test.ts`).
+
 ## 4.4.0 - 2026-12-02
 
 ### Added

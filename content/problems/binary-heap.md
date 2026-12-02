@@ -6,6 +6,7 @@ difficulty: "medium"
 timeComplexity: "O(log n)"
 spaceComplexity: "O(n)"
 excerpt: "A generic, comparator-driven binary heap in TypeScript supporting Min and Max priority queues with O(log n) updates and O(n) Floyd heapify."
+publishedAt: "2026-12-02"
 ---
 
 # Problem

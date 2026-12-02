@@ -3,6 +3,7 @@ title: "Why Random IDs Break React Hydration (And How Deterministic Hashing Fixe
 slug: "deterministic-hashing-react-keys"
 excerpt: "A production SSR bug caused by random list keys in React, and how deterministic ID generation resolved hydration mismatches with predictable behavior."
 tags: ["engineering", "react", "dsa"]
+publishedAt: "2026-02-22"
 ---
 
 ## The Bug We Hit

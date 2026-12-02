@@ -6,6 +6,7 @@ difficulty: "easy"
 timeComplexity: "O(n)"
 spaceComplexity: "O(n)"
 excerpt: "Given an integer array nums, return true if any value appears at least twice, and false if all elements are distinct."
+publishedAt: "2026-02-26"
 ---
 
 # Problem

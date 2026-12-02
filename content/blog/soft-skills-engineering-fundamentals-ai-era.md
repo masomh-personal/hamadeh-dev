@@ -3,6 +3,7 @@ title: "Soft Skills + Fundamentals: The New Engineering Edge in the AI Era"
 slug: "soft-skills-engineering-fundamentals-ai-era"
 excerpt: "Why communication, collaboration, and strong engineering fundamentals now matter more than raw coding speed in an AI-assisted world."
 tags: ["engineering", "ai", "fundamentals"]
+publishedAt: "2026-02-25"
 ---
 
 There was a time when being "the best coder in the room" was enough to stand out.

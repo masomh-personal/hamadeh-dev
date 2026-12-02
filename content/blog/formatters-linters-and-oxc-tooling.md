@@ -3,6 +3,7 @@ title: "Formatters, Linters, and Why Oxc Feels Like the Right Direction"
 slug: "formatters-linters-and-oxc-tooling"
 excerpt: "Formatters and linters reduce code review noise, catch real mistakes, and make teams faster. Oxfmt and Oxlint push that workflow toward simpler, faster defaults."
 tags: ["engineering", "tooling", "typescript"]
+publishedAt: "2026-04-24"
 ---
 
 Tooling is easy to dismiss until it is missing.

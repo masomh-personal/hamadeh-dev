@@ -6,6 +6,7 @@ difficulty: "medium"
 timeComplexity: "O(n)"
 spaceComplexity: "O(n)"
 excerpt: "A class that builds strings efficiently by accumulating chunks in an array and joining once. Avoids the O(n²) cost of repeated string concatenation in a loop."
+publishedAt: "2026-05-23"
 ---
 
 # Problem

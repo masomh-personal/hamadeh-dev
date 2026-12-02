@@ -3,6 +3,7 @@ title: "Building the Blog Foundation (Markdown + Syntax Highlighting)"
 slug: "building-blog-foundation-markdown-shiki"
 excerpt: "How I designed a clean blog architecture with Markdown-first content, server-side syntax highlighting, and room to scale."
 tags: ["engineering", "nextjs", "markdown"]
+publishedAt: "2026-07-25"
 ---
 
 I wanted a blog setup that stays simple today but does not paint me into a corner tomorrow.

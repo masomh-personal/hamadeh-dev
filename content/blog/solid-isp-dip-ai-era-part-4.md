@@ -5,6 +5,7 @@ excerpt: "Part 4 of a SOLID series: why Interface Segregation and Dependency Inv
 tags: ["engineering", "ai", "solid"]
 series: "SOLID in the AI Era"
 seriesOrder: 4
+publishedAt: "2026-03-04"
 ---
 
 In Part 1, I covered SRP. Part 2 covered OCP. Part 3 covered LSP.

@@ -5,6 +5,7 @@ excerpt: "Part 2 of a SOLID series: how to apply Open/Closed Principle pragmatic
 tags: ["engineering", "ai", "solid"]
 series: "SOLID in the AI Era"
 seriesOrder: 2
+publishedAt: "2026-03-02"
 ---
 
 In Part 1, I covered SRP as the foundation for clean boundaries.

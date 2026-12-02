@@ -3,6 +3,7 @@ title: "Spec-Driven Development: The Missing Methodology for the AI Era"
 slug: "spec-driven-development-ai-era"
 excerpt: "Why writing specs before code creates better software, eliminates ambiguity, and is the natural companion to AI-assisted development."
 tags: ["engineering", "ai", "methodology"]
+publishedAt: "2026-07-25"
 ---
 
 We have been writing software for decades, and in that time we have tried a lot of methodologies. Waterfall. Agile. TDD. BDD. Each one tried to solve the same fundamental problem: how do you make sure the thing you build is the thing someone actually wanted?

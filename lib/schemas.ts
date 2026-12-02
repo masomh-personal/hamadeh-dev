@@ -38,6 +38,7 @@ export const BLOG_TAGS = [
 export type BlogTag = (typeof BLOG_TAGS)[number];
 
 export const SLUG_REGEX = /^[a-z0-9-]+$/;
+export const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
  * Problem Frontmatter Schema
@@ -77,6 +78,12 @@ export const ProblemFrontmatterSchema = v.object({
         v.minLength(1, "Excerpt is required"),
         v.maxLength(200, "Excerpt must be 200 characters or less")
     ),
+    publishedAt: v.optional(
+        v.pipe(
+            v.string(),
+            v.regex(ISO_DATE_REGEX, "publishedAt must use YYYY-MM-DD format")
+        )
+    ),
     featured: v.optional(v.boolean()),
 });
 
@@ -105,6 +112,12 @@ export const BlogFrontmatterSchema = v.object({
                 )
             ),
             v.maxLength(3, "At most 3 tags are allowed")
+        )
+    ),
+    publishedAt: v.optional(
+        v.pipe(
+            v.string(),
+            v.regex(ISO_DATE_REGEX, "publishedAt must use YYYY-MM-DD format")
         )
     ),
     featured: v.optional(v.boolean()),
