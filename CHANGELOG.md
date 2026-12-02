@@ -2,6 +2,14 @@
 
 Notable changes to hamadeh.io are documented here by release.
 
+## 4.4.0 - 2026-12-02
+
+### Added
+
+- Added the blog post **Doc Slop in the Age of AI** (`content/blog/doc-slop-in-the-age-of-ai.md`), covering AI verbosity across docs, PR descriptions, TDDs, and Slack, the habit of reading everything you send, a four-part framework (Problem/Why, What, How, Business Value), and a before/after rewrite.
+- Added a generic, comparator-driven **Binary Heap (Min / Max)** implementation (`solutions/binary-heap/`) with O(n) Floyd bottom-up heapify, single-pass `replace`, full `bun:test` suite, and published write-up (`content/problems/binary-heap.md`).
+- Added a generic, iterative **Binary Search Tree** implementation (`solutions/binary-search-tree/`) with encapsulated nodes, lazy generator traversals, full `bun:test` suite, and published write-up (`content/problems/binary-search-tree.md`).
+
 ## 4.3.0 - 2026-11-30
 
 ### Changed

@@ -1,0 +1,9 @@
+{
+    "title": "Binary Search Tree",
+    "slug": "binary-search-tree",
+    "source": "dsa",
+    "difficulty": "medium",
+    "timeComplexity": "O(log n)",
+    "spaceComplexity": "O(n)",
+    "excerpt": "A generic, comparator-driven binary search tree in TypeScript with encapsulated nodes, iterative traversals, and lazy generators."
+}
