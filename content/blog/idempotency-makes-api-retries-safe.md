@@ -3,6 +3,7 @@ title: "Idempotency: The API Contract That Makes Retries Safe"
 slug: "idempotency-makes-api-retries-safe"
 excerpt: "Retries are unavoidable in distributed systems. Idempotent API design keeps those retries from creating duplicate payments, orders, and jobs."
 tags: ["api", "backend", "system-design"]
+publishedAt: "2026-07-18"
 ---
 
 A client sends a request to create an order. The server creates it, but the response disappears somewhere between the server and the client.

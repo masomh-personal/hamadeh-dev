@@ -5,6 +5,7 @@ excerpt: "Breaking down the five core properties every distributed system is mea
 tags: ["system-design", "career", "learning"]
 series: "Grokking the System Design Interview"
 seriesOrder: 2
+publishedAt: "2026-03-14"
 ---
 
 In [part one](/blog/grokking-system-design-interview-part-1-what-it-tests), I covered what the system design interview is really testing: judgment, communication, and reasoning under ambiguity.

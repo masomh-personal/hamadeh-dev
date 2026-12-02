@@ -3,6 +3,7 @@ title: "Choosing Data Structures Without Overengineering"
 slug: "choosing-data-structures-with-yagni"
 excerpt: "Data structures are design choices, not collectibles. Arrays, Sets, Maps, and Heaps each answer a different question, and YAGNI helps you stop at the simplest one that fits."
 tags: ["dsa", "fundamentals", "engineering"]
+publishedAt: "2026-06-27"
 ---
 
 Data structures are easy to treat like collectibles.

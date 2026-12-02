@@ -1,7 +1,7 @@
 import { assertNoHorizontalOverflow, expect, test } from "./fixtures";
 
 test.describe("Homepage", () => {
-    test("renders hero, featured writing, featured problems, and has no horizontal overflow", async ({
+    test("renders hero, recent writing, recent problems, and has no horizontal overflow", async ({
         page,
     }) => {
         await page.goto("/");
@@ -10,12 +10,12 @@ test.describe("Homepage", () => {
             page.getByRole("heading", { level: 1, name: /Hi! I'm Masom/i })
         ).toBeVisible();
         await expect(
-            page.getByRole("heading", { level: 2, name: "Featured Writing" })
+            page.getByRole("heading", { level: 2, name: "Recent Writing" })
         ).toBeVisible();
         await expect(
             page.getByRole("heading", {
                 level: 2,
-                name: "Featured Code Problems",
+                name: "Recent Code Problems",
             })
         ).toBeVisible();
 

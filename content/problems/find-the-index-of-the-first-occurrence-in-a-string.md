@@ -6,6 +6,7 @@ difficulty: "easy"
 timeComplexity: "O(n * m)"
 spaceComplexity: "O(1)"
 excerpt: "Given two strings needle and haystack, return the index of the first occurrence of needle in haystack, or -1 when needle is not part of haystack."
+publishedAt: "2026-03-03"
 ---
 
 # Problem

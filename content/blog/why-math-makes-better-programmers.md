@@ -3,6 +3,7 @@ title: "Why Math Makes Better Programmers"
 slug: "why-math-makes-better-programmers"
 excerpt: "Math isn't about calculus on a whiteboard. It's the habit of abstraction, invariants, and proof that makes algorithms click and code correct."
 tags: ["fundamentals", "dsa", "engineering"]
+publishedAt: "2026-11-13"
 ---
 
 I don't use calculus at work. I can't remember the last time I integrated anything on purpose. And yet I use math every single day, mostly without calling it that.

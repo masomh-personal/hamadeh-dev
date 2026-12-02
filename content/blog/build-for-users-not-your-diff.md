@@ -3,6 +3,7 @@ title: "Build for Users, Not for Your Diff"
 slug: "build-for-users-not-your-diff"
 excerpt: "Clean code means nothing if it solves the wrong problem or leaves users stuck. How to decide what to build, what to cut, and how to judge work from the user's seat."
 tags: ["engineering", "leadership", "career"]
+publishedAt: "2026-11-27"
 ---
 
 In [Engineers Are Problem Solvers, Not Just Coders](/blog/engineers-are-problem-solvers-not-just-coders), I talked about looking past the ticket to understand business context. This post is the next step: actually sitting in the end user's chair when deciding what to build and what to cut.

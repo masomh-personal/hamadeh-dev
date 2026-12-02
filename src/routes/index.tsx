@@ -107,7 +107,7 @@ function HomePage(): React.ReactElement {
                 <PageSection>
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <h2 className="font-bold text-heading">
-                            Featured Writing
+                            Recent Writing
                         </h2>
                         <Button
                             href="/blog"
@@ -145,7 +145,7 @@ function HomePage(): React.ReactElement {
                 <PageSection>
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <h2 className="font-bold text-heading">
-                            Featured Code Problems
+                            Recent Code Problems
                         </h2>
                         <Button
                             href="/problems"

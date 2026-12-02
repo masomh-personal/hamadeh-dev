@@ -3,6 +3,7 @@ title: "Big O Notation: What It Actually Measures (And What It Doesn't)"
 slug: "big-o-notation-fundamentals"
 excerpt: "Big O describes how an algorithm's cost grows relative to input size. It says nothing about raw speed. Understanding that gap is what separates useful intuition from flawed optimization decisions."
 tags: ["dsa", "fundamentals", "engineering"]
+publishedAt: "2026-05-18"
 ---
 
 Big O notation is one of those concepts that is easy to memorize and easy to misapply.

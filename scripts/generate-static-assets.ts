@@ -32,6 +32,7 @@ import { getAllBlogPosts, getAllProblems } from "@/lib/mdx";
 import { renderOgImagePng } from "@/lib/og";
 import { getDifficultyCounts } from "@/lib/problem-listing";
 import { splitProblemSections } from "@/lib/problem-markdown";
+import { selectMostRecent } from "@/lib/recent-content";
 import { absoluteUrl, AUTHOR_EMAIL, AUTHOR_NAME, SITE_NAME } from "@/lib/site";
 import { renderMarkdownToHtml } from "@/src/server/markdown";
 
@@ -186,14 +187,8 @@ async function generateStaticAssets(): Promise<void> {
         ])
     );
 
-    const featuredPosts = posts.filter((post) => post.featured).slice(0, 3);
-    const showcasePosts =
-        featuredPosts.length > 0 ? featuredPosts : posts.slice(0, 3);
-    const featuredProblems = problems
-        .filter((problem) => problem.featured)
-        .slice(0, 3);
-    const showcaseProblems =
-        featuredProblems.length > 0 ? featuredProblems : problems.slice(0, 3);
+    const showcasePosts = selectMostRecent(posts, 3);
+    const showcaseProblems = selectMostRecent(problems, 3);
 
     await Promise.all([
         writeFileEnsured(PUBLIC_DIR, "blog/rss.xml", buildRssXml(posts)),

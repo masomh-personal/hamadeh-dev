@@ -6,6 +6,7 @@ difficulty: "easy"
 timeComplexity: "O(S)"
 spaceComplexity: "O(1)"
 excerpt: "Given an array of strings, return the longest common prefix shared by all strings."
+publishedAt: "2026-03-02"
 ---
 
 # Problem

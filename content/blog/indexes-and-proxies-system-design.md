@@ -3,6 +3,7 @@ title: "Indexes and Proxies: Two Quiet Building Blocks in System Design"
 slug: "indexes-and-proxies-system-design"
 excerpt: "Indexes speed up data access. Proxies shape how requests reach services. Together they show a common system design tradeoff: add a layer, reduce a more expensive cost."
 tags: ["system-design", "learning", "backend"]
+publishedAt: "2026-03-28"
 ---
 
 When I read about system design, I keep coming back to a pattern that shows up everywhere: add a small amount of structure in one place so the rest of the system has to do less work.

@@ -5,6 +5,7 @@ excerpt: "Part 3 of a SOLID series: how to apply Liskov Substitution Principle w
 tags: ["engineering", "ai", "solid"]
 series: "SOLID in the AI Era"
 seriesOrder: 3
+publishedAt: "2026-03-03"
 ---
 
 In Part 1, I covered SRP. In Part 2, I covered OCP. Part 3 is **L: Liskov Substitution Principle (LSP)**: **if code works with a base type, it should also work with any of its subtypes without surprise behavior**. This is a behavior rule, not a syntax rule. You can compile perfectly and still violate LSP if a subtype breaks expectations at runtime.

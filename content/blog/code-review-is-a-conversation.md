@@ -3,6 +3,7 @@ title: "Code Review Is a Conversation, Not a Checkpoint"
 slug: "code-review-is-a-conversation"
 excerpt: "AI can read a diff all day. It still can't talk to your team. Code review is where engineers actually learn from each other, and that part doesn't survive full automation."
 tags: ["engineering", "ai", "collaboration"]
+publishedAt: "2026-05-29"
 ---
 
 A while back I wrote about why [manual PR review still matters](/blog/manual-pr-review-ai-era) in the AI era. That one was about you. Your judgment, your eye for a bad abstraction, the skills that quietly rust when you stop reading code.

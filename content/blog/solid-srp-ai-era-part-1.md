@@ -5,6 +5,7 @@ excerpt: "Part 1 of a SOLID series: why Single Responsibility Principle is still
 tags: ["engineering", "ai", "solid"]
 series: "SOLID in the AI Era"
 seriesOrder: 1
+publishedAt: "2026-02-27"
 ---
 
 AI can generate code faster than ever.

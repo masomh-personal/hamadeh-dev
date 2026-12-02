@@ -6,6 +6,7 @@ difficulty: "medium"
 timeComplexity: "O(log n)"
 spaceComplexity: "O(n)"
 excerpt: "A generic, comparator-driven binary search tree in TypeScript with encapsulated nodes, iterative traversals, and lazy generators."
+publishedAt: "2026-12-02"
 ---
 
 # Problem

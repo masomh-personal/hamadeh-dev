@@ -3,6 +3,7 @@ title: "Memory Layout and Cache Locality: Why Your Data Structure Choice Matters
 slug: "memory-layout-and-cache-locality"
 excerpt: "Memory layout and cache locality explain why two O(n) algorithms can perform completely differently. Here's what's actually happening and how it shows up in everyday engineering work."
 tags: ["dsa", "fundamentals", "engineering"]
+publishedAt: "2026-05-23"
 ---
 
 Last week we looked at why Big O notation doesn't capture the full performance picture. Constants matter. Cache behavior matters. Memory access patterns matter. None of those appear in the notation.

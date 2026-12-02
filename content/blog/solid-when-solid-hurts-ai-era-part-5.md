@@ -5,6 +5,7 @@ excerpt: "Four parts on applying SOLID, and now the other half: interfaces with 
 tags: ["engineering", "ai", "solid"]
 series: "SOLID in the AI Era"
 seriesOrder: 5
+publishedAt: "2026-09-05"
 ---
 
 Parts 1 through 4 covered SRP, OCP, LSP, ISP, and DIP, and I stand by all of it.
