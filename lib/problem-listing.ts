@@ -1,7 +1,7 @@
 /**
- * Pure filtering, searching, and pagination for the code problems list. The URL
- * is the source of truth, so query values are treated as untrusted and fall
- * back to the unfiltered first page instead of throwing.
+ * Pure filtering, searching, and pagination for the Coding Practice list.
+ * The URL is the source of truth, so query values are treated as untrusted and
+ * fall back to the unfiltered first page instead of throwing.
  */
 
 import {
@@ -13,13 +13,14 @@ import { buildListingPath, paginate } from "./pagination";
 
 export const PROBLEM_PAGE_SIZE = 12;
 
-/** Display order for the filter, easiest first. */
+/** Display order for difficulty badges, easiest first. */
 export const DIFFICULTIES = ["easy", "medium", "hard"] as const;
 
 export type Difficulty = (typeof DIFFICULTIES)[number];
 
-interface HasDifficulty {
+interface HasProblemMetadata {
     difficulty: Difficulty;
+    tags?: readonly string[];
     slug?: string;
     title?: string;
     excerpt?: string;
@@ -28,19 +29,19 @@ interface HasDifficulty {
     spaceComplexity?: string;
 }
 
-export interface DifficultyCount {
-    difficulty: Difficulty;
+export interface ProblemTagCount {
+    tag: string;
     count: number;
 }
 
 export interface ProblemListingQuery {
-    difficulty?: string | null;
+    tag?: string | null;
     q?: string | null;
     page?: string | null;
 }
 
 export interface ProblemListing<T> {
-    activeDifficulty: Difficulty | null;
+    activeTag: string | null;
     searchQuery: string;
     page: number;
     totalPages: number;
@@ -48,24 +49,41 @@ export interface ProblemListing<T> {
     items: T[];
 }
 
-export function isDifficulty(
-    value: string | null | undefined
-): value is Difficulty {
-    return DIFFICULTIES.some((difficulty) => difficulty === value);
+function normalizeTag(tag: string | null | undefined): string | null {
+    if (!tag) {
+        return null;
+    }
+    const normalized = tag.trim().toLowerCase();
+    return normalized.length > 0 ? normalized : null;
 }
 
-/** Difficulties that have at least one problem, in display order. */
-export function getDifficultyCounts(
-    problems: readonly HasDifficulty[]
-): DifficultyCount[] {
-    return DIFFICULTIES.map((difficulty) => ({
-        difficulty,
-        count: problems.filter((problem) => problem.difficulty === difficulty)
-            .length,
-    })).filter(({ count }) => count > 0);
+/**
+ * Counts problems per tag, sorted by frequency descending then alphabetically.
+ * Matches the blog sidebar ordering in `lib/blog-listing.ts`.
+ */
+export function getProblemTagCounts(
+    problems: readonly HasProblemMetadata[]
+): ProblemTagCount[] {
+    const counts = new Map<string, number>();
+
+    for (const problem of problems) {
+        const seenForProblem = new Set<string>();
+        for (const rawTag of problem.tags ?? []) {
+            const tag = normalizeTag(rawTag);
+            if (!tag || seenForProblem.has(tag)) {
+                continue;
+            }
+            seenForProblem.add(tag);
+            counts.set(tag, (counts.get(tag) ?? 0) + 1);
+        }
+    }
+
+    return Array.from(counts.entries())
+        .map(([tag, count]) => ({ tag, count }))
+        .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 }
 
-export function getProblemListing<T extends HasDifficulty>(
+export function getProblemListing<T extends HasProblemMetadata>(
     problems: readonly T[],
     query: ProblemListingQuery,
     pageSize: number = PROBLEM_PAGE_SIZE,
@@ -80,6 +98,8 @@ export function getProblemListing<T extends HasDifficulty>(
             title: problem.title ?? "",
             excerpt: problem.excerpt,
             tags: [
+                ...(problem.tags ?? []),
+                ...(problem.tags ?? []).map((tag) => tag.replaceAll("-", " ")),
                 problem.difficulty,
                 problem.source,
                 problem.timeComplexity,
@@ -98,7 +118,7 @@ export function getProblemListing<T extends HasDifficulty>(
         );
 
         return {
-            activeDifficulty: null,
+            activeTag: null,
             searchQuery,
             page,
             totalPages,
@@ -107,14 +127,22 @@ export function getProblemListing<T extends HasDifficulty>(
         };
     }
 
-    const requested = isDifficulty(query.difficulty) ? query.difficulty : null;
-    // A difficulty with no problems would render an empty list, so ignore it.
-    const activeDifficulty =
-        requested && problems.some((p) => p.difficulty === requested)
+    const requested = normalizeTag(query.tag);
+    // An unknown or empty tag would render an empty list, so fall back to all.
+    const activeTag =
+        requested &&
+        problems.some((problem) =>
+            (problem.tags ?? []).some((tag) => normalizeTag(tag) === requested)
+        )
             ? requested
             : null;
-    const matching = activeDifficulty
-        ? problems.filter((problem) => problem.difficulty === activeDifficulty)
+
+    const matching = activeTag
+        ? problems.filter((problem) =>
+              (problem.tags ?? []).some(
+                  (tag) => normalizeTag(tag) === activeTag
+              )
+          )
         : [...problems];
 
     const { page, totalPages, items } = paginate(
@@ -124,7 +152,7 @@ export function getProblemListing<T extends HasDifficulty>(
     );
 
     return {
-        activeDifficulty,
+        activeTag,
         searchQuery: "",
         page,
         totalPages,
@@ -133,20 +161,20 @@ export function getProblemListing<T extends HasDifficulty>(
     };
 }
 
-/** Builds the canonical problems URL; page 1 and no filters collapse to `/problems`. */
+/** Builds the canonical Coding Practice URL; page 1 and no filters collapse to `/practice`. */
 export function getProblemListingPath({
-    difficulty,
+    tag,
     q,
     page,
 }: {
-    difficulty?: Difficulty | null;
+    tag?: string | null;
     q?: string | null;
     page?: number;
 }): string {
     const normalizedQuery = normalizeSearchQuery(q);
     if (normalizedQuery) {
-        return buildListingPath("/problems", { q: normalizedQuery }, page);
+        return buildListingPath("/practice", { q: normalizedQuery }, page);
     }
 
-    return buildListingPath("/problems", { difficulty }, page);
+    return buildListingPath("/practice", { tag: normalizeTag(tag) }, page);
 }

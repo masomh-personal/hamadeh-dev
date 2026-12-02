@@ -2,19 +2,18 @@ import { type FilterOption } from "@/components/ui";
 import { ContentListing } from "@/components/ui/ContentListing";
 import type { ProblemSummary } from "@/lib/content/problems";
 import {
-    type DifficultyCount,
     getProblemListing,
     getProblemListingPath,
-    isDifficulty,
+    type ProblemTagCount,
 } from "@/lib/problem-listing";
-import { getDifficultyPresentation } from "./difficulty-filter";
 import { ProblemPostCard } from "./ProblemPostCard";
+import { getProblemTagPresentation } from "./problem-tags";
 
 interface ProblemListingProps {
     problems: ProblemSummary[];
-    difficultyCounts: DifficultyCount[];
+    tagCounts: ProblemTagCount[];
     search: {
-        difficulty?: string;
+        tag?: string;
         q?: string;
         page?: string;
     };
@@ -22,69 +21,60 @@ interface ProblemListingProps {
 
 export function ProblemListing({
     problems,
-    difficultyCounts,
+    tagCounts,
     search,
 }: ProblemListingProps): React.ReactElement {
-    const options: FilterOption[] = difficultyCounts.map(
-        ({ difficulty, count }) => ({
-            value: difficulty,
-            count,
-            ...getDifficultyPresentation(difficulty),
-        })
-    );
+    const tagOptions: FilterOption[] = tagCounts.map(({ tag, count }) => {
+        const { text, color, bgColor } = getProblemTagPresentation(tag);
+        return { value: tag, label: text, color, bgColor, count };
+    });
 
     return (
         <ContentListing
             totalItemsCount={problems.length}
             rawQuery={search.q}
-            rawFilter={search.difficulty}
+            rawFilter={search.tag}
             rawPage={search.page}
-            indexUrl="/problems/search-index.json"
+            indexUrl="/practice/search-index.json"
             searchInputId="problem-search-input"
-            searchLabel="Search all code problems"
-            searchPlaceholder="Search all problems..."
-            filterAriaLabel="Filter by difficulty"
-            filterMarker="dot"
-            filterOptions={options}
+            searchLabel="Search all coding practice"
+            searchPlaceholder="Search all practice..."
+            filterAriaLabel="Filter by topic"
+            filterMarker="tag"
+            filterOptions={tagOptions}
             getListing={({ filter, q, page }, bodyIndex) => {
                 const res = getProblemListing(
                     problems,
-                    { difficulty: filter, q, page },
+                    { tag: filter, q, page },
                     undefined,
                     bodyIndex
                 );
                 return {
                     ...res,
-                    activeFilter: res.activeDifficulty,
+                    activeFilter: res.activeTag,
                 };
             }}
             getHeading={(listing) =>
                 listing.searchQuery
-                    ? `All problems matching "${listing.searchQuery}"`
-                    : isDifficulty(listing.activeFilter)
-                      ? getDifficultyPresentation(listing.activeFilter).label
-                      : "All problems"
+                    ? `All practice matching "${listing.searchQuery}"`
+                    : listing.activeFilter
+                      ? getProblemTagPresentation(listing.activeFilter).text
+                      : "All practice"
             }
-            getFilterHref={(value) =>
-                getProblemListingPath({
-                    difficulty: isDifficulty(value) ? value : null,
-                })
-            }
+            getFilterHref={(tag) => getProblemListingPath({ tag })}
             getPageHref={(listing, page) =>
                 getProblemListingPath({
-                    difficulty: isDifficulty(listing.activeFilter)
-                        ? listing.activeFilter
-                        : null,
+                    tag: listing.activeFilter,
                     q: listing.searchQuery || null,
                     page,
                 })
             }
             buildSearchParams={(q) => (q ? { q } : {})}
-            resultsAriaLabel="Code problems"
-            singularNoun="problem"
-            pluralNoun="problems"
-            searchingMessage="Searching problems..."
-            emptyFilterHint="Try a different keyword or browse by difficulty on the left."
+            resultsAriaLabel="Coding practice"
+            singularNoun="entry"
+            pluralNoun="entries"
+            searchingMessage="Searching practice..."
+            emptyFilterHint="Try a different keyword or browse by topic on the left."
             renderCard={(problem) => <ProblemPostCard problem={problem} />}
         />
     );

@@ -7,6 +7,7 @@ timeComplexity: "O(n)"
 spaceComplexity: "O(h)"
 excerpt: "Check whether a binary tree is a valid BST, solved twice: once with recursion and once with an explicit stack."
 publishedAt: "2026-09-27"
+tags: ["trees", "dsa"]
 ---
 
 # Problem

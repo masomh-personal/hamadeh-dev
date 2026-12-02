@@ -7,6 +7,7 @@ timeComplexity: "O(n log log n)"
 spaceComplexity: "O(n)"
 excerpt: "Count the primes below n with the Sieve of Eratosthenes: cross out multiples of each prime, starting at p squared, for O(n log log n) instead of testing every number."
 publishedAt: "2026-11-13"
+tags: ["math", "dsa"]
 ---
 
 # Problem

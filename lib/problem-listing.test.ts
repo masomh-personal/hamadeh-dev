@@ -1,45 +1,58 @@
 import { describe, expect, test } from "bun:test";
 import {
     type Difficulty,
-    type DifficultyCount,
-    getDifficultyCounts,
     getProblemListing,
     getProblemListingPath,
+    getProblemTagCounts,
+    type ProblemTagCount,
 } from "./problem-listing";
 
 interface TestProblem {
     slug: string;
     difficulty: Difficulty;
+    tags?: string[];
 }
 
-function makeProblems(count: number, difficulty: Difficulty): TestProblem[] {
+function makeProblems(
+    count: number,
+    tags: string[],
+    prefix: string
+): TestProblem[] {
     return Array.from({ length: count }, (_, i) => ({
-        slug: `${difficulty}-${i + 1}`,
-        difficulty,
+        slug: `${prefix}-${i + 1}`,
+        difficulty: "medium",
+        tags,
     }));
 }
 
-describe("getDifficultyCounts", () => {
-    test("lists difficulties easiest first with their counts", () => {
-        const problems = [
-            ...makeProblems(1, "hard"),
-            ...makeProblems(3, "easy"),
-            ...makeProblems(2, "medium"),
+describe("getProblemTagCounts", () => {
+    test("counts tags across problems ordered by frequency descending then alphabetically", () => {
+        const problems: TestProblem[] = [
+            { slug: "a", difficulty: "easy", tags: ["arrays", "hash-map"] },
+            { slug: "b", difficulty: "medium", tags: ["dsa", "hash-map"] },
+            { slug: "c", difficulty: "medium", tags: ["dsa", "trees"] },
+            { slug: "d", difficulty: "hard", tags: ["dsa"] },
         ];
 
-        const expected: DifficultyCount[] = [
-            { difficulty: "easy", count: 3 },
-            { difficulty: "medium", count: 2 },
-            { difficulty: "hard", count: 1 },
+        const expected: ProblemTagCount[] = [
+            { tag: "dsa", count: 3 },
+            { tag: "hash-map", count: 2 },
+            { tag: "arrays", count: 1 },
+            { tag: "trees", count: 1 },
         ];
-        const result = getDifficultyCounts(problems);
+        const result = getProblemTagCounts(problems);
 
         expect(result).toEqual(expected);
     });
 
-    test("omits difficulties that have no problems", () => {
-        const expected: DifficultyCount[] = [{ difficulty: "easy", count: 2 }];
-        const result = getDifficultyCounts(makeProblems(2, "easy"));
+    test("deduplicates repeated tags on the same problem and ignores empty tags", () => {
+        const problems: TestProblem[] = [
+            { slug: "a", difficulty: "easy", tags: ["Hash-Map", "hash-map"] },
+            { slug: "b", difficulty: "easy" },
+        ];
+
+        const expected: ProblemTagCount[] = [{ tag: "hash-map", count: 1 }];
+        const result = getProblemTagCounts(problems);
 
         expect(result).toEqual(expected);
     });
@@ -47,49 +60,38 @@ describe("getDifficultyCounts", () => {
 
 describe("getProblemListing", () => {
     const problems = [
-        ...makeProblems(14, "easy"),
-        ...makeProblems(5, "medium"),
-        ...makeProblems(2, "hard"),
+        ...makeProblems(14, ["hash-map", "arrays"], "hash"),
+        ...makeProblems(5, ["dsa", "trees"], "tree"),
+        ...makeProblems(2, ["system-design"], "arch"),
     ];
 
     test("returns the first page of everything by default", () => {
         const result = getProblemListing(problems, {}, 12);
 
-        expect(result.activeDifficulty).toBeNull();
+        expect(result.activeTag).toBeNull();
         expect(result.total).toBe(21);
         expect(result.totalPages).toBe(2);
         expect(result.items).toHaveLength(12);
     });
 
-    test("filters by difficulty and paginates the matches", () => {
+    test("filters by tag and paginates the matches", () => {
         const result = getProblemListing(
             problems,
-            { difficulty: "easy", page: "2" },
+            { tag: "hash-map", page: "2" },
             12
         );
 
-        expect(result.activeDifficulty).toBe("easy");
+        expect(result.activeTag).toBe("hash-map");
         expect(result.total).toBe(14);
         expect(result.page).toBe(2);
         expect(result.items).toHaveLength(2);
     });
 
-    test("ignores an unknown difficulty instead of showing an empty list", () => {
-        const result = getProblemListing(problems, { difficulty: "nope" }, 12);
+    test("ignores an unknown tag instead of showing an empty list", () => {
+        const result = getProblemListing(problems, { tag: "nope" }, 12);
 
-        expect(result.activeDifficulty).toBeNull();
+        expect(result.activeTag).toBeNull();
         expect(result.total).toBe(21);
-    });
-
-    test("ignores a valid difficulty that has no problems", () => {
-        const result = getProblemListing(
-            makeProblems(3, "easy"),
-            { difficulty: "hard" },
-            12
-        );
-
-        expect(result.activeDifficulty).toBeNull();
-        expect(result.total).toBe(3);
     });
 
     test("clamps an out-of-range page to the last page", () => {
@@ -98,18 +100,20 @@ describe("getProblemListing", () => {
         expect(result.page).toBe(2);
     });
 
-    test("searches across all problems by title, metadata, and body copy and clears active difficulty", () => {
+    test("searches across all entries by title, tags, metadata, and body copy and clears active tag", () => {
         const searchableProblems = [
             {
                 slug: "lru-cache",
                 title: "LRU Cache",
                 difficulty: "medium" as Difficulty,
+                tags: ["dsa", "hash-map", "linked-list"],
                 timeComplexity: "O(1)",
             },
             {
                 slug: "two-sum",
                 title: "Two Sum",
                 difficulty: "easy" as Difficulty,
+                tags: ["arrays", "hash-map"],
                 timeComplexity: "O(n)",
             },
         ];
@@ -121,12 +125,12 @@ describe("getProblemListing", () => {
         const expectedSlugs = ["lru-cache"];
         const result = getProblemListing(
             searchableProblems,
-            { difficulty: "easy", q: "doubly linked" },
+            { tag: "arrays", q: "doubly linked" },
             12,
             bodyIndex
         );
 
-        expect(result.activeDifficulty).toBeNull();
+        expect(result.activeTag).toBeNull();
         expect(result.searchQuery).toBe("doubly linked");
         expect(result.items.map((problem) => problem.slug)).toEqual(
             expectedSlugs
@@ -135,27 +139,27 @@ describe("getProblemListing", () => {
 });
 
 describe("getProblemListingPath", () => {
-    test("collapses the default view to /problems", () => {
-        const expected = "/problems";
-        const result = getProblemListingPath({ difficulty: null, page: 1 });
+    test("collapses the default view to /practice", () => {
+        const expected = "/practice";
+        const result = getProblemListingPath({ tag: null, page: 1 });
 
         expect(result).toBe(expected);
     });
 
     test("includes only the parts that differ from the default", () => {
-        expect(getProblemListingPath({ difficulty: "hard" })).toBe(
-            "/problems?difficulty=hard"
+        expect(getProblemListingPath({ tag: "hash-map" })).toBe(
+            "/practice?tag=hash-map"
         );
-        expect(getProblemListingPath({ page: 2 })).toBe("/problems?page=2");
-        expect(getProblemListingPath({ difficulty: "easy", page: 2 })).toBe(
-            "/problems?difficulty=easy&page=2"
+        expect(getProblemListingPath({ page: 2 })).toBe("/practice?page=2");
+        expect(getProblemListingPath({ tag: "dsa", page: 2 })).toBe(
+            "/practice?tag=dsa&page=2"
         );
     });
 
-    test("encodes search queries and omits difficulty when searching", () => {
-        const expected = "/problems?q=binary+tree&page=2";
+    test("encodes search queries and omits tag when searching", () => {
+        const expected = "/practice?q=binary+tree&page=2";
         const result = getProblemListingPath({
-            difficulty: "hard",
+            tag: "dsa",
             q: "  binary   tree ",
             page: 2,
         });

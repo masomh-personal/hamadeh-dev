@@ -29,7 +29,7 @@ test.describe("Reduced motion accessibility", () => {
     test("renders core routes cleanly under reduced motion", async ({
         page,
     }) => {
-        for (const route of ["/", "/blog", "/problems", "/about"]) {
+        for (const route of ["/", "/blog", "/practice", "/about"]) {
             await page.goto(route);
             await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
             await assertNoHorizontalOverflow(page);

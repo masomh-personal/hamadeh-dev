@@ -2,6 +2,7 @@ import { HiCode } from "react-icons/hi";
 import { Badge } from "@/components/ui";
 import { PostCard } from "@/components/ui/PostCard";
 import type { ProblemSummary } from "@/lib/content/problems";
+import { getProblemTagPresentation } from "./problem-tags";
 
 interface ProblemPostCardProps {
     problem: ProblemSummary;
@@ -9,15 +10,12 @@ interface ProblemPostCardProps {
 }
 
 export function ProblemPostCard({ problem, headingAs }: ProblemPostCardProps) {
-    const title =
-        problem.source === "leetcode"
-            ? `${problem.title} (LeetCode)`
-            : problem.title;
     const difficultyVariant = `leetcode-${problem.difficulty}` as const;
+    const tags = problem.tags ?? [];
 
     return (
         <PostCard
-            href={`/problems/${problem.slug}`}
+            href={`/practice/${problem.slug}`}
             icon={
                 <HiCode
                     aria-hidden="true"
@@ -25,7 +23,7 @@ export function ProblemPostCard({ problem, headingAs }: ProblemPostCardProps) {
                 />
             }
             readingTimeMinutes={problem.readingTimeMinutes}
-            title={title}
+            title={problem.title}
             titleClassName="md:min-h-[3.5rem]"
             excerpt={problem.excerpt}
             headingAs={headingAs}
@@ -35,6 +33,27 @@ export function ProblemPostCard({ problem, headingAs }: ProblemPostCardProps) {
                     variant={difficultyVariant}
                     size="sm"
                 />
+            }
+            footer={
+                tags.length > 0 ? (
+                    <div className="flex flex-wrap gap-x-2 gap-y-2.5">
+                        {tags.map((tag) => {
+                            const { text, color, bgColor } =
+                                getProblemTagPresentation(tag);
+
+                            return (
+                                <Badge
+                                    key={tag}
+                                    text={text}
+                                    size="sm"
+                                    isBlogTag
+                                    tagColor={color}
+                                    tagBackgroundColor={bgColor}
+                                />
+                            );
+                        })}
+                    </div>
+                ) : null
             }
         />
     );

@@ -25,4 +25,4 @@ description: Turns a solved problem in solutions/<slug> into a finished post in 
     - `## Edge Cases Checklist`, `## Test Coverage` (what the suite actually covers), `## Source`
 4. **Follow the voice rules** in `.cursor/rules/blog-writing-consistency.mdc`. No em dashes. Keep the excerpt specific and under 200 characters; edit it in `metadata.json`, because publishing overwrites the post's frontmatter.
 5. **Validate.** Run `env bun run content:check`. It fails if the post's code has drifted from `solution.ts`; rerun the publish command to fix that.
-6. **Preview.** Start `env bun run dev` in the background, open `http://localhost:3000/problems/<slug>` with the browser tool, and check that the page renders, code is highlighted, and nothing overflows on a narrow viewport.
+6. **Preview.** Start `env bun run dev` in the background, open `http://localhost:3000/practice/<slug>` with the browser tool, and check that the page renders, code is highlighted, and nothing overflows on a narrow viewport.

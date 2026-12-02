@@ -7,6 +7,7 @@ timeComplexity: "O(n)"
 spaceComplexity: "O(n)"
 excerpt: "Given an array of integers and a target, return the indices of two numbers that add up to the target."
 publishedAt: "2026-02-25"
+tags: ["arrays", "hash-map"]
 ---
 
 # Problem

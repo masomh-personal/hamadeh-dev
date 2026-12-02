@@ -37,7 +37,7 @@ This document outlines the architectural decisions, patterns, and conventions us
 **Why:**
 
 - Modern React runtime paired with TanStack Start and Radix UI primitives
-- `useSyncExternalStore` keeps static HTML hydration clean on deep-linked query-string routes (`/blog?q=...`, `/problems?difficulty=...`)
+- `useSyncExternalStore` keeps static HTML hydration clean on deep-linked query-string routes (`/blog?q=...`, `/practice?tag=...`)
 
 **Patterns:**
 

@@ -520,7 +520,7 @@ Edit `content/problems/two-sum.md` to add:
 **Step 6: Preview & Commit**
 
 ```bash
-# Preview at http://localhost:3000/problems/two-sum
+# Preview at http://localhost:3000/practice/two-sum
 bun run dev
 
 # When ready, commit

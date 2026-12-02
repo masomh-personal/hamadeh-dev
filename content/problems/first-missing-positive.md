@@ -7,6 +7,7 @@ timeComplexity: "O(n)"
 spaceComplexity: "O(1)"
 excerpt: "Given an unsorted integer array, find the smallest positive integer missing from it in O(n) time and O(1) auxiliary space."
 publishedAt: "2026-11-21"
+tags: ["arrays", "dsa"]
 ---
 
 # Problem

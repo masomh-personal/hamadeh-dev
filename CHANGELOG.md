@@ -2,6 +2,14 @@
 
 Notable changes to hamadeh.io are documented here by release.
 
+## 4.6.0 - 2026-12-02
+
+### Changed
+
+- Renamed the Code Problems / LeetCode section to **Coding Practice** site-wide (`components/layout/Header.tsx`, `src/routes/index.tsx`, `src/routes/__root.tsx`, `components/problems/`, and showcase copy) and removed the `(LeetCode)` suffix from card titles.
+- Migrated routes and static assets from `/problems` to `/practice` (`src/routes/practice/`, `vite.config.ts`, `scripts/generate-static-assets.ts`, sitemap, search index, OG images, internal content cross-links, docs, skills, and E2E specs), with permanent 308 redirects from `/problems` and `/problems/:slug*` in `vercel.json`.
+- Replaced the flat difficulty-only sidebar with a blog-style multi-tag topic filter (`?tag=`) backed by 17 registered `PROBLEM_TAGS` (`lib/schemas.ts`, `components/problems/problem-tags.ts`, `lib/problem-listing.ts`), including `DSA`, `Hash Map`, `Arrays`, `Strings`, `Two Pointers`, `Trees`, `Heap`, `Stack`, `Linked List`, `Binary Search`, `Sorting`, `Math`, `Bit Manipulation`, `Graphs`, `Dynamic Programming`, `Sliding Window`, and `System Design`, and backfilled tags across all 25 entries.
+
 ## 4.5.0 - 2026-12-02
 
 ### Changed

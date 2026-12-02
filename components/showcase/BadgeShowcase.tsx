@@ -76,7 +76,7 @@ export function BadgeShowcase() {
                 </div>
                 <div>
                     <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        In context (LeetCode difficulty tags)
+                        In context (Coding Practice difficulty tags)
                     </h3>
                     <p className="text-content flex flex-wrap items-center gap-2">
                         <Badge size="sm" variant="leetcode-easy" text="Easy" />

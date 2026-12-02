@@ -7,6 +7,7 @@ timeComplexity: "O(n * k log k)"
 spaceComplexity: "O(n * k)"
 excerpt: "Given an array of strings, group all anagrams together and return the groups in any order."
 publishedAt: "2026-03-13"
+tags: ["strings", "hash-map"]
 ---
 
 # Problem

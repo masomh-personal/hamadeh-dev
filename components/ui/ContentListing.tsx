@@ -64,7 +64,7 @@ interface ContentListingProps<TItem extends { slug: string }> {
 }
 
 /**
- * Shared URL-driven listing layout for `/blog` and `/problems`:
+ * Shared URL-driven listing layout for `/blog` and `/practice`:
  * sticky search + filter sidebar, live status count, frosted searching pill
  * over a blurred grid, empty-state reset, staggered grid, and pagination.
  */

@@ -7,6 +7,7 @@ timeComplexity: "O(n)"
 spaceComplexity: "O(n)"
 excerpt: "Use a stack to collect characters; each star pops the most recent one. Join the stack at the end to get the result."
 publishedAt: "2026-06-27"
+tags: ["strings", "stack"]
 ---
 
 # Problem

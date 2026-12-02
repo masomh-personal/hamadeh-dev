@@ -33,7 +33,7 @@ public/og/
 public/sitemap.xml
 public/robots.txt
 public/blog/
-public/problems/
+public/practice/
 
 # Testing artifacts
 coverage/

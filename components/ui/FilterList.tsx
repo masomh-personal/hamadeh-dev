@@ -63,7 +63,7 @@ export function FilterList({
     const isStacked = orientation === "responsive";
     const isAllActive = activeValue === null;
     const itemLayout = isStacked
-        ? "lg:flex lg:w-full lg:justify-between lg:rounded-md"
+        ? "lg:flex lg:w-full lg:justify-between lg:rounded-md lg:whitespace-normal lg:text-left lg:leading-snug"
         : undefined;
     const idleLayout = isStacked ? "lg:border-transparent" : undefined;
 

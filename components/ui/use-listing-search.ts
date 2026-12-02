@@ -73,7 +73,7 @@ export interface UseListingSearchResult {
 
 /**
  * Shared client search state for URL-driven static listing pages (`/blog`,
- * `/problems`). Handles 400ms debounce and a 650ms minimum searching floor
+ * `/practice`). Handles 400ms debounce and a 650ms minimum searching floor
  * synced with the lazy search-index fetch, plus canceling pending searches
  * when a filter is clicked.
  */

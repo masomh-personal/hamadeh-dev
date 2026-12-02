@@ -82,14 +82,14 @@ export default defineConfig({
                 { path: "/" },
                 { path: "/about" },
                 { path: "/blog" },
-                { path: "/problems" },
+                { path: "/practice" },
                 { path: "/components" },
                 { path: "/404" },
                 ...listContentSlugs("blog").map((slug) => ({
                     path: `/blog/${slug}`,
                 })),
                 ...listContentSlugs("problems").map((slug) => ({
-                    path: `/problems/${slug}`,
+                    path: `/practice/${slug}`,
                 })),
             ],
         }),

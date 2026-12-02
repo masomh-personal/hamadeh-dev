@@ -82,7 +82,7 @@ The critical detail is the `>= left` check. Without it, you could accidentally m
 
 ## How This Connects to Two Pointers
 
-If you've worked through [Trapping Rain Water](/problems/trapping-rain-water), sliding window will feel familiar. Both patterns use two pointers and avoid nested loops by maintaining running state across iterations.
+If you've worked through [Trapping Rain Water](/practice/trapping-rain-water), sliding window will feel familiar. Both patterns use two pointers and avoid nested loops by maintaining running state across iterations.
 
 The difference is directionality. Two-pointer problems tend to converge: `left` starts at the beginning, `right` at the end, and they move toward each other. Sliding window problems move in the same direction: both pointers travel left to right, with `right` always leading. Same family, different shape.
 

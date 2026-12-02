@@ -6,12 +6,12 @@
  * `vite build` / `vite dev`:
  * - public/blog/rss.xml
  * - public/blog/search-index.json
- * - public/problems/search-index.json
+ * - public/practice/search-index.json
  * - public/sitemap.xml
  * - public/robots.txt
  * - public/opengraph-image.png
  * - public/blog/<slug>/opengraph-image.png
- * - public/problems/<slug>/opengraph-image.png
+ * - public/practice/<slug>/opengraph-image.png
  * - src/generated/{home,blog-listing,problems-listing}.json
  * - src/generated/blog/<slug>.json
  * - src/generated/problems/<slug>.json
@@ -30,7 +30,7 @@ import { toBlogPostSummary } from "@/lib/content/blog";
 import { toProblemSummary } from "@/lib/content/problems";
 import { getAllBlogPosts, getAllProblems } from "@/lib/mdx";
 import { renderOgImagePng } from "@/lib/og";
-import { getDifficultyCounts } from "@/lib/problem-listing";
+import { getProblemTagCounts } from "@/lib/problem-listing";
 import { splitProblemSections } from "@/lib/problem-markdown";
 import { selectMostRecent } from "@/lib/recent-content";
 import { absoluteUrl, AUTHOR_EMAIL, AUTHOR_NAME, SITE_NAME } from "@/lib/site";
@@ -105,7 +105,7 @@ function buildSitemapXml(
         { url: absoluteUrl("/about"), changefreq: "yearly", priority: "0.7" },
         { url: absoluteUrl("/blog"), changefreq: "weekly", priority: "0.9" },
         {
-            url: absoluteUrl("/problems"),
+            url: absoluteUrl("/practice"),
             changefreq: "weekly",
             priority: "0.9",
         },
@@ -115,7 +115,7 @@ function buildSitemapXml(
             priority: "0.8",
         })),
         ...problems.map((problem) => ({
-            url: absoluteUrl(`/problems/${problem.slug}`),
+            url: absoluteUrl(`/practice/${problem.slug}`),
             changefreq: "monthly",
             priority: "0.7",
         })),
@@ -199,7 +199,7 @@ async function generateStaticAssets(): Promise<void> {
         ),
         writeFileEnsured(
             PUBLIC_DIR,
-            "problems/search-index.json",
+            "practice/search-index.json",
             JSON.stringify(problemSearchIndex)
         ),
         writeFileEnsured(
@@ -234,7 +234,7 @@ async function generateStaticAssets(): Promise<void> {
             "problems-listing.json",
             JSON.stringify({
                 problems,
-                difficultyCounts: getDifficultyCounts(problems),
+                tagCounts: getProblemTagCounts(problems),
             })
         ),
     ]);
@@ -309,8 +309,8 @@ async function generateStaticAssets(): Promise<void> {
             meta: (post.tags ?? []).map((tag) => ({ id: tag, text: tag })),
         })),
         ...problems.map((problem) => ({
-            path: `problems/${problem.slug}/opengraph-image.png`,
-            eyebrow: "Code Problem",
+            path: `practice/${problem.slug}/opengraph-image.png`,
+            eyebrow: "Coding Practice",
             title: problem.title,
             meta: [
                 {

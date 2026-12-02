@@ -7,6 +7,7 @@ timeComplexity: "O(n)"
 spaceComplexity: "O(n)"
 excerpt: "Given two binary strings, return their sum as a binary string. We use BigInt for correct arbitrary-precision arithmetic instead of a manual carry simulation."
 publishedAt: "2026-03-10"
+tags: ["strings", "bit-manipulation"]
 ---
 
 # Problem

@@ -8,6 +8,7 @@ spaceComplexity: "O(capacity)"
 excerpt: "Design a fixed-capacity cache with constant-time reads and writes that evicts the least recently used key once it runs out of room."
 featured: true
 publishedAt: "2026-09-05"
+tags: ["dsa", "hash-map", "linked-list"]
 ---
 
 # Problem

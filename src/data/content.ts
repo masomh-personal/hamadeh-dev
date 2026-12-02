@@ -7,7 +7,7 @@
 import type { SeriesNavigation, TagCount } from "@/lib/blog-listing";
 import type { BlogPostSummary } from "@/lib/content/blog";
 import type { ProblemSummary } from "@/lib/content/problems";
-import type { DifficultyCount } from "@/lib/problem-listing";
+import type { ProblemTagCount } from "@/lib/problem-listing";
 
 export interface HomePageData {
     showcasePosts: BlogPostSummary[];
@@ -31,7 +31,7 @@ export interface BlogDetailData {
 
 export interface ProblemListingData {
     problems: ProblemSummary[];
-    difficultyCounts: DifficultyCount[];
+    tagCounts: ProblemTagCount[];
 }
 
 export interface ProblemDetailData {

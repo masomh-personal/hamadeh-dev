@@ -86,7 +86,7 @@ export function NotFoundContent(): React.ReactElement {
                 </div>
 
                 <div className="text-content-subtle mt-12 text-sm">
-                    Or explore: <Link href="/problems">Code Problems</Link>
+                    Or explore: <Link href="/practice">Coding Practice</Link>
                     {" • "}
                     <Link href="/blog">Blog</Link>
                     {" • "}

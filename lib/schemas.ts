@@ -37,6 +37,32 @@ export const BLOG_TAGS = [
 
 export type BlogTag = (typeof BLOG_TAGS)[number];
 
+/**
+ * Single source of truth for registered Coding Practice topic tags.
+ * UI tag colors and labels in `components/problems/problem-tags.ts` must cover every entry here.
+ */
+export const PROBLEM_TAGS = [
+    "dsa",
+    "hash-map",
+    "arrays",
+    "strings",
+    "two-pointers",
+    "trees",
+    "heap",
+    "stack",
+    "linked-list",
+    "binary-search",
+    "sorting",
+    "math",
+    "bit-manipulation",
+    "graphs",
+    "dynamic-programming",
+    "sliding-window",
+    "system-design",
+] as const;
+
+export type ProblemTag = (typeof PROBLEM_TAGS)[number];
+
 export const SLUG_REGEX = /^[a-z0-9-]+$/;
 export const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -77,6 +103,17 @@ export const ProblemFrontmatterSchema = v.object({
         v.string(),
         v.minLength(1, "Excerpt is required"),
         v.maxLength(200, "Excerpt must be 200 characters or less")
+    ),
+    tags: v.optional(
+        v.pipe(
+            v.array(
+                v.picklist(
+                    PROBLEM_TAGS,
+                    "Tag must be registered in PROBLEM_TAGS (lib/schemas.ts)"
+                )
+            ),
+            v.maxLength(3, "At most 3 tags are allowed")
+        )
     ),
     publishedAt: v.optional(
         v.pipe(

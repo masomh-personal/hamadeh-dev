@@ -7,6 +7,7 @@ timeComplexity: "O(n)"
 spaceComplexity: "O(1)"
 excerpt: "Scan the Roman numeral string and subtract a symbol's value when it precedes a larger one, otherwise add it."
 publishedAt: "2026-03-11"
+tags: ["strings", "hash-map", "math"]
 ---
 
 # Problem

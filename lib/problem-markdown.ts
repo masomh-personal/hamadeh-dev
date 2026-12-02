@@ -53,6 +53,10 @@ export function splitProblemSections(content: string): ProblemSectionContent {
 }
 
 export function renderProblemFrontmatter(metadata: ProblemFrontmatter): string {
+    const tagsLine =
+        metadata.tags !== undefined && metadata.tags.length > 0
+            ? `tags: ${JSON.stringify(metadata.tags)}\n`
+            : "";
     const publishedAtLine =
         metadata.publishedAt !== undefined
             ? `publishedAt: ${JSON.stringify(metadata.publishedAt)}\n`
@@ -70,7 +74,7 @@ difficulty: ${JSON.stringify(metadata.difficulty)}
 timeComplexity: ${JSON.stringify(metadata.timeComplexity)}
 spaceComplexity: ${JSON.stringify(metadata.spaceComplexity)}
 excerpt: ${JSON.stringify(metadata.excerpt)}
-${publishedAtLine}${featuredLine}---
+${tagsLine}${publishedAtLine}${featuredLine}---
 `;
 }
 

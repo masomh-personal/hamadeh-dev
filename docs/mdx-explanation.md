@@ -95,8 +95,8 @@ TanStack Start routes load the precompiled static JSON via `src/data/content.ts`
 (using Vite `import.meta.glob` for per-slug code splitting):
 
 ```typescript
-// src/routes/problems/$slug.tsx
-export const Route = createFileRoute("/problems/$slug")({
+// src/routes/practice/$slug.tsx
+export const Route = createFileRoute("/practice/$slug")({
     beforeLoad: ({ params }) => {
         if (!hasProblemSlug(params.slug)) {
             throw notFound();
@@ -217,7 +217,7 @@ Valibot is tiny (~1KB):
     - If invalid → build fails with clear error
 
 3. **Static Generation:**
-    - Next.js generates `/problems/two-sum` page
+    - Build generates `/practice/two-sum` page
     - Markdown content rendered by a Server Component
     - Code blocks highlighted with syntax highlighting
     - Page is fully static (no runtime processing)

@@ -21,9 +21,9 @@ const ROUTE_OUTLINE_CASES = [
     { path: "/", hasProse: false },
     { path: "/about", hasProse: false },
     { path: "/blog", hasProse: false },
-    { path: "/problems", hasProse: false },
+    { path: "/practice", hasProse: false },
     { path: "/blog/parse-dont-validate-illegal-states", hasProse: true },
-    { path: "/problems/lru-cache", hasProse: true },
+    { path: "/practice/lru-cache", hasProse: true },
 ] as const;
 
 test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
@@ -163,7 +163,7 @@ test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
             "/",
             "/about",
             "/blog/parse-dont-validate-illegal-states",
-            "/problems/lru-cache",
+            "/practice/lru-cache",
         ]) {
             await page.goto(path);
             const seo = await page.evaluate(() => {

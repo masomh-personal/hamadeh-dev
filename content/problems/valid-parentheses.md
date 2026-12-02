@@ -7,6 +7,7 @@ timeComplexity: "O(n)"
 spaceComplexity: "O(n)"
 excerpt: "Use a stack of opening brackets and match each closing bracket against the most recent unmatched opener."
 publishedAt: "2026-03-07"
+tags: ["strings", "stack"]
 ---
 
 # Problem

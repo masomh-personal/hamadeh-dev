@@ -44,7 +44,7 @@ function checkFilenameMatchesSlug(entries: ContentEntry[]): string[] {
 }
 
 /**
- * src/routes/problems/$slug.tsx splits the body on this heading to build the
+ * src/routes/practice/$slug.tsx splits the body on this heading to build the
  * intro panel. Without it the whole post drops below the header grid.
  */
 function checkProblemHasProblemHeading(problems: ContentEntry[]): string[] {
