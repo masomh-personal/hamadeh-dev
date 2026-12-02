@@ -6,6 +6,18 @@
     "outputDirectory": "dist/client",
     "cleanUrls": true,
     "trailingSlash": false,
+    "redirects": [
+        {
+            "source": "/problems",
+            "destination": "/practice",
+            "permanent": true
+        },
+        {
+            "source": "/problems/:slug*",
+            "destination": "/practice/:slug*",
+            "permanent": true
+        }
+    ],
     "headers": [
         {
             "source": "/assets/(.*)",
@@ -57,7 +69,7 @@
             ]
         },
         {
-            "source": "/(blog|problems)/search-index.json",
+            "source": "/(blog|practice)/search-index.json",
             "headers": [
                 {
                     "key": "Cache-Control",

@@ -156,7 +156,7 @@ async function publish(slug: string, force: boolean): Promise<void> {
             console.log(`  1. Refine content/problems/${slug}.md`);
         }
 
-        console.log(`  2. Preview: http://localhost:3000/problems/${slug}`);
+        console.log(`  2. Preview: http://localhost:3000/practice/${slug}`);
     } catch (error) {
         console.error(
             `\nError: ${error instanceof Error ? error.message : String(error)}`

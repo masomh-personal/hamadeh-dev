@@ -23,7 +23,7 @@ interface NavItem {
 const NAVIGATION: readonly NavItem[] = [
     { name: "Home", href: "/", icon: HiHome },
     { name: "Components", href: "/components", icon: HiCollection },
-    { name: "Code Problems", href: "/problems", icon: HiCode },
+    { name: "Coding Practice", href: "/practice", icon: HiCode },
     { name: "Blog", href: "/blog", icon: HiDocumentText },
     { name: "About", href: "/about", icon: HiUser },
     {

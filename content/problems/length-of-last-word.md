@@ -7,6 +7,7 @@ timeComplexity: "O(n)"
 spaceComplexity: "O(1)"
 excerpt: "Given a string of words and spaces, return the length of the last word."
 publishedAt: "2026-03-07"
+tags: ["strings"]
 ---
 
 # Problem

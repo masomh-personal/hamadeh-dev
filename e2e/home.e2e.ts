@@ -15,19 +15,19 @@ test.describe("Homepage", () => {
         await expect(
             page.getByRole("heading", {
                 level: 2,
-                name: "Recent Code Problems",
+                name: "Recent Coding Practice",
             })
         ).toBeVisible();
 
         const blogCards = page.locator('a[href^="/blog/"]');
-        const problemCards = page.locator('a[href^="/problems/"]');
+        const practiceCards = page.locator('a[href^="/practice/"]');
         expect(await blogCards.count()).toBeGreaterThan(0);
-        expect(await problemCards.count()).toBeGreaterThan(0);
+        expect(await practiceCards.count()).toBeGreaterThan(0);
 
         await assertNoHorizontalOverflow(page);
     });
 
-    test("primary CTA links navigate cleanly to blog, problems, and about", async ({
+    test("primary CTA links navigate cleanly to blog, practice, and about", async ({
         page,
     }) => {
         await page.goto("/");
@@ -39,10 +39,10 @@ test.describe("Homepage", () => {
         ).toBeVisible();
 
         await page.goto("/");
-        await page.getByRole("link", { name: "View Code Problems" }).click();
-        await expect(page).toHaveURL(/\/problems$/);
+        await page.getByRole("link", { name: "View Coding Practice" }).click();
+        await expect(page).toHaveURL(/\/practice$/);
         await expect(
-            page.getByRole("heading", { level: 1, name: "Code Problems" })
+            page.getByRole("heading", { level: 1, name: "Coding Practice" })
         ).toBeVisible();
 
         await page.goto("/");
@@ -62,7 +62,7 @@ test.describe("Homepage", () => {
         const nav = page.locator("header nav");
         for (const [route, label] of [
             ["/blog", "Blog"],
-            ["/problems", "Code Problems"],
+            ["/practice", "Coding Practice"],
             ["/components", "Components"],
             ["/about", "About"],
         ] as const) {

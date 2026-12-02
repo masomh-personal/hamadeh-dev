@@ -83,7 +83,7 @@ Which means the judgment call, "does this seam earn its keep," is now the part y
 
 ## The Counter-Example: Abstraction That Earns It
 
-To be clear about where the line sits, the [All O`one Data Structure](/problems/all-oone-data-structure) is a class wrapping a map, a doubly linked list, and a set of keys per bucket. That's a real boundary, and I'd defend it hard.
+To be clear about where the line sits, the [All O`one Data Structure](/practice/all-oone-data-structure) is a class wrapping a map, a doubly linked list, and a set of keys per bucket. That's a real boundary, and I'd defend it hard.
 
 Not because classes are good design. Because four invariants span those structures, and any caller with direct access could update half of them and leave the rest looking valid. The encapsulation prevents a specific bug you can name.
 

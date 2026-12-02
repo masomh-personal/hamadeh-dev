@@ -58,7 +58,7 @@ That is not accidental impurity. History is part of the model.
 
 Mutable state is not automatically bad. Uncontrolled mutable state is the problem.
 
-This became obvious while implementing the [All O`one Data Structure](/problems/all-oone-data-structure). It tracks string frequencies and must increment, decrement, and return minimum or maximum keys in average constant time.
+This became obvious while implementing the [All O`one Data Structure](/practice/all-oone-data-structure). It tracks string frequencies and must increment, decrement, and return minimum or maximum keys in average constant time.
 
 The implementation combines:
 

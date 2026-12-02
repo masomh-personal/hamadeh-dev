@@ -82,8 +82,8 @@ function HomePage(): React.ReactElement {
                         >
                             Read the blog
                         </Button>
-                        <Button href="/problems" size="md" variant="secondary">
-                            View Code Problems
+                        <Button href="/practice" size="md" variant="secondary">
+                            View Coding Practice
                         </Button>
                     </div>
                 </div>
@@ -145,10 +145,10 @@ function HomePage(): React.ReactElement {
                 <PageSection>
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <h2 className="font-bold text-heading">
-                            Recent Code Problems
+                            Recent Coding Practice
                         </h2>
                         <Button
-                            href="/problems"
+                            href="/practice"
                             variant="outline"
                             size="sm"
                             icon={
@@ -163,7 +163,7 @@ function HomePage(): React.ReactElement {
                                 <span className="rounded bg-secondary/18 px-1.5 py-0.5 font-mono text-xs font-bold text-secondary">
                                     {totalProblems}
                                 </span>
-                                <span>problems</span>
+                                <span>entries</span>
                             </span>
                         </Button>
                     </div>
@@ -232,17 +232,17 @@ function HomePage(): React.ReactElement {
                 </h2>
                 <div className="mt-5 grid gap-4 md:grid-cols-3">
                     <Card
-                        title="Code Problems"
-                        subtitle="Problem breakdowns, patterns, and complexity insights."
+                        title="Coding Practice"
+                        subtitle="Data structures, algorithms, and real coding scenarios."
                         icon={<HiCode className="h-4 w-4 text-primary" />}
                         className="min-h-56"
                         actions={[
-                            { label: "Explore problems", href: "/problems" },
+                            { label: "Explore practice", href: "/practice" },
                         ]}
                     >
                         <p>
-                            Deep dives into algorithms, patterns, and complexity
-                            with honest tradeoff analysis.
+                            Hands-on implementations and tradeoff breakdowns for
+                            practicing engineering fundamentals in the open.
                         </p>
                     </Card>
 

@@ -50,8 +50,8 @@ describe("buildListingPath", () => {
     test("includes only the filters and page that differ from the default", () => {
         expect(buildListingPath("/blog", { tag: "dsa" })).toBe("/blog?tag=dsa");
         expect(buildListingPath("/blog", {}, 2)).toBe("/blog?page=2");
-        expect(buildListingPath("/problems", { difficulty: "hard" }, 3)).toBe(
-            "/problems?difficulty=hard&page=3"
+        expect(buildListingPath("/practice", { tag: "hash-map" }, 3)).toBe(
+            "/practice?tag=hash-map&page=3"
         );
     });
 });

@@ -55,7 +55,7 @@ test.describe("Mobile navigation and responsive layout", () => {
     }) => {
         for (const [route, navLabel] of [
             ["/blog", "Filter by topic"],
-            ["/problems", "Filter by difficulty"],
+            ["/practice", "Filter by topic"],
         ] as const) {
             await page.goto(route);
 

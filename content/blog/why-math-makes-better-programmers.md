@@ -82,7 +82,7 @@ If you want to build this muscle, you don't need a textbook marathon. Pick one a
 - **Discrete math.** Sets, relations, counting, and graphs cover most of what shows up in code.
 - **Basic probability.** It makes hashing, caching, and load balancing a lot less mysterious.
 
-Then practice on real problems. The [problems section](/problems) is a good place: pick one, write down the invariant before you code, and see if it holds.
+Then practice on real problems. The [problems section](/practice) is a good place: pick one, write down the invariant before you code, and see if it holds.
 
 ## Wrap Up
 

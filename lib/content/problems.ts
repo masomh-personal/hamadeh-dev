@@ -12,6 +12,7 @@ export function toProblemSummary({
     slug,
     source,
     spaceComplexity,
+    tags,
     timeComplexity,
     title,
 }: ProblemPost | PublishedProblemPost): ProblemSummary {
@@ -24,6 +25,7 @@ export function toProblemSummary({
         slug,
         source,
         spaceComplexity,
+        tags,
         timeComplexity,
         title,
     };

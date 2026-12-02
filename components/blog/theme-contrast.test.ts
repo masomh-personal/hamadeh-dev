@@ -1,6 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import { getDifficultyPresentation } from "@/components/problems/difficulty-filter";
-import { BLOG_TAGS } from "@/lib/schemas";
+import {
+    assertUniqueProblemTagColors,
+    getProblemTagPresentation,
+    PROBLEM_TAG_MAP,
+} from "@/components/problems/problem-tags";
+import { BLOG_TAGS, PROBLEM_TAGS } from "@/lib/schemas";
 import {
     assertUniqueBlogTagColors,
     BLOG_TAG_COLOR_MAP,
@@ -103,6 +108,31 @@ describe("Soft Graphite WCAG contrast & tag palette", () => {
                 SOFT_GRAPHITE.surface
             );
             expect(contrastRatio(color, pillOnCard)).toBeGreaterThanOrEqual(
+                4.5
+            );
+        }
+    });
+
+    test("covers every registered problem tag with a unique WCAG AA+ color", () => {
+        expect(() =>
+            assertUniqueProblemTagColors(PROBLEM_TAG_MAP)
+        ).not.toThrow();
+        for (const tag of PROBLEM_TAGS) {
+            expect(Object.hasOwn(PROBLEM_TAG_MAP, tag)).toBe(true);
+            const { color, bgColor } = getProblemTagPresentation(tag);
+            const pillOnCard = compositeHex8OverBackground(
+                bgColor,
+                SOFT_GRAPHITE.surface
+            );
+            const pillOnCanvas = compositeHex8OverBackground(
+                bgColor,
+                SOFT_GRAPHITE.canvas
+            );
+
+            expect(contrastRatio(color, pillOnCard)).toBeGreaterThanOrEqual(
+                4.5
+            );
+            expect(contrastRatio(color, pillOnCanvas)).toBeGreaterThanOrEqual(
                 4.5
             );
         }

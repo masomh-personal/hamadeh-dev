@@ -3,13 +3,14 @@ import { HiDocumentText } from "react-icons/hi";
 import { BackButton } from "@/components/layout/BackButton";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { RichMarkdownContent } from "@/components/markdown/RichMarkdownContent";
+import { getProblemTagPresentation } from "@/components/problems/problem-tags";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui";
 import { formatReadingTime } from "@/lib/reading-time";
 import { absoluteUrl, AUTHOR_NAME, buildPageHead } from "@/lib/site";
 import { hasProblemSlug, loadProblemDetailData } from "@/src/data/content";
 
-export const Route = createFileRoute("/problems/$slug")({
+export const Route = createFileRoute("/practice/$slug")({
     beforeLoad: ({ params }) => {
         if (!hasProblemSlug(params.slug)) {
             throw notFound();
@@ -30,19 +31,20 @@ export const Route = createFileRoute("/problems/$slug")({
         return buildPageHead({
             title: problem.title,
             description: problem.excerpt,
-            path: `/problems/${problem.slug}`,
-            ogImage: `/problems/${problem.slug}/opengraph-image.png`,
+            path: `/practice/${problem.slug}`,
+            ogImage: `/practice/${problem.slug}/opengraph-image.png`,
             ogAlt: problem.title,
             ogType: "article",
         });
     },
-    component: ProblemPostPage,
+    component: PracticeDetailPage,
 });
 
-function ProblemPostPage(): React.ReactElement {
+function PracticeDetailPage(): React.ReactElement {
     const { problem, problemHtml, remainingHtml, wordCount } =
         Route.useLoaderData();
     const difficultyVariant = `leetcode-${problem.difficulty}` as const;
+    const tags = problem.tags ?? [];
 
     const jsonLd = {
         "@context": "https://schema.org",
@@ -51,8 +53,9 @@ function ProblemPostPage(): React.ReactElement {
         description: problem.excerpt,
         inLanguage: "en-US",
         wordCount,
-        image: absoluteUrl(`/problems/${problem.slug}/opengraph-image.png`),
+        image: absoluteUrl(`/practice/${problem.slug}/opengraph-image.png`),
         proficiencyLevel: problem.difficulty,
+        keywords: tags.length > 0 ? tags.join(", ") : undefined,
         author: {
             "@type": "Person",
             name: AUTHOR_NAME,
@@ -63,8 +66,8 @@ function ProblemPostPage(): React.ReactElement {
             name: AUTHOR_NAME,
             url: absoluteUrl("/"),
         },
-        mainEntityOfPage: absoluteUrl(`/problems/${problem.slug}`),
-        url: absoluteUrl(`/problems/${problem.slug}`),
+        mainEntityOfPage: absoluteUrl(`/practice/${problem.slug}`),
+        url: absoluteUrl(`/practice/${problem.slug}`),
     };
 
     return (
@@ -83,8 +86,8 @@ function ProblemPostPage(): React.ReactElement {
                             </span>
                         </span>
                         <BackButton
-                            href="/problems"
-                            label="Back to Problems"
+                            href="/practice"
+                            label="Back to Coding Practice"
                             className="mt-3 basis-full justify-center px-4 sm:mt-0 sm:ml-auto sm:basis-auto sm:justify-start sm:px-3"
                         />
                     </div>
@@ -92,7 +95,7 @@ function ProblemPostPage(): React.ReactElement {
                     <div className="mt-4 pb-3">
                         <div className="grid gap-6 md:grid-cols-[3fr_1fr]">
                             <div>
-                                <div className="inline-flex items-center gap-3">
+                                <div className="inline-flex flex-wrap items-center gap-3">
                                     <h1 className="font-heading inline-block text-xl font-bold tracking-tight text-heading md:text-2xl">
                                         {problem.title}
                                     </h1>
@@ -102,6 +105,24 @@ function ProblemPostPage(): React.ReactElement {
                                         size="sm"
                                     />
                                 </div>
+                                {tags.length > 0 ? (
+                                    <div className="mt-3 flex flex-wrap gap-2">
+                                        {tags.map((tag) => {
+                                            const { text, color, bgColor } =
+                                                getProblemTagPresentation(tag);
+                                            return (
+                                                <Badge
+                                                    key={tag}
+                                                    text={text}
+                                                    size="sm"
+                                                    isBlogTag
+                                                    tagColor={color}
+                                                    tagBackgroundColor={bgColor}
+                                                />
+                                            );
+                                        })}
+                                    </div>
+                                ) : null}
                                 {problemHtml.length > 0 ? (
                                     <div className="problem-post-intro mt-3">
                                         <RichMarkdownContent

@@ -6,8 +6,8 @@ import { ProblemListing } from "@/components/problems/ProblemListing";
 import { buildPageHead } from "@/lib/site";
 import { loadProblemListingData } from "@/src/data/content";
 
-const ProblemSearchSchema = v.object({
-    difficulty: v.fallback(v.optional(v.string()), undefined),
+const PracticeSearchSchema = v.object({
+    tag: v.fallback(v.optional(v.string()), undefined),
     q: v.fallback(v.optional(v.string()), undefined),
     page: v.fallback(
         v.optional(
@@ -22,46 +22,46 @@ const ProblemSearchSchema = v.object({
     ),
 });
 
-export const Route = createFileRoute("/problems/")({
+export const Route = createFileRoute("/practice/")({
     validateSearch: (search) => {
-        const parsed = v.safeParse(ProblemSearchSchema, search);
+        const parsed = v.safeParse(PracticeSearchSchema, search);
         return parsed.success ? parsed.output : {};
     },
     loader: () => loadProblemListingData(),
     head: () =>
         buildPageHead({
-            title: "Code Problems",
+            title: "Coding Practice",
             description:
-                "Practice problems with concise writeups, tested local solutions, and complexity analysis.",
-            path: "/problems",
+                "Hands-on practice across data structures, algorithms, and real coding scenarios with tested TypeScript implementations and complexity tradeoffs.",
+            path: "/practice",
         }),
-    component: ProblemsPage,
+    component: PracticePage,
 });
 
-function ProblemsPage(): React.ReactElement {
-    const { problems, difficultyCounts } = Route.useLoaderData();
+function PracticePage(): React.ReactElement {
+    const { problems, tagCounts } = Route.useLoaderData();
     const search = Route.useSearch();
 
     return (
         <PageContainer>
             <PageHeader
-                title="Code Problems"
-                description="A growing set of coding problems solved locally with tests, then published as concise markdown explanations."
+                title="Coding Practice"
+                description="Practicing engineering fundamentals in the open: data structures, algorithms, and coding scenarios solved locally with tests and concise tradeoff write-ups."
                 showDivider
             />
 
             {problems.length === 0 ? (
                 <div className="surface-card radius-card p-8">
                     <p className="text-content">
-                        No problems published yet. Check back soon.
+                        No practice entries published yet. Check back soon.
                     </p>
                 </div>
             ) : (
                 <ProblemListing
                     problems={problems}
-                    difficultyCounts={difficultyCounts}
+                    tagCounts={tagCounts}
                     search={{
-                        difficulty: search.difficulty,
+                        tag: search.tag,
                         q: search.q,
                         page:
                             search.page !== undefined

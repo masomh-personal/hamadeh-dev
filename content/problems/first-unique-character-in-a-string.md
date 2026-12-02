@@ -7,6 +7,7 @@ timeComplexity: "O(n)"
 spaceComplexity: "O(1)"
 excerpt: "Given a string s, return the index of the first non-repeating character, or -1 if none exists."
 publishedAt: "2026-02-28"
+tags: ["strings", "hash-map"]
 ---
 
 # Problem

@@ -1,38 +1,36 @@
 import { assertNoHorizontalOverflow, expect, test } from "./fixtures";
 
-test.describe("Problems listing and detail pages", () => {
-    test("filters problems by difficulty and syncs URL query param", async ({
+test.describe("Coding Practice listing and detail pages", () => {
+    test("filters coding practice entries by topic tag and syncs URL query param", async ({
         page,
     }) => {
-        await page.goto("/problems");
+        await page.goto("/practice");
         await assertNoHorizontalOverflow(page);
 
         const filterNav = page.getByRole("navigation", {
-            name: "Filter by difficulty",
+            name: "Filter by topic",
         });
-        const difficultyLink = filterNav
-            .locator('a[href*="difficulty="]')
-            .first();
-        await difficultyLink.click();
+        const tagLink = filterNav.locator('a[href*="tag="]').first();
+        await tagLink.click();
 
-        await expect(page).toHaveURL(/\?difficulty=/);
-        await expect(difficultyLink).toHaveAttribute("aria-current", "page");
+        await expect(page).toHaveURL(/\?tag=/);
+        await expect(tagLink).toHaveAttribute("aria-current", "page");
 
-        const problemsSection = page.getByRole("region", {
-            name: "Code problems",
+        const practiceSection = page.getByRole("region", {
+            name: "Coding practice",
         });
         await expect(
-            problemsSection.locator('a[href^="/problems/"]').first()
+            practiceSection.locator('a[href^="/practice/"]').first()
         ).toBeVisible();
     });
 
-    test("searches problems with searching indicator, URL sync, empty state, and clear", async ({
+    test("searches coding practice with searching indicator, URL sync, empty state, and clear", async ({
         page,
     }) => {
-        await page.goto("/problems");
+        await page.goto("/practice");
 
         const searchInput = page.getByRole("searchbox", {
-            name: "Search all code problems",
+            name: "Search all coding practice",
         });
 
         await searchInput.fill("lru");
@@ -40,34 +38,34 @@ test.describe("Problems listing and detail pages", () => {
             page.getByRole("status", { name: "Searching" })
         ).toBeVisible();
         await expect(
-            page.getByText("Searching problems...").first()
+            page.getByText("Searching practice...").first()
         ).toBeVisible();
 
         await expect(page).toHaveURL(/\?q=lru/);
         await expect(
-            page.getByText(/All problems matching "lru"/i)
+            page.getByText(/All practice matching "lru"/i)
         ).toBeVisible();
         await expect(
-            page.locator('a[href="/problems/lru-cache"]')
+            page.locator('a[href="/practice/lru-cache"]')
         ).toBeVisible();
 
         // Empty state + Clear search
         await searchInput.fill("zzzxxyynonexistentproblem999");
         await expect(page).toHaveURL(/\?q=zzzxxyynonexistentproblem999/);
-        await expect(page.getByText(/No problems match/i)).toBeVisible();
+        await expect(page.getByText(/No entries match/i)).toBeVisible();
 
         await page
             .getByRole("button", { name: "Clear search" })
             .first()
             .click();
-        await expect(page).toHaveURL(/\/problems$/);
+        await expect(page).toHaveURL(/\/practice$/);
         await expect(searchInput).toHaveValue("");
     });
 
-    test("supports pagination when multiple problem pages exist", async ({
+    test("supports pagination when multiple coding practice pages exist", async ({
         page,
     }) => {
-        await page.goto("/problems");
+        await page.goto("/practice");
 
         const pagination = page.getByRole("navigation", { name: "Pagination" });
         if ((await pagination.count()) > 0) {
@@ -81,12 +79,12 @@ test.describe("Problems listing and detail pages", () => {
         await assertNoHorizontalOverflow(page);
     });
 
-    test("renders problem detail page and copies solution code via CopyCodeButton", async ({
+    test("renders coding practice detail page and copies solution code via CopyCodeButton", async ({
         page,
         context,
     }) => {
         await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-        await page.goto("/problems/lru-cache");
+        await page.goto("/practice/lru-cache");
 
         await expect(
             page.getByRole("heading", { level: 1, name: /LRU Cache/i })
@@ -112,21 +110,21 @@ test.describe("Problems listing and detail pages", () => {
     test("hydrates deep-linked ?q= URL and gracefully handles invalid filter/page params", async ({
         page,
     }) => {
-        await page.goto("/problems?q=lru");
+        await page.goto("/practice?q=lru");
         const searchInput = page.getByRole("searchbox", {
-            name: "Search all code problems",
+            name: "Search all coding practice",
         });
         await expect(searchInput).toHaveValue("lru");
         await expect(
-            page.locator('a[href="/problems/lru-cache"]')
+            page.locator('a[href="/practice/lru-cache"]')
         ).toBeVisible();
 
-        await page.goto("/problems?difficulty=impossible&page=-1");
+        await page.goto("/practice?tag=impossible&page=-1");
         await expect(
-            page.getByRole("heading", { level: 1, name: "Code Problems" })
+            page.getByRole("heading", { level: 1, name: "Coding Practice" })
         ).toBeVisible();
         await expect(
-            page.locator('a[href^="/problems/"]').first()
+            page.locator('a[href^="/practice/"]').first()
         ).toBeVisible();
     });
 });

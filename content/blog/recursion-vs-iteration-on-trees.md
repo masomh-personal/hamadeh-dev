@@ -6,7 +6,7 @@ tags: ["dsa", "fundamentals", "typescript"]
 publishedAt: "2026-09-27"
 ---
 
-I just solved [Validate Binary Search Tree](/problems/validate-binary-search-tree) twice, once recursively and once with a loop, and the interesting part wasn't either solution. It was noticing that the "iterative" version wasn't a translation of the recursive one at all. It was a different idea wearing a `while` loop.
+I just solved [Validate Binary Search Tree](/practice/validate-binary-search-tree) twice, once recursively and once with a loop, and the interesting part wasn't either solution. It was noticing that the "iterative" version wasn't a translation of the recursive one at all. It was a different idea wearing a `while` loop.
 
 That's worth unpacking, because "recursive vs. iterative" gets talked about like a style preference. It's really a question about who manages the stack: the runtime, or you.
 
@@ -96,4 +96,4 @@ My rule of thumb:
 
 Recursion and iteration aren't two different algorithms. They're two ways of managing the same stack. Top-down recursion only passes state down, so it turns into a loop almost line for line. Bottom-up recursion depends on results coming back up, and converting it faithfully means rebuilding the call stack's bookkeeping yourself.
 
-Next time you reach for "make it iterative," start with one question: what is each stack frame actually holding? Answer that honestly and the loop either writes itself or tells you to rethink the direction. And if you want to see both versions side by side with the edge cases that break them, the [Validate Binary Search Tree walkthrough](/problems/validate-binary-search-tree) has the tested code.
+Next time you reach for "make it iterative," start with one question: what is each stack frame actually holding? Answer that honestly and the loop either writes itself or tells you to rethink the direction. And if you want to see both versions side by side with the edge cases that break them, the [Validate Binary Search Tree walkthrough](/practice/validate-binary-search-tree) has the tested code.

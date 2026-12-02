@@ -40,12 +40,12 @@ test.describe("Static pages and machine-readable routes", () => {
         expect(body).toContain("<item>");
     });
 
-    test("serves non-empty JSON search indexes for blog and problems", async ({
+    test("serves non-empty JSON search indexes for blog and coding practice", async ({
         request,
     }) => {
         for (const path of [
             "/blog/search-index.json",
-            "/problems/search-index.json",
+            "/practice/search-index.json",
         ]) {
             const response = await request.get(path);
             expect(response.status()).toBe(200);
@@ -86,12 +86,12 @@ test.describe("Static pages and machine-readable routes", () => {
         const sitemapBody = await sitemap.text();
         expect(sitemapBody).toContain("<urlset");
         expect(sitemapBody).toContain("/blog/");
-        expect(sitemapBody).toContain("/problems/");
+        expect(sitemapBody).toContain("/practice/");
 
         for (const ogPath of [
             "/opengraph-image.png",
             "/blog/solid-ocp-ai-era-part-2/opengraph-image.png",
-            "/problems/lru-cache/opengraph-image.png",
+            "/practice/lru-cache/opengraph-image.png",
         ]) {
             const og = await request.get(ogPath);
             expect(og.status()).toBe(200);
@@ -117,7 +117,7 @@ baseTest.describe("Not Found (404) handling", () => {
             for (const missingPath of [
                 "/this-route-does-not-exist",
                 "/blog/nonexistent-post-slug",
-                "/problems/nonexistent-problem-slug",
+                "/practice/nonexistent-problem-slug",
             ]) {
                 const response = await page.goto(missingPath);
                 expect(response?.status()).toBe(404);
