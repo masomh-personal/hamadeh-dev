@@ -2,15 +2,15 @@ import { Link } from "@tanstack/react-router";
 import { HiTerminal } from "react-icons/hi";
 
 /**
- * Logo component for hamadeh.io brand
+ * Logo component for hamadeh.dev brand
  *
  * Design concept:
  * - HiTerminal icon (code/terminal) on the left
  * - "hamadeh" in Baloo 2 (human, approachable)
- * - ".io" in monospace (technical, domain)
+ * - ".dev" in monospace (technical, domain)
  * - Different font weights for visual hierarchy
  *
- * Result: [Terminal Icon] hamadeh.io
+ * Result: [Terminal Icon] hamadeh.dev
  *
  * @param size - Logo size variant
  * @param clickable - Whether the logo should be wrapped in a Link
@@ -49,8 +49,8 @@ export function Logo({
                 <span className="font-baloo font-semibold text-heading">
                     hamadeh
                 </span>
-                {/* ".io" - Monospace, bold weight (domain) */}
-                <span className="font-mono font-bold text-primary">.io</span>
+                {/* ".dev" - Monospace, bold weight (domain) */}
+                <span className="font-mono font-bold text-primary">.dev</span>
             </span>
         </span>
     );
@@ -63,7 +63,7 @@ export function Logo({
         <Link
             to="/"
             className="inline-flex rounded-lg px-2 py-1 transition-[background-color,transform] duration-200 ease-out hover:bg-white/8 active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
-            aria-label="hamadeh.io Home"
+            aria-label="hamadeh.dev Home"
         >
             {logoContent}
         </Link>

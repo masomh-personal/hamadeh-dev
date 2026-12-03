@@ -38,7 +38,7 @@ export const Route = createFileRoute("/components")({
         buildPageHead({
             title: "Components Showcase",
             description:
-                "Living component lab for hamadeh.io UI wrappers built on Radix primitives.",
+                "Living component lab for hamadeh.dev UI wrappers built on Radix primitives.",
             path: "/components",
             noIndex: true,
         }),

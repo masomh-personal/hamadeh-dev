@@ -1,6 +1,6 @@
 ---
 name: release
-description: Prepares a hamadeh.io release to main by choosing the SemVer bump, updating package.json and CHANGELOG.md, running audit, healthcheck, and build, and preparing the release branch and PR. Use when the user asks to cut, prepare, or ship a release, bump the version, or merge work into main.
+description: Prepares a hamadeh.dev release to main by choosing the SemVer bump, updating package.json and CHANGELOG.md, running audit, healthcheck, and build, and preparing the release branch and PR. Use when the user asks to cut, prepare, or ship a release, bump the version, or merge work into main.
 ---
 
 # Release to main
@@ -35,7 +35,7 @@ Do these straight after every merge to `main`. The tag and release are part of t
 
 1. **Tag and release.**
     - `git fetch origin main --tags`, then confirm `git show origin/main:package.json` has the version you just merged and note the merge commit SHA from `git log origin/main --oneline -1`.
-    - Write the notes to a temp file in the shape of the previous release (`gh release view vPREVIOUS`): a `## Summary` in prose, then grouped `## Features`, `## Changes`, `## Fixes`, and `## Security` sections drawn from the `CHANGELOG.md` entry, ending with a compare link `https://github.com/masomh-personal/hamadeh-io/compare/vPREVIOUS...vX.Y.Z`. Omit empty groups. Never include attribution lines.
+    - Write the notes to a temp file in the shape of the previous release (`gh release view vPREVIOUS`): a `## Summary` in prose, then grouped `## Features`, `## Changes`, `## Fixes`, and `## Security` sections drawn from the `CHANGELOG.md` entry, ending with a compare link `https://github.com/masomh-personal/hamadeh-dev/compare/vPREVIOUS...vX.Y.Z`. Omit empty groups. Never include attribution lines.
     - `gh release create vX.Y.Z --target <merge commit sha> --title vX.Y.Z --notes-file <file> --latest`. This creates the tag on the merge commit and the release in one step, matching `v3.7.0` and `v3.8.0`.
     - Verify: `git fetch origin --tags`, `git rev-list -n1 vX.Y.Z` equals the merge commit, and `gh release list` shows it as Latest.
-2. **Deployment.** Vercel promotes the merged `main` commit to production. Check `gh api repos/masomh-personal/hamadeh-io/commits/<sha>/status` and, if the release changed pages or content, spot-check the live site.
+2. **Deployment.** Vercel promotes the merged `main` commit to production. Check `gh api repos/masomh-personal/hamadeh-dev/commits/<sha>/status` and, if the release changed pages or content, spot-check the live site.

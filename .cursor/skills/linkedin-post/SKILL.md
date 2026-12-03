@@ -7,7 +7,7 @@ description: Drafts a standalone LinkedIn post from a blog post, problem write-u
 
 ## Rules
 
-- **No links or site promotion.** Do not include URLs to `hamadeh.io`, links to blog posts, or lines like "I wrote a post about this" or "read more on my blog" unless the user explicitly asks to include a link. Every post must stand completely on its own.
+- **No links or site promotion.** Do not include URLs to `hamadeh.dev`, links to blog posts, or lines like "I wrote a post about this" or "read more on my blog" unless the user explicitly asks to include a link. Every post must stand completely on its own.
 - **Match the site voice.** Follow `.cursor/rules/blog-writing-consistency.mdc`: direct, practical, personable, and grounded in real engineering tradeoffs. Use contractions and varied sentence rhythm.
 - **No em dashes (`—`).** Use periods, commas, parentheses, or shorter sentences instead.
 - **Avoid LinkedIn clichés and AI filler.** No broetry (one-sentence-per-line drama), no "Agree?", no "Here's why that matters:", no hype.

@@ -12,7 +12,7 @@ describe("component-utils", () => {
         expect(shouldUseNativeAnchor("/blog")).toBe(false);
         expect(shouldUseNativeAnchor("#section")).toBe(true);
         expect(shouldUseNativeAnchor("//cdn.example.com")).toBe(true);
-        expect(shouldUseNativeAnchor("https://hamadeh.io")).toBe(true);
+        expect(shouldUseNativeAnchor("https://hamadeh.dev")).toBe(true);
         expect(shouldUseNativeAnchor("mailto:test@example.com")).toBe(true);
     });
 

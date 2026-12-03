@@ -114,7 +114,7 @@ export interface BadgeProps extends Omit<ComponentProps<"span">, "children"> {
 }
 
 /**
- * Badge component with hamadeh.io design system.
+ * Badge component with hamadeh.dev design system.
  */
 export function Badge({
     text,

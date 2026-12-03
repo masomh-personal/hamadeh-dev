@@ -1,6 +1,6 @@
 import { SiGithub } from "react-icons/si";
 
-const GITHUB_REPO = "masomh-personal/hamadeh-io";
+const GITHUB_REPO = "masomh-personal/hamadeh-dev";
 
 export function Footer() {
     const version = import.meta.env.VITE_APP_VERSION ?? "?.?.?";
@@ -66,7 +66,7 @@ export function Footer() {
                     <p className="text-content-subtle flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-xs leading-tight">
                         {/* No year: a static build would freeze it until the next deploy. */}
                         <span>
-                            © <strong>hamadeh.io</strong>. All rights reserved.
+                            © <strong>hamadeh.dev</strong>. All rights reserved.
                         </span>
                         <span aria-hidden>·</span>
                         <span className="font-baloo font-bold">

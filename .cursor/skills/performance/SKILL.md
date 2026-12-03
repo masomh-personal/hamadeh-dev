@@ -1,6 +1,6 @@
 ---
 name: performance
-description: Measures and improves hamadeh.io performance, including page load, Core Web Vitals, bundle size, build time, and algorithm complexity, starting from a baseline. Use when the user mentions slow pages, performance, Lighthouse, Web Vitals (LCP, CLS, INP), bundle size, build time, or optimizing a hot path.
+description: Measures and improves hamadeh.dev performance, including page load, Core Web Vitals, bundle size, build time, and algorithm complexity, starting from a baseline. Use when the user mentions slow pages, performance, Lighthouse, Web Vitals (LCP, CLS, INP), bundle size, build time, or optimizing a hot path.
 ---
 
 # Performance

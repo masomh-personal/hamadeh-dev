@@ -1,6 +1,6 @@
 ---
 name: architecture-planning
-description: Plans features, refactors, and migrations for hamadeh.io by weighing goals, constraints, and tradeoffs before any code changes. Use when the user asks to plan, design, or architect something, compare approaches or tradeoffs, redesign a module or boundary, or migrate a tool or library.
+description: Plans features, refactors, and migrations for hamadeh.dev by weighing goals, constraints, and tradeoffs before any code changes. Use when the user asks to plan, design, or architect something, compare approaches or tradeoffs, redesign a module or boundary, or migrate a tool or library.
 ---
 
 # Architecture Planning

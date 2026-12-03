@@ -2,7 +2,7 @@
 
 ## Overview
 
-hamadeh.io uses a consistent layout system with a fixed max-width content container and edge-to-edge backgrounds.
+hamadeh.dev uses a consistent layout system with a fixed max-width content container and edge-to-edge backgrounds.
 
 ## Layout Structure
 

@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = "https://hamadeh.io";
+const DEFAULT_SITE_URL = "https://hamadeh.dev";
 
 function readPublicEnv(key: string): string | undefined {
     const viteEnv =
@@ -35,11 +35,11 @@ function resolveSiteUrl(value: string | undefined): URL {
 }
 
 export const SITE_URL = resolveSiteUrl(readPublicEnv("SITE_URL"));
-export const SITE_NAME = readPublicEnv("SITE_NAME")?.trim() || "hamadeh.io";
+export const SITE_NAME = readPublicEnv("SITE_NAME")?.trim() || "hamadeh.dev";
 export const AUTHOR_NAME =
     readPublicEnv("AUTHOR_NAME")?.trim() || "Masom Hamadeh";
 export const AUTHOR_EMAIL =
-    readPublicEnv("AUTHOR_EMAIL")?.trim() || "masom@hamadeh.io";
+    readPublicEnv("AUTHOR_EMAIL")?.trim() || "masom@hamadeh.dev";
 
 export const SITE_DESCRIPTION =
     "Personal portfolio and engineering notebook of Masom Hamadeh — software engineering notes, system design, and tested code problems.";

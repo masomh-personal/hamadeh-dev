@@ -1,9 +1,9 @@
 ---
-description: Core engineering, tooling, and repo hygiene standards for hamadeh.io
+description: Core engineering, tooling, and repo hygiene standards for hamadeh.dev
 alwaysApply: true
 ---
 
-# hamadeh.io Core Standards
+# hamadeh.dev Core Standards
 
 Personal site and engineering notebook: TanStack Start 1.0 + Vite 8 (static prerendered SSG on Vercel), React 19, TypeScript 7, Tailwind 4 (`@tailwindcss/vite`), Valibot, build-time `unified` + Shiki Markdown in `content/`, algorithm solutions in `solutions/`, Bun for everything.
 

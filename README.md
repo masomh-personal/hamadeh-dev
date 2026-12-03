@@ -1,4 +1,4 @@
-# hamadeh.io
+# hamadeh.dev
 
 A modern, performance-focused portfolio website showcasing software engineering skills, code problems, algorithms, data structures, and technical writing.
 
@@ -47,7 +47,7 @@ and repository automation run through Bun.
 ```bash
 # Clone the repository
 git clone <repository-url>
-cd hamadeh-io
+cd hamadeh-dev
 
 # Install dependencies
 bun install
@@ -181,7 +181,7 @@ describe("Feature Name", () => {
 ## Project Structure
 
 ```text
-hamadeh-io/
+hamadeh-dev/
 ├── src/
 │   ├── routes/          # TanStack Router file-based routes
 │   ├── data/            # Static content loaders (import.meta.glob)
@@ -375,17 +375,16 @@ copy .env.local.example .env.local
 
 Use the same variables in **Vercel → Project Settings → Environment Variables** for deployment.
 
-| Variable                   | Required | Notes                                                                  |
-| -------------------------- | -------- | ---------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`     | Yes      | Canonical site URL (e.g. https://hamadeh.io)                           |
-| `NEXT_PUBLIC_SITE_NAME`    | Yes      | Site/brand name                                                        |
-| `NEXT_PUBLIC_AUTHOR_NAME`  | Yes      | Author name                                                            |
-| `NEXT_PUBLIC_AUTHOR_EMAIL` | Yes      | Contact email                                                          |
-| `NEXT_PUBLIC_GIT_BRANCH`   | No       | Branch name for footer badge (format: `branch-sha`); empty shows `---` |
-| `NEXT_PUBLIC_GIT_SHA`      | No       | Commit hash; footer shows last 5 chars; empty shows `---`              |
-| `NEXT_PUBLIC_GIT_FULL_SHA` | No       | Full 40-char SHA; enables badge link to specific commit                |
-| `BACKEND_API_URL`          | Phase 2  | Optional backend endpoint (server use unless intentionally public)     |
-| `BACKEND_API_KEY`          | Phase 2  | Server-only; never expose to client                                    |
+| Variable            | Required | Notes                                                              |
+| ------------------- | -------- | ------------------------------------------------------------------ |
+| `VITE_SITE_URL`     | Yes      | Canonical site URL (e.g. https://hamadeh.dev)                      |
+| `VITE_SITE_NAME`    | Yes      | Site/brand name                                                    |
+| `VITE_AUTHOR_NAME`  | Yes      | Author name                                                        |
+| `VITE_AUTHOR_EMAIL` | Yes      | Contact email                                                      |
+| `VITE_GIT_BRANCH`   | No       | Optional branch override for footer badge                          |
+| `VITE_GIT_SHA`      | No       | Optional commit hash override for footer                           |
+| `BACKEND_API_URL`   | Phase 2  | Optional backend endpoint (server use unless intentionally public) |
+| `BACKEND_API_KEY`   | Phase 2  | Server-only; never expose to client                                |
 
 ---
 

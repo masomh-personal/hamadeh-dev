@@ -176,7 +176,7 @@ function getButtonContent({
 }
 
 /**
- * Button component with hamadeh.io design system.
+ * Button component with hamadeh.dev design system.
  * Primary = Sky, Secondary = Emerald, Tertiary = Amber.
  * Pass href to render as a link-style button.
  */

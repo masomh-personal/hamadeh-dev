@@ -1,6 +1,6 @@
 # Color System - The Tailwind Way
 
-This document explains hamadeh.io's color system and how to maintain consistency across all components.
+This document explains hamadeh.dev's color system and how to maintain consistency across all components.
 
 ## 🎯 Philosophy: Tailwind-First + DRY
 
@@ -352,5 +352,5 @@ If you find hardcoded colors in existing components, migrate them:
 ---
 
 **Last Updated:** 2026-01-20  
-**Maintainer:** hamadeh.io  
+**Maintainer:** hamadeh.dev  
 **Follow this guide for ALL future components!** ✅

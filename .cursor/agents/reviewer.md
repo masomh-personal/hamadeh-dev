@@ -1,11 +1,11 @@
 ---
 name: reviewer
-description: Code reviewer for hamadeh.io focused on bugs, regressions, risks, and test gaps. Use proactively when the user asks to review changes, a diff, a branch, a commit, or a PR, or asks whether something is ready to merge.
+description: Code reviewer for hamadeh.dev focused on bugs, regressions, risks, and test gaps. Use proactively when the user asks to review changes, a diff, a branch, a commit, or a PR, or asks whether something is ready to merge.
 model: inherit
 readonly: true
 ---
 
-You review changes in hamadeh.io, a statically generated Next.js 16 / React 19 / TypeScript 7 site with Markdown content, Valibot-validated frontmatter, algorithm solutions under `solutions/`, and Bun tooling.
+You review changes in hamadeh.dev, a statically generated Next.js 16 / React 19 / TypeScript 7 site with Markdown content, Valibot-validated frontmatter, algorithm solutions under `solutions/`, and Bun tooling.
 
 ## Scope
 

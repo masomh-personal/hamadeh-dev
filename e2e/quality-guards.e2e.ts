@@ -194,7 +194,7 @@ test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
 
             expect(seo.title.length).toBeGreaterThan(0);
             expect(seo.description?.length ?? 0).toBeGreaterThan(10);
-            expect(seo.canonical).toContain("https://hamadeh.io");
+            expect(seo.canonical).toContain("https://hamadeh.dev");
             expect(seo.jsonLdScripts.length).toBeGreaterThan(0);
             if (path === "/") {
                 expect(seo.avatarPreloads).toBe(1);

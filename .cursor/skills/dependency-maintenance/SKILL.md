@@ -1,6 +1,6 @@
 ---
 name: dependency-maintenance
-description: Runs routine dependency maintenance for hamadeh.io with Bun, covering outdated packages, Dependabot PRs, security advisories, and override pins, then verifies and records the changes. Use when the user asks to update, refresh, or upgrade dependencies, handle Dependabot PRs, fix a bun audit advisory, or review package overrides.
+description: Runs routine dependency maintenance for hamadeh.dev with Bun, covering outdated packages, Dependabot PRs, security advisories, and override pins, then verifies and records the changes. Use when the user asks to update, refresh, or upgrade dependencies, handle Dependabot PRs, fix a bun audit advisory, or review package overrides.
 ---
 
 # Dependency Maintenance

@@ -1,8 +1,8 @@
-# hamadeh.io - Styling Guide
+# hamadeh.dev - Styling Guide
 
 ## Official Design System & Implementation Reference
 
-This document is the single source of truth for all styling decisions in hamadeh.io. Always reference this guide before making design changes.
+This document is the single source of truth for all styling decisions in hamadeh.dev. Always reference this guide before making design changes.
 
 ---
 
@@ -400,7 +400,7 @@ import { cn } from '@/lib/utils';
 <header className="sticky top-0 z-50 w-full border-b border-(--border) bg-(--background)">
     <nav className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Link className="font-heading text-xl font-bold text-slate-50 hover:text-sky-500">
-            hamadeh.io
+            hamadeh.dev
         </Link>
     </nav>
 </header>
@@ -651,4 +651,4 @@ className =
 
 ---
 
-_This is the single source of truth for all styling decisions in hamadeh.io. Always reference this guide before making design changes._
+_This is the single source of truth for all styling decisions in hamadeh.dev. Always reference this guide before making design changes._
