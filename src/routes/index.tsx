@@ -99,7 +99,7 @@ function HomePage(): React.ReactElement {
                             src="/images/avatar_prof.webp"
                             alt="Masom Hamadeh"
                             width={480}
-                            height={540}
+                            height={480}
                             fetchPriority="high"
                             decoding="async"
                             className="h-auto w-full rounded-xl object-cover"
