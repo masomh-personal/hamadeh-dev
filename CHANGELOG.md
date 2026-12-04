@@ -2,6 +2,13 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.7.1 - 2026-12-04
+
+### Changed
+
+- Pinned every CI job to `ubuntu-24.04` instead of `ubuntu-latest` and moved the E2E job into the official `mcr.microsoft.com/playwright:v1.65.1-noble` container (Bun installed via npm, 10-minute timeout), removing the run-time `playwright install-deps` apt step that stalled during the 4.7.0 release (`.github/workflows/ci.yml`).
+- Documented the CI runner policy (pinned LTS runner, Playwright image tag kept in lockstep with `@playwright/test`, no run-time apt or browser installs, fail fast, diagnose before re-running) in `docs/release.md` and `.cursor/rules/core-standards.mdc`.
+
 ## 4.7.0 - 2026-12-03
 
 ### Added
