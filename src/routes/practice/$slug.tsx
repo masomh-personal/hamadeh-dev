@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { HiDocumentText } from "react-icons/hi";
+import { HiCode } from "react-icons/hi";
 import { BackButton } from "@/components/layout/BackButton";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { ReadingProgressBar } from "@/components/layout/ReadingProgressBar";
@@ -104,9 +104,9 @@ function PracticeDetailPage(): React.ReactElement {
                     <header>
                         <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
                             <span className="text-content-subtle inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide">
-                                <HiDocumentText
+                                <HiCode
                                     aria-hidden="true"
-                                    className="h-4 w-4 shrink-0 text-primary"
+                                    className="h-4 w-4 shrink-0 text-secondary"
                                 />
                                 <span>
                                     {formatReadingTime(

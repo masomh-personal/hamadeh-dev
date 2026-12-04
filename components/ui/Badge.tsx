@@ -79,6 +79,26 @@ const tagPaddingClasses = {
     lg: "px-3 py-2",
 } as const;
 
+const DIFFICULTY_LEVELS = {
+    "leetcode-easy": {
+        activeBars: 1,
+        barColor: "bg-secondary",
+        capsuleClasses: "border-secondary/35 bg-code-bg/90 text-secondary",
+    },
+    "leetcode-medium": {
+        activeBars: 2,
+        barColor: "bg-tertiary",
+        capsuleClasses: "border-tertiary/35 bg-code-bg/90 text-tertiary",
+    },
+    "leetcode-hard": {
+        activeBars: 3,
+        barColor: "bg-danger",
+        capsuleClasses: "border-danger/35 bg-code-bg/90 text-danger",
+    },
+} as const;
+
+const DIFFICULTY_BAR_HEIGHTS = ["h-[4px]", "h-[7.5px]", "h-[11px]"] as const;
+
 function getBlogTagInlineStyle(
     isBlogTag: boolean,
     tagColor: string | undefined,
@@ -130,10 +150,16 @@ export function Badge({
     style,
     ...props
 }: BadgeProps) {
+    const difficultyMeta =
+        tone === "soft" && Object.hasOwn(DIFFICULTY_LEVELS, variant)
+            ? DIFFICULTY_LEVELS[variant as keyof typeof DIFFICULTY_LEVELS]
+            : null;
     const hasCustomBlogTagColor = isBlogTag && Boolean(tagColor);
     const resolvedToneClasses = hasCustomBlogTagColor
         ? ""
-        : colorClassesByTone[tone][baseToneByVariant[variant]];
+        : difficultyMeta
+          ? difficultyMeta.capsuleClasses
+          : colorClassesByTone[tone][baseToneByVariant[variant]];
     const isTagVariant = isBlogTag || variant.startsWith("tag-");
     const resolvedStyle = getBlogTagInlineStyle(
         isBlogTag,
@@ -141,6 +167,25 @@ export function Badge({
         tagBackgroundColor,
         style
     );
+    const difficultyMeter = difficultyMeta ? (
+        <span
+            aria-hidden="true"
+            className="inline-flex h-[11px] shrink-0 items-end gap-[2.5px]"
+        >
+            {DIFFICULTY_BAR_HEIGHTS.map((heightClass, index) => (
+                <span
+                    key={heightClass}
+                    className={cn(
+                        "w-[3.5px] rounded-[2px]",
+                        heightClass,
+                        index < difficultyMeta.activeBars
+                            ? difficultyMeta.barColor
+                            : "bg-white/16"
+                    )}
+                />
+            ))}
+        </span>
+    ) : null;
     const tagPrefix = isTagVariant ? (
         <span
             aria-hidden="true"
@@ -167,8 +212,13 @@ export function Badge({
     return (
         <span
             className={cn(
-                "inline-flex items-center rounded-md border font-baloo font-semibold uppercase tracking-[0.03em] whitespace-nowrap",
-                isTagVariant ? "gap-[0.28rem]" : "gap-1",
+                "inline-flex items-center border uppercase whitespace-nowrap",
+                difficultyMeta
+                    ? "gap-[0.4375rem] rounded-full font-mono font-bold tracking-[0.05em]"
+                    : cn(
+                          "rounded-md font-baloo font-semibold tracking-[0.03em]",
+                          isTagVariant ? "gap-[0.28rem]" : "gap-1"
+                      ),
                 resolvedToneClasses,
                 sizeClasses[size],
                 isTagVariant && tagPaddingClasses[size],
@@ -177,6 +227,7 @@ export function Badge({
             style={resolvedStyle}
             {...props}
         >
+            {difficultyMeter}
             {tagPrefix}
             {iconElement && iconPosition === "left" ? iconElement : null}
             <span className="inline-flex items-center leading-none">
