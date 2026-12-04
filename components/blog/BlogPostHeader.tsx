@@ -3,16 +3,19 @@ import { BackButton } from "@/components/layout/BackButton";
 import { Badge } from "@/components/ui";
 import type { BlogPostSummary } from "@/lib/content/blog";
 import { formatReadingTime } from "@/lib/reading-time";
+import { cn } from "@/lib/utils";
 import { getBlogTagPresentation } from "./blog-tags";
 
 interface BlogPostHeaderProps {
     post: BlogPostSummary;
     headingAs?: "h1" | "h2" | "h3" | "h4";
+    hideBackButtonOnDesktop?: boolean;
 }
 
 export function BlogPostHeader({
     post,
     headingAs = "h1",
+    hideBackButtonOnDesktop = false,
 }: BlogPostHeaderProps) {
     const { readingTimeMinutes, title, excerpt, tags = [] } = post;
     const Heading = headingAs;
@@ -28,7 +31,10 @@ export function BlogPostHeader({
                 <BackButton
                     href="/blog"
                     label="Back to Blog"
-                    className="mt-3 basis-full justify-center px-4 sm:mt-0 sm:ml-auto sm:basis-auto sm:justify-start sm:px-3"
+                    className={cn(
+                        "mt-3 basis-full justify-center px-4 sm:mt-0 sm:ml-auto sm:basis-auto sm:justify-start sm:px-3",
+                        hideBackButtonOnDesktop && "lg:hidden"
+                    )}
                 />
             </div>
 
@@ -60,7 +66,7 @@ export function BlogPostHeader({
                 </div>
             ) : null}
 
-            <hr className="mt-6 border-surface-outline/60" />
+            <hr className="hairline-divider mt-6" />
         </header>
     );
 }

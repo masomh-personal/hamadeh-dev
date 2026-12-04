@@ -16,6 +16,7 @@ export function ProblemPostCard({ problem, headingAs }: ProblemPostCardProps) {
     return (
         <PostCard
             href={`/practice/${problem.slug}`}
+            accent="secondary"
             icon={
                 <HiCode
                     aria-hidden="true"

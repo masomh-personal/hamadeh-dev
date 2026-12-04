@@ -1,4 +1,5 @@
 import { PaginationNav } from "@/components/ui";
+import { ShowcaseHeader, ShowcaseStage } from "./ShowcaseStage";
 
 function mockHref(_page: number): string {
     return "/components";
@@ -7,57 +8,44 @@ function mockHref(_page: number): string {
 export function PaginationShowcase() {
     return (
         <section>
-            <h2 className="font-bold text-heading">Pagination</h2>
-            <p className="text-content-muted mb-4">
-                Server-rendered nav used on listing pages. Previous and Next use
-                Button variants; page slots are inline links with active
-                highlighting and smart ellipsis for large ranges.
-            </p>
+            <ShowcaseHeader
+                title="Pagination"
+                badge="URL-Driven"
+                description="Server-rendered nav used on listing pages. Previous and Next use Button variants; page slots are inline links with active highlighting and smart ellipsis for large ranges."
+            />
 
-            <div className="space-y-8">
-                <div>
-                    <h3 className="text-content-subtle mb-4 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        First page — Previous disabled
-                    </h3>
+            <div className="space-y-6">
+                <ShowcaseStage title="First Page — Previous Disabled">
                     <PaginationNav
                         currentPage={1}
                         totalPages={5}
                         getPageHref={mockHref}
                     />
-                </div>
+                </ShowcaseStage>
 
-                <div>
-                    <h3 className="text-content-subtle mb-4 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        Middle page — both active
-                    </h3>
+                <ShowcaseStage title="Middle Page — Both Active">
                     <PaginationNav
                         currentPage={3}
                         totalPages={5}
                         getPageHref={mockHref}
                     />
-                </div>
+                </ShowcaseStage>
 
-                <div>
-                    <h3 className="text-content-subtle mb-4 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        Last page — Next disabled
-                    </h3>
+                <ShowcaseStage title="Last Page — Next Disabled">
                     <PaginationNav
                         currentPage={5}
                         totalPages={5}
                         getPageHref={mockHref}
                     />
-                </div>
+                </ShowcaseStage>
 
-                <div>
-                    <h3 className="text-content-subtle mb-4 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        Large range — ellipsis active
-                    </h3>
+                <ShowcaseStage title="Large Range — Ellipsis Active">
                     <PaginationNav
                         currentPage={6}
                         totalPages={12}
                         getPageHref={mockHref}
                     />
-                </div>
+                </ShowcaseStage>
             </div>
         </section>
     );

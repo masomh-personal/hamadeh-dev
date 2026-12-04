@@ -1,20 +1,19 @@
 import { Link as RouterLink } from "@tanstack/react-router";
 import { HiArrowRight } from "react-icons/hi";
 import { Link } from "@/components/ui";
+import { ShowcaseHeader, ShowcaseStage } from "./ShowcaseStage";
 
 export function LinkShowcase() {
     return (
         <section>
-            <h2 className="font-bold text-heading">Link</h2>
-            <p className="text-content-muted mb-4">
-                Internal/external navigation with consistent visual intent.
-            </p>
+            <ShowcaseHeader
+                title="Link"
+                badge="Underline + Glide"
+                description="Internal TanStack Router and external navigation with crisp animated underlines and directional icon glides."
+            />
 
             <div className="space-y-6">
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        Variants
-                    </h3>
+                <ShowcaseStage title="Variants">
                     <div className="flex flex-wrap gap-6">
                         <Link href="/">Primary link</Link>
                         <Link href="/" variant="secondary">
@@ -34,48 +33,42 @@ export function LinkShowcase() {
                             External doc
                         </Link>
                     </div>
-                </div>
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        Icon Behavior
-                    </h3>
-                    <div className="flex flex-wrap items-center gap-6">
-                        <Link href="/about">Default icon (left)</Link>
-                        <Link href="/about" iconPosition="right">
-                            Icon on right
-                        </Link>
-                        <Link href="/blog" showIcon={false}>
-                            No icon
-                        </Link>
-                        <Link
-                            href="/components"
-                            icon={<HiArrowRight className="h-3.5 w-3.5" />}
-                        >
-                            Custom icon
+                </ShowcaseStage>
+
+                <ShowcaseStage title="Icon Behavior & Radix Slot">
+                    <div className="space-y-4">
+                        <div className="flex flex-wrap items-center gap-6">
+                            <Link href="/about">Default icon (left)</Link>
+                            <Link href="/about" iconPosition="right">
+                                Icon on right
+                            </Link>
+                            <Link href="/blog" showIcon={false}>
+                                No icon
+                            </Link>
+                            <Link
+                                href="/components"
+                                icon={<HiArrowRight className="h-3.5 w-3.5" />}
+                            >
+                                Custom icon
+                            </Link>
+                        </div>
+                        <div className="hairline-divider" />
+                        <Link asChild variant="secondary">
+                            <RouterLink to="/about">
+                                Open About with RouterLink child
+                            </RouterLink>
                         </Link>
                     </div>
-                </div>
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        As Child (Radix Slot)
-                    </h3>
-                    <Link asChild variant="secondary">
-                        <RouterLink to="/about">
-                            Open About with RouterLink child
-                        </RouterLink>
-                    </Link>
-                </div>
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        In context
-                    </h3>
+                </ShowcaseStage>
+
+                <ShowcaseStage title="In Context">
                     <p className="text-content">
                         Navigate to{" "}
                         <Link href="/practice">Coding Practice</Link>,{" "}
                         <Link href="/blog">Blog</Link>, or{" "}
                         <Link href="/about">About</Link>.
                     </p>
-                </div>
+                </ShowcaseStage>
             </div>
         </section>
     );

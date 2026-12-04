@@ -16,7 +16,7 @@ concurrency:
 jobs:
     check:
         name: Check
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         timeout-minutes: 15
         steps:
             - name: Checkout
@@ -55,7 +55,7 @@ jobs:
 
     build:
         name: Build
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         timeout-minutes: 15
         needs: check
         steps:
@@ -95,8 +95,14 @@ jobs:
 
     e2e:
         name: E2E
-        runs-on: ubuntu-latest
-        timeout-minutes: 15
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        # Browsers and OS libraries ship inside the image, so there is no
+        # apt or browser download at run time. Keep the tag in lockstep with
+        # the @playwright/test version in package.json (currently 1.65.1).
+        container:
+            image: mcr.microsoft.com/playwright:v1.65.1-noble
+            options: --init --ipc=host
         needs: build
         steps:
             - name: Checkout
@@ -104,12 +110,10 @@ jobs:
               with:
                   persist-credentials: false
 
-            - name: Setup Bun
-              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
-              with:
-                  # Reads packageManager from package.json so CI and local
-                  # machines can never disagree about the Bun version.
-                  bun-version-file: "package.json"
+            # The Playwright image has Node but no unzip, which setup-bun needs.
+            # Install the exact Bun version from package.json via npm instead.
+            - name: Install Bun
+              run: npm install -g "bun@$(node -p "require('./package.json').packageManager.split('@')[1]")"
 
             - name: Cache Bun packages
               uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
@@ -127,21 +131,6 @@ jobs:
               with:
                   name: static-build
                   path: dist/client
-
-            - name: Cache Playwright Chromium
-              id: playwright-cache
-              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-              with:
-                  path: ~/.cache/ms-playwright
-                  key: ${{ runner.os }}-playwright-${{ hashFiles('**/bun.lock') }}
-
-            - name: Install Playwright Chromium
-              if: steps.playwright-cache.outputs.cache-hit != 'true'
-              run: bunx playwright install --with-deps chromium
-
-            - name: Install Playwright OS dependencies
-              if: steps.playwright-cache.outputs.cache-hit == 'true'
-              run: bunx playwright install-deps chromium
 
             - name: Run E2E tests
               run: bun run test:e2e

@@ -131,7 +131,7 @@ export function SearchInput({
                 }}
                 onKeyDown={handleKeyDown}
                 className={cn(
-                    "w-full rounded-md border border-white/14 bg-[#24252a] py-2 pr-8 pl-8 font-sans text-xs text-heading placeholder:text-[#a6a8b3] transition-colors duration-150",
+                    "w-full rounded-md border border-white/14 bg-surface-bar py-2 pr-8 pl-8 font-sans text-xs text-heading placeholder:text-content-subtle shadow-[inset_0_1px_2px_rgba(0,0,0,0.22)] transition-[border-color,background-color,box-shadow] duration-150",
                     "hover:border-white/25 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25",
                     "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
                     disabled && "cursor-not-allowed opacity-60"

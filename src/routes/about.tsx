@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useSyncExternalStore } from "react";
 import {
     HiAcademicCap,
     HiChip,
@@ -10,9 +11,89 @@ import { PageContainer } from "@/components/layout/PageContainer";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageSection } from "@/components/layout/PageSection";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildPageHead, absoluteUrl, AUTHOR_NAME } from "@/lib/site";
+import { formatTenureRange, type YearMonth } from "@/lib/experience-duration";
+import { absoluteUrl, AUTHOR_NAME, buildPageHead } from "@/lib/site";
 
-const SECTION_DIVIDER = "my-3 border-b border-surface-outline/80";
+const SECTION_DIVIDER = "hairline-divider my-3";
+const TIMELINE_NODE_PAST =
+    "absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-primary/60 bg-surface";
+const TIMELINE_DATE_TEXT =
+    "shrink-0 font-mono text-xs text-content-muted tabular-nums";
+
+const emptySubscribe = (): (() => void) => () => {};
+
+function getBuildMonthKey(): string {
+    const year = import.meta.env.VITE_BUILD_YEAR ?? "2026";
+    const month = import.meta.env.VITE_BUILD_MONTH ?? "12";
+    return `${year}-${month}`;
+}
+
+function getClientMonthKey(): string {
+    const now = new Date();
+    return `${now.getFullYear()}-${now.getMonth() + 1}`;
+}
+
+function parseMonthKey(key: string): YearMonth {
+    const [yearRaw, monthRaw] = key.split("-");
+    return {
+        year: Number(yearRaw) || 2026,
+        month: Number(monthRaw) || 12,
+    };
+}
+
+interface ExperienceItem {
+    role: string;
+    start: YearMonth;
+    end: YearMonth | "present";
+    isCurrent?: boolean;
+    summary: string;
+}
+
+const EXPERIENCE_ITEMS: readonly ExperienceItem[] = [
+    {
+        role: "Senior Software Engineer, Stord",
+        start: { year: 2026, month: 3 },
+        end: "present",
+        isCurrent: true,
+        summary:
+            "On the Commerce team, building full-stack applications with TypeScript, React, and Tailwind CSS that power shipping, fulfillment, and upselling workflows across the Stord product ecosystem.",
+    },
+    {
+        role: "Senior Software Engineer, Converse (Nike)",
+        start: { year: 2025, month: 5 },
+        end: { year: 2026, month: 2 },
+        summary:
+            "Transitioned into a technical lead role for a team of 4 engineers, supporting sprint planning, backlog refinement, and code reviews while staying hands-on. Contributed to the DDS component library (30+ components in Storybook), translated functional specs into technical specifications and API contracts, and built customer-facing commerce features with React, TypeScript, and Salesforce Commerce Cloud (PWA Kit). Authored content schemas in Amplience CMS, integrated RESTful APIs for commerce workflows, and supported CI/CD with GitHub Actions and Jenkins.",
+    },
+    {
+        role: "Freelance Software Engineer, MHDesigns",
+        start: { year: 2022, month: 2 },
+        end: { year: 2025, month: 5 },
+        summary:
+            "Built full-stack applications with TypeScript, React, Next.js, Supabase, Appwrite, and Tailwind CSS. Adopted Bun as the primary runtime and test runner on personal projects. Helped early-stage teams reduce technical debt through Agile workflows and modularized legacy codebases. Refactored CPaaS API integrations with database indexing and endpoint optimization.",
+    },
+    {
+        role: "Software Engineer I, Uber Technologies (via Routematch acquisition)",
+        start: { year: 2020, month: 10 },
+        end: { year: 2022, month: 2 },
+        summary:
+            "Retained through Uber's acquisition of Routematch and supported integration efforts across teams serving transit agencies. Contributed to the migration of 3 legacy monoliths to service-oriented architecture using Node.js and JavaScript. Built RESTful APIs and internal tools for transit routing and scheduling, maintained Angular and Vue applications, increased unit and API test coverage by 15% with Mocha, Chai, and Postman, and participated in on-call response for 24/7 transit operations.",
+    },
+    {
+        role: "Software Engineer, Routematch (Acquired by Uber)",
+        start: { year: 2018, month: 10 },
+        end: { year: 2020, month: 10 },
+        summary:
+            "Developed RESTful APIs with Node.js and Express, modernizing legacy integrations for transit platforms. Maintained Vue and AngularJS web apps. Wrote PostgreSQL queries and stored procedures. Contributed to microservices architecture with Docker.",
+    },
+    {
+        role: "Associate Software Engineer, Connecture/DRX",
+        start: { year: 2012, month: 10 },
+        end: { year: 2017, month: 2 },
+        summary:
+            "Began professional software engineering career supporting healthcare web applications for insurance enrollment and benefits management.",
+    },
+];
 
 export const Route = createFileRoute("/about")({
     head: () =>
@@ -26,6 +107,13 @@ export const Route = createFileRoute("/about")({
 });
 
 function AboutPage(): React.ReactElement {
+    const monthKey = useSyncExternalStore(
+        emptySubscribe,
+        getClientMonthKey,
+        getBuildMonthKey
+    );
+    const currentYearMonth = parseMonthKey(monthKey);
+
     const jsonLd = {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
@@ -57,7 +145,7 @@ function AboutPage(): React.ReactElement {
                         height={160}
                         fetchPriority="high"
                         decoding="async"
-                        className="size-32 rounded-full object-cover sm:size-40"
+                        className="size-32 rounded-full object-cover ring-2 ring-primary/35 ring-offset-2 ring-offset-(--background) sm:size-40"
                     />
                 }
                 title="About Me"
@@ -66,7 +154,7 @@ function AboutPage(): React.ReactElement {
                 showDivider
             />
 
-            <PageSection className="grid gap-4 md:grid-cols-2">
+            <PageSection className="animate-reveal grid gap-4 md:grid-cols-2">
                 <article className="surface-card radius-card p-5">
                     <h2 className="inline-flex items-center gap-2 font-bold text-heading">
                         <HiUser className="h-4 w-4 text-primary" />
@@ -101,147 +189,52 @@ function AboutPage(): React.ReactElement {
                 </article>
             </PageSection>
 
-            <PageSection className="surface-card radius-card p-6">
+            <PageSection
+                className="animate-reveal surface-card radius-card p-6"
+                style={{ animationDelay: "60ms" }}
+            >
                 <h2 className="inline-flex items-center gap-2 font-bold text-heading">
                     <HiCode className="h-4 w-4 text-secondary" />
                     Experience Highlights
                 </h2>
                 <div className={SECTION_DIVIDER} />
-                <div className="mt-4 space-y-5">
-                    <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-heading">
+                <div className="relative mt-5 ml-2.5 space-y-7 border-l border-white/12 pl-6">
+                    {EXPERIENCE_ITEMS.map((item) => (
+                        <article key={item.role} className="relative">
                             <span
                                 aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
+                                className={
+                                    item.isCurrent
+                                        ? "absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-secondary ring-4 ring-secondary/20"
+                                        : TIMELINE_NODE_PAST
+                                }
                             />
-                            Senior Software Engineer, Stord
-                        </h3>
-                        <p className="text-content-muted text-sm italic">
-                            March 2026 - Present
-                        </p>
-                        <p className="text-content mt-2">
-                            On the Commerce team, building full-stack
-                            applications with TypeScript, React, and Tailwind
-                            CSS that power shipping, fulfillment, and upselling
-                            workflows across the Stord product ecosystem.
-                        </p>
-                    </article>
-
-                    <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-heading">
-                            <span
-                                aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
-                            />
-                            Senior Software Engineer, Converse (Nike)
-                        </h3>
-                        <p className="text-content-muted text-sm italic">
-                            May 2025 - February 2026
-                        </p>
-                        <p className="text-content mt-2">
-                            Transitioned into a technical lead role for a team
-                            of 4 engineers, supporting sprint planning, backlog
-                            refinement, and code reviews while staying hands-on.
-                            Contributed to the DDS component library (30+
-                            components in Storybook), translated functional
-                            specs into technical specifications and API
-                            contracts, and built customer-facing commerce
-                            features with React, TypeScript, and Salesforce
-                            Commerce Cloud (PWA Kit). Authored content schemas
-                            in Amplience CMS, integrated RESTful APIs for
-                            commerce workflows, and supported CI/CD with GitHub
-                            Actions and Jenkins.
-                        </p>
-                    </article>
-
-                    <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-heading">
-                            <span
-                                aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
-                            />
-                            Freelance Software Engineer, MHDesigns
-                        </h3>
-                        <p className="text-content-muted text-sm italic">
-                            February 2022 - May 2025
-                        </p>
-                        <p className="text-content mt-2">
-                            Built full-stack applications with TypeScript,
-                            React, Next.js, Supabase, Appwrite, and Tailwind
-                            CSS. Adopted Bun as the primary runtime and test
-                            runner on personal projects. Helped early-stage
-                            teams reduce technical debt through Agile workflows
-                            and modularized legacy codebases. Refactored CPaaS
-                            API integrations with database indexing and endpoint
-                            optimization.
-                        </p>
-                    </article>
-
-                    <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-heading">
-                            <span
-                                aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
-                            />
-                            Software Engineer I, Uber Technologies (via
-                            Routematch acquisition)
-                        </h3>
-                        <p className="text-content-muted text-sm italic">
-                            October 2020 - February 2022
-                        </p>
-                        <p className="text-content mt-2">
-                            Retained through Uber&apos;s acquisition of
-                            Routematch and supported integration efforts across
-                            teams serving transit agencies. Contributed to the
-                            migration of 3 legacy monoliths to service-oriented
-                            architecture using Node.js and JavaScript. Built
-                            RESTful APIs and internal tools for transit routing
-                            and scheduling, maintained Angular and Vue
-                            applications, increased unit and API test coverage
-                            by 15% with Mocha, Chai, and Postman, and
-                            participated in on-call response for 24/7 transit
-                            operations.
-                        </p>
-                    </article>
-
-                    <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-heading">
-                            <span
-                                aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
-                            />
-                            Software Engineer, Routematch (Acquired by Uber)
-                        </h3>
-                        <p className="text-content-muted text-sm italic">
-                            October 2018 - October 2020
-                        </p>
-                        <p className="text-content mt-2">
-                            Developed RESTful APIs with Node.js and Express,
-                            modernizing legacy integrations for transit
-                            platforms. Maintained Vue and AngularJS web apps.
-                            Wrote PostgreSQL queries and stored procedures.
-                            Contributed to microservices architecture with
-                            Docker.
-                        </p>
-                    </article>
-
-                    <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-heading">
-                            <span
-                                aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
-                            />
-                            Associate Software Engineer, Connecture/DRX
-                        </h3>
-                        <p className="text-content-muted text-sm italic">
-                            October 2012 - February 2017
-                        </p>
-                        <p className="text-content mt-2">
-                            Began professional software engineering career
-                            supporting healthcare web applications for insurance
-                            enrollment and benefits management.
-                        </p>
-                    </article>
+                            <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <h3 className="font-semibold text-heading">
+                                        {item.role}
+                                    </h3>
+                                    {item.isCurrent ? (
+                                        <span className="inline-flex items-center gap-1.5 rounded-full border border-secondary/35 bg-secondary/12 px-2 py-0.5 font-mono text-[0.6875rem] font-semibold uppercase tracking-wide text-secondary">
+                                            <span
+                                                aria-hidden="true"
+                                                className="h-1.5 w-1.5 rounded-full bg-secondary"
+                                            />
+                                            Current
+                                        </span>
+                                    ) : null}
+                                </div>
+                                <p className={TIMELINE_DATE_TEXT}>
+                                    {formatTenureRange(
+                                        item.start,
+                                        item.end,
+                                        currentYearMonth
+                                    )}
+                                </p>
+                            </div>
+                            <p className="text-content mt-2">{item.summary}</p>
+                        </article>
+                    ))}
                 </div>
             </PageSection>
 
@@ -260,7 +253,7 @@ function AboutPage(): React.ReactElement {
                             />
                             <span>
                                 <strong>M.S. Software Engineering</strong> (in
-                                progress, expected December 2027), Kennesaw
+                                progress, expected December 2028), Kennesaw
                                 State University
                             </span>
                         </li>

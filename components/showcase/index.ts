@@ -3,6 +3,7 @@ export { BadgeShowcase } from "./BadgeShowcase";
 export { BlogShowcase } from "./BlogShowcase";
 export { ButtonShowcase } from "./ButtonShowcase";
 export { CardShowcase } from "./CardShowcase";
+export { FoundationsShowcase } from "./FoundationsShowcase";
 export { LinkShowcase } from "./LinkShowcase";
 export { LoadingShowcase } from "./LoadingShowcase";
 export { PaginationShowcase } from "./PaginationShowcase";

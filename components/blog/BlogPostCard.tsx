@@ -15,6 +15,7 @@ export function BlogPostCard({ post, headingAs }: BlogPostCardProps) {
     return (
         <PostCard
             href={`/blog/${post.slug}`}
+            accent="primary"
             icon={
                 <HiDocumentText
                     aria-hidden="true"

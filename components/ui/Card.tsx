@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Button, type ThoughtfulButtonProps } from "./Button";
+import { handleCardSpotlightMove } from "./component-utils";
 
 const baseClasses =
     "surface-card radius-card card-chrome card-hover flex h-full flex-col p-3 text-content sm:p-4";
@@ -22,6 +23,8 @@ type CardAction = CardActionWithTextLabel | CardActionWithCustomLabel;
 
 type CardActions = [] | [CardAction] | [CardAction, CardAction];
 
+export type CardAccent = "primary" | "secondary" | "tertiary";
+
 export interface ThoughtfulCardProps extends Omit<
     ComponentProps<"article">,
     "children" | "title"
@@ -30,6 +33,7 @@ export interface ThoughtfulCardProps extends Omit<
     subtitle?: string;
     icon?: ReactNode;
     iconClassName?: string;
+    accent?: CardAccent;
     actions?: CardActions;
     children: ReactNode;
 }
@@ -44,8 +48,10 @@ export function Card({
     subtitle,
     icon,
     iconClassName,
+    accent = "primary",
     actions,
     className,
+    onPointerMove,
     children,
     ...props
 }: ThoughtfulCardProps) {
@@ -54,9 +60,17 @@ export function Card({
     const hasTwoActions = visibleActions.length === 2;
 
     return (
-        <article className={cn(baseClasses, className)} {...props}>
+        <article
+            data-accent={accent}
+            onPointerMove={(event) => {
+                handleCardSpotlightMove(event);
+                onPointerMove?.(event);
+            }}
+            className={cn(baseClasses, className)}
+            {...props}
+        >
             <header className="relative z-10 shrink-0">
-                <h3 className="font-heading flex items-center gap-1 text-xl font-semibold text-heading">
+                <h3 className="font-heading flex items-center gap-1.5 text-xl font-semibold text-heading">
                     {icon ? (
                         <span
                             aria-hidden="true"
@@ -77,7 +91,7 @@ export function Card({
                 ) : null}
             </header>
 
-            <div className="relative z-10 my-2.5 border-b border-surface-outline/80" />
+            <div className="hairline-divider relative z-10 my-3" />
 
             <div className="text-content relative z-10 flex flex-1 items-center">
                 {children}

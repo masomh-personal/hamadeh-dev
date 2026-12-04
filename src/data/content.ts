@@ -8,6 +8,7 @@ import type { SeriesNavigation, TagCount } from "@/lib/blog-listing";
 import type { BlogPostSummary } from "@/lib/content/blog";
 import type { ProblemSummary } from "@/lib/content/problems";
 import type { ProblemTagCount } from "@/lib/problem-listing";
+import type { TocHeading } from "@/src/server/markdown";
 
 export interface HomePageData {
     showcasePosts: BlogPostSummary[];
@@ -24,6 +25,7 @@ export interface BlogListingData {
 export interface BlogDetailData {
     post: BlogPostSummary;
     html: string;
+    headings: TocHeading[];
     wordCount: number;
     seriesNav: SeriesNavigation<BlogPostSummary> | null;
     relatedPosts: BlogPostSummary[];
@@ -38,6 +40,7 @@ export interface ProblemDetailData {
     problem: ProblemSummary;
     problemHtml: string;
     remainingHtml: string;
+    headings: TocHeading[];
     wordCount: number;
 }
 

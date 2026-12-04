@@ -85,9 +85,7 @@ export function PageHeader({
                     </div>
                     <div>{content}</div>
                 </div>
-                {showDivider ? (
-                    <hr className="mt-6 border-surface-outline/60" />
-                ) : null}
+                {showDivider ? <hr className="hairline-divider mt-6" /> : null}
             </header>
         );
     }
@@ -95,9 +93,7 @@ export function PageHeader({
     return (
         <header className={cn(PAGE_HEADER_BASE_CLASS, className)}>
             {content}
-            {showDivider ? (
-                <hr className="mt-6 border-surface-outline/60" />
-            ) : null}
+            {showDivider ? <hr className="hairline-divider mt-6" /> : null}
         </header>
     );
 }

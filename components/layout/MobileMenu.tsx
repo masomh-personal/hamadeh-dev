@@ -110,9 +110,9 @@ export function MobileMenu({ items }: MobileMenuProps) {
                 <div
                     ref={menuPanelRef}
                     id="mobile-navigation"
-                    className="absolute inset-x-0 top-16 border-b border-(--border) bg-[#24252a] px-6 py-4 shadow-xl"
+                    className="animate-menu-in absolute inset-x-0 top-16 border-b border-(--border) bg-surface-bar/98 px-6 py-4 shadow-[0_16px_32px_rgba(0,0,0,0.45)] backdrop-blur-md"
                 >
-                    <div className="mx-auto flex max-w-6xl flex-col gap-3">
+                    <div className="mx-auto flex max-w-6xl flex-col gap-1.5">
                         {items.map((item) => {
                             const isActive =
                                 !item.external &&
@@ -129,10 +129,10 @@ export function MobileMenu({ items }: MobileMenuProps) {
                                     onClick={() => setOpenForPathname(null)}
                                     icon={item.icon}
                                     iconPosition="left"
-                                    className={`text-sm transition-colors ${
+                                    className={`mx-0 w-full rounded-md border px-3 py-2 text-sm no-underline hover:no-underline transition-[color,background-color,border-color] duration-150 ${
                                         isActive
-                                            ? "text-primary"
-                                            : "text-muted hover:text-primary"
+                                            ? "border-primary/28 bg-primary/10 text-primary"
+                                            : "border-transparent text-muted hover:border-white/10 hover:bg-white/5 hover:text-heading"
                                     }`}
                                     aria-current={isActive ? "page" : undefined}
                                 >

@@ -48,6 +48,18 @@ export function RichMarkdownContent({
             const setStatus = (status: "idle" | "copied" | "failed"): void => {
                 if (status === "copied") {
                     button.setAttribute("aria-label", "Copied");
+                    button.classList.remove(
+                        "border-transparent",
+                        "text-[#e4e4e7]",
+                        "border-danger/45",
+                        "bg-danger/14",
+                        "text-danger"
+                    );
+                    button.classList.add(
+                        "border-secondary/45",
+                        "bg-secondary/14",
+                        "text-secondary"
+                    );
                     copyIcon?.classList.add("hidden");
                     copiedIcon?.classList.remove("hidden");
                     if (copyLabel) {
@@ -61,6 +73,18 @@ export function RichMarkdownContent({
 
                 if (status === "failed") {
                     button.setAttribute("aria-label", "Copy failed, try again");
+                    button.classList.remove(
+                        "border-transparent",
+                        "text-[#e4e4e7]",
+                        "border-secondary/45",
+                        "bg-secondary/14",
+                        "text-secondary"
+                    );
+                    button.classList.add(
+                        "border-danger/45",
+                        "bg-danger/14",
+                        "text-danger"
+                    );
                     copyIcon?.classList.remove("hidden");
                     copyIcon?.classList.add("text-danger");
                     copiedIcon?.classList.add("hidden");
@@ -74,6 +98,15 @@ export function RichMarkdownContent({
                 }
 
                 button.setAttribute("aria-label", "Copy code");
+                button.classList.remove(
+                    "border-secondary/45",
+                    "bg-secondary/14",
+                    "text-secondary",
+                    "border-danger/45",
+                    "bg-danger/14",
+                    "text-danger"
+                );
+                button.classList.add("border-transparent", "text-[#e4e4e7]");
                 copyIcon?.classList.remove("hidden", "text-danger");
                 copiedIcon?.classList.add("hidden");
                 if (copyLabel) {

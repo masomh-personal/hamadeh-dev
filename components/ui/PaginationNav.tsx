@@ -60,9 +60,10 @@ export function PaginationNav({
     const visiblePages = getVisiblePages(currentPage, totalPages);
 
     const itemBase =
-        "inline-flex items-center justify-center rounded-md text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
+        "inline-flex items-center justify-center rounded-md border border-transparent text-xs font-semibold transition-[color,background-color,border-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
     const itemSize = "h-8 min-w-7 px-1.5";
-    const itemInteractive = "hover:bg-white/8 hover:text-heading";
+    const itemInteractive =
+        "hover:border-white/14 hover:bg-white/8 hover:text-heading";
     const buttonPadding = "px-3.5";
     const disabledDim = "opacity-40";
 
