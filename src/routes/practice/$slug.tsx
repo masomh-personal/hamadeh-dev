@@ -82,6 +82,7 @@ function PracticeDetailPage(): React.ReactElement {
             <BackButton
                 href="/practice"
                 label="Back to Coding Practice"
+                accent="secondary"
                 className="w-full justify-center"
             />
             <div className="hairline-divider mt-4" />
@@ -116,6 +117,7 @@ function PracticeDetailPage(): React.ReactElement {
                             <BackButton
                                 href="/practice"
                                 label="Back to Coding Practice"
+                                accent="secondary"
                                 className={cn(
                                     "mt-3 basis-full justify-center px-4 sm:mt-0 sm:ml-auto sm:basis-auto sm:justify-start sm:px-3",
                                     hasSidebar && "lg:hidden"
