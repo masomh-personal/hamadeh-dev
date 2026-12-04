@@ -2,6 +2,13 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.7.2 - 2026-12-04
+
+### Fixed
+
+- Pinned the `Back to Blog` header and `Series` overview card inside the desktop `TableOfContents` rail while scoping vertical scrolling to the `On this page` list so the series card is no longer clipped on `800px`-tall viewports (`components/markdown/TableOfContents.tsx`).
+- Formatted sidebar series `Prev`/`Next` links to display `Part N: <subtitle>` with a full-title `title` tooltip instead of repeating the series name before truncation (`src/routes/blog/$slug.tsx`).
+
 ## 4.7.1 - 2026-12-04
 
 ### Changed

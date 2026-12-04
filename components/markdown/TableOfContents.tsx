@@ -202,10 +202,13 @@ export function TableOfContents({
     const styles = ACCENT_STYLES[accent];
 
     return (
-        <aside className="hidden lg:sticky lg:top-24 lg:-mx-1.5 lg:block lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto lg:px-1.5 lg:py-1">
-            {header}
+        <aside className="hidden lg:sticky lg:top-24 lg:-mx-1.5 lg:flex lg:max-h-[calc(100dvh-7rem)] lg:flex-col lg:self-start lg:px-1.5 lg:py-1">
+            {header ? <div className="shrink-0">{header}</div> : null}
             {hasToc ? (
-                <nav aria-label="On this page">
+                <nav
+                    aria-label="On this page"
+                    className="min-h-0 flex-1 overflow-y-auto"
+                >
                     <p
                         className={cn(
                             "px-1 font-mono text-[0.7rem] font-bold uppercase tracking-widest",
@@ -250,7 +253,7 @@ export function TableOfContents({
                     </ul>
                 </nav>
             ) : null}
-            {footer}
+            {footer ? <div className="shrink-0">{footer}</div> : null}
         </aside>
     );
 }
