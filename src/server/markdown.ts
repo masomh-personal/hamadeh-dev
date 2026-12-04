@@ -54,6 +54,11 @@ const SHIKI_CONTRAST_OVERRIDES: Record<string, string> = {
 
 const HEADING_TAGS = new Set(["h2", "h3", "h4"]);
 
+export interface TocHeading {
+    id: string;
+    text: string;
+}
+
 function extractHastText(children: ElementContent[]): string {
     let result = "";
     for (const child of children) {
@@ -95,8 +100,9 @@ function extractCodeLanguage(preNode: Element): string | undefined {
 }
 
 function rehypeHeadingAnchors() {
-    return (tree: Root): void => {
+    return (tree: Root, file: { data: Record<string, unknown> }): void => {
         const allocateId = createHeadingIdAllocator();
+        const headings: TocHeading[] = [];
 
         visit(tree, "element", (node: Element) => {
             if (!HEADING_TAGS.has(node.tagName)) {
@@ -107,6 +113,10 @@ function rehypeHeadingAnchors() {
             const id = allocateId(headingText);
             if (!id) {
                 return;
+            }
+
+            if (node.tagName === "h2") {
+                headings.push({ id, text: headingText });
             }
 
             const existingClass: unknown = node.properties?.className;
@@ -147,6 +157,8 @@ function rehypeHeadingAnchors() {
                 children: [{ type: "text", value: "#" }],
             });
         });
+
+        file.data.headings = headings;
     };
 }
 
@@ -420,14 +432,32 @@ function getProcessor() {
 
 /**
  * Compiles Markdown into sanitized, Shiki-highlighted HTML with heading
- * anchors and copy-button wrappers.
+ * anchors and copy-button wrappers, and extracts top-level `h2` headings
+ * for table-of-contents sidebars.
  */
-export async function renderMarkdownToHtml(markdown: string): Promise<string> {
+export async function renderMarkdownWithHeadings(
+    markdown: string
+): Promise<{ html: string; headings: TocHeading[] }> {
     if (!markdown.trim()) {
-        return "";
+        return { html: "", headings: [] };
     }
 
     const processor = getProcessor();
     const file = await processor.process(markdown);
-    return String(file);
+    const headings = Array.isArray(file.data.headings)
+        ? (file.data.headings as TocHeading[])
+        : [];
+    return {
+        html: String(file),
+        headings,
+    };
+}
+
+/**
+ * Compiles Markdown into sanitized, Shiki-highlighted HTML with heading
+ * anchors and copy-button wrappers.
+ */
+export async function renderMarkdownToHtml(markdown: string): Promise<string> {
+    const { html } = await renderMarkdownWithHeadings(markdown);
+    return html;
 }

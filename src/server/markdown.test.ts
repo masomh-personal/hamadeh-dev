@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { renderMarkdownToHtml } from "./markdown";
+import { renderMarkdownToHtml, renderMarkdownWithHeadings } from "./markdown";
 
 describe("renderMarkdownToHtml", () => {
     test("returns empty string for empty or whitespace-only markdown", async () => {
@@ -16,6 +16,19 @@ describe("renderMarkdownToHtml", () => {
         expect(html).toContain('href="#summary"');
         expect(html).toContain('id="summary-1"');
         expect(html).toContain('href="#summary-1"');
+    });
+
+    test("extracts deduplicated h2 headings only for TOC sidebars", async () => {
+        const { html, headings } = await renderMarkdownWithHeadings(
+            "## Overview\n\n### Subdetail\n\n## Overview\n\n#### Deep note\n\n## Tradeoffs"
+        );
+
+        expect(html).toContain('id="subdetail"');
+        expect(headings).toEqual([
+            { id: "overview", text: "Overview" },
+            { id: "overview-1", text: "Overview" },
+            { id: "tradeoffs", text: "Tradeoffs" },
+        ]);
     });
 
     test("wraps Shiki fenced code blocks with language header, focusable code region, accessible contrast, and copy button", async () => {

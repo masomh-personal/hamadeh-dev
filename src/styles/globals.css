@@ -379,6 +379,10 @@
     border-radius: 0.15rem;
 }
 
+.prose.prose-content :is(h2, h3, h4) a {
+    text-decoration: none;
+}
+
 .prose.prose-content {
     --tw-prose-body: var(--foreground);
     --tw-prose-invert-body: var(--foreground);

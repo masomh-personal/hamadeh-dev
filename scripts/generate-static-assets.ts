@@ -34,7 +34,10 @@ import { getProblemTagCounts } from "@/lib/problem-listing";
 import { splitProblemSections } from "@/lib/problem-markdown";
 import { selectMostRecent } from "@/lib/recent-content";
 import { absoluteUrl, AUTHOR_EMAIL, AUTHOR_NAME, SITE_NAME } from "@/lib/site";
-import { renderMarkdownToHtml } from "@/src/server/markdown";
+import {
+    renderMarkdownToHtml,
+    renderMarkdownWithHeadings,
+} from "@/src/server/markdown";
 
 const PUBLIC_DIR = join(process.cwd(), "public");
 const GENERATED_DIR = join(process.cwd(), "src", "generated");
@@ -244,7 +247,9 @@ async function generateStaticAssets(): Promise<void> {
     await Promise.all([
         ...fullPosts.map(async (fullPost) => {
             const summary = toBlogPostSummary(fullPost);
-            const html = await renderMarkdownToHtml(fullPost.content);
+            const { html, headings } = await renderMarkdownWithHeadings(
+                fullPost.content
+            );
             const seriesNav = getSeriesNavigation(posts, summary);
             const relatedPosts = getRelatedPosts(posts, summary, 3);
             const wordCount = fullPost.content
@@ -258,6 +263,7 @@ async function generateStaticAssets(): Promise<void> {
                 JSON.stringify({
                     post: summary,
                     html,
+                    headings,
                     wordCount,
                     seriesNav,
                     relatedPosts,
@@ -269,9 +275,9 @@ async function generateStaticAssets(): Promise<void> {
             const { problemContent, remainingContent } = splitProblemSections(
                 fullProblem.content
             );
-            const [problemHtml, remainingHtml] = await Promise.all([
+            const [problemHtml, remaining] = await Promise.all([
                 renderMarkdownToHtml(problemContent),
-                renderMarkdownToHtml(remainingContent),
+                renderMarkdownWithHeadings(remainingContent),
             ]);
             const wordCount = fullProblem.content
                 .trim()
@@ -284,7 +290,8 @@ async function generateStaticAssets(): Promise<void> {
                 JSON.stringify({
                     problem: summary,
                     problemHtml,
-                    remainingHtml,
+                    remainingHtml: remaining.html,
+                    headings: remaining.headings,
                     wordCount,
                 })
             );
