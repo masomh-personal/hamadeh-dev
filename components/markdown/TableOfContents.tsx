@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from "react";
+import type { MouseEvent, MutableRefObject, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { HiChevronDown } from "react-icons/hi";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,7 @@ interface TableOfContentsProps {
     headings: readonly TocHeading[];
     accent?: TocAccent;
     title?: string;
+    header?: ReactNode;
     footer?: ReactNode;
 }
 
@@ -49,7 +50,8 @@ function navigateToSection(
     event: MouseEvent<HTMLAnchorElement>,
     headingId: string,
     accent: TocAccent,
-    onSelect?: (id: string) => void
+    onSelect?: (id: string) => void,
+    clickLockUntilRef?: MutableRefObject<number>
 ): void {
     const target = document.getElementById(headingId);
     if (!target) {
@@ -57,6 +59,9 @@ function navigateToSection(
     }
 
     event.preventDefault();
+    if (clickLockUntilRef) {
+        clickLockUntilRef.current = Date.now() + 900;
+    }
     onSelect?.(headingId);
     window.history.replaceState(null, "", `#${headingId}`);
 
@@ -91,9 +96,11 @@ function navigateToSection(
 function useActiveHeadingId(headings: readonly TocHeading[]): {
     activeId: string | null;
     setActiveId: (id: string) => void;
+    clickLockUntilRef: MutableRefObject<number>;
 } {
     const firstId = headings[0]?.id ?? null;
     const [selectedId, setSelectedId] = useState<string | null>(firstId);
+    const clickLockUntilRef = useRef(0);
     const activeId = headings.some((h) => h.id === selectedId)
         ? selectedId
         : firstId;
@@ -103,49 +110,17 @@ function useActiveHeadingId(headings: readonly TocHeading[]): {
             return;
         }
 
-        const elements = headings
-            .map((h) => document.getElementById(h.id))
-            .filter((el): el is HTMLElement => el !== null);
+        let rafId: number | null = null;
 
-        if (elements.length === 0) {
-            return;
-        }
-
-        const visibleIds = new Set<string>();
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                for (const entry of entries) {
-                    if (entry.isIntersecting) {
-                        visibleIds.add(entry.target.id);
-                    } else {
-                        visibleIds.delete(entry.target.id);
-                    }
-                }
-
-                if (visibleIds.size > 0) {
-                    const topVisible = headings.find((h) =>
-                        visibleIds.has(h.id)
-                    );
-                    if (topVisible) {
-                        setSelectedId(topVisible.id);
-                    }
-                }
-            },
-            {
-                rootMargin: "-96px 0px -65% 0px",
-                threshold: 0,
+        const resolveActiveHeading = (): void => {
+            rafId = null;
+            if (Date.now() < clickLockUntilRef.current) {
+                return;
             }
-        );
 
-        for (const el of elements) {
-            observer.observe(el);
-        }
-
-        const handleScroll = (): void => {
             const atBottom =
                 window.innerHeight + window.scrollY >=
-                document.documentElement.scrollHeight - 24;
+                document.documentElement.scrollHeight - 32;
             if (atBottom) {
                 const lastHeading = headings[headings.length - 1];
                 if (lastHeading) {
@@ -154,46 +129,81 @@ function useActiveHeadingId(headings: readonly TocHeading[]): {
                 return;
             }
 
-            if (window.scrollY < 48 && firstId) {
-                setSelectedId(firstId);
+            let nextId = firstId;
+            for (const heading of headings) {
+                const el = document.getElementById(heading.id);
+                if (!el) {
+                    continue;
+                }
+                if (el.getBoundingClientRect().top <= 130) {
+                    nextId = heading.id;
+                } else {
+                    break;
+                }
+            }
+
+            if (nextId) {
+                setSelectedId(nextId);
             }
         };
 
-        window.addEventListener("scroll", handleScroll, { passive: true });
+        const scheduleResolve = (): void => {
+            if (rafId !== null) {
+                return;
+            }
+            rafId = window.requestAnimationFrame(resolveActiveHeading);
+        };
+
+        const handleScrollEnd = (): void => {
+            clickLockUntilRef.current = 0;
+            scheduleResolve();
+        };
+
+        window.addEventListener("scroll", scheduleResolve, { passive: true });
+        window.addEventListener("resize", scheduleResolve, { passive: true });
+        window.addEventListener("scrollend", handleScrollEnd, {
+            passive: true,
+        });
 
         return () => {
-            observer.disconnect();
-            window.removeEventListener("scroll", handleScroll);
+            window.removeEventListener("scroll", scheduleResolve);
+            window.removeEventListener("resize", scheduleResolve);
+            window.removeEventListener("scrollend", handleScrollEnd);
+            if (rafId !== null) {
+                window.cancelAnimationFrame(rafId);
+            }
         };
     }, [headings, firstId]);
 
-    return { activeId, setActiveId: setSelectedId };
+    return { activeId, setActiveId: setSelectedId, clickLockUntilRef };
 }
 
 /**
- * Sticky desktop right-rail table of contents with scroll-spy glowing pill
- * indicator, phantom bold width reservation (prevents bold-induced wrapping),
- * smooth scroll + heading arrival spotlight, and optional footer slot.
+ * Sticky desktop right-rail table of contents with deterministic scroll-spy,
+ * glowing active pill, uniform font weight (no wrap jump), smooth scroll +
+ * heading arrival spotlight, and optional header/footer slots.
  */
 export function TableOfContents({
     headings,
     accent = "primary",
     title = "On this page",
+    header,
     footer,
 }: TableOfContentsProps): React.ReactElement | null {
     const hasToc = headings.length >= 2;
-    const { activeId, setActiveId } = useActiveHeadingId(
+    const { activeId, setActiveId, clickLockUntilRef } = useActiveHeadingId(
         hasToc ? headings : []
     );
 
-    if (!hasToc && !footer) {
+    if (!hasToc && !header && !footer) {
         return null;
     }
 
     const styles = ACCENT_STYLES[accent];
 
     return (
-        <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto lg:pr-1">
+        <aside className="hidden lg:sticky lg:top-24 lg:-mx-1.5 lg:block lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto lg:px-1.5 lg:py-1">
+            {header}
             {hasToc ? (
                 <nav aria-label="On this page">
                     <p
@@ -211,20 +221,20 @@ export function TableOfContents({
                                 <li key={heading.id}>
                                     <a
                                         href={`#${heading.id}`}
-                                        aria-label={heading.text}
                                         onClick={(event) =>
                                             navigateToSection(
                                                 event,
                                                 heading.id,
                                                 accent,
-                                                setActiveId
+                                                setActiveId,
+                                                clickLockUntilRef
                                             )
                                         }
                                         aria-current={
                                             isActive ? "location" : undefined
                                         }
                                         className={cn(
-                                            "relative block rounded-md border py-1.5 pr-3 pl-4.5 text-[0.8125rem] leading-snug transition-[color,background-color,border-color,box-shadow] duration-150",
+                                            "relative block rounded-md border py-1.5 pr-3 pl-4.5 text-[0.8125rem] font-medium leading-snug transition-[color,background-color,border-color,box-shadow] duration-150",
                                             "before:pointer-events-none before:absolute before:left-1.5 before:top-1/2 before:h-4 before:w-1 before:-translate-y-1/2 before:rounded-full before:transition-opacity before:duration-150",
                                             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
                                             isActive
@@ -232,22 +242,7 @@ export function TableOfContents({
                                                 : "border-transparent text-content-muted before:opacity-0 hover:border-white/10 hover:bg-white/5 hover:text-heading"
                                         )}
                                     >
-                                        <span className="grid">
-                                            <span
-                                                aria-hidden="true"
-                                                className="invisible col-start-1 row-start-1 font-semibold select-none"
-                                            >
-                                                {heading.text}
-                                            </span>
-                                            <span
-                                                className={cn(
-                                                    "col-start-1 row-start-1",
-                                                    isActive && "font-semibold"
-                                                )}
-                                            >
-                                                {heading.text}
-                                            </span>
-                                        </span>
+                                        {heading.text}
                                     </a>
                                 </li>
                             );
@@ -268,7 +263,7 @@ export function MobileTableOfContents({
     headings,
     accent = "primary",
     title = "On this page",
-}: Omit<TableOfContentsProps, "footer">): React.ReactElement | null {
+}: Omit<TableOfContentsProps, "header" | "footer">): React.ReactElement | null {
     const detailsRef = useRef<HTMLDetailsElement>(null);
 
     if (headings.length < 2) {

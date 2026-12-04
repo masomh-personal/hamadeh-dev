@@ -253,7 +253,7 @@ function AboutPage(): React.ReactElement {
                             />
                             <span>
                                 <strong>M.S. Software Engineering</strong> (in
-                                progress, expected December 2027), Kennesaw
+                                progress, expected December 2028), Kennesaw
                                 State University
                             </span>
                         </li>

@@ -6,6 +6,7 @@ import {
 import { HiArrowLeft, HiArrowRight } from "react-icons/hi";
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { BlogPostHeader } from "@/components/blog/BlogPostHeader";
+import { BackButton } from "@/components/layout/BackButton";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { ReadingProgressBar } from "@/components/layout/ReadingProgressBar";
 import { RichMarkdownContent } from "@/components/markdown/RichMarkdownContent";
@@ -122,6 +123,17 @@ function BlogPostPage(): React.ReactElement {
         </section>
     ) : null;
 
+    const sidebarHeader = (
+        <div className="mb-4">
+            <BackButton
+                href="/blog"
+                label="Back to Blog"
+                className="w-full justify-center"
+            />
+            <div className="hairline-divider mt-4" />
+        </div>
+    );
+
     return (
         <PageContainer className={hasSidebar ? "max-w-[78rem]" : undefined}>
             <ReadingProgressBar />
@@ -136,7 +148,10 @@ function BlogPostPage(): React.ReactElement {
             >
                 <div className="min-w-0">
                     <article className="surface-card radius-card card-chrome p-6 md:p-10">
-                        <BlogPostHeader post={post} />
+                        <BlogPostHeader
+                            post={post}
+                            hideBackButtonOnDesktop={hasSidebar}
+                        />
                         <MobileTableOfContents
                             headings={headings}
                             accent="primary"
@@ -279,6 +294,7 @@ function BlogPostPage(): React.ReactElement {
                     <TableOfContents
                         headings={headings}
                         accent="primary"
+                        header={sidebarHeader}
                         footer={seriesOverviewCard}
                     />
                 ) : null}

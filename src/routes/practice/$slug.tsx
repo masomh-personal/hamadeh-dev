@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui";
 import { formatReadingTime } from "@/lib/reading-time";
 import { absoluteUrl, AUTHOR_NAME, buildPageHead } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import { hasProblemSlug, loadProblemDetailData } from "@/src/data/content";
 
 export const Route = createFileRoute("/practice/$slug")({
@@ -76,6 +77,17 @@ function PracticeDetailPage(): React.ReactElement {
         url: absoluteUrl(`/practice/${problem.slug}`),
     };
 
+    const sidebarHeader = (
+        <div className="mb-4">
+            <BackButton
+                href="/practice"
+                label="Back to Coding Practice"
+                className="w-full justify-center"
+            />
+            <div className="hairline-divider mt-4" />
+        </div>
+    );
+
     return (
         <PageContainer className={hasSidebar ? "max-w-[78rem]" : undefined}>
             <ReadingProgressBar variant="secondary" />
@@ -104,7 +116,10 @@ function PracticeDetailPage(): React.ReactElement {
                             <BackButton
                                 href="/practice"
                                 label="Back to Coding Practice"
-                                className="mt-3 basis-full justify-center px-4 sm:mt-0 sm:ml-auto sm:basis-auto sm:justify-start sm:px-3"
+                                className={cn(
+                                    "mt-3 basis-full justify-center px-4 sm:mt-0 sm:ml-auto sm:basis-auto sm:justify-start sm:px-3",
+                                    hasSidebar && "lg:hidden"
+                                )}
                             />
                         </div>
 
@@ -194,7 +209,11 @@ function PracticeDetailPage(): React.ReactElement {
                 </article>
 
                 {hasSidebar ? (
-                    <TableOfContents headings={headings} accent="secondary" />
+                    <TableOfContents
+                        headings={headings}
+                        accent="secondary"
+                        header={sidebarHeader}
+                    />
                 ) : null}
             </div>
         </PageContainer>
