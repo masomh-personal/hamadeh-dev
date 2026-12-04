@@ -34,7 +34,7 @@ export function NotFoundContent(): React.ReactElement {
                     <h1 className="font-mono text-7xl font-bold text-primary md:text-8xl">
                         404
                     </h1>
-                    <div className="mt-2 font-mono text-sm text-muted">
+                    <div className="mt-2 font-mono text-sm text-content-muted">
                         <span className="font-bold">HTTP Status:</span>{" "}
                         <span className="text-tertiary">Not Found</span>
                     </div>
@@ -49,7 +49,7 @@ export function NotFoundContent(): React.ReactElement {
                         codebase.
                     </p>
                     <div className="surface-card rounded-lg p-4 text-left font-mono text-sm">
-                        <div className="text-content-subtle">
+                        <div className="text-content-muted">
                             {"// Error details:"}
                         </div>
                         <div className="mt-1">
@@ -85,7 +85,7 @@ export function NotFoundContent(): React.ReactElement {
                     </Button>
                 </div>
 
-                <div className="text-content-subtle mt-12 text-sm">
+                <div className="text-content-muted mt-12 text-sm">
                     Or explore: <Link href="/practice">Coding Practice</Link>
                     {" • "}
                     <Link href="/blog">Blog</Link>
@@ -136,7 +136,7 @@ function RootDocument({
                 <div className="flex min-h-screen flex-col">
                     <a
                         href="#main-content"
-                        className="fixed top-3 left-3 z-[100] -translate-y-20 rounded-md bg-primary-solid px-4 py-2 font-bold text-white transition-transform motion-reduce:transition-none focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                        className="fixed top-3 left-3 z-[100] -translate-y-20 rounded-md bg-primary-solid px-4 py-2 font-bold text-white transition-transform motion-reduce:transition-none focus:translate-y-0 focus:outline-hidden focus:ring-2 focus:ring-primary/50"
                     >
                         Skip to main content
                     </a>
@@ -144,7 +144,7 @@ function RootDocument({
                     <main
                         id="main-content"
                         tabIndex={-1}
-                        className="relative flex-1 focus:outline-none"
+                        className="relative flex-1 focus:outline-hidden"
                     >
                         {children}
                     </main>

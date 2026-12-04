@@ -18,24 +18,23 @@ This document is the single source of truth for styling decisions in **hamadeh.d
 ## Hybrid Tailwind v4 Architecture (`src/styles/globals.css`)
 
 1. **`@theme`:** Design tokens exposed as Tailwind utilities (`--color-primary`, `--color-surface`, `--color-surface-bar`, `--color-surface-stage`, `--font-heading`, `--font-body`, `--font-baloo`, `--font-mono`).
-2. **`@layer base`:** `:root` surface/motion CSS variables (`--divider`, `--specular-top`, `--ease-out-expo`, `--duration-fast`, `--duration-base`, `--duration-slow`), ambient radial body wash, `::selection`, and heading/body font defaults.
-3. **`@layer utilities`:** Composable semantic surface & divider utilities.
+2. **`@layer base`:** `:root` surface/motion CSS variables (`--background`, `--heading`, `--foreground`, `--muted-foreground`, `--border`, `--specular-top`, `--ease-out-expo`, `--duration-fast`, `--duration-base`), ambient radial body wash, `::selection`, and heading/body font defaults.
+3. **`@utility`:** Composable semantic surface, divider, and card-hover utilities (Tailwind v4 native, with CSS nesting).
 4. **Component JSX:** Local layout, spacing, and composition via `cn()`.
 
 ### Semantic Utilities
 
-| Category  | Utility               | Purpose                                                                                                                   |
-| --------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Text      | `text-heading`        | High-contrast titles (`#f4f4f5`)                                                                                          |
-| Text      | `text-content`        | Primary readable body text (`#e4e4e7`)                                                                                    |
-| Text      | `text-content-muted`  | Secondary supporting copy (`#a6a8b3`)                                                                                     |
-| Text      | `text-content-subtle` | Low-emphasis metadata (`#a6a8b3`)                                                                                         |
-| Surface   | `surface-card`        | Card shell with border, `#2a2b30` fill, and `1px` top specular bevel                                                      |
-| Surface   | `surface-stage`       | Recessed `#18191d` dot-grid preview stage for `/components`                                                               |
-| Divider   | `hairline-divider`    | Subtle fading `1px` horizontal hairline (`rgba(255, 255, 255, 0.14)` → transparent)                                       |
-| Shape     | `radius-card`         | Standard card corner radius (`0.75rem`)                                                                                   |
-| Elevation | `shadow-elevated`     | Elevated shadow with top specular highlight                                                                               |
-| Motion    | `card-hover`          | GPU lift, accent border/glow, and `@media (hover: hover)` radial spotlight (`data-accent="primary\|secondary\|tertiary"`) |
+| Category  | Utility              | Purpose                                                                                                                   |
+| --------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Text      | `text-heading`       | High-contrast titles (`#f4f4f5`)                                                                                          |
+| Text      | `text-content`       | Primary readable body text (`#e4e4e7`)                                                                                    |
+| Text      | `text-content-muted` | Secondary supporting copy and metadata (`#a6a8b3`)                                                                        |
+| Surface   | `surface-card`       | Card shell with border, `#2a2b30` fill, and `1px` top specular bevel                                                      |
+| Surface   | `surface-stage`      | Recessed `#18191d` dot-grid preview stage for `/components`                                                               |
+| Divider   | `hairline-divider`   | Subtle fading `1px` horizontal hairline (`rgba(255, 255, 255, 0.14)` → transparent)                                       |
+| Shape     | `radius-card`        | Standard card corner radius (`0.75rem`)                                                                                   |
+| Elevation | `shadow-elevated`    | Elevated shadow with top specular highlight                                                                               |
+| Motion    | `card-hover`         | GPU lift, accent border/glow, and `@media (hover: hover)` radial spotlight (`data-accent="primary\|secondary\|tertiary"`) |
 
 ---
 
@@ -48,7 +47,7 @@ Loaded locally via `@fontsource` / `@fontsource-variable`:
 | **Headings & Buttons** | Quicksand Variable | `--font-heading` (`font-heading`) |
 | **Body & Prose**       | Lexend Variable    | `--font-body` (`font-body`)       |
 | **Brand & Tag Pills**  | Baloo 2            | `--font-baloo` (`font-baloo`)     |
-| **Code & Telemetry**   | Fira Code Variable | `--font-mono` (`font-mono`)       |
+| **Code & Telemetry**   | Hasklig            | `--font-mono` (`font-mono`)       |
 
 > **Guardrail:** `e2e/quality-guards.e2e.ts` enforces that `.prose.prose-content p` and `li` match `body` font-size (`0.9375rem`) and use `Lexend`, and that card excerpts (`a p.font-body`) render in `Lexend`.
 
@@ -56,7 +55,7 @@ Loaded locally via `@fontsource` / `@fontsource-variable`:
 
 ## Motion & Micro-Interactions
 
-- **Standard curve:** `--ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1)` with `--duration-fast: 150ms`, `--duration-base: 220ms`, `--duration-slow: 320ms`.
+- **Standard curve:** `--ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1)` with `--duration-fast: 150ms`, and `--duration-base: 220ms`.
 - **GPU-only:** Animate `transform` and `opacity` (never layout properties).
 - **Links (`components/ui/Link.tsx`):** Animated underline (`decoration-transparent` → `decoration-current`) + directional icon glide (`FiArrowRight` / `HiExternalLink`) instead of text scaling.
 - **Buttons (`components/ui/Button.tsx`):** `1px` top inner bevel, restrained resting shadow, hover glow bloom, and tactile `active:scale-[0.98]`.

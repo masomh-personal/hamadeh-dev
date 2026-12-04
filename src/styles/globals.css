@@ -3,9 +3,40 @@
 @import "@fontsource/baloo-2/latin-400.css";
 @import "@fontsource/baloo-2/latin-600.css";
 @import "@fontsource/baloo-2/latin-700.css";
-@import "@fontsource-variable/fira-code";
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+
+@font-face {
+    font-family: "Hasklig";
+    src: url("./fonts/Hasklig-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Hasklig";
+    src: url("./fonts/Hasklig-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Hasklig";
+    src: url("./fonts/Hasklig-Semibold.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Hasklig";
+    src: url("./fonts/Hasklig-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
 
 /* ============================================
    Tailwind CSS v4 Theme Configuration
@@ -15,20 +46,19 @@
     --font-heading-gf: "Quicksand Variable";
     --font-body-gf: "Lexend Variable";
     --font-accent-gf: "Baloo 2";
-    --font-mono-fira: "Fira Code Variable";
+    --font-mono-hasklig: "Hasklig";
 
     --font-sans: var(--font-body-gf), ui-sans-serif, system-ui, sans-serif;
     --font-heading:
         var(--font-heading-gf), ui-sans-serif, system-ui, sans-serif;
     --font-body: var(--font-body-gf), ui-sans-serif, system-ui, sans-serif;
     --font-baloo: var(--font-accent-gf), ui-sans-serif, system-ui, sans-serif;
-    --font-lexend: var(--font-body-gf), ui-sans-serif, system-ui, sans-serif;
     --font-mono:
-        var(--font-mono-fira), ui-monospace, SFMono-Regular, "SF Mono", Menlo,
-        Consolas, monospace;
+        var(--font-mono-hasklig), ui-monospace, SFMono-Regular, "SF Mono",
+        Menlo, Consolas, monospace;
 
     /* Custom Semantic Colors - Soft Graphite Dark (Muted Pastel Blue / Green / Amber) */
-    --color-primary: #8ecae6; /* Muted Pastel Blue (links, active nav, .io) */
+    --color-primary: #8ecae6; /* Muted Pastel Blue (links, active nav, .dev) */
     --color-primary-hover: #b0dcf0;
     --color-primary-solid: #2e6a8e; /* Deep Muted Blue CTA (5.89:1 with white) */
     --color-primary-solid-hover: #265a79; /* 7.44:1 with white */
@@ -43,7 +73,6 @@
     --color-danger: #f29ca3; /* Muted Soft Coral-Red (errors, alerts) */
     --color-danger-solid: #9e3540; /* Deep Muted Crimson CTA (6.91:1 with white) */
     --color-danger-solid-hover: #862b35; /* 8.71:1 with white */
-    --color-muted: #a6a8b3; /* Soft gray muted text on dark */
 
     /* Surface & Border Tokens */
     --color-surface: #2a2b30;
@@ -62,23 +91,17 @@
     :root {
         /* Dark Mode Only - Soft Graphite */
         --background: #1f2024;
-        --surface: #2a2b30;
         --heading: #f4f4f5;
         --foreground: #e4e4e7;
         --muted-foreground: #a6a8b3;
-        --subtle-foreground: #a6a8b3;
         --border: rgba(255, 255, 255, 0.14);
-        --divider: rgba(255, 255, 255, 0.08);
         --specular-top: rgba(255, 255, 255, 0.06);
         --accent: var(--color-primary);
-        --secondary: var(--color-secondary);
-        --tertiary: var(--color-tertiary);
 
         /* Motion Tokens */
         --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
         --duration-fast: 150ms;
         --duration-base: 220ms;
-        --duration-slow: 320ms;
 
         /* Component-specific variables */
         --icon-size-header: 1rem;
@@ -98,12 +121,12 @@
         background-image:
             radial-gradient(
                 ellipse 75% 42% at 18% -8%,
-                rgba(142, 202, 230, 0.055),
+                color-mix(in srgb, var(--color-primary) 5.5%, transparent),
                 transparent 62%
             ),
             radial-gradient(
                 ellipse 65% 38% at 86% -6%,
-                rgba(149, 213, 178, 0.045),
+                color-mix(in srgb, var(--color-secondary) 4.5%, transparent),
                 transparent 60%
             );
         background-repeat: no-repeat;
@@ -114,7 +137,11 @@
     }
 
     ::selection {
-        background-color: rgba(142, 202, 230, 0.25);
+        background-color: color-mix(
+            in srgb,
+            var(--color-primary) 25%,
+            transparent
+        );
         color: var(--heading);
     }
 
@@ -191,92 +218,78 @@
     color: var(--muted-foreground);
 }
 
-@utility text-content-subtle {
-    color: var(--subtle-foreground);
+@utility surface-card {
+    border: 1px solid var(--border);
+    background-color: var(--color-surface);
+    box-shadow:
+        inset 0 1px 0 var(--specular-top),
+        0 1px 3px rgba(0, 0, 0, 0.32),
+        0 4px 12px rgba(0, 0, 0, 0.22);
 }
 
-@layer utilities {
-    .surface-card {
-        border: 1px solid var(--border);
-        background-color: var(--surface);
-        box-shadow:
-            inset 0 1px 0 var(--specular-top),
-            0 1px 3px rgba(0, 0, 0, 0.32),
-            0 4px 12px rgba(0, 0, 0, 0.22);
+@utility surface-stage {
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background-color: var(--color-surface-stage);
+    background-image: radial-gradient(
+        rgba(255, 255, 255, 0.055) 1px,
+        transparent 1px
+    );
+    background-size: 16px 16px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.32);
+}
+
+@utility hairline-divider {
+    height: 1px;
+    border: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.14),
+        rgba(255, 255, 255, 0.06) 65%,
+        transparent
+    );
+}
+
+@utility radius-card {
+    border-radius: 0.75rem;
+}
+
+@utility shadow-elevated {
+    box-shadow:
+        inset 0 1px 0 var(--specular-top),
+        0 4px 12px rgba(0, 0, 0, 0.36),
+        0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+@utility card-chrome {
+    position: relative;
+    overflow: hidden;
+}
+
+@utility card-hover {
+    --card-accent: var(--color-primary);
+    position: relative;
+    isolation: isolate;
+    transition:
+        transform var(--duration-base) var(--ease-out-expo),
+        border-color var(--duration-base) ease-out,
+        box-shadow var(--duration-base) ease-out,
+        background-color var(--duration-base) ease-out;
+
+    &[data-accent="secondary"] {
+        --card-accent: var(--color-secondary);
     }
 
-    .surface-stage {
-        border: 1px solid rgba(255, 255, 255, 0.09);
-        background-color: var(--color-surface-stage);
-        background-image: radial-gradient(
-            rgba(255, 255, 255, 0.055) 1px,
-            transparent 1px
-        );
-        background-size: 16px 16px;
-        box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.32);
+    &[data-accent="tertiary"] {
+        --card-accent: var(--color-tertiary);
     }
 
-    .hairline-divider {
-        height: 1px;
-        border: 0;
-        background: linear-gradient(
-            90deg,
-            rgba(255, 255, 255, 0.14),
-            rgba(255, 255, 255, 0.06) 65%,
-            transparent
-        );
-    }
-
-    .border-surface-card {
-        border-color: var(--border);
-    }
-
-    .surface-outline {
-        border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .radius-card {
-        border-radius: 0.75rem;
-    }
-
-    .shadow-elevated {
-        box-shadow:
-            inset 0 1px 0 var(--specular-top),
-            0 4px 12px rgba(0, 0, 0, 0.36),
-            0 12px 28px rgba(0, 0, 0, 0.28);
-    }
-
-    .card-chrome {
-        position: relative;
-        overflow: hidden;
-    }
-
-    .card-hover {
-        --card-accent-rgb: 142, 202, 230;
-        position: relative;
-        isolation: isolate;
-        transition:
-            transform var(--duration-base) var(--ease-out-expo),
-            border-color var(--duration-base) ease-out,
-            box-shadow var(--duration-base) ease-out,
-            background-color var(--duration-base) ease-out;
-    }
-
-    .card-hover[data-accent="secondary"] {
-        --card-accent-rgb: 149, 213, 178;
-    }
-
-    .card-hover[data-accent="tertiary"] {
-        --card-accent-rgb: 242, 197, 124;
-    }
-
-    .card-hover > * {
+    & > * {
         position: relative;
         z-index: 1;
     }
 
     @media (hover: hover) and (pointer: fine) {
-        .card-hover::before {
+        &::before {
             content: "";
             position: absolute;
             inset: 0;
@@ -286,31 +299,32 @@
             opacity: 0;
             background: radial-gradient(
                 320px circle at var(--spot-x, 50%) var(--spot-y, 0%),
-                rgba(var(--card-accent-rgb), 0.085),
+                color-mix(in srgb, var(--card-accent) 8.5%, transparent),
                 transparent 65%
             );
             transition: opacity var(--duration-base) ease-out;
         }
 
-        .card-hover:hover::before {
+        &:hover::before {
             opacity: 1;
         }
     }
 
-    .card-hover:hover,
-    .card-hover:focus-visible {
+    &:hover,
+    &:focus-visible {
         transform: translateY(-2px);
-        border-color: rgba(var(--card-accent-rgb), 0.48);
+        border-color: color-mix(in srgb, var(--card-accent) 48%, transparent);
         background-color: var(--color-surface-elevated);
         box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.09),
-            0 0 24px -6px rgba(var(--card-accent-rgb), 0.22),
+            0 0 24px -6px
+                color-mix(in srgb, var(--card-accent) 22%, transparent),
             0 6px 16px rgba(0, 0, 0, 0.38),
             0 14px 30px rgba(0, 0, 0, 0.26);
     }
 
-    .card-hover:focus-visible {
-        outline: 2px solid rgb(var(--card-accent-rgb));
+    &:focus-visible {
+        outline: 2px solid var(--card-accent);
         outline-offset: 2px;
     }
 }
@@ -319,27 +333,12 @@
    Prose / Content Overrides
    ============================================ */
 .prose {
-    --tw-prose-body: var(--foreground);
-    --tw-prose-headings: var(--heading);
-    --tw-prose-links: var(--accent);
-    --tw-prose-bold: var(--heading);
-    --tw-prose-bullets: #8a8d98;
-    --tw-prose-counters: #a6a8b3;
-    --tw-prose-quote-borders: var(--accent);
-    --tw-prose-quotes: var(--foreground);
-    --tw-prose-hr: color-mix(
-        in srgb,
-        var(--color-surface-outline) 60%,
-        transparent
-    );
-    --tw-prose-th-borders: rgba(255, 255, 255, 0.24);
-    --tw-prose-td-borders: rgba(255, 255, 255, 0.14);
     --tw-prose-invert-body: var(--foreground);
     --tw-prose-invert-headings: var(--heading);
     --tw-prose-invert-links: var(--accent);
     --tw-prose-invert-bold: var(--heading);
     --tw-prose-invert-bullets: #8a8d98;
-    --tw-prose-invert-counters: #a6a8b3;
+    --tw-prose-invert-counters: var(--muted-foreground);
     --tw-prose-invert-quote-borders: var(--accent);
     --tw-prose-invert-quotes: var(--foreground);
     --tw-prose-invert-hr: color-mix(
@@ -386,8 +385,6 @@
 }
 
 .prose.prose-content {
-    --tw-prose-body: var(--foreground);
-    --tw-prose-invert-body: var(--foreground);
     font-size: 0.9375rem;
     line-height: 1.75;
 }
@@ -524,9 +521,9 @@
 
 /* Inline code styling */
 .prose code:not(pre code) {
-    border: 1px solid rgba(242, 197, 124, 0.32);
-    background: rgba(242, 197, 124, 0.12);
-    color: #f2c57c;
+    border: 1px solid color-mix(in srgb, var(--color-tertiary) 32%, transparent);
+    background: color-mix(in srgb, var(--color-tertiary) 12%, transparent);
+    color: var(--color-tertiary);
     padding: 0.2rem 0.45rem;
     border-radius: 0.35rem;
     font-size: 0.875em;
@@ -570,7 +567,12 @@ samp {
 }
 
 .skeleton-shimmer {
-    background: linear-gradient(90deg, #2a2b30 25%, #373941 50%, #2a2b30 75%);
+    background: linear-gradient(
+        90deg,
+        var(--color-surface) 25%,
+        #373941 50%,
+        var(--color-surface) 75%
+    );
     background-size: 200% 100%;
     animation: shimmer 1.8s ease-in-out infinite;
 }
@@ -713,22 +715,24 @@ samp {
     border-left: 3px solid var(--color-primary);
     background: linear-gradient(
         90deg,
-        rgba(142, 202, 230, 0.2),
-        rgba(142, 202, 230, 0.06) 55%,
+        color-mix(in srgb, var(--color-primary) 20%, transparent),
+        color-mix(in srgb, var(--color-primary) 6%, transparent) 55%,
         transparent
     );
-    box-shadow: 0 0 24px -6px rgba(142, 202, 230, 0.32);
+    box-shadow: 0 0 24px -6px
+        color-mix(in srgb, var(--color-primary) 32%, transparent);
 }
 
 .prose.prose-content :is(h2, h3, h4).heading-spotlight-secondary::before {
     border-left: 3px solid var(--color-secondary);
     background: linear-gradient(
         90deg,
-        rgba(149, 213, 178, 0.2),
-        rgba(149, 213, 178, 0.06) 55%,
+        color-mix(in srgb, var(--color-secondary) 20%, transparent),
+        color-mix(in srgb, var(--color-secondary) 6%, transparent) 55%,
         transparent
     );
-    box-shadow: 0 0 24px -6px rgba(149, 213, 178, 0.32);
+    box-shadow: 0 0 24px -6px
+        color-mix(in srgb, var(--color-secondary) 32%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

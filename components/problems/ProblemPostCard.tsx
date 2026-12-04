@@ -25,7 +25,6 @@ export function ProblemPostCard({ problem, headingAs }: ProblemPostCardProps) {
             }
             readingTimeMinutes={problem.readingTimeMinutes}
             title={problem.title}
-            titleClassName="md:min-h-[3.5rem]"
             excerpt={problem.excerpt}
             headingAs={headingAs}
             headerTrailing={

@@ -89,7 +89,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
                             current === pathname ? null : pathname
                         )
                     }
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 text-muted transition-colors hover:bg-white/8 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 text-content-muted transition-colors hover:bg-white/8 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
                     aria-label={
                         isOpen
                             ? "Close navigation menu"
@@ -132,7 +132,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
                                     className={`mx-0 w-full rounded-md border px-3 py-2 text-sm no-underline hover:no-underline transition-[color,background-color,border-color] duration-150 ${
                                         isActive
                                             ? "border-primary/28 bg-primary/10 text-primary"
-                                            : "border-transparent text-muted hover:border-white/10 hover:bg-white/5 hover:text-heading"
+                                            : "border-transparent text-content-muted hover:border-white/10 hover:bg-white/5 hover:text-heading"
                                     }`}
                                     aria-current={isActive ? "page" : undefined}
                                 >

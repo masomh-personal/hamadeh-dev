@@ -31,7 +31,7 @@ export function Footer() {
                         target="_blank"
                         rel="noopener noreferrer"
                         title={title || "View GitHub repository"}
-                        className="group inline-flex max-w-full items-stretch overflow-hidden rounded-lg border border-primary/40 bg-surface text-[0.75rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_4px_rgba(0,0,0,0.36)] transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-px hover:border-primary/75 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_0_1px_rgba(142,202,230,0.22),0_0_22px_-2px_rgba(142,202,230,0.4),0_6px_16px_rgba(0,0,0,0.45)] active:translate-y-0 active:scale-[0.99] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
+                        className="group inline-flex max-w-full items-stretch overflow-hidden rounded-lg border border-primary/40 bg-surface text-[0.75rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_4px_rgba(0,0,0,0.36)] transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-px hover:border-primary/75 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_0_1px_rgba(142,202,230,0.22),0_0_22px_-2px_rgba(142,202,230,0.4),0_6px_16px_rgba(0,0,0,0.45)] active:translate-y-0 active:scale-[0.99] motion-reduce:transform-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
                     >
                         <span className="sr-only">
                             View GitHub repository —{" "}
@@ -63,7 +63,7 @@ export function Footer() {
                     </a>
 
                     {/* Line 2: Copyright and tagline */}
-                    <p className="text-content-subtle flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-xs leading-tight">
+                    <p className="text-content-muted flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-xs leading-tight">
                         {/* No year: a static build would freeze it until the next deploy. */}
                         <span>
                             © <strong>hamadeh.dev</strong>. All rights reserved.

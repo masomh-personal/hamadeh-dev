@@ -18,7 +18,7 @@ export function SearchInputShowcase(): React.ReactElement {
                 <ShowcaseStage title="Interactive & States">
                     <div className="grid max-w-md gap-6">
                         <div className="space-y-2">
-                            <p className="text-content-subtle font-mono text-xs uppercase tracking-widest">
+                            <p className="text-content-muted font-mono text-xs uppercase tracking-widest">
                                 Interactive
                             </p>
                             <SearchInput
@@ -35,7 +35,7 @@ export function SearchInputShowcase(): React.ReactElement {
                                 }}
                             />
                             {lastSubmitted ? (
-                                <p className="text-content-subtle text-xs">
+                                <p className="text-content-muted text-xs">
                                     Submitted:{" "}
                                     <span className="font-mono text-heading">
                                         {lastSubmitted}
@@ -47,7 +47,7 @@ export function SearchInputShowcase(): React.ReactElement {
                         <div className="hairline-divider" />
 
                         <div className="space-y-2">
-                            <p className="text-content-subtle font-mono text-xs uppercase tracking-widest">
+                            <p className="text-content-muted font-mono text-xs uppercase tracking-widest">
                                 Searching · Equalizer (Default)
                             </p>
                             <SearchInput
@@ -60,7 +60,7 @@ export function SearchInputShowcase(): React.ReactElement {
                         </div>
 
                         <div className="space-y-2">
-                            <p className="text-content-subtle font-mono text-xs uppercase tracking-widest">
+                            <p className="text-content-muted font-mono text-xs uppercase tracking-widest">
                                 Searching · Terminal
                             </p>
                             <SearchInput
@@ -73,7 +73,7 @@ export function SearchInputShowcase(): React.ReactElement {
                         </div>
 
                         <div className="space-y-2">
-                            <p className="text-content-subtle font-mono text-xs uppercase tracking-widest">
+                            <p className="text-content-muted font-mono text-xs uppercase tracking-widest">
                                 Disabled
                             </p>
                             <SearchInput

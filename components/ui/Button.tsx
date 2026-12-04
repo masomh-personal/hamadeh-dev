@@ -79,11 +79,11 @@ export interface ThoughtfulButtonProps extends Omit<
     onClick?: (event: ButtonClickEvent) => void;
 }
 
-const baseClasses = `relative rounded-md font-bold uppercase transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out inline-flex items-center justify-center
+const baseClasses = `relative rounded-md font-semibold uppercase transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out inline-flex items-center justify-center
 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none
 [&_svg]:block [&_svg]:shrink-0
 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:active:scale-100
-focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)`;
+focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)`;
 
 function getButtonClasses({
     variant,

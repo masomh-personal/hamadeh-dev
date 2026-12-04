@@ -14,12 +14,12 @@ export function CardShowcase() {
             <ShowcaseStage
                 title="Card Matrix"
                 trailing={
-                    <span className="text-content-subtle font-mono text-[0.7rem]">
+                    <span className="text-content-muted font-mono text-[0.7rem]">
                         primary · secondary · tertiary
                     </span>
                 }
             >
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     <Card
                         title="Single Action"
                         subtitle="Single-action cards render one full-width primary button."
@@ -87,7 +87,7 @@ export function CardShowcase() {
 
                     <Card
                         title="Long Subtitle Handling"
-                        subtitle="This subtitle is intentionally much longer than ideal to show the presentational-first behavior. The component renders provided content as-is, so consumers can see when copy gets too verbose and decide where to enforce content constraints."
+                        subtitle="This subtitle is intentionally long to demonstrate single-line ellipsis truncation so card headers stay symmetrical across rows."
                         accent="secondary"
                         className="min-h-68"
                         actions={[

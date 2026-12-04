@@ -21,7 +21,7 @@ const variantClasses: Record<LinkVariant, string> = {
         "text-secondary hover:text-secondary-hover font-heading font-bold text-[0.9rem]",
     tertiary:
         "text-tertiary hover:text-tertiary-hover font-heading font-bold text-[0.9rem]",
-    muted: "text-muted hover:text-primary font-heading font-bold text-[0.9rem]",
+    muted: "text-content-muted hover:text-primary font-heading font-bold text-[0.9rem]",
 };
 
 interface ThoughtfulLinkBaseProps extends Omit<ComponentProps<"a">, "href"> {
@@ -116,7 +116,7 @@ export function Link({
     ...props
 }: ThoughtfulLinkProps) {
     const baseClasses =
-        "group relative inline-flex items-center gap-0.75 rounded-sm px-0.5 -mx-0.5 underline decoration-transparent underline-offset-4 decoration-[1.5px] hover:decoration-current transition-[color,text-decoration-color,background-color,box-shadow] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
+        "group relative inline-flex items-center gap-0.75 rounded-sm px-0.5 -mx-0.5 underline decoration-transparent underline-offset-4 decoration-[1.5px] hover:decoration-current transition-[color,text-decoration-color,background-color,box-shadow] duration-200 ease-out focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
     const classes = cn(variantClasses[variant], baseClasses, className);
     if (asChild) {
         return (

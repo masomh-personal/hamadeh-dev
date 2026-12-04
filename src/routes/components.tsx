@@ -66,7 +66,7 @@ function ComponentsPage(): React.ReactElement {
             >
                 <div className="md:sticky md:top-20 md:self-start">
                     <div className="mb-2 hidden items-center justify-between px-1 md:flex">
-                        <span className="text-content-subtle font-mono text-[0.7rem] font-semibold uppercase tracking-widest">
+                        <span className="text-content-muted font-mono text-[0.7rem] font-semibold uppercase tracking-widest">
                             UI System Lab
                         </span>
                         <span className="rounded border border-primary/25 bg-primary/10 px-1.5 py-0.5 font-mono text-[0.65rem] font-bold text-primary">
@@ -75,7 +75,7 @@ function ComponentsPage(): React.ReactElement {
                     </div>
                     <TabsList
                         aria-label="Component showcase sections"
-                        className="flex w-full items-center gap-2 overflow-x-auto rounded-lg border border-surface-card bg-surface p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] md:h-auto md:flex-col md:items-stretch md:justify-start md:gap-1.5 md:rounded-xl md:border md:border-surface-card md:bg-surface md:p-3"
+                        className="flex w-full items-center gap-2 overflow-x-auto rounded-lg border border-(--border) bg-surface p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] md:h-auto md:flex-col md:items-stretch md:justify-start md:gap-1.5 md:rounded-xl md:p-3"
                     >
                         {showcaseSections.map((section) => (
                             <TabsTrigger
@@ -87,7 +87,7 @@ function ComponentsPage(): React.ReactElement {
                                     <span className="whitespace-nowrap">
                                         {section.label}
                                     </span>
-                                    <span className="tab-trigger-subtitle text-content-subtle hidden text-xs font-normal transition-colors duration-200 md:inline">
+                                    <span className="tab-trigger-subtitle text-content-muted hidden text-xs font-normal transition-colors duration-200 md:inline">
                                         {section.subtitle}
                                     </span>
                                 </span>

@@ -165,7 +165,7 @@ const TYPE_SPECIMENS = [
     },
     {
         role: "Code & Telemetry",
-        fontName: "Fira Code Variable",
+        fontName: "Hasklig",
         token: "--font-mono",
         className: "font-mono text-sm font-medium text-tertiary",
         sample: "O(1) get(key) · O(n) space · --ease-out-expo",
@@ -203,7 +203,7 @@ function SwatchGrid({
     onCopy: (token: string) => void;
 }): React.ReactElement {
     return (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {items.map((item) => {
                 const isCopied = copiedToken === item.token;
                 return (
@@ -211,7 +211,7 @@ function SwatchGrid({
                         key={item.token}
                         type="button"
                         onClick={() => onCopy(item.token)}
-                        className="surface-card group flex cursor-pointer flex-col overflow-hidden rounded-lg text-left transition-[border-color,transform,box-shadow] duration-150 hover:-translate-y-px hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-stage motion-reduce:transform-none"
+                        className="surface-card group flex cursor-pointer flex-col overflow-hidden rounded-lg text-left transition-[border-color,transform,box-shadow] duration-150 hover:-translate-y-px hover:border-primary/50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-stage motion-reduce:transform-none"
                     >
                         <span className="sr-only">Copy CSS token </span>
                         <div
@@ -229,7 +229,7 @@ function SwatchGrid({
                                         {item.contrastBadge}
                                     </span>
                                 </div>
-                                <p className="text-content-subtle mt-1 text-xs">
+                                <p className="text-content-muted mt-1 text-xs">
                                     {item.role}
                                 </p>
                             </div>
@@ -244,7 +244,7 @@ function SwatchGrid({
                                 >
                                     {isCopied ? "Copied token!" : item.token}
                                 </span>
-                                <span className="inline-flex shrink-0 items-center gap-1 text-content-subtle">
+                                <span className="inline-flex shrink-0 items-center gap-1 text-content-muted">
                                     {item.hex}
                                     {isCopied ? (
                                         <HiCheck
@@ -308,7 +308,7 @@ export function FoundationsShowcase(): React.ReactElement {
                 <ShowcaseStage
                     title="Accents & Semantic CTAs"
                     trailing={
-                        <span className="text-content-subtle font-mono text-[0.7rem]">
+                        <span className="text-content-muted font-mono text-[0.7rem]">
                             Click swatch to copy
                         </span>
                     }
@@ -328,7 +328,7 @@ export function FoundationsShowcase(): React.ReactElement {
                             onCopy={handleCopyToken}
                         />
                         <div className="pt-2">
-                            <p className="text-content-subtle mb-2.5 font-mono text-xs uppercase tracking-wider">
+                            <p className="text-content-muted mb-2.5 font-mono text-xs uppercase tracking-wider">
                                 Text Hierarchy
                             </p>
                             <SwatchGrid
@@ -356,7 +356,7 @@ export function FoundationsShowcase(): React.ReactElement {
                                     <p className="font-mono text-xs font-semibold text-heading">
                                         {spec.fontName}
                                     </p>
-                                    <p className="text-content-subtle font-mono text-[0.7rem]">
+                                    <p className="text-content-muted font-mono text-[0.7rem]">
                                         {spec.role} · {spec.token}
                                     </p>
                                 </div>
@@ -367,7 +367,7 @@ export function FoundationsShowcase(): React.ReactElement {
 
                 <ShowcaseStage title="Accent Hover & Motion Tokens">
                     <div className="space-y-5">
-                        <div className="grid gap-4 md:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                             <Card
                                 title="Primary Hover"
                                 subtitle="Used on blog posts & links"
@@ -409,7 +409,7 @@ export function FoundationsShowcase(): React.ReactElement {
                             </Card>
                         </div>
 
-                        <div className="grid gap-3 sm:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                             {MOTION_TOKENS.map((motion) => (
                                 <div
                                     key={motion.token}
@@ -421,7 +421,7 @@ export function FoundationsShowcase(): React.ReactElement {
                                     <p className="mt-1 font-mono text-sm font-bold text-heading">
                                         {motion.value}
                                     </p>
-                                    <p className="text-content-subtle mt-1 text-xs">
+                                    <p className="text-content-muted mt-1 text-xs">
                                         {motion.detail}
                                     </p>
                                 </div>

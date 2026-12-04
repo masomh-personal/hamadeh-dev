@@ -164,7 +164,7 @@ export function ContentListing<TItem extends { slug: string }>({
                     aria-live="polite"
                     className={cn(
                         "mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-widest transition-colors duration-150",
-                        isSearching ? "text-primary" : "text-content-subtle"
+                        isSearching ? "text-primary" : "text-content-muted"
                     )}
                 >
                     {isSearching ? (
@@ -197,7 +197,7 @@ export function ContentListing<TItem extends { slug: string }>({
                                     </span>
                                     .
                                 </p>
-                                <p className="text-content-subtle mt-1 text-sm">
+                                <p className="text-content-muted mt-1 text-sm">
                                     {emptyFilterHint}
                                 </p>
                                 <div className="mt-4">
@@ -213,7 +213,7 @@ export function ContentListing<TItem extends { slug: string }>({
                         ) : (
                             <div
                                 key={`${listing.activeFilter ?? "all"}-${listing.searchQuery}-${listing.page}`}
-                                className="grid gap-4 md:grid-cols-2"
+                                className="grid grid-cols-1 gap-4 md:grid-cols-2"
                             >
                                 {listing.items.map((item, index) => (
                                     <div
@@ -242,7 +242,7 @@ export function ContentListing<TItem extends { slug: string }>({
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0 z-10 flex items-start justify-center pt-16 sm:pt-20"
                         >
-                            <div className="animate-panel-in inline-flex items-center gap-3 rounded-full border border-primary/45 bg-[#24252a]/92 px-5 py-2.5 font-heading text-sm font-bold tracking-wide text-heading shadow-[0_0_0_1px_rgba(142,202,230,0.14),0_0_24px_-4px_rgba(142,202,230,0.35),0_12px_28px_rgba(0,0,0,0.5)] backdrop-blur-md">
+                            <div className="animate-panel-in inline-flex items-center gap-3 rounded-full border border-primary/45 bg-surface-bar/92 px-5 py-2.5 font-heading text-sm font-bold tracking-wide text-heading shadow-[0_0_0_1px_rgba(142,202,230,0.14),0_0_24px_-4px_rgba(142,202,230,0.35),0_12px_28px_rgba(0,0,0,0.5)] backdrop-blur-md">
                                 <SearchEqualizer className="h-4 gap-[2.5px] [&>span]:w-[3px]" />
                                 <span>{searchingMessage}</span>
                             </div>

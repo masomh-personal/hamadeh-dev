@@ -61,7 +61,7 @@ function HomePage(): React.ReactElement {
         <PageContainer>
             <JsonLd data={jsonLd} />
 
-            <PageSection className="grid gap-8 md:grid-cols-[1fr_260px] md:items-center">
+            <PageSection className="grid grid-cols-1 gap-8 md:grid-cols-[1fr_260px] md:items-center">
                 <div>
                     <h1 className="animate-reveal text-center font-bold leading-tight text-heading md:text-left">
                         Hi! I&apos;m Masom.
@@ -103,7 +103,7 @@ function HomePage(): React.ReactElement {
                     className="animate-reveal mx-auto w-full max-w-[240px]"
                     style={{ animationDelay: "70ms" }}
                 >
-                    <div className="shadow-elevated rounded-2xl bg-gradient-to-br from-primary/35 via-white/12 to-secondary/30 p-[1.5px]">
+                    <div className="shadow-elevated rounded-2xl bg-linear-to-br from-primary/35 via-white/12 to-secondary/30 p-[1.5px]">
                         <div className="overflow-hidden rounded-[15px] bg-surface p-2">
                             <img
                                 src="/images/avatar_prof.webp"
@@ -145,7 +145,7 @@ function HomePage(): React.ReactElement {
                             </span>
                         </Button>
                     </div>
-                    <div className="mt-4 grid gap-4 md:grid-cols-3">
+                    <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
                         {showcasePosts.map((post) => (
                             <BlogPostCard
                                 key={post.slug}
@@ -183,7 +183,7 @@ function HomePage(): React.ReactElement {
                             </span>
                         </Button>
                     </div>
-                    <div className="mt-4 grid gap-4 md:grid-cols-3">
+                    <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
                         {showcaseProblems.map((problem) => (
                             <ProblemPostCard
                                 key={problem.slug}
@@ -247,7 +247,7 @@ function HomePage(): React.ReactElement {
                 <h2 className="font-bold text-heading">
                     What&apos;s On This Site
                 </h2>
-                <div className="mt-5 grid gap-4 md:grid-cols-3">
+                <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
                     <Card
                         title="Coding Practice"
                         subtitle="Data structures, algorithms, and real coding scenarios."
@@ -290,7 +290,7 @@ function HomePage(): React.ReactElement {
 
                     <Card
                         title="Components"
-                        subtitle="A live gallery of reusable UI components and design tweaks."
+                        subtitle="Reusable UI components and design tokens."
                         accent="tertiary"
                         icon={
                             <span className="inline-flex rounded-md border border-tertiary/25 bg-tertiary/10 p-1">
