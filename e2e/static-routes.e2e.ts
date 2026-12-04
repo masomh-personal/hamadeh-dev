@@ -22,6 +22,15 @@ test.describe("Static pages and machine-readable routes", () => {
                 name: "Experience Highlights",
             })
         ).toBeVisible();
+        await expect(
+            page.getByRole("heading", {
+                level: 2,
+                name: "Get in Touch",
+            })
+        ).toBeVisible();
+        await expect(
+            page.getByRole("link", { name: "masom@hamadeh.dev" })
+        ).toBeVisible();
 
         await assertNoHorizontalOverflow(page);
     });

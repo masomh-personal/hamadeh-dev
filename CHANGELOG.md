@@ -2,6 +2,12 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.8.0 - 2026-12-04
+
+### Added
+
+- Added a **Get in Touch** contact section on `/about` (`src/routes/about.tsx`) with direct Email (`mailto:` plus one-click Copy with polite `aria-live` feedback), LinkedIn, and GitHub cards, added `email` to the `ProfilePage` JSON-LD `mainEntity`, and covered it in `e2e/static-routes.e2e.ts`.
+
 ## 4.7.2 - 2026-12-04
 
 ### Fixed
