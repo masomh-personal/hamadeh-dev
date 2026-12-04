@@ -1,6 +1,29 @@
 # Changelog
 
-Notable changes to hamadeh.io are documented here by release.
+Notable changes to hamadeh.dev are documented here by release.
+
+## 4.7.0 - 2026-12-03
+
+### Added
+
+- Added build-time `h2` heading extraction (`src/server/markdown.ts`, `scripts/generate-static-assets.ts`) and a sticky right-rail `TableOfContents` (`components/markdown/TableOfContents.tsx`) with deterministic `rAF` scroll-spy, glowing active indicator, smooth-scroll arrival highlight, and mobile `<details>` navigation on blog and coding practice pages (plus a compact Series overview card on series posts).
+- Added a top `ReadingProgressBar` (`components/layout/ReadingProgressBar.tsx`) driven by passive scroll events and GPU `scaleX` transforms.
+- Added `ShowcaseStage` and `FoundationsShowcase` (`components/showcase/`) introducing an interactive Soft Graphite design-system **Foundations** lab tab alongside interactive `ButtonShowcase` and `BadgeShowcase` playgrounds on `/components`.
+- Added build-time + live-hydrated tenure duration calculation (`lib/experience-duration.ts`, `lib/experience-duration.test.ts`, `VITE_BUILD_YEAR` / `VITE_BUILD_MONTH` in `vite.config.ts` and `src/vite-env.d.ts`).
+
+### Changed
+
+- Applied a full-site **Machined Soft Graphite** visual polish (`src/styles/globals.css`), adding `--color-surface-stage`, `--divider`, `--specular-top`, unified motion tokens, top specular card rims, hover-capable pointer spotlights, custom `::selection` / scrollbars, recessed complexity stat tiles, and staggered hero reveal.
+- Updated header active navigation indicators to a flush `2px` bottom bar (`components/layout/Header.tsx`, `components/ui/NavLink.tsx`).
+- Updated career timeline entries on `src/routes/about.tsx` with right-aligned borderless full-month date ranges, live tenure durations, a `Current` indicator badge, and updated the M.S. Software Engineering expected graduation date to `December 2028`.
+- Upgraded blog series navigation (`src/routes/blog/$slug.tsx`) with progress pips and full-width single-card endcap layouts on first and final parts.
+- Moved desktop `BackButton` controls above the sticky `TableOfContents` on `/blog/$slug` and `/practice/$slug` (`components/layout/BackButton.tsx`, `components/blog/BlogPostHeader.tsx`) with a mint `accent="secondary"` variant for Coding Practice (`src/routes/practice/$slug.tsx`).
+- Styled LeetCode difficulty badges as recessed monospace capsules with 3.5px 3-pillar signal meters (`components/ui/Badge.tsx`) and replaced the Coding Practice reading-time icon with a mint `HiCode` icon (`src/routes/practice/$slug.tsx`).
+- Unified the 10-tab `/components` studio layout (`src/routes/components.tsx`) and synced `docs/styling.md` and `docs/color-system.md`.
+
+### Fixed
+
+- Removed a stray underscore link-underline artifact beside markdown heading `#` anchors (`src/styles/globals.css`).
 
 ## 4.6.1 - 2026-12-02
 
