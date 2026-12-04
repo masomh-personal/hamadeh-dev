@@ -1,18 +1,33 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { FaLinkedin } from "react-icons/fa";
 import {
     HiAcademicCap,
+    HiArrowRight,
+    HiCheck,
     HiChip,
+    HiClipboardCopy,
     HiCode,
     HiLightningBolt,
+    HiMail,
     HiUser,
 } from "react-icons/hi";
+import { SiGithub } from "react-icons/si";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageSection } from "@/components/layout/PageSection";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { handleCardSpotlightMove } from "@/components/ui/component-utils";
 import { formatTenureRange, type YearMonth } from "@/lib/experience-duration";
-import { absoluteUrl, AUTHOR_NAME, buildPageHead } from "@/lib/site";
+import {
+    absoluteUrl,
+    AUTHOR_EMAIL,
+    AUTHOR_NAME,
+    buildPageHead,
+} from "@/lib/site";
+
+const LINKEDIN_URL = "https://www.linkedin.com/in/masomh/";
+const GITHUB_URL = "https://github.com/masomh-personal";
 
 const SECTION_DIVIDER = "hairline-divider my-3";
 const TIMELINE_NODE_PAST =
@@ -113,6 +128,34 @@ function AboutPage(): React.ReactElement {
         getBuildMonthKey
     );
     const currentYearMonth = parseMonthKey(monthKey);
+    const [emailCopied, setEmailCopied] = useState(false);
+    const copyTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
+        undefined
+    );
+
+    useEffect(() => {
+        return () => {
+            if (copyTimerRef.current !== undefined) {
+                clearTimeout(copyTimerRef.current);
+            }
+        };
+    }, []);
+
+    const handleCopyEmail = async (): Promise<void> => {
+        try {
+            await navigator.clipboard.writeText(AUTHOR_EMAIL);
+            setEmailCopied(true);
+            if (copyTimerRef.current !== undefined) {
+                clearTimeout(copyTimerRef.current);
+            }
+            copyTimerRef.current = setTimeout(() => {
+                setEmailCopied(false);
+                copyTimerRef.current = undefined;
+            }, 2000);
+        } catch {
+            // Clipboard API may be unavailable in restricted contexts; mailto link remains available.
+        }
+    };
 
     const jsonLd = {
         "@context": "https://schema.org",
@@ -120,16 +163,14 @@ function AboutPage(): React.ReactElement {
         mainEntity: {
             "@type": "Person",
             name: AUTHOR_NAME,
+            email: `mailto:${AUTHOR_EMAIL}`,
             url: absoluteUrl("/about"),
             jobTitle: "Senior Software Engineer",
             worksFor: {
                 "@type": "Organization",
                 name: "Stord",
             },
-            sameAs: [
-                "https://www.linkedin.com/in/masomh/",
-                "https://github.com/masomh-personal",
-            ],
+            sameAs: [LINKEDIN_URL, GITHUB_URL],
         },
     };
 
@@ -346,6 +387,127 @@ function AboutPage(): React.ReactElement {
                         </li>
                     </ul>
                 </article>
+            </PageSection>
+
+            <PageSection className="surface-card radius-card p-6">
+                <h2 className="inline-flex items-center gap-2 font-bold text-heading">
+                    <HiMail className="h-4 w-4 text-primary" />
+                    Get in Touch
+                </h2>
+                <div className={SECTION_DIVIDER} />
+                <p className="text-content-muted text-sm">
+                    Always happy to connect about software architecture,
+                    engineering craft, or interesting projects.
+                </p>
+
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div
+                        data-accent="primary"
+                        onPointerMove={handleCardSpotlightMove}
+                        className="surface-card card-chrome card-hover flex flex-col justify-between gap-3 rounded-lg p-4"
+                    >
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
+                                <HiMail
+                                    aria-hidden="true"
+                                    className="h-4 w-4 shrink-0"
+                                />
+                                Email
+                            </span>
+                            <button
+                                type="button"
+                                onClick={handleCopyEmail}
+                                aria-label={
+                                    emailCopied
+                                        ? "Email address copied"
+                                        : "Copy email address"
+                                }
+                                className="inline-flex items-center gap-1 rounded-md border border-white/12 bg-surface-bar/80 px-2 py-1 font-mono text-[0.6875rem] font-medium text-content-muted transition-colors hover:border-primary/45 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
+                            >
+                                {emailCopied ? (
+                                    <>
+                                        <HiCheck
+                                            aria-hidden="true"
+                                            className="h-3.5 w-3.5 text-secondary"
+                                        />
+                                        <span className="text-secondary">
+                                            Copied
+                                        </span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <HiClipboardCopy
+                                            aria-hidden="true"
+                                            className="h-3.5 w-3.5"
+                                        />
+                                        <span>Copy</span>
+                                    </>
+                                )}
+                            </button>
+                        </div>
+                        <a
+                            href={`mailto:${AUTHOR_EMAIL}`}
+                            className="font-mono text-sm font-medium text-heading transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
+                        >
+                            {AUTHOR_EMAIL}
+                        </a>
+                        <output aria-live="polite" className="sr-only">
+                            {emailCopied ? "Email copied to clipboard" : ""}
+                        </output>
+                    </div>
+
+                    <a
+                        href={LINKEDIN_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-accent="primary"
+                        onPointerMove={handleCardSpotlightMove}
+                        className="surface-card card-chrome card-hover group flex flex-col justify-between gap-3 rounded-lg p-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
+                    >
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
+                                <FaLinkedin
+                                    aria-hidden="true"
+                                    className="h-4 w-4 shrink-0"
+                                />
+                                LinkedIn
+                            </span>
+                            <HiArrowRight
+                                aria-hidden="true"
+                                className="h-3.5 w-3.5 text-content-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-primary motion-reduce:transform-none"
+                            />
+                        </div>
+                        <span className="font-mono text-sm font-medium text-heading transition-colors group-hover:text-primary">
+                            /in/masomh
+                        </span>
+                    </a>
+
+                    <a
+                        href={GITHUB_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-accent="secondary"
+                        onPointerMove={handleCardSpotlightMove}
+                        className="surface-card card-chrome card-hover group flex flex-col justify-between gap-3 rounded-lg p-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-secondary/60"
+                    >
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-secondary">
+                                <SiGithub
+                                    aria-hidden="true"
+                                    className="h-4 w-4 shrink-0"
+                                />
+                                GitHub
+                            </span>
+                            <HiArrowRight
+                                aria-hidden="true"
+                                className="h-3.5 w-3.5 text-content-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-secondary motion-reduce:transform-none"
+                            />
+                        </div>
+                        <span className="font-mono text-sm font-medium text-heading transition-colors group-hover:text-secondary">
+                            @masomh-personal
+                        </span>
+                    </a>
+                </div>
             </PageSection>
         </PageContainer>
     );
