@@ -8,6 +8,8 @@ interface ImportMetaEnv {
     readonly VITE_AUTHOR_EMAIL?: string;
     readonly VITE_GIT_BRANCH?: string;
     readonly VITE_GIT_SHA?: string;
+    readonly VITE_BUILD_YEAR?: string;
+    readonly VITE_BUILD_MONTH?: string;
 }
 
 interface ImportMeta {

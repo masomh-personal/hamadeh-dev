@@ -149,13 +149,38 @@ function BlogPostPage(): React.ReactElement {
                             aria-label={`${seriesNav.series} series navigation`}
                             className="surface-card radius-card mt-6 p-5 md:p-6"
                         >
-                            <p className="text-content-subtle font-mono text-xs uppercase tracking-widest">
-                                Series: {seriesNav.series} · Part{" "}
-                                {seriesNav.currentIndex + 1} of{" "}
-                                {seriesNav.total}
-                            </p>
-                            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                                {seriesNav.previous ? (
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <p className="text-content-subtle font-mono text-xs uppercase tracking-widest">
+                                    Series: {seriesNav.series} · Part{" "}
+                                    {seriesNav.currentIndex + 1} of{" "}
+                                    {seriesNav.total}
+                                </p>
+                                <div
+                                    aria-hidden="true"
+                                    className="flex items-center gap-1"
+                                >
+                                    {Array.from(
+                                        { length: seriesNav.total },
+                                        (_, index) => (
+                                            <span
+                                                key={index}
+                                                className={
+                                                    index ===
+                                                    seriesNav.currentIndex
+                                                        ? "h-1.5 w-6 rounded-full bg-primary"
+                                                        : index <
+                                                            seriesNav.currentIndex
+                                                          ? "h-1.5 w-4 rounded-full bg-primary/45"
+                                                          : "h-1.5 w-4 rounded-full bg-white/12"
+                                                }
+                                            />
+                                        )
+                                    )}
+                                </div>
+                            </div>
+
+                            {seriesNav.previous && seriesNav.next ? (
+                                <div className="mt-4 grid gap-3 sm:grid-cols-2">
                                     <RouterLink
                                         to="/blog/$slug"
                                         params={{
@@ -176,10 +201,6 @@ function BlogPostPage(): React.ReactElement {
                                             {seriesNav.previous.title}
                                         </span>
                                     </RouterLink>
-                                ) : (
-                                    <div />
-                                )}
-                                {seriesNav.next ? (
                                     <RouterLink
                                         to="/blog/$slug"
                                         params={{ slug: seriesNav.next.slug }}
@@ -198,8 +219,58 @@ function BlogPostPage(): React.ReactElement {
                                             {seriesNav.next.title}
                                         </span>
                                     </RouterLink>
-                                ) : null}
-                            </div>
+                                </div>
+                            ) : seriesNav.next ? (
+                                <div className="mt-4">
+                                    <RouterLink
+                                        to="/blog/$slug"
+                                        params={{ slug: seriesNav.next.slug }}
+                                        data-accent="primary"
+                                        onPointerMove={handleCardSpotlightMove}
+                                        className="surface-card card-chrome card-hover group flex items-center justify-between gap-4 rounded-lg p-4"
+                                    >
+                                        <div className="min-w-0">
+                                            <span className="text-content-subtle font-mono text-xs uppercase tracking-wide">
+                                                Up Next · Part{" "}
+                                                {seriesNav.currentIndex + 2}
+                                            </span>
+                                            <p className="font-heading mt-1 text-sm font-semibold text-heading transition-colors duration-150 group-hover:text-primary">
+                                                {seriesNav.next.title}
+                                            </p>
+                                        </div>
+                                        <HiArrowRight
+                                            aria-hidden="true"
+                                            className="h-4 w-4 shrink-0 text-primary transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                                        />
+                                    </RouterLink>
+                                </div>
+                            ) : seriesNav.previous ? (
+                                <div className="mt-4">
+                                    <RouterLink
+                                        to="/blog/$slug"
+                                        params={{
+                                            slug: seriesNav.previous.slug,
+                                        }}
+                                        data-accent="primary"
+                                        onPointerMove={handleCardSpotlightMove}
+                                        className="surface-card card-chrome card-hover group flex items-center justify-between gap-4 rounded-lg p-4"
+                                    >
+                                        <HiArrowLeft
+                                            aria-hidden="true"
+                                            className="h-4 w-4 shrink-0 text-primary transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transform-none"
+                                        />
+                                        <div className="min-w-0 text-right">
+                                            <span className="text-content-subtle font-mono text-xs uppercase tracking-wide">
+                                                Previous · Part{" "}
+                                                {seriesNav.currentIndex}
+                                            </span>
+                                            <p className="font-heading mt-1 text-sm font-semibold text-heading transition-colors duration-150 group-hover:text-primary">
+                                                {seriesNav.previous.title}
+                                            </p>
+                                        </div>
+                                    </RouterLink>
+                                </div>
+                            ) : null}
                         </nav>
                     ) : null}
                 </div>

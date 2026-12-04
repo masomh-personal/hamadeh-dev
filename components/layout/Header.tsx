@@ -60,7 +60,7 @@ export function Header() {
                     <Logo size="default" />
 
                     {/* Desktop Navigation */}
-                    <div className="hidden items-center gap-2 md:flex">
+                    <div className="hidden h-full items-center gap-3 md:flex">
                         {NAVIGATION.map((item) => {
                             const Icon = item.icon;
 

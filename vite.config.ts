@@ -55,6 +55,7 @@ function getAppVersion(): string {
 
 const { branch, sha } = getGitInfo();
 const appVersion = getAppVersion();
+const buildDate = new Date();
 
 export default defineConfig({
     server: {
@@ -67,6 +68,12 @@ export default defineConfig({
         "import.meta.env.VITE_APP_VERSION": JSON.stringify(appVersion),
         "import.meta.env.VITE_GIT_BRANCH": JSON.stringify(branch),
         "import.meta.env.VITE_GIT_SHA": JSON.stringify(sha),
+        "import.meta.env.VITE_BUILD_YEAR": JSON.stringify(
+            String(buildDate.getFullYear())
+        ),
+        "import.meta.env.VITE_BUILD_MONTH": JSON.stringify(
+            String(buildDate.getMonth() + 1)
+        ),
     },
     plugins: [
         tailwindcss(),

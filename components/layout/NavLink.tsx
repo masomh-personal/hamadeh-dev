@@ -44,10 +44,10 @@ export function NavLink({ href, icon, children }: NavLinkProps) {
             href={href}
             icon={icon}
             iconPosition="left"
-            className={`relative mx-0 rounded-md border px-2.5 py-1.5 text-sm no-underline hover:no-underline transition-[color,background-color,border-color] duration-150 ${
+            className={`relative mx-0 inline-flex h-full items-center px-1.5 text-sm no-underline hover:no-underline transition-colors duration-150 ${
                 isActive
-                    ? "border-primary/28 bg-primary/10 text-primary after:pointer-events-none after:absolute after:inset-x-2.5 after:-bottom-px after:h-[2px] after:rounded-full after:bg-primary"
-                    : "border-transparent text-muted hover:border-white/10 hover:bg-white/5 hover:text-heading"
+                    ? "text-primary after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-t-full after:bg-primary after:shadow-[0_0_10px_rgba(142,202,230,0.6)]"
+                    : "text-muted hover:text-heading"
             }`}
             aria-current={isActive ? "page" : undefined}
         >
