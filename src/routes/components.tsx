@@ -7,6 +7,7 @@ import {
     BlogShowcase,
     ButtonShowcase,
     CardShowcase,
+    FoundationsShowcase,
     LinkShowcase,
     LoadingShowcase,
     PaginationShowcase,
@@ -27,6 +28,11 @@ const showcaseSections = [
     { value: "loading", label: "Loading", subtitle: "Overlays and shimmer" },
     { value: "pagination", label: "Pagination", subtitle: "Page navigation" },
     { value: "search", label: "Search", subtitle: "Sidebar search input" },
+    {
+        value: "foundations",
+        label: "Foundations",
+        subtitle: "Palette, type & motion",
+    },
     { value: "qa", label: "A11y QA", subtitle: "Keyboard and focus" },
 ] as const;
 
@@ -58,27 +64,37 @@ function ComponentsPage(): React.ReactElement {
                 defaultValue="button"
                 className="space-y-4 md:grid md:grid-cols-[260px_minmax(0,1fr)] md:items-start md:gap-6 md:space-y-0"
             >
-                <TabsList
-                    aria-label="Component showcase sections"
-                    className="flex w-full items-center gap-2 overflow-x-auto rounded-lg border border-surface-card bg-[#2a2b30] p-2 md:sticky md:top-20 md:h-auto md:self-start md:flex-col md:items-stretch md:justify-start md:gap-2 md:rounded-xl md:border md:border-surface-card md:bg-[#2a2b30] md:p-3"
-                >
-                    {showcaseSections.map((section) => (
-                        <TabsTrigger
-                            key={section.value}
-                            value={section.value}
-                            className={triggerBaseClasses}
-                        >
-                            <span className="flex flex-col items-start leading-tight">
-                                <span className="whitespace-nowrap">
-                                    {section.label}
+                <div className="md:sticky md:top-20 md:self-start">
+                    <div className="mb-2 hidden items-center justify-between px-1 md:flex">
+                        <span className="text-content-subtle font-mono text-[0.7rem] font-semibold uppercase tracking-widest">
+                            UI System Lab
+                        </span>
+                        <span className="rounded border border-primary/25 bg-primary/10 px-1.5 py-0.5 font-mono text-[0.65rem] font-bold text-primary">
+                            {showcaseSections.length}
+                        </span>
+                    </div>
+                    <TabsList
+                        aria-label="Component showcase sections"
+                        className="flex w-full items-center gap-2 overflow-x-auto rounded-lg border border-surface-card bg-surface p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] md:h-auto md:flex-col md:items-stretch md:justify-start md:gap-1.5 md:rounded-xl md:border md:border-surface-card md:bg-surface md:p-3"
+                    >
+                        {showcaseSections.map((section) => (
+                            <TabsTrigger
+                                key={section.value}
+                                value={section.value}
+                                className={triggerBaseClasses}
+                            >
+                                <span className="flex flex-col items-start leading-tight">
+                                    <span className="whitespace-nowrap">
+                                        {section.label}
+                                    </span>
+                                    <span className="tab-trigger-subtitle text-content-subtle hidden text-xs font-normal transition-colors duration-200 md:inline">
+                                        {section.subtitle}
+                                    </span>
                                 </span>
-                                <span className="tab-trigger-subtitle text-content-subtle hidden text-xs font-normal transition-colors duration-200 md:inline">
-                                    {section.subtitle}
-                                </span>
-                            </span>
-                        </TabsTrigger>
-                    ))}
-                </TabsList>
+                            </TabsTrigger>
+                        ))}
+                    </TabsList>
+                </div>
 
                 <div>
                     <TabsContent value="button" className={tabContentClasses}>
@@ -114,6 +130,13 @@ function ComponentsPage(): React.ReactElement {
 
                     <TabsContent value="search" className={tabContentClasses}>
                         <SearchInputShowcase />
+                    </TabsContent>
+
+                    <TabsContent
+                        value="foundations"
+                        className={tabContentClasses}
+                    >
+                        <FoundationsShowcase />
                     </TabsContent>
 
                     <TabsContent value="qa" className={tabContentClasses}>

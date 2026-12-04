@@ -40,7 +40,7 @@ export function Logo({
     const logoContent = (
         <span className={`flex gap-1.5 items-center ${sizes[size].container}`}>
             <HiTerminal
-                className={`${sizes[size].icon} shrink-0 text-primary`}
+                className={`${sizes[size].icon} shrink-0 text-primary transition-transform duration-200 group-hover:scale-105 motion-reduce:transform-none`}
                 aria-hidden="true"
             />
             {/* Text Logo */}
@@ -62,7 +62,7 @@ export function Logo({
     return (
         <Link
             to="/"
-            className="inline-flex rounded-lg px-2 py-1 transition-[background-color,transform] duration-200 ease-out hover:bg-white/8 active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
+            className="group inline-flex rounded-lg border border-transparent px-2 py-1 transition-[background-color,border-color,transform] duration-200 ease-out hover:border-white/10 hover:bg-white/6 active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
             aria-label="hamadeh.dev Home"
         >
             {logoContent}

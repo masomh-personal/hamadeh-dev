@@ -4,6 +4,7 @@ import { getBlogTagPresentation } from "@/components/blog/blog-tags";
 import { getDifficultyPresentation } from "@/components/problems/difficulty-filter";
 import { FilterList, type FilterOption } from "@/components/ui";
 import type { PublishedBlogPost } from "@/lib/content/blog";
+import { ShowcaseHeader, ShowcaseStage } from "./ShowcaseStage";
 
 type ShowcaseBlogPost = PublishedBlogPost;
 
@@ -58,67 +59,69 @@ const showcaseDifficultyOptions: FilterOption[] = (
 export function BlogShowcase() {
     return (
         <section>
-            <h2 className="font-bold text-heading">Blog</h2>
-            <p className="text-content-muted mb-4">
-                Blog-specific components for list cards and post headers,
-                including metadata states.
-            </p>
+            <ShowcaseHeader
+                title="Blog"
+                badge="Cards & Filters"
+                description="Blog-specific components for list cards, URL-driven filter lists, and post headers including metadata states."
+            />
 
-            <div className="space-y-8">
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        BlogPostCard examples
-                    </h3>
+            <div className="space-y-6">
+                <ShowcaseStage title="BlogPostCard Examples">
                     <div className="grid gap-4 lg:grid-cols-2">
                         <BlogPostCard post={publishedBlogPost} headingAs="h4" />
                         <BlogPostCard post={secondaryBlogPost} headingAs="h4" />
                     </div>
-                </div>
+                </ShowcaseStage>
 
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        FilterList, responsive (pills below lg, list with counts
-                        at lg)
-                    </h3>
-                    <FilterList
-                        ariaLabel="Showcase topic filter"
-                        options={showcaseTagOptions}
-                        activeValue="dsa"
-                        totalCount={30}
-                        getHref={() => "/components"}
-                    />
-                </div>
-
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        FilterList, row with dot markers
-                    </h3>
-                    <FilterList
-                        ariaLabel="Showcase difficulty filter"
-                        orientation="row"
-                        marker="dot"
-                        options={showcaseDifficultyOptions}
-                        activeValue="medium"
-                        totalCount={22}
-                        getHref={() => "/components"}
-                    />
-                </div>
-
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        BlogPostHeader examples
-                    </h3>
-                    <div className="space-y-4">
-                        <BlogPostHeader
-                            post={publishedBlogPost}
-                            headingAs="h4"
-                        />
-                        <BlogPostHeader
-                            post={secondaryBlogPost}
-                            headingAs="h4"
-                        />
+                <ShowcaseStage title="FilterList · Responsive & Dot Marker Variants">
+                    <div className="space-y-5">
+                        <div>
+                            <p className="text-content-subtle mb-2.5 font-mono text-xs">
+                                Responsive (pills below lg, stacked list with
+                                counts at lg)
+                            </p>
+                            <FilterList
+                                ariaLabel="Showcase topic filter"
+                                options={showcaseTagOptions}
+                                activeValue="dsa"
+                                totalCount={30}
+                                getHref={() => "/components"}
+                            />
+                        </div>
+                        <div className="hairline-divider" />
+                        <div>
+                            <p className="text-content-subtle mb-2.5 font-mono text-xs">
+                                Row with dot markers
+                            </p>
+                            <FilterList
+                                ariaLabel="Showcase difficulty filter"
+                                orientation="row"
+                                marker="dot"
+                                options={showcaseDifficultyOptions}
+                                activeValue="medium"
+                                totalCount={22}
+                                getHref={() => "/components"}
+                            />
+                        </div>
                     </div>
-                </div>
+                </ShowcaseStage>
+
+                <ShowcaseStage title="BlogPostHeader Examples">
+                    <div className="space-y-6">
+                        <div className="surface-card radius-card p-5">
+                            <BlogPostHeader
+                                post={publishedBlogPost}
+                                headingAs="h4"
+                            />
+                        </div>
+                        <div className="surface-card radius-card p-5">
+                            <BlogPostHeader
+                                post={secondaryBlogPost}
+                                headingAs="h4"
+                            />
+                        </div>
+                    </div>
+                </ShowcaseStage>
             </div>
         </section>
     );

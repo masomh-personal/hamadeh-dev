@@ -63,18 +63,24 @@ function HomePage(): React.ReactElement {
 
             <PageSection className="grid gap-8 md:grid-cols-[1fr_260px] md:items-center">
                 <div>
-                    <h1 className="text-center font-bold leading-tight text-heading md:text-left">
+                    <h1 className="animate-reveal text-center font-bold leading-tight text-heading md:text-left">
                         Hi! I&apos;m Masom.
                         <br />I love building thoughtful software.
                     </h1>
-                    <p className="text-content mt-4 max-w-2xl md:text-lg">
+                    <p
+                        className="animate-reveal text-content mt-4 max-w-2xl md:text-lg"
+                        style={{ animationDelay: "50ms" }}
+                    >
                         This is my personal portfolio and engineering site. I
                         use it to write about software design, share technical
                         decisions, document what I&apos;m building and learning,
                         and work through coding problems with depth and honesty.
                         It&apos;s where I practice the craft in the open.
                     </p>
-                    <div className="mt-7 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+                    <div
+                        className="animate-reveal mt-7 flex flex-wrap items-center justify-center gap-3 md:justify-start"
+                        style={{ animationDelay: "100ms" }}
+                    >
                         <Button
                             href="/blog"
                             size="md"
@@ -93,17 +99,22 @@ function HomePage(): React.ReactElement {
                     </div>
                 </div>
 
-                <div className="mx-auto w-full max-w-[240px]">
-                    <div className="shadow-elevated overflow-hidden rounded-2xl border border-white/12 bg-[#2a2b30] p-2">
-                        <img
-                            src="/images/avatar_prof.webp"
-                            alt="Masom Hamadeh"
-                            width={480}
-                            height={480}
-                            fetchPriority="high"
-                            decoding="async"
-                            className="h-auto w-full rounded-xl object-cover"
-                        />
+                <div
+                    className="animate-reveal mx-auto w-full max-w-[240px]"
+                    style={{ animationDelay: "70ms" }}
+                >
+                    <div className="shadow-elevated rounded-2xl bg-gradient-to-br from-primary/35 via-white/12 to-secondary/30 p-[1.5px]">
+                        <div className="overflow-hidden rounded-[15px] bg-surface p-2">
+                            <img
+                                src="/images/avatar_prof.webp"
+                                alt="Masom Hamadeh"
+                                width={480}
+                                height={480}
+                                fetchPriority="high"
+                                decoding="async"
+                                className="h-auto w-full rounded-xl object-cover"
+                            />
+                        </div>
                     </div>
                 </div>
             </PageSection>
@@ -186,7 +197,7 @@ function HomePage(): React.ReactElement {
 
             <PageSection>
                 <h2 className="font-bold text-heading">About Me</h2>
-                <div className="surface-card radius-card mt-4 p-5">
+                <div className="surface-card radius-card mt-4 p-5 sm:p-6">
                     <p className="text-content">
                         I&apos;m a full-stack software engineer at Stord,
                         working on the Commerce team to build applications that
@@ -210,7 +221,8 @@ function HomePage(): React.ReactElement {
                         right time. I use AI as a copilot, not an autopilot, and
                         this site is where I document that work in public.
                     </p>
-                    <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:justify-center">
+                    <div className="hairline-divider my-5" />
+                    <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
                         <Button
                             href="/blog"
                             variant="secondary"
@@ -239,7 +251,13 @@ function HomePage(): React.ReactElement {
                     <Card
                         title="Coding Practice"
                         subtitle="Data structures, algorithms, and real coding scenarios."
-                        icon={<HiCode className="h-4 w-4 text-primary" />}
+                        accent="primary"
+                        icon={
+                            <span className="inline-flex rounded-md border border-primary/25 bg-primary/10 p-1">
+                                <HiCode className="h-4 w-4 text-primary" />
+                            </span>
+                        }
+                        iconClassName="[&_svg]:h-4 [&_svg]:w-4"
                         className="min-h-56"
                         actions={[
                             { label: "Explore practice", href: "/practice" },
@@ -254,9 +272,13 @@ function HomePage(): React.ReactElement {
                     <Card
                         title="Blog"
                         subtitle="Engineering notes, lessons learned, and build logs."
+                        accent="secondary"
                         icon={
-                            <HiDocumentText className="h-4 w-4 text-secondary" />
+                            <span className="inline-flex rounded-md border border-secondary/25 bg-secondary/10 p-1">
+                                <HiDocumentText className="h-4 w-4 text-secondary" />
+                            </span>
                         }
+                        iconClassName="[&_svg]:h-4 [&_svg]:w-4"
                         className="min-h-56"
                         actions={[{ label: "Read posts", href: "/blog" }]}
                     >
@@ -269,9 +291,13 @@ function HomePage(): React.ReactElement {
                     <Card
                         title="Components"
                         subtitle="A live gallery of reusable UI components and design tweaks."
+                        accent="tertiary"
                         icon={
-                            <HiCollection className="h-4 w-4 text-tertiary" />
+                            <span className="inline-flex rounded-md border border-tertiary/25 bg-tertiary/10 p-1">
+                                <HiCollection className="h-4 w-4 text-tertiary" />
+                            </span>
                         }
+                        iconClassName="[&_svg]:h-4 [&_svg]:w-4"
                         className="min-h-56"
                         actions={[
                             { label: "Open showcase", href: "/components" },

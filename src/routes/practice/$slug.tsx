@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { HiDocumentText } from "react-icons/hi";
 import { BackButton } from "@/components/layout/BackButton";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { ReadingProgressBar } from "@/components/layout/ReadingProgressBar";
 import { RichMarkdownContent } from "@/components/markdown/RichMarkdownContent";
 import { getProblemTagPresentation } from "@/components/problems/problem-tags";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -72,6 +73,7 @@ function PracticeDetailPage(): React.ReactElement {
 
     return (
         <PageContainer>
+            <ReadingProgressBar variant="secondary" />
             <JsonLd data={jsonLd} />
             <article className="surface-card radius-card card-chrome p-6 md:p-10">
                 <header>
@@ -131,20 +133,28 @@ function PracticeDetailPage(): React.ReactElement {
                                     </div>
                                 ) : null}
                             </div>
-                            <div className="border-t border-surface-outline/60 pt-4 md:flex md:flex-col md:justify-center md:border-t-0 md:border-l md:pl-5 md:pt-0">
-                                <div>
-                                    <p className="text-content-subtle text-xs uppercase tracking-wide">
+                            <div className="space-y-3 border-t border-white/10 pt-4 md:flex md:flex-col md:justify-center md:border-t-0 md:border-l md:pl-5 md:pt-0">
+                                <div className="rounded-lg border border-white/10 bg-code-bg/80 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+                                    <p className="text-content-subtle flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-wider">
+                                        <span
+                                            aria-hidden="true"
+                                            className="h-1.5 w-1.5 rounded-full bg-primary"
+                                        />
                                         Time Complexity
                                     </p>
-                                    <p className="text-content mt-2 text-xl font-bold">
+                                    <p className="text-heading mt-1.5 font-mono text-lg font-bold">
                                         {problem.timeComplexity}
                                     </p>
                                 </div>
-                                <div className="mt-5 border-t border-surface-outline/60 pt-5">
-                                    <p className="text-content-subtle text-xs uppercase tracking-wide">
+                                <div className="rounded-lg border border-white/10 bg-code-bg/80 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+                                    <p className="text-content-subtle flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-wider">
+                                        <span
+                                            aria-hidden="true"
+                                            className="h-1.5 w-1.5 rounded-full bg-secondary"
+                                        />
                                         Space Complexity
                                     </p>
-                                    <p className="text-content mt-2 text-xl font-bold">
+                                    <p className="text-heading mt-1.5 font-mono text-lg font-bold">
                                         {problem.spaceComplexity}
                                     </p>
                                 </div>

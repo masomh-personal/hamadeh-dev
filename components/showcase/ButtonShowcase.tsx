@@ -2,9 +2,42 @@ import { Link as RouterLink } from "@tanstack/react-router";
 import { useState } from "react";
 import { HiArrowRight, HiCode, HiCog, HiHome, HiRefresh } from "react-icons/hi";
 import { Button } from "@/components/ui";
+import { cn } from "@/lib/utils";
+import { ShowcaseHeader, ShowcaseStage } from "./ShowcaseStage";
+
+type PlaygroundVariant =
+    | "primary"
+    | "secondary"
+    | "tertiary"
+    | "outline"
+    | "danger"
+    | "danger-soft";
+type PlaygroundSize = "xs" | "sm" | "md" | "lg";
+type PlaygroundIconMode = "none" | "left" | "right";
+
+const VARIANTS: readonly PlaygroundVariant[] = [
+    "primary",
+    "secondary",
+    "tertiary",
+    "outline",
+    "danger",
+    "danger-soft",
+];
+const SIZES: readonly PlaygroundSize[] = ["xs", "sm", "md", "lg"];
+
+const pillBase =
+    "cursor-pointer rounded border px-2.5 py-1 font-mono text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60";
+const pillActive = "border-primary/50 bg-primary/15 text-primary font-semibold";
+const pillIdle =
+    "border-white/12 bg-surface text-content-muted hover:border-white/25 hover:text-heading";
 
 export function ButtonShowcase() {
     const [isSubmittingDemo, setIsSubmittingDemo] = useState(false);
+    const [variant, setVariant] = useState<PlaygroundVariant>("primary");
+    const [size, setSize] = useState<PlaygroundSize>("md");
+    const [iconMode, setIconMode] = useState<PlaygroundIconMode>("left");
+    const [isLoading, setIsLoading] = useState(false);
+    const [isDisabled, setIsDisabled] = useState(false);
 
     const handleSubmitDemo = (): void => {
         if (isSubmittingDemo) return;
@@ -13,104 +46,222 @@ export function ButtonShowcase() {
 
     return (
         <section>
-            <h2 className="font-bold text-heading">Button</h2>
-            <p className="text-content-muted mb-4">
-                Variants, sizing rhythm, action semantics, and edge states.
-            </p>
+            <ShowcaseHeader
+                title="Button"
+                badge="6 Variants"
+                description="Variants, sizing rhythm, action semantics, and edge states with 1px specular bevels and tactile press feedback."
+            />
 
             <div className="space-y-6">
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        Variants
-                    </h3>
+                <ShowcaseStage
+                    title="Interactive Playground"
+                    trailing={
+                        <span className="text-content-subtle font-mono text-[0.7rem]">
+                            {variant} · {size}
+                        </span>
+                    }
+                >
+                    <div className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center">
+                        <div className="space-y-3">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-content-subtle mr-1 font-mono text-[0.7rem] uppercase">
+                                    Variant:
+                                </span>
+                                {VARIANTS.map((v) => (
+                                    <button
+                                        key={v}
+                                        type="button"
+                                        aria-pressed={variant === v}
+                                        onClick={() => setVariant(v)}
+                                        className={cn(
+                                            pillBase,
+                                            variant === v
+                                                ? pillActive
+                                                : pillIdle
+                                        )}
+                                    >
+                                        {v}
+                                    </button>
+                                ))}
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-content-subtle mr-1 font-mono text-[0.7rem] uppercase">
+                                    Size:
+                                </span>
+                                {SIZES.map((s) => (
+                                    <button
+                                        key={s}
+                                        type="button"
+                                        aria-pressed={size === s}
+                                        onClick={() => setSize(s)}
+                                        className={cn(
+                                            pillBase,
+                                            size === s ? pillActive : pillIdle
+                                        )}
+                                    >
+                                        {s}
+                                    </button>
+                                ))}
+                                <span className="text-content-subtle ml-2 mr-1 font-mono text-[0.7rem] uppercase">
+                                    Icon:
+                                </span>
+                                {(["none", "left", "right"] as const).map(
+                                    (mode) => (
+                                        <button
+                                            key={mode}
+                                            type="button"
+                                            aria-pressed={iconMode === mode}
+                                            onClick={() => setIconMode(mode)}
+                                            className={cn(
+                                                pillBase,
+                                                iconMode === mode
+                                                    ? pillActive
+                                                    : pillIdle
+                                            )}
+                                        >
+                                            {mode}
+                                        </button>
+                                    )
+                                )}
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-content-subtle mr-1 font-mono text-[0.7rem] uppercase">
+                                    State:
+                                </span>
+                                <button
+                                    type="button"
+                                    aria-pressed={isLoading}
+                                    onClick={() => setIsLoading((v) => !v)}
+                                    className={cn(
+                                        pillBase,
+                                        isLoading ? pillActive : pillIdle
+                                    )}
+                                >
+                                    isLoading
+                                </button>
+                                <button
+                                    type="button"
+                                    aria-pressed={isDisabled}
+                                    onClick={() => setIsDisabled((v) => !v)}
+                                    className={cn(
+                                        pillBase,
+                                        isDisabled ? pillActive : pillIdle
+                                    )}
+                                >
+                                    disabled
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="surface-card flex min-w-52 items-center justify-center rounded-lg p-5">
+                            <Button
+                                variant={variant}
+                                size={size}
+                                icon={
+                                    iconMode ===
+                                    "none" ? undefined : iconMode === "left" ? (
+                                        <HiCode />
+                                    ) : (
+                                        <HiArrowRight />
+                                    )
+                                }
+                                iconPosition={
+                                    iconMode === "right" ? "right" : "left"
+                                }
+                                isLoading={isLoading}
+                                disabled={isDisabled}
+                            >
+                                Preview Action
+                            </Button>
+                        </div>
+                    </div>
+                </ShowcaseStage>
+
+                <ShowcaseStage title="Variants">
                     <div className="flex flex-wrap gap-3">
                         <Button>Primary</Button>
                         <Button variant="secondary">Secondary</Button>
                         <Button variant="tertiary">Tertiary</Button>
                         <Button variant="outline">Outline</Button>
                         <Button variant="danger">Danger</Button>
+                        <Button variant="danger-soft">Danger Soft</Button>
                     </div>
-                </div>
+                </ShowcaseStage>
 
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        Sizes
-                    </h3>
+                <ShowcaseStage title="Sizes">
                     <div className="flex flex-wrap items-center gap-3">
                         <Button size="xs">Extra Small</Button>
                         <Button size="sm">Small</Button>
                         <Button size="md">Medium</Button>
                         <Button size="lg">Large</Button>
                     </div>
-                </div>
+                </ShowcaseStage>
 
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        With Icons
-                    </h3>
-                    <div className="flex flex-wrap gap-3">
-                        <Button icon={<HiHome />}>Go Home</Button>
-                        <Button
-                            variant="secondary"
-                            icon={<HiArrowRight />}
-                            iconPosition="right"
-                        >
-                            Next
-                        </Button>
+                <ShowcaseStage title="With Icons & Size Contrast">
+                    <div className="space-y-4">
+                        <div className="flex flex-wrap gap-3">
+                            <Button icon={<HiHome />}>Go Home</Button>
+                            <Button
+                                variant="secondary"
+                                icon={<HiArrowRight />}
+                                iconPosition="right"
+                            >
+                                Next
+                            </Button>
+                        </div>
+                        <div className="hairline-divider" />
+                        <div className="flex flex-wrap items-center gap-3">
+                            <Button size="xs" variant="tertiary">
+                                XS Label
+                            </Button>
+                            <Button
+                                size="xs"
+                                variant="tertiary"
+                                icon={<HiHome />}
+                            >
+                                XS Icon
+                            </Button>
+                            <Button size="sm" variant="secondary">
+                                SM Label
+                            </Button>
+                            <Button
+                                size="sm"
+                                variant="secondary"
+                                icon={<HiHome />}
+                            >
+                                SM Icon
+                            </Button>
+                            <Button size="md" variant="primary">
+                                MD Label
+                            </Button>
+                            <Button
+                                size="md"
+                                variant="primary"
+                                icon={<HiHome />}
+                            >
+                                MD Icon
+                            </Button>
+                        </div>
                     </div>
-                </div>
+                </ShowcaseStage>
 
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        Size Contrast (No Icon vs Icon)
-                    </h3>
+                <ShowcaseStage title="Navigation & Radix Slot Composition">
                     <div className="flex flex-wrap items-center gap-3">
-                        <Button size="xs" variant="tertiary">
-                            XS Label
+                        <Button href="/" icon={<HiHome />}>
+                            Link to Home
                         </Button>
-                        <Button size="xs" variant="tertiary" icon={<HiHome />}>
-                            XS Icon
-                        </Button>
-                        <Button size="sm" variant="secondary">
-                            SM Label
-                        </Button>
-                        <Button size="sm" variant="secondary" icon={<HiHome />}>
-                            SM Icon
-                        </Button>
-                        <Button size="md" variant="primary">
-                            MD Label
-                        </Button>
-                        <Button size="md" variant="primary" icon={<HiHome />}>
-                            MD Icon
+                        <Button asChild variant="secondary">
+                            <RouterLink to="/about">
+                                Open About
+                                <HiArrowRight />
+                            </RouterLink>
                         </Button>
                     </div>
-                </div>
+                </ShowcaseStage>
 
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        As Link (href)
-                    </h3>
-                    <Button href="/" icon={<HiHome />}>
-                        Link to Home
-                    </Button>
-                </div>
-
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        As Child (Radix Slot)
-                    </h3>
-                    <Button asChild variant="secondary">
-                        <RouterLink to="/about">
-                            Open About
-                            <HiArrowRight />
-                        </RouterLink>
-                    </Button>
-                </div>
-
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        Edge States
-                    </h3>
+                <ShowcaseStage title="Edge States">
                     <div className="flex flex-wrap items-center gap-3">
                         <Button disabled>Disabled Action</Button>
                         <Button variant="secondary" disabled>
@@ -127,63 +278,57 @@ export function ButtonShowcase() {
                             title="Home"
                         />
                     </div>
-                </div>
+                </ShowcaseStage>
 
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        Loading States
-                    </h3>
-                    <div className="flex flex-wrap items-center gap-3">
-                        <Button
-                            variant="primary"
-                            isLoading
-                            loadingText="Refreshing..."
-                            loadingIcon={
-                                <HiRefresh className="h-4 w-4 animate-[spin_1.6s_linear_infinite] motion-reduce:animate-none" />
-                            }
-                        />
-                        <Button
-                            variant="secondary"
-                            isLoading
-                            loadingText="Building..."
-                            loadingIcon={
-                                <HiCog className="h-4 w-4 animate-[spin_1.6s_linear_infinite] motion-reduce:animate-none" />
-                            }
-                        />
-                        <Button
-                            variant="tertiary"
-                            isLoading
-                            loadingText="Processing..."
-                            loadingIcon={
-                                <HiCode className="h-4 w-4 animate-[spin_1.6s_linear_infinite] motion-reduce:animate-none" />
-                            }
-                        />
+                <ShowcaseStage title="Loading States & Live Submit Demo">
+                    <div className="space-y-4">
+                        <div className="flex flex-wrap items-center gap-3">
+                            <Button
+                                variant="primary"
+                                isLoading
+                                loadingText="Refreshing..."
+                                loadingIcon={
+                                    <HiRefresh className="h-4 w-4 animate-[spin_1.6s_linear_infinite] motion-reduce:animate-none" />
+                                }
+                            />
+                            <Button
+                                variant="secondary"
+                                isLoading
+                                loadingText="Building..."
+                                loadingIcon={
+                                    <HiCog className="h-4 w-4 animate-[spin_1.6s_linear_infinite] motion-reduce:animate-none" />
+                                }
+                            />
+                            <Button
+                                variant="tertiary"
+                                isLoading
+                                loadingText="Processing..."
+                                loadingIcon={
+                                    <HiCode className="h-4 w-4 animate-[spin_1.6s_linear_infinite] motion-reduce:animate-none" />
+                                }
+                            />
+                        </div>
+                        <div className="hairline-divider" />
+                        <div className="flex flex-wrap items-center gap-3">
+                            <Button
+                                variant="primary"
+                                isLoading={isSubmittingDemo}
+                                loadingText="Submitting..."
+                                onClick={handleSubmitDemo}
+                            >
+                                Submit Form
+                            </Button>
+                            <Button
+                                variant="outline"
+                                disabled={!isSubmittingDemo}
+                                icon={<HiRefresh />}
+                                onClick={() => setIsSubmittingDemo(false)}
+                            >
+                                Reset
+                            </Button>
+                        </div>
                     </div>
-                </div>
-
-                <div>
-                    <h3 className="text-content-subtle mb-3 border-t border-surface-outline/40 pt-4 font-mono text-sm">
-                        Live Submit Demo
-                    </h3>
-                    <div className="flex flex-wrap items-center gap-3">
-                        <Button
-                            variant="primary"
-                            isLoading={isSubmittingDemo}
-                            loadingText="Submitting..."
-                            onClick={handleSubmitDemo}
-                        >
-                            Submit Form
-                        </Button>
-                        <Button
-                            variant="outline"
-                            disabled={!isSubmittingDemo}
-                            icon={<HiRefresh />}
-                            onClick={() => setIsSubmittingDemo(false)}
-                        >
-                            Reset
-                        </Button>
-                    </div>
-                </div>
+                </ShowcaseStage>
             </div>
         </section>
     );

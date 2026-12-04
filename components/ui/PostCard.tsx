@@ -2,7 +2,14 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { formatReadingTime } from "@/lib/reading-time";
 import { cn } from "@/lib/utils";
-import { parseInternalHref } from "./component-utils";
+import type { CardAccent } from "./Card";
+import { handleCardSpotlightMove, parseInternalHref } from "./component-utils";
+
+const titleHoverClasses: Record<CardAccent, string> = {
+    primary: "group-hover:text-primary",
+    secondary: "group-hover:text-secondary",
+    tertiary: "group-hover:text-tertiary",
+};
 
 interface PostCardProps {
     href: string;
@@ -11,6 +18,8 @@ interface PostCardProps {
     readingTimeMinutes: number;
     title: string;
     excerpt: string;
+    /** Hover accent tone matching the section identity. */
+    accent?: CardAccent;
     /** Optional right-aligned slot in the meta row, such as a difficulty badge. */
     headerTrailing?: ReactNode;
     /** Optional block pinned to the bottom of the card, such as tag badges. */
@@ -34,6 +43,7 @@ export function PostCard({
     readingTimeMinutes,
     title,
     excerpt,
+    accent = "primary",
     headerTrailing,
     footer,
     titleClassName,
@@ -47,6 +57,8 @@ export function PostCard({
             to={to}
             search={search}
             hash={hash}
+            data-accent={accent}
+            onPointerMove={handleCardSpotlightMove}
             className="surface-card radius-card card-chrome card-hover group flex h-full flex-col p-4 text-content sm:p-5"
         >
             <div className="flex items-center justify-between gap-3">
@@ -61,14 +73,15 @@ export function PostCard({
 
             <Heading
                 className={cn(
-                    "font-heading mt-2 text-xl font-semibold text-heading transition-colors duration-200 group-hover:text-primary",
+                    "font-heading mt-2 text-xl font-semibold text-heading transition-colors duration-200",
+                    titleHoverClasses[accent],
                     titleClassName
                 )}
             >
                 {title}
             </Heading>
 
-            <div className="my-2.5 border-b border-surface-outline/60" />
+            <div className="hairline-divider my-3" />
 
             <p className="font-body text-content line-clamp-3 text-sm leading-relaxed">
                 {excerpt}

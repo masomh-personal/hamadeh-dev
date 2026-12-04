@@ -16,12 +16,12 @@ type LinkIconPosition = "left" | "right";
 
 const variantClasses: Record<LinkVariant, string> = {
     primary:
-        "text-primary hover:text-primary-hover hover:underline font-heading font-bold text-[0.9rem]",
+        "text-primary hover:text-primary-hover font-heading font-bold text-[0.9rem]",
     secondary:
-        "text-secondary hover:text-secondary-hover hover:underline font-heading font-bold text-[0.9rem]",
+        "text-secondary hover:text-secondary-hover font-heading font-bold text-[0.9rem]",
     tertiary:
-        "text-tertiary hover:text-tertiary-hover hover:underline font-heading font-bold text-[0.9rem]",
-    muted: "text-muted hover:text-primary hover:underline font-heading font-bold text-[0.9rem]",
+        "text-tertiary hover:text-tertiary-hover font-heading font-bold text-[0.9rem]",
+    muted: "text-muted hover:text-primary font-heading font-bold text-[0.9rem]",
 };
 
 interface ThoughtfulLinkBaseProps extends Omit<ComponentProps<"a">, "href"> {
@@ -61,14 +61,17 @@ function getDefaultLinkIcon({
         return (
             <HiExternalLink
                 aria-hidden="true"
-                className="h-3.5 w-3.5 shrink-0"
+                className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
             />
         );
     }
 
     if (isInternalNavigation) {
         return (
-            <FiArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+            <FiArrowRight
+                aria-hidden="true"
+                className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
+            />
         );
     }
 
@@ -113,7 +116,7 @@ export function Link({
     ...props
 }: ThoughtfulLinkProps) {
     const baseClasses =
-        "relative inline-flex items-center gap-0.75 rounded-sm px-0.5 -mx-0.5 underline-offset-2 transition-[color,background-color,transform,box-shadow] duration-200 ease-out transform-gpu hover:scale-[1.02] active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
+        "group relative inline-flex items-center gap-0.75 rounded-sm px-0.5 -mx-0.5 underline decoration-transparent underline-offset-4 decoration-[1.5px] hover:decoration-current transition-[color,text-decoration-color,background-color,box-shadow] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
     const classes = cn(variantClasses[variant], baseClasses, className);
     if (asChild) {
         return (

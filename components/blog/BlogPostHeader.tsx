@@ -60,7 +60,7 @@ export function BlogPostHeader({
                 </div>
             ) : null}
 
-            <hr className="mt-6 border-surface-outline/60" />
+            <hr className="hairline-divider mt-6" />
         </header>
     );
 }

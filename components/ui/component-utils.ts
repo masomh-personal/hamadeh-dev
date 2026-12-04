@@ -1,7 +1,22 @@
+import type { PointerEvent } from "react";
+
 /**
  * Shared UI link helpers used by wrapper components (for example, Button/Link).
  * Keep routing and anchor safety behavior consistent in one place.
  */
+export function handleCardSpotlightMove(
+    event: PointerEvent<HTMLElement>
+): void {
+    if (event.pointerType !== "mouse") {
+        return;
+    }
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    event.currentTarget.style.setProperty("--spot-x", `${x}px`);
+    event.currentTarget.style.setProperty("--spot-y", `${y}px`);
+}
 export function shouldUseNativeAnchor(href: string | undefined): boolean {
     if (!href) {
         return false;

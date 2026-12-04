@@ -8,6 +8,7 @@ import {
 } from "react-icons/hi";
 import { LoadingOverlay } from "@/components/layout/LoadingOverlay";
 import { Button } from "@/components/ui";
+import { ShowcaseHeader, ShowcaseStage } from "./ShowcaseStage";
 
 const AUTODISMISS_SECONDS = 10;
 
@@ -90,30 +91,26 @@ export function LoadingShowcase() {
 
     return (
         <section>
-            <h2 className="font-bold text-heading">Loading Overlay</h2>
-            <p className="text-content-muted mb-4">
-                Full-area overlay scoped to the main content region. Supports
-                custom messages, icons, and optional skeleton-backed panel
-                styling. Click a real-world example to preview for{" "}
-                {AUTODISMISS_SECONDS} seconds, or dismiss the test overlay
-                early.
-            </p>
+            <ShowcaseHeader
+                title="Loading Overlay"
+                badge="Shimmer + Blur"
+                description={`Full-area overlay scoped to the main content region. Supports custom messages, icons, and optional skeleton-backed panel styling. Click an example to preview for ${AUTODISMISS_SECONDS} seconds, or dismiss early.`}
+            />
 
-            <h3 className="border-t border-surface-outline/40 pt-4 font-mono text-sm font-semibold text-content">
-                Examples
-            </h3>
-            <div className="mt-3 flex flex-wrap gap-3">
-                {examples.map((p, i) => (
-                    <Button
-                        key={p.label}
-                        variant={VARIANT_ORDER[i % VARIANT_ORDER.length]}
-                        size="sm"
-                        onClick={() => trigger(i)}
-                    >
-                        {p.label}
-                    </Button>
-                ))}
-            </div>
+            <ShowcaseStage title="Live Overlay Triggers">
+                <div className="flex flex-wrap gap-3">
+                    {examples.map((p, i) => (
+                        <Button
+                            key={p.label}
+                            variant={VARIANT_ORDER[i % VARIANT_ORDER.length]}
+                            size="sm"
+                            onClick={() => trigger(i)}
+                        >
+                            {p.label}
+                        </Button>
+                    ))}
+                </div>
+            </ShowcaseStage>
 
             {example ? (
                 <LoadingOverlay

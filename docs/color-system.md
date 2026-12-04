@@ -1,356 +1,61 @@
-# Color System - The Tailwind Way
+# Color System - Machined Soft Graphite
 
-This document explains hamadeh.dev's color system and how to maintain consistency across all components.
+This document explains hamadeh.dev's **Soft Graphite + Muted Pastel** color system and how to keep contrast, elevation, and semantic tokens consistent across all components.
 
-## 🎯 Philosophy: Tailwind-First + DRY
+## Philosophy: Semantic Tokens + WCAG AA+ Verification
 
-**Core Principle:** Use Tailwind's custom color system defined in `@theme`. Never hardcode color values like `text-sky-500` or `bg-indigo-400` directly in components.
-
----
-
-## 🎨 How It Works
-
-### Step 1: Define Semantic Colors in `@theme`
-
-**Location:** `app/globals.css`
-
-```css
-@theme {
-    /* Custom Semantic Colors - Use these in Tailwind classes! */
-    --color-primary: var(
-        --color-sky-500
-    ); /* Primary accent (links, active states) */
-    --color-primary-hover: var(--color-sky-400); /* Primary hover state */
-    --color-secondary: var(
-        --color-emerald-500
-    ); /* Secondary accent (success, positive) */
-    --color-secondary-hover: var(
-        --color-emerald-400
-    ); /* Secondary hover state */
-    --color-tertiary: var(
-        --color-amber-600
-    ); /* Tertiary accent (highlights, badges) */
-    --color-tertiary-hover: var(--color-amber-500); /* Tertiary hover state */
-    --color-muted: var(
-        --color-slate-400
-    ); /* Muted text (inactive, secondary) */
-}
-```
-
-### Step 2: Use Semantic Colors in Components
-
-```tsx
-// ✅ CORRECT - Uses semantic color names
-<Link className="text-primary hover:text-primary-hover">
-<button className="bg-secondary hover:bg-secondary/90">
-<span className="text-muted">
-
-// ❌ WRONG - Hardcoded colors
-<Link className="text-sky-500 hover:text-sky-400">
-<button className="bg-emerald-500">
-```
+- **Single source of truth:** Define color and surface tokens in `src/styles/globals.css` (`@theme` and `:root`).
+- **Automated contrast gate:** `components/blog/theme-contrast.test.ts` enforces WCAG AA (`>= 4.5:1`) for all accents, solid CTAs, tag pills, and muted metadata, plus `>= 7.0:1` (AAA) for core heading and body copy.
+- **Dark-only theme:** Soft Graphite dark surfaces reduce glare and keep long-form prose and Shiki code blocks comfortable to read.
 
 ---
 
-## 📖 Available Semantic Colors
+## Soft Graphite Palette
 
-| Tailwind Class       | Use Case                          | Example                        |
-| -------------------- | --------------------------------- | ------------------------------ |
-| `text-primary`       | Active links, primary actions     | Navigation active state        |
-| `hover:text-primary` | Hover states for links/buttons    | Logo, nav links                |
-| `bg-primary`         | Primary buttons, highlights       | CTA buttons                    |
-| `border-primary`     | Primary borders                   | Active input fields            |
-| `text-secondary`     | Success states, positive feedback | Success messages               |
-| `bg-secondary`       | Secondary actions                 | Secondary buttons              |
-| `text-tertiary`      | Highlights, special emphasis      | Badges, labels                 |
-| `text-muted`         | Inactive/secondary text           | Unselected nav links, captions |
-| `hover:text-muted`   | Subtle hover effects              | Footer icons                   |
+### Surface Elevation Ladder
 
----
+| Token               | Hex       | Utility / CSS Var                     | Usage                                                  |
+| ------------------- | --------- | ------------------------------------- | ------------------------------------------------------ |
+| **Canvas**          | `#1f2024` | `--background`                        | Page canvas with subtle top radial wash                |
+| **Bar**             | `#24252a` | `bg-surface-bar`                      | Sticky header, footer, inputs, tab lists               |
+| **Surface**         | `#2a2b30` | `bg-surface` / `.surface-card`        | Cards and elevated containers (`1px` top specular rim) |
+| **Elevated**        | `#303238` | `bg-surface-elevated`                 | Interactive `.card-hover` resting-to-hover lift        |
+| **Stage**           | `#18191d` | `bg-surface-stage` / `.surface-stage` | Recessed dot-grid preview stage in `/components`       |
+| **Code Header**     | `#1c1d22` | `bg-code-header`                      | Code block chrome header                               |
+| **Code Background** | `#15161a` | `bg-code-bg`                          | Shiki code blocks and complexity stat tiles            |
 
-## 🔄 Changing Colors (One Place!)
+### Text Hierarchy
 
-Want to change from Sky Blue to Purple? Just update **ONE line**:
+| Token              | Hex       | Utility                                                     | Usage                                        |
+| ------------------ | --------- | ----------------------------------------------------------- | -------------------------------------------- |
+| **Heading**        | `#f4f4f5` | `text-heading`                                              | `h1`–`h6`, card titles, high-emphasis values |
+| **Content**        | `#e4e4e7` | `text-content`                                              | Primary body copy and prose                  |
+| **Muted / Subtle** | `#a6a8b3` | `text-content-muted` / `text-content-subtle` / `text-muted` | Metadata, timestamps, secondary descriptions |
 
-**Before:**
+### Semantic Accents & Solid CTA Fills
 
-```css
---color-primary: var(--color-sky-500);
-```
-
-**After:**
-
-```css
---color-primary: var(--color-indigo-500);
-```
-
-**Result:** Every instance of `text-primary`, `bg-primary`, `border-primary`, `hover:text-primary` throughout the **entire site** becomes purple! 🎉
+| Role                 | Pastel Accent                | Solid CTA Fill (White Text)                | Usage                                          |
+| -------------------- | ---------------------------- | ------------------------------------------ | ---------------------------------------------- |
+| **Primary (Sky)**    | `#8ecae6` (`text-primary`)   | `#2e6a8e` (`bg-primary-solid`, `5.89:1`)   | Primary CTAs, links, active nav, blog accents  |
+| **Secondary (Mint)** | `#95d5b2` (`text-secondary`) | `#286e52` (`bg-secondary-solid`, `6.10:1`) | Coding practice accents, success/copied states |
+| **Tertiary (Amber)** | `#f2c57c` (`text-tertiary`)  | `#9a5b13` (`bg-tertiary-solid`, `5.41:1`)  | Inline code, showcase highlights, warm accents |
+| **Danger (Coral)**   | `#f29ca3` (`text-danger`)    | `#9e3540` (`bg-danger-solid`, `6.91:1`)    | Destructive actions, errors, `hard` badges     |
 
 ---
 
-## ✅ Best Practices
+## Card Accent Hovers
 
-### DO:
+`.card-hover` reads `--card-accent-rgb` (default `142, 202, 230` for `primary`) and supports semantic `data-accent` values:
 
-- ✅ Use semantic color names: `text-primary`, `bg-secondary`, `text-muted`
-- ✅ Use all Tailwind variants: `hover:`, `focus:`, `active:`, `disabled:`
-- ✅ Use opacity modifiers: `bg-primary/90`, `text-muted/50`
-- ✅ Change colors in `@theme` section only
+- `data-accent="primary"` — Sky (`#8ecae6`) for blog cards & primary UI
+- `data-accent="secondary"` — Mint (`#95d5b2`) for coding practice cards
+- `data-accent="tertiary"` — Amber (`#f2c57c`) for showcase & highlight cards
 
-### DON'T:
-
-- ❌ Hardcode specific colors: `text-sky-500`, `bg-indigo-400`
-- ❌ Use hex values in components: `text-[#0ea5e9]`
-- ❌ Create custom CSS classes for colors (use Tailwind)
-- ❌ Mix semantic and hardcoded colors in the same component
+On pointer hover devices (`@media (hover: hover) and (pointer: fine)`), `handleCardSpotlightMove` updates `--spot-x` / `--spot-y` on the card element with zero React re-renders.
 
 ---
 
-## 🎨 Color Palette Reference
+## Implementation Rules
 
-Your pre-configured color palettes (defined in `@theme`):
-
-| Palette     | Variants           | Primary Use              |
-| ----------- | ------------------ | ------------------------ |
-| **Sky**     | 400, 500, 600, 950 | Current primary accent   |
-| **Emerald** | 400, 500, 600      | Success states, positive |
-| **Amber**   | 400, 500, 600      | Highlights, warnings     |
-| **Indigo**  | 300-900            | Alternative primary      |
-| **Slate**   | 50-950             | Neutrals, backgrounds    |
-
-**To use a different palette:** Change the semantic color mapping in `@theme`.
-
----
-
-## 📝 Real-World Examples
-
-### Example 1: Navigation Link
-
-```tsx
-// Header.tsx
-<Link
-    className={`
-        flex items-center gap-1 text-sm font-bold transition-colors
-        ${isActive ? "text-primary" : "text-muted hover:text-primary"}
-    `}
->
-    <HomeIcon className="h-4 w-4" />
-    Home
-</Link>
-```
-
-**Result:**
-
-- Active link: Uses primary color
-- Inactive link: Uses muted color, changes to primary on hover
-- **Change primary color once** → All links update automatically
-
----
-
-### Example 2: Button with States
-
-```tsx
-// Button component
-<button
-    className="
-        bg-primary text-white
-        hover:bg-primary-hover
-        focus:ring-2 focus:ring-primary
-        disabled:bg-primary/50
-        transition-all
-    "
->
-    Get Started
-</button>
-```
-
-**All variants use semantic colors!**
-
----
-
-### Example 3: Social Icons
-
-```tsx
-// Footer.tsx
-<a
-    href="https://github.com/..."
-    className="text-muted transition-colors hover:text-primary"
->
-    <GitHubIcon />
-</a>
-```
-
-**Result:** Icon is muted by default, becomes primary color on hover.
-
----
-
-## 🚀 Adding New Components
-
-When creating new components, follow this workflow:
-
-### Step 1: Identify Color Needs
-
-Ask yourself:
-
-- Is this a primary action? → Use `primary`
-- Is this secondary/success? → Use `secondary`
-- Is this muted/inactive? → Use `muted`
-- Is this a special emphasis? → Use `tertiary`
-
-### Step 2: Use Tailwind Classes
-
-```tsx
-// New component
-export function Card() {
-    return (
-        <div className="rounded-lg border border-slate-700 bg-slate-900">
-            <h3 className="text-lg font-bold text-primary">Title</h3>
-            <p className="text-muted">Description text</p>
-            <button className="bg-secondary text-white hover:bg-secondary/90">
-                Action
-            </button>
-        </div>
-    );
-}
-```
-
-### Step 3: Test Color Changes
-
-1. Change `--color-primary` in `globals.css`
-2. Reload app
-3. Verify your component updates correctly
-
----
-
-## 🎨 Multiple Theme Support (Future)
-
-If you want to add multiple color schemes:
-
-```css
-@theme {
-    /* Default */
-    --color-primary: var(--color-sky-500);
-}
-
-/* Add theme variants in @layer base */
-@layer base {
-    .theme-ocean {
-        --color-primary: var(--color-cyan-500);
-    }
-
-    .theme-forest {
-        --color-primary: var(--color-emerald-500);
-    }
-
-    .theme-sunset {
-        --color-primary: var(--color-orange-500);
-    }
-}
-```
-
-**Toggle themes:**
-
-```tsx
-<html className="theme-ocean">
-```
-
-All `text-primary`, `bg-primary`, etc. update automatically! 🌈
-
----
-
-## 🔍 Common Patterns
-
-### Pattern 1: Active/Inactive State
-
-```tsx
-<Link className={isActive ? "text-primary" : "text-muted hover:text-primary"}>
-```
-
-### Pattern 2: Button Variants
-
-```tsx
-// Primary button
-<button className="bg-primary text-white hover:bg-primary-hover">
-
-// Secondary button
-<button className="bg-secondary text-white hover:bg-secondary/90">
-
-// Outline button
-<button className="border-2 border-primary text-primary hover:bg-primary hover:text-white">
-```
-
-### Pattern 3: Icon Hover
-
-```tsx
-<Icon className="text-muted hover:text-primary transition-colors" />
-```
-
-### Pattern 4: Disabled States
-
-```tsx
-<button className="bg-primary disabled:bg-primary/50 disabled:cursor-not-allowed">
-```
-
----
-
-## ⚠️ Migration Guide
-
-If you find hardcoded colors in existing components, migrate them:
-
-**Before:**
-
-```tsx
-<Link className="text-sky-500 hover:text-sky-400">
-```
-
-**After:**
-
-```tsx
-<Link className="text-primary hover:text-primary-hover">
-```
-
-**Benefits:**
-
-- ✅ Easier to change colors site-wide
-- ✅ Better IntelliSense
-- ✅ Cleaner, more semantic code
-
----
-
-## 📚 Summary: Quick Reference
-
-| Instead of...        | Use...                              |
-| -------------------- | ----------------------------------- |
-| `text-sky-500`       | `text-primary`                      |
-| `text-sky-400`       | `text-primary-hover`                |
-| `bg-emerald-500`     | `bg-secondary`                      |
-| `text-amber-600`     | `text-tertiary`                     |
-| `text-slate-400`     | `text-muted`                        |
-| `hover:text-sky-400` | `hover:text-primary`                |
-| `bg-indigo-500`      | `bg-primary` (after changing theme) |
-
----
-
-## 🎯 Key Takeaways
-
-1. **Never hardcode colors** - Always use semantic names
-2. **One source of truth** - Change colors in `@theme` only
-3. **Tailwind-first** - Use Tailwind utilities, avoid custom CSS classes
-4. **Think semantically** - primary, secondary, tertiary, muted
-5. **DRY principle** - Define once, use everywhere
-
----
-
-## 🔧 Tools
-
-- **VS Code Extension:** [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss)
-    - Provides autocomplete for `text-primary`, `bg-secondary`, etc.
-    - Shows color previews in editor
-
-- **Check your colors:** Open `app/globals.css` → `@theme` section
-
----
-
-**Last Updated:** 2026-01-20  
-**Maintainer:** hamadeh.dev  
-**Follow this guide for ALL future components!** ✅
+- Prefer semantic `@theme` tokens (`bg-surface`, `bg-surface-bar`, `text-primary`, `border-primary/45`) over raw hex classes in JSX.
+- Always run `bun test` (`theme-contrast.test.ts`) and `bun run test:e2e` (`axe-core` WCAG 2.1 AA) after adjusting any color or surface token.

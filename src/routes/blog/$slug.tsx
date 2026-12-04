@@ -7,8 +7,10 @@ import { HiArrowLeft, HiArrowRight } from "react-icons/hi";
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { BlogPostHeader } from "@/components/blog/BlogPostHeader";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { ReadingProgressBar } from "@/components/layout/ReadingProgressBar";
 import { RichMarkdownContent } from "@/components/markdown/RichMarkdownContent";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { handleCardSpotlightMove } from "@/components/ui/component-utils";
 import { absoluteUrl, AUTHOR_NAME, buildPageHead } from "@/lib/site";
 import { hasBlogSlug, loadBlogDetailData } from "@/src/data/content";
 
@@ -71,6 +73,7 @@ function BlogPostPage(): React.ReactElement {
 
     return (
         <PageContainer>
+            <ReadingProgressBar />
             <JsonLd data={jsonLd} />
             <article className="surface-card radius-card card-chrome p-6 md:p-10">
                 <BlogPostHeader post={post} />
@@ -91,16 +94,18 @@ function BlogPostPage(): React.ReactElement {
                             <RouterLink
                                 to="/blog/$slug"
                                 params={{ slug: seriesNav.previous.slug }}
-                                className="group flex flex-col rounded-lg border border-surface-outline/60 p-3.5 transition-colors hover:border-primary/60 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                                data-accent="primary"
+                                onPointerMove={handleCardSpotlightMove}
+                                className="surface-card card-chrome card-hover group flex flex-col rounded-lg p-3.5"
                             >
                                 <span className="text-content-subtle inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide">
                                     <HiArrowLeft
                                         aria-hidden="true"
-                                        className="h-3.5 w-3.5"
+                                        className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transform-none"
                                     />
                                     Previous
                                 </span>
-                                <span className="font-heading mt-1 text-sm font-semibold text-heading group-hover:text-primary">
+                                <span className="font-heading mt-1 text-sm font-semibold text-heading transition-colors duration-150 group-hover:text-primary">
                                     {seriesNav.previous.title}
                                 </span>
                             </RouterLink>
@@ -111,16 +116,18 @@ function BlogPostPage(): React.ReactElement {
                             <RouterLink
                                 to="/blog/$slug"
                                 params={{ slug: seriesNav.next.slug }}
-                                className="group flex flex-col rounded-lg border border-surface-outline/60 p-3.5 text-right transition-colors hover:border-primary/60 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                                data-accent="primary"
+                                onPointerMove={handleCardSpotlightMove}
+                                className="surface-card card-chrome card-hover group flex flex-col rounded-lg p-3.5 text-right"
                             >
                                 <span className="text-content-subtle inline-flex items-center justify-end gap-1.5 font-mono text-xs uppercase tracking-wide">
                                     Next
                                     <HiArrowRight
                                         aria-hidden="true"
-                                        className="h-3.5 w-3.5"
+                                        className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
                                     />
                                 </span>
-                                <span className="font-heading mt-1 text-sm font-semibold text-heading group-hover:text-primary">
+                                <span className="font-heading mt-1 text-sm font-semibold text-heading transition-colors duration-150 group-hover:text-primary">
                                     {seriesNav.next.title}
                                 </span>
                             </RouterLink>

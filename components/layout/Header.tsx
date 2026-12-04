@@ -51,7 +51,7 @@ export function Header() {
     });
 
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-(--border) bg-[#24252a]/95 backdrop-blur-md shadow-[0_1px_4px_rgba(0,0,0,0.35)]">
+        <header className="sticky top-0 z-50 w-full border-b border-(--border) bg-surface-bar/92 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_4px_20px_rgba(0,0,0,0.32)]">
             <nav
                 aria-label="Primary"
                 className="relative mx-auto max-w-6xl px-6"
@@ -60,7 +60,7 @@ export function Header() {
                     <Logo size="default" />
 
                     {/* Desktop Navigation */}
-                    <div className="hidden items-center gap-4 md:flex">
+                    <div className="hidden items-center gap-2 md:flex">
                         {NAVIGATION.map((item) => {
                             const Icon = item.icon;
 
@@ -73,7 +73,7 @@ export function Header() {
                                         external
                                         variant="muted"
                                         showIcon={false}
-                                        className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-md p-2 leading-none"
+                                        className="ml-1 inline-flex min-h-9 min-w-9 items-center justify-center rounded-md border border-transparent p-2 leading-none no-underline hover:border-white/10 hover:bg-white/5 hover:no-underline"
                                         aria-label={item.name}
                                     >
                                         <Icon className="size-(--icon-size-header)" />

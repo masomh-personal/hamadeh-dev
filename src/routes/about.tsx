@@ -12,7 +12,11 @@ import { PageSection } from "@/components/layout/PageSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageHead, absoluteUrl, AUTHOR_NAME } from "@/lib/site";
 
-const SECTION_DIVIDER = "my-3 border-b border-surface-outline/80";
+const SECTION_DIVIDER = "hairline-divider my-3";
+const TIMELINE_NODE_PAST =
+    "absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-primary/60 bg-surface";
+const TIMELINE_DATE_PILL =
+    "mt-1.5 inline-flex items-center rounded border border-white/10 bg-surface-bar px-2 py-0.5 font-mono text-xs text-content-muted";
 
 export const Route = createFileRoute("/about")({
     head: () =>
@@ -57,7 +61,7 @@ function AboutPage(): React.ReactElement {
                         height={160}
                         fetchPriority="high"
                         decoding="async"
-                        className="size-32 rounded-full object-cover sm:size-40"
+                        className="size-32 rounded-full object-cover ring-2 ring-primary/35 ring-offset-2 ring-offset-(--background) sm:size-40"
                     />
                 }
                 title="About Me"
@@ -66,7 +70,7 @@ function AboutPage(): React.ReactElement {
                 showDivider
             />
 
-            <PageSection className="grid gap-4 md:grid-cols-2">
+            <PageSection className="animate-reveal grid gap-4 md:grid-cols-2">
                 <article className="surface-card radius-card p-5">
                     <h2 className="inline-flex items-center gap-2 font-bold text-heading">
                         <HiUser className="h-4 w-4 text-primary" />
@@ -101,25 +105,33 @@ function AboutPage(): React.ReactElement {
                 </article>
             </PageSection>
 
-            <PageSection className="surface-card radius-card p-6">
+            <PageSection
+                className="animate-reveal surface-card radius-card p-6"
+                style={{ animationDelay: "60ms" }}
+            >
                 <h2 className="inline-flex items-center gap-2 font-bold text-heading">
                     <HiCode className="h-4 w-4 text-secondary" />
                     Experience Highlights
                 </h2>
                 <div className={SECTION_DIVIDER} />
-                <div className="mt-4 space-y-5">
-                    <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-heading">
-                            <span
-                                aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
-                            />
-                            Senior Software Engineer, Stord
-                        </h3>
-                        <p className="text-content-muted text-sm italic">
+                <div className="relative mt-5 ml-2.5 space-y-7 border-l border-white/12 pl-6">
+                    <article className="relative">
+                        <span
+                            aria-hidden="true"
+                            className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-primary ring-4 ring-primary/20"
+                        />
+                        <div className="flex flex-wrap items-center gap-2">
+                            <h3 className="font-semibold text-heading">
+                                Senior Software Engineer, Stord
+                            </h3>
+                            <span className="inline-flex items-center rounded border border-primary/30 bg-primary/12 px-2 py-0.5 font-mono text-[0.7rem] font-semibold uppercase tracking-wide text-primary">
+                                Current
+                            </span>
+                        </div>
+                        <p className="mt-1.5 inline-flex items-center rounded border border-primary/25 bg-primary/10 px-2 py-0.5 font-mono text-xs text-primary">
                             March 2026 - Present
                         </p>
-                        <p className="text-content mt-2">
+                        <p className="text-content mt-2.5">
                             On the Commerce team, building full-stack
                             applications with TypeScript, React, and Tailwind
                             CSS that power shipping, fulfillment, and upselling
@@ -127,18 +139,18 @@ function AboutPage(): React.ReactElement {
                         </p>
                     </article>
 
-                    <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-heading">
-                            <span
-                                aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
-                            />
+                    <article className="relative">
+                        <span
+                            aria-hidden="true"
+                            className={TIMELINE_NODE_PAST}
+                        />
+                        <h3 className="font-semibold text-heading">
                             Senior Software Engineer, Converse (Nike)
                         </h3>
-                        <p className="text-content-muted text-sm italic">
+                        <p className={TIMELINE_DATE_PILL}>
                             May 2025 - February 2026
                         </p>
-                        <p className="text-content mt-2">
+                        <p className="text-content mt-2.5">
                             Transitioned into a technical lead role for a team
                             of 4 engineers, supporting sprint planning, backlog
                             refinement, and code reviews while staying hands-on.
@@ -154,18 +166,18 @@ function AboutPage(): React.ReactElement {
                         </p>
                     </article>
 
-                    <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-heading">
-                            <span
-                                aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
-                            />
+                    <article className="relative">
+                        <span
+                            aria-hidden="true"
+                            className={TIMELINE_NODE_PAST}
+                        />
+                        <h3 className="font-semibold text-heading">
                             Freelance Software Engineer, MHDesigns
                         </h3>
-                        <p className="text-content-muted text-sm italic">
+                        <p className={TIMELINE_DATE_PILL}>
                             February 2022 - May 2025
                         </p>
-                        <p className="text-content mt-2">
+                        <p className="text-content mt-2.5">
                             Built full-stack applications with TypeScript,
                             React, Next.js, Supabase, Appwrite, and Tailwind
                             CSS. Adopted Bun as the primary runtime and test
@@ -177,19 +189,19 @@ function AboutPage(): React.ReactElement {
                         </p>
                     </article>
 
-                    <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-heading">
-                            <span
-                                aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
-                            />
+                    <article className="relative">
+                        <span
+                            aria-hidden="true"
+                            className={TIMELINE_NODE_PAST}
+                        />
+                        <h3 className="font-semibold text-heading">
                             Software Engineer I, Uber Technologies (via
                             Routematch acquisition)
                         </h3>
-                        <p className="text-content-muted text-sm italic">
+                        <p className={TIMELINE_DATE_PILL}>
                             October 2020 - February 2022
                         </p>
-                        <p className="text-content mt-2">
+                        <p className="text-content mt-2.5">
                             Retained through Uber&apos;s acquisition of
                             Routematch and supported integration efforts across
                             teams serving transit agencies. Contributed to the
@@ -204,18 +216,18 @@ function AboutPage(): React.ReactElement {
                         </p>
                     </article>
 
-                    <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-heading">
-                            <span
-                                aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
-                            />
+                    <article className="relative">
+                        <span
+                            aria-hidden="true"
+                            className={TIMELINE_NODE_PAST}
+                        />
+                        <h3 className="font-semibold text-heading">
                             Software Engineer, Routematch (Acquired by Uber)
                         </h3>
-                        <p className="text-content-muted text-sm italic">
+                        <p className={TIMELINE_DATE_PILL}>
                             October 2018 - October 2020
                         </p>
-                        <p className="text-content mt-2">
+                        <p className="text-content mt-2.5">
                             Developed RESTful APIs with Node.js and Express,
                             modernizing legacy integrations for transit
                             platforms. Maintained Vue and AngularJS web apps.
@@ -225,18 +237,18 @@ function AboutPage(): React.ReactElement {
                         </p>
                     </article>
 
-                    <article>
-                        <h3 className="flex items-center gap-2 font-semibold text-heading">
-                            <span
-                                aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full bg-primary/70"
-                            />
+                    <article className="relative">
+                        <span
+                            aria-hidden="true"
+                            className={TIMELINE_NODE_PAST}
+                        />
+                        <h3 className="font-semibold text-heading">
                             Associate Software Engineer, Connecture/DRX
                         </h3>
-                        <p className="text-content-muted text-sm italic">
+                        <p className={TIMELINE_DATE_PILL}>
                             October 2012 - February 2017
                         </p>
-                        <p className="text-content mt-2">
+                        <p className="text-content mt-2.5">
                             Began professional software engineering career
                             supporting healthcare web applications for insurance
                             enrollment and benefits management.
