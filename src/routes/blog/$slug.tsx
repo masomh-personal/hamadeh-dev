@@ -49,6 +49,13 @@ export const Route = createFileRoute("/blog/$slug")({
     component: BlogPostPage,
 });
 
+function formatSeriesLinkLabel(title: string, partNumber: number): string {
+    const colonIndex = title.indexOf(": ");
+    const subtitle =
+        colonIndex !== -1 ? title.slice(colonIndex + 2).trim() : title;
+    return `Part ${partNumber}: ${subtitle}`;
+}
+
 function BlogPostPage(): React.ReactElement {
     const { post, html, headings, wordCount, seriesNav, relatedPosts } =
         Route.useLoaderData();
@@ -93,6 +100,7 @@ function BlogPostPage(): React.ReactElement {
                     <RouterLink
                         to="/blog/$slug"
                         params={{ slug: seriesNav.previous.slug }}
+                        title={seriesNav.previous.title}
                         className="group flex min-h-6 items-center gap-1.5 text-xs text-content-muted transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
                     >
                         <HiArrowLeft
@@ -100,7 +108,10 @@ function BlogPostPage(): React.ReactElement {
                             className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transform-none"
                         />
                         <span className="truncate">
-                            Prev: {seriesNav.previous.title}
+                            {formatSeriesLinkLabel(
+                                seriesNav.previous.title,
+                                seriesNav.currentIndex
+                            )}
                         </span>
                     </RouterLink>
                 ) : null}
@@ -108,6 +119,7 @@ function BlogPostPage(): React.ReactElement {
                     <RouterLink
                         to="/blog/$slug"
                         params={{ slug: seriesNav.next.slug }}
+                        title={seriesNav.next.title}
                         className="group flex min-h-6 items-center gap-1.5 text-xs text-content-muted transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
                     >
                         <HiArrowRight
@@ -115,7 +127,10 @@ function BlogPostPage(): React.ReactElement {
                             className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
                         />
                         <span className="truncate">
-                            Next: {seriesNav.next.title}
+                            {formatSeriesLinkLabel(
+                                seriesNav.next.title,
+                                seriesNav.currentIndex + 2
+                            )}
                         </span>
                     </RouterLink>
                 ) : null}
