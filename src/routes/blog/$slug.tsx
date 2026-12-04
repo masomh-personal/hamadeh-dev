@@ -93,7 +93,7 @@ function BlogPostPage(): React.ReactElement {
                     <RouterLink
                         to="/blog/$slug"
                         params={{ slug: seriesNav.previous.slug }}
-                        className="group flex items-center gap-1.5 text-xs text-content-muted transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                        className="group flex min-h-6 items-center gap-1.5 text-xs text-content-muted transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                     >
                         <HiArrowLeft
                             aria-hidden="true"
@@ -108,7 +108,7 @@ function BlogPostPage(): React.ReactElement {
                     <RouterLink
                         to="/blog/$slug"
                         params={{ slug: seriesNav.next.slug }}
-                        className="group flex items-center gap-1.5 text-xs text-content-muted transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                        className="group flex min-h-6 items-center gap-1.5 text-xs text-content-muted transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                     >
                         <HiArrowRight
                             aria-hidden="true"
