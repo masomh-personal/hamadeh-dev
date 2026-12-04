@@ -103,7 +103,7 @@ function PracticeDetailPage(): React.ReactElement {
                 <article className="surface-card radius-card card-chrome min-w-0 p-6 md:p-10">
                     <header>
                         <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
-                            <span className="text-content-subtle inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide">
+                            <span className="text-content-muted inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide">
                                 <HiCode
                                     aria-hidden="true"
                                     className="h-4 w-4 shrink-0 text-secondary"
@@ -126,7 +126,7 @@ function PracticeDetailPage(): React.ReactElement {
                         </div>
 
                         <div className="mt-4 pb-3">
-                            <div className="grid gap-6 md:grid-cols-[3fr_1fr]">
+                            <div className="grid grid-cols-1 gap-6 md:grid-cols-[3fr_1fr]">
                                 <div>
                                     <div className="inline-flex flex-wrap items-center gap-3">
                                         <h1 className="font-heading inline-block text-xl font-bold tracking-tight text-heading md:text-2xl">
@@ -170,7 +170,7 @@ function PracticeDetailPage(): React.ReactElement {
                                 </div>
                                 <div className="space-y-3 border-t border-white/10 pt-4 md:flex md:flex-col md:justify-center md:border-t-0 md:border-l md:pl-5 md:pt-0">
                                     <div className="rounded-lg border border-white/10 bg-code-bg/80 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-                                        <p className="text-content-subtle flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-wider">
+                                        <p className="text-content-muted flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-wider">
                                             <span
                                                 aria-hidden="true"
                                                 className="h-1.5 w-1.5 rounded-full bg-primary"
@@ -182,7 +182,7 @@ function PracticeDetailPage(): React.ReactElement {
                                         </p>
                                     </div>
                                     <div className="rounded-lg border border-white/10 bg-code-bg/80 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-                                        <p className="text-content-subtle flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-wider">
+                                        <p className="text-content-muted flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-wider">
                                             <span
                                                 aria-hidden="true"
                                                 className="h-1.5 w-1.5 rounded-full bg-secondary"

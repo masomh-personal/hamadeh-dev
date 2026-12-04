@@ -39,7 +39,7 @@ export function AccessibilityShowcase() {
 
             <div className="space-y-6">
                 <ShowcaseStage title="Automated Guardrails">
-                    <div className="grid gap-4 md:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                         {AUTOMATED_GUARDRAILS.map((item) => (
                             <div
                                 key={item.suite}
@@ -85,7 +85,7 @@ export function AccessibilityShowcase() {
                         <div className="hairline-divider" />
 
                         <div>
-                            <p className="text-content-subtle mb-3 font-mono text-xs uppercase tracking-wider">
+                            <p className="text-content-muted mb-3 font-mono text-xs uppercase tracking-wider">
                                 Tab through targets to inspect :focus-visible
                                 rings
                             </p>

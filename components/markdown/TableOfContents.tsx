@@ -236,7 +236,7 @@ export function TableOfContents({
                                         className={cn(
                                             "relative block rounded-md border py-1.5 pr-3 pl-4.5 text-[0.8125rem] font-medium leading-snug transition-[color,background-color,border-color,box-shadow] duration-150",
                                             "before:pointer-events-none before:absolute before:left-1.5 before:top-1/2 before:h-4 before:w-1 before:-translate-y-1/2 before:rounded-full before:transition-opacity before:duration-150",
-                                            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
+                                            "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60",
                                             isActive
                                                 ? styles.activeLink
                                                 : "border-transparent text-content-muted before:opacity-0 hover:border-white/10 hover:bg-white/5 hover:text-heading"
@@ -277,7 +277,7 @@ export function MobileTableOfContents({
             ref={detailsRef}
             className="group mb-6 rounded-lg border border-white/10 bg-surface-bar/70 lg:hidden"
         >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 text-sm font-semibold text-heading select-none focus-visible:rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 text-sm font-semibold text-heading select-none focus-visible:rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 [&::-webkit-details-marker]:hidden">
                 <span className="inline-flex items-center gap-2">
                     <span
                         className={cn(
@@ -320,9 +320,9 @@ export function MobileTableOfContents({
                                         detailsRef.current.open = false;
                                     }
                                 }}
-                                className="flex items-baseline gap-2 py-0.5 text-sm text-content-muted transition-colors hover:text-heading focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                                className="flex items-baseline gap-2 py-0.5 text-sm text-content-muted transition-colors hover:text-heading focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
                             >
-                                <span className="font-mono text-xs text-content-subtle">
+                                <span className="font-mono text-xs text-content-muted">
                                     {String(index + 1).padStart(2, "0")}
                                 </span>
                                 <span>{heading.text}</span>

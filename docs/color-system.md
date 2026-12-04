@@ -26,11 +26,11 @@ This document explains hamadeh.dev's **Soft Graphite + Muted Pastel** color syst
 
 ### Text Hierarchy
 
-| Token              | Hex       | Utility                                                     | Usage                                        |
-| ------------------ | --------- | ----------------------------------------------------------- | -------------------------------------------- |
-| **Heading**        | `#f4f4f5` | `text-heading`                                              | `h1`–`h6`, card titles, high-emphasis values |
-| **Content**        | `#e4e4e7` | `text-content`                                              | Primary body copy and prose                  |
-| **Muted / Subtle** | `#a6a8b3` | `text-content-muted` / `text-content-subtle` / `text-muted` | Metadata, timestamps, secondary descriptions |
+| Token       | Hex       | Utility              | Usage                                        |
+| ----------- | --------- | -------------------- | -------------------------------------------- |
+| **Heading** | `#f4f4f5` | `text-heading`       | `h1`–`h6`, card titles, high-emphasis values |
+| **Content** | `#e4e4e7` | `text-content`       | Primary body copy and prose                  |
+| **Muted**   | `#a6a8b3` | `text-content-muted` | Metadata, timestamps, secondary descriptions |
 
 ### Semantic Accents & Solid CTA Fills
 
@@ -45,7 +45,7 @@ This document explains hamadeh.dev's **Soft Graphite + Muted Pastel** color syst
 
 ## Card Accent Hovers
 
-`.card-hover` reads `--card-accent-rgb` (default `142, 202, 230` for `primary`) and supports semantic `data-accent` values:
+`.card-hover` reads `--card-accent` (default `var(--color-primary)`, mixed into borders/glows with `color-mix`) and supports semantic `data-accent` values:
 
 - `data-accent="primary"` — Sky (`#8ecae6`) for blog cards & primary UI
 - `data-accent="secondary"` — Mint (`#95d5b2`) for coding practice cards

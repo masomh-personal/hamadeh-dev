@@ -25,7 +25,7 @@ const PLAY_TONES: readonly BadgePlayTone[] = ["soft", "outline", "solid"];
 const PLAY_SIZES: readonly BadgePlaySize[] = ["sm", "md", "lg"];
 
 const pillBase =
-    "cursor-pointer rounded border px-2.5 py-1 font-mono text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60";
+    "cursor-pointer rounded border px-2.5 py-1 font-mono text-xs transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60";
 const pillActive = "border-primary/50 bg-primary/15 text-primary font-semibold";
 const pillIdle =
     "border-white/12 bg-surface text-content-muted hover:border-white/25 hover:text-heading";
@@ -56,15 +56,15 @@ export function BadgeShowcase() {
                 <ShowcaseStage
                     title="Interactive Playground"
                     trailing={
-                        <span className="text-content-subtle font-mono text-[0.7rem]">
+                        <span className="text-content-muted font-mono text-[0.7rem]">
                             {variant} · {tone} · {size}
                         </span>
                     }
                 >
-                    <div className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center">
+                    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_auto] lg:items-center">
                         <div className="space-y-3">
                             <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="text-content-subtle mr-1 font-mono text-[0.7rem] uppercase">
+                                <span className="text-content-muted mr-1 font-mono text-[0.7rem] uppercase">
                                     Variant:
                                 </span>
                                 {PLAY_VARIANTS.map((v) => (
@@ -86,7 +86,7 @@ export function BadgeShowcase() {
                             </div>
 
                             <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="text-content-subtle mr-1 font-mono text-[0.7rem] uppercase">
+                                <span className="text-content-muted mr-1 font-mono text-[0.7rem] uppercase">
                                     Tone:
                                 </span>
                                 {PLAY_TONES.map((t) => (
@@ -103,7 +103,7 @@ export function BadgeShowcase() {
                                         {t}
                                     </button>
                                 ))}
-                                <span className="text-content-subtle ml-2 mr-1 font-mono text-[0.7rem] uppercase">
+                                <span className="text-content-muted ml-2 mr-1 font-mono text-[0.7rem] uppercase">
                                     Size:
                                 </span>
                                 {PLAY_SIZES.map((s) => (

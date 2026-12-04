@@ -67,7 +67,7 @@ export function BlogShowcase() {
 
             <div className="space-y-6">
                 <ShowcaseStage title="BlogPostCard Examples">
-                    <div className="grid gap-4 lg:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                         <BlogPostCard post={publishedBlogPost} headingAs="h4" />
                         <BlogPostCard post={secondaryBlogPost} headingAs="h4" />
                     </div>
@@ -76,7 +76,7 @@ export function BlogShowcase() {
                 <ShowcaseStage title="FilterList · Responsive & Dot Marker Variants">
                     <div className="space-y-5">
                         <div>
-                            <p className="text-content-subtle mb-2.5 font-mono text-xs">
+                            <p className="text-content-muted mb-2.5 font-mono text-xs">
                                 Responsive (pills below lg, stacked list with
                                 counts at lg)
                             </p>
@@ -90,7 +90,7 @@ export function BlogShowcase() {
                         </div>
                         <div className="hairline-divider" />
                         <div>
-                            <p className="text-content-subtle mb-2.5 font-mono text-xs">
+                            <p className="text-content-muted mb-2.5 font-mono text-xs">
                                 Row with dot markers
                             </p>
                             <FilterList

@@ -24,11 +24,6 @@ interface PostCardProps {
     headerTrailing?: ReactNode;
     /** Optional block pinned to the bottom of the card, such as tag badges. */
     footer?: ReactNode;
-    /**
-     * Problem titles reserve two lines so cards line up across the grid. Blog
-     * titles do not, because their length varies far more.
-     */
-    titleClassName?: string;
     /** Heading level for the card title. Defaults to `h2`. */
     headingAs?: "h2" | "h3" | "h4";
 }
@@ -46,7 +41,6 @@ export function PostCard({
     accent = "primary",
     headerTrailing,
     footer,
-    titleClassName,
     headingAs = "h2",
 }: PostCardProps): React.ReactElement {
     const Heading = headingAs;
@@ -59,12 +53,12 @@ export function PostCard({
             hash={hash}
             data-accent={accent}
             onPointerMove={handleCardSpotlightMove}
-            className="surface-card radius-card card-chrome card-hover group flex h-full flex-col p-4 text-content sm:p-5"
+            className="surface-card radius-card card-chrome card-hover group flex h-full min-w-0 flex-col p-4 text-content sm:p-5"
         >
             <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-1.5">
                     {icon}
-                    <p className="text-content-subtle font-mono text-xs uppercase tracking-wide">
+                    <p className="text-content-muted font-mono text-xs uppercase tracking-wide">
                         {formatReadingTime(readingTimeMinutes)}
                     </p>
                 </div>
@@ -72,10 +66,10 @@ export function PostCard({
             </div>
 
             <Heading
+                title={title}
                 className={cn(
-                    "font-heading mt-2 text-xl font-semibold text-heading transition-colors duration-200",
-                    titleHoverClasses[accent],
-                    titleClassName
+                    "font-heading mt-2 truncate text-xl font-semibold text-heading transition-colors duration-200",
+                    titleHoverClasses[accent]
                 )}
             >
                 {title}

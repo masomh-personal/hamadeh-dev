@@ -4,7 +4,7 @@ import { Button, type ThoughtfulButtonProps } from "./Button";
 import { handleCardSpotlightMove } from "./component-utils";
 
 const baseClasses =
-    "surface-card radius-card card-chrome card-hover flex h-full flex-col p-3 text-content sm:p-4";
+    "surface-card radius-card card-chrome card-hover flex h-full min-w-0 flex-col p-3 text-content sm:p-4";
 type CardActionBase = Omit<
     ThoughtfulButtonProps,
     "children" | "variant" | "enforceMinWidth" | "asChild"
@@ -69,8 +69,8 @@ export function Card({
             className={cn(baseClasses, className)}
             {...props}
         >
-            <header className="relative z-10 shrink-0">
-                <h3 className="font-heading flex items-center gap-1.5 text-xl font-semibold text-heading">
+            <header className="relative z-10 min-w-0 shrink-0">
+                <h3 className="font-heading flex min-w-0 items-center gap-1.5 text-xl font-semibold text-heading">
                     {icon ? (
                         <span
                             aria-hidden="true"
@@ -82,10 +82,18 @@ export function Card({
                             {icon}
                         </span>
                     ) : null}
-                    <span>{title}</span>
+                    <span
+                        className="truncate"
+                        title={typeof title === "string" ? title : undefined}
+                    >
+                        {title}
+                    </span>
                 </h3>
                 {subtitle ? (
-                    <p className="text-content-subtle mt-1.5 text-xs leading-relaxed">
+                    <p
+                        title={subtitle}
+                        className="text-content-muted mt-1.5 truncate text-xs leading-relaxed"
+                    >
                         {subtitle}
                     </p>
                 ) : null}

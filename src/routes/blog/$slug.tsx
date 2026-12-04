@@ -93,7 +93,7 @@ function BlogPostPage(): React.ReactElement {
                     <RouterLink
                         to="/blog/$slug"
                         params={{ slug: seriesNav.previous.slug }}
-                        className="group flex min-h-6 items-center gap-1.5 text-xs text-content-muted transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                        className="group flex min-h-6 items-center gap-1.5 text-xs text-content-muted transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
                     >
                         <HiArrowLeft
                             aria-hidden="true"
@@ -108,7 +108,7 @@ function BlogPostPage(): React.ReactElement {
                     <RouterLink
                         to="/blog/$slug"
                         params={{ slug: seriesNav.next.slug }}
-                        className="group flex min-h-6 items-center gap-1.5 text-xs text-content-muted transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                        className="group flex min-h-6 items-center gap-1.5 text-xs text-content-muted transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
                     >
                         <HiArrowRight
                             aria-hidden="true"
@@ -165,7 +165,7 @@ function BlogPostPage(): React.ReactElement {
                             className="surface-card radius-card mt-6 p-5 md:p-6"
                         >
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                                <p className="text-content-subtle font-mono text-xs uppercase tracking-widest">
+                                <p className="text-content-muted font-mono text-xs uppercase tracking-widest">
                                     Series: {seriesNav.series} · Part{" "}
                                     {seriesNav.currentIndex + 1} of{" "}
                                     {seriesNav.total}
@@ -195,7 +195,7 @@ function BlogPostPage(): React.ReactElement {
                             </div>
 
                             {seriesNav.previous && seriesNav.next ? (
-                                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                                     <RouterLink
                                         to="/blog/$slug"
                                         params={{
@@ -205,7 +205,7 @@ function BlogPostPage(): React.ReactElement {
                                         onPointerMove={handleCardSpotlightMove}
                                         className="surface-card card-chrome card-hover group flex flex-col rounded-lg p-3.5"
                                     >
-                                        <span className="text-content-subtle inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide">
+                                        <span className="text-content-muted inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide">
                                             <HiArrowLeft
                                                 aria-hidden="true"
                                                 className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transform-none"
@@ -223,7 +223,7 @@ function BlogPostPage(): React.ReactElement {
                                         onPointerMove={handleCardSpotlightMove}
                                         className="surface-card card-chrome card-hover group flex flex-col rounded-lg p-3.5 text-right"
                                     >
-                                        <span className="text-content-subtle inline-flex items-center justify-end gap-1.5 font-mono text-xs uppercase tracking-wide">
+                                        <span className="text-content-muted inline-flex items-center justify-end gap-1.5 font-mono text-xs uppercase tracking-wide">
                                             Next
                                             <HiArrowRight
                                                 aria-hidden="true"
@@ -245,7 +245,7 @@ function BlogPostPage(): React.ReactElement {
                                         className="surface-card card-chrome card-hover group flex items-center justify-between gap-4 rounded-lg p-4"
                                     >
                                         <div className="min-w-0">
-                                            <span className="text-content-subtle font-mono text-xs uppercase tracking-wide">
+                                            <span className="text-content-muted font-mono text-xs uppercase tracking-wide">
                                                 Up Next · Part{" "}
                                                 {seriesNav.currentIndex + 2}
                                             </span>
@@ -275,7 +275,7 @@ function BlogPostPage(): React.ReactElement {
                                             className="h-4 w-4 shrink-0 text-primary transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transform-none"
                                         />
                                         <div className="min-w-0 text-right">
-                                            <span className="text-content-subtle font-mono text-xs uppercase tracking-wide">
+                                            <span className="text-content-muted font-mono text-xs uppercase tracking-wide">
                                                 Previous · Part{" "}
                                                 {seriesNav.currentIndex}
                                             </span>
@@ -303,7 +303,7 @@ function BlogPostPage(): React.ReactElement {
             {relatedPosts.length > 0 ? (
                 <section aria-label="Related posts" className="mt-8">
                     <h2 className="font-bold text-heading">Related Posts</h2>
-                    <div className="mt-4 grid gap-4 md:grid-cols-3">
+                    <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
                         {relatedPosts.map((related) => (
                             <BlogPostCard
                                 key={related.slug}

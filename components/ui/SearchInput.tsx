@@ -109,7 +109,7 @@ export function SearchInput({
             </label>
             <FaMagnifyingGlass
                 aria-hidden="true"
-                className="text-content-subtle pointer-events-none absolute top-1/2 left-3 h-3 w-3 -translate-y-1/2"
+                className="text-content-muted pointer-events-none absolute top-1/2 left-3 h-3 w-3 -translate-y-1/2"
             />
             <input
                 {...props}
@@ -131,8 +131,8 @@ export function SearchInput({
                 }}
                 onKeyDown={handleKeyDown}
                 className={cn(
-                    "w-full rounded-md border border-white/14 bg-surface-bar py-2 pr-8 pl-8 font-sans text-xs text-heading placeholder:text-content-subtle shadow-[inset_0_1px_2px_rgba(0,0,0,0.22)] transition-[border-color,background-color,box-shadow] duration-150",
-                    "hover:border-white/25 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25",
+                    "w-full rounded-md border border-white/14 bg-surface-bar py-2 pr-8 pl-8 font-sans text-xs text-heading placeholder:text-content-muted shadow-[inset_0_1px_2px_rgba(0,0,0,0.22)] transition-[border-color,background-color,box-shadow] duration-150",
+                    "hover:border-white/25 focus-visible:border-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/25",
                     "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
                     disabled && "cursor-not-allowed opacity-60"
                 )}
@@ -149,7 +149,7 @@ export function SearchInput({
                     type="button"
                     onClick={() => onClear?.()}
                     aria-label="Clear search"
-                    className="text-content-subtle hover:text-content focus-visible:ring-primary/60 absolute top-1/2 right-1.5 inline-flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded transition-colors focus-visible:outline-none focus-visible:ring-2"
+                    className="text-content-muted hover:text-content focus-visible:ring-primary/60 absolute top-1/2 right-1.5 inline-flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded transition-colors focus-visible:outline-hidden focus-visible:ring-2"
                 >
                     <FaXmark aria-hidden="true" className="h-3 w-3" />
                 </button>

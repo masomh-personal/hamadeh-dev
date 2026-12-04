@@ -62,7 +62,7 @@ export function Logo({
     return (
         <Link
             to="/"
-            className="group inline-flex rounded-lg border border-transparent px-2 py-1 transition-[background-color,border-color,transform] duration-200 ease-out hover:border-white/10 hover:bg-white/6 active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
+            className="group inline-flex rounded-lg border border-transparent px-2 py-1 transition-[background-color,border-color,transform] duration-200 ease-out hover:border-white/10 hover:bg-white/6 active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
             aria-label="hamadeh.dev Home"
         >
             {logoContent}

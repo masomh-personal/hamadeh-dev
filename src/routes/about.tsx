@@ -154,7 +154,7 @@ function AboutPage(): React.ReactElement {
                 showDivider
             />
 
-            <PageSection className="animate-reveal grid gap-4 md:grid-cols-2">
+            <PageSection className="animate-reveal grid grid-cols-1 gap-4 md:grid-cols-2">
                 <article className="surface-card radius-card p-5">
                     <h2 className="inline-flex items-center gap-2 font-bold text-heading">
                         <HiUser className="h-4 w-4 text-primary" />
@@ -205,7 +205,7 @@ function AboutPage(): React.ReactElement {
                                 aria-hidden="true"
                                 className={
                                     item.isCurrent
-                                        ? "absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-secondary ring-4 ring-secondary/20"
+                                        ? "absolute -left-[33px] top-1 size-4 rounded-full bg-secondary-hover ring-4 ring-secondary/30 shadow-[0_0_12px_2px_color-mix(in_srgb,var(--color-secondary)_75%,transparent),0_0_24px_4px_color-mix(in_srgb,var(--color-secondary)_40%,transparent)]"
                                         : TIMELINE_NODE_PAST
                                 }
                             />
@@ -218,7 +218,7 @@ function AboutPage(): React.ReactElement {
                                         <span className="inline-flex items-center gap-1.5 rounded-full border border-secondary/35 bg-secondary/12 px-2 py-0.5 font-mono text-[0.6875rem] font-semibold uppercase tracking-wide text-secondary">
                                             <span
                                                 aria-hidden="true"
-                                                className="h-1.5 w-1.5 rounded-full bg-secondary"
+                                                className="h-1.5 w-1.5 rounded-full bg-secondary-hover shadow-[0_0_6px_color-mix(in_srgb,var(--color-secondary)_80%,transparent)]"
                                             />
                                             Current
                                         </span>
@@ -238,7 +238,7 @@ function AboutPage(): React.ReactElement {
                 </div>
             </PageSection>
 
-            <PageSection className="grid gap-4 md:grid-cols-2">
+            <PageSection className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <article className="surface-card radius-card p-5">
                     <h2 className="inline-flex items-center gap-2 font-bold text-heading">
                         <HiAcademicCap className="h-4 w-4 text-primary" />

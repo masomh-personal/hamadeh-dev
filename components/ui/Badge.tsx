@@ -40,14 +40,14 @@ const colorClassesByTone = {
         primary: "border-[#8ecae6]/40 text-[#8ecae6] bg-[#8ecae6]/14",
         secondary: "border-[#95d5b2]/40 text-[#95d5b2] bg-[#95d5b2]/14",
         tertiary: "border-[#f2c57c]/40 text-[#f2c57c] bg-[#f2c57c]/14",
-        brand: "border-white/18 text-[#e4e4e7] bg-white/8",
+        brand: "border-white/18 text-content bg-white/8",
         error: "border-[#f29ca3]/40 text-[#f29ca3] bg-[#f29ca3]/14",
     },
     outline: {
         primary: "border-[#8ecae6]/60 text-[#8ecae6] bg-transparent",
         secondary: "border-[#95d5b2]/60 text-[#95d5b2] bg-transparent",
         tertiary: "border-[#f2c57c]/60 text-[#f2c57c] bg-transparent",
-        brand: "border-white/25 text-[#e4e4e7] bg-transparent",
+        brand: "border-white/25 text-content bg-transparent",
         error: "border-[#f29ca3]/60 text-[#f29ca3] bg-transparent",
     },
     solid: {
