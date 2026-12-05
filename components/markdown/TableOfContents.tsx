@@ -242,7 +242,7 @@ export function TableOfContents({
                                             "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60",
                                             isActive
                                                 ? styles.activeLink
-                                                : "border-transparent text-content-muted before:opacity-0 hover:border-white/10 hover:bg-white/5 hover:text-heading"
+                                                : "border-transparent text-content-muted before:opacity-0 hover:border-(--border) hover:bg-(--surface-overlay) hover:text-heading"
                                         )}
                                     >
                                         {heading.text}
@@ -278,7 +278,7 @@ export function MobileTableOfContents({
     return (
         <details
             ref={detailsRef}
-            className="group mb-6 rounded-lg border border-white/10 bg-surface-bar/70 lg:hidden"
+            className="group mb-6 rounded-lg border border-(--border) bg-surface-bar lg:hidden"
         >
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 text-sm font-semibold text-heading select-none focus-visible:rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 [&::-webkit-details-marker]:hidden">
                 <span className="inline-flex items-center gap-2">
@@ -306,7 +306,7 @@ export function MobileTableOfContents({
             </summary>
             <nav
                 aria-label="Article sections"
-                className="border-t border-white/8 px-4 py-3"
+                className="border-t border-(--border-subtle) px-4 py-3"
             >
                 <ol className="space-y-1.5">
                     {headings.map((heading, index) => (

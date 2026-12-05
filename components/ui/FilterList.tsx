@@ -40,7 +40,7 @@ interface FilterListProps {
 const itemBase =
     "group inline-flex shrink-0 snap-start items-center gap-2 rounded-full border px-3 py-2 font-baloo text-xs font-semibold uppercase leading-none tracking-[0.03em] whitespace-nowrap transition-[color,background-color,border-color] duration-150 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
 const itemIdle =
-    "border-white/14 text-content-muted hover:border-white/22 hover:bg-white/6 hover:text-heading";
+    "border-(--border) text-content-muted hover:border-(--border-strong) hover:bg-(--surface-overlay) hover:text-heading";
 
 /**
  * Single-select filter made of real links, so the selection lives in the URL.

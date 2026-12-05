@@ -1,10 +1,78 @@
-@import "@fontsource-variable/quicksand";
-@import "@fontsource-variable/lexend";
-@import "@fontsource/baloo-2/latin-400.css";
-@import "@fontsource/baloo-2/latin-600.css";
-@import "@fontsource/baloo-2/latin-700.css";
+@import "@fontsource-variable/space-grotesk";
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+
+/* Baloo 2 body/UI font with 105% size-adjust to match Space Grotesk x-height */
+@font-face {
+    font-family: "Baloo 2";
+    src: url("@fontsource/baloo-2/files/baloo-2-latin-400-normal.woff2")
+        format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    size-adjust: 105%;
+}
+
+@font-face {
+    font-family: "Baloo 2";
+    src: url("@fontsource/baloo-2/files/baloo-2-latin-500-normal.woff2")
+        format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    size-adjust: 105%;
+}
+
+@font-face {
+    font-family: "Baloo 2";
+    src: url("@fontsource/baloo-2/files/baloo-2-latin-600-normal.woff2")
+        format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    size-adjust: 105%;
+}
+
+@font-face {
+    font-family: "Baloo 2";
+    src: url("@fontsource/baloo-2/files/baloo-2-latin-700-normal.woff2")
+        format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    size-adjust: 105%;
+}
+
+/* Clean Baloo 2 numerals paired ahead of Space Grotesk on headings */
+@font-face {
+    font-family: "Baloo 2 Digits";
+    src: url("@fontsource/baloo-2/files/baloo-2-latin-500-normal.woff2")
+        format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0030-0039;
+}
+
+@font-face {
+    font-family: "Baloo 2 Digits";
+    src: url("@fontsource/baloo-2/files/baloo-2-latin-600-normal.woff2")
+        format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0030-0039;
+}
+
+@font-face {
+    font-family: "Baloo 2 Digits";
+    src: url("@fontsource/baloo-2/files/baloo-2-latin-700-normal.woff2")
+        format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0030-0039;
+}
 
 @font-face {
     font-family: "Hasklig";
@@ -43,8 +111,8 @@
    ============================================ */
 @theme {
     /* Font Family */
-    --font-heading-gf: "Quicksand Variable";
-    --font-body-gf: "Lexend Variable";
+    --font-heading-gf: "Baloo 2 Digits", "Space Grotesk Variable";
+    --font-body-gf: "Baloo 2";
     --font-accent-gf: "Baloo 2";
     --font-mono-hasklig: "Hasklig";
 
@@ -57,26 +125,34 @@
         var(--font-mono-hasklig), ui-monospace, SFMono-Regular, "SF Mono",
         Menlo, Consolas, monospace;
 
-    /* Custom Semantic Colors - Soft Graphite Dark (Muted Pastel Blue / Green / Amber) */
-    --color-primary: #8ecae6; /* Muted Pastel Blue (links, active nav, .dev) */
+    /* 4-Accent Semantic Palette - Dark Default (Sky / Emerald / Violet / Amber) */
+    --color-primary: #8ecae6;
     --color-primary-hover: #b0dcf0;
-    --color-primary-solid: #2e6a8e; /* Deep Muted Blue CTA (5.89:1 with white) */
-    --color-primary-solid-hover: #265a79; /* 7.44:1 with white */
-    --color-secondary: #95d5b2; /* Muted Pastel Green (secondary accent) */
-    --color-secondary-hover: #b5e4ca;
-    --color-secondary-solid: #286e52; /* Deep Muted Green CTA (6.10:1 with white) */
-    --color-secondary-solid-hover: #205b43; /* 7.96:1 with white */
-    --color-tertiary: #f2c57c; /* Muted Pastel Amber (inline code, warm accent) */
-    --color-tertiary-hover: #f7d8a3;
-    --color-tertiary-solid: #9a5b13; /* Deep Muted Amber CTA (5.41:1 with white) */
-    --color-tertiary-solid-hover: #824c0f; /* 7.02:1 with white */
-    --color-danger: #f29ca3; /* Muted Soft Coral-Red (errors, alerts) */
-    --color-danger-solid: #9e3540; /* Deep Muted Crimson CTA (6.91:1 with white) */
-    --color-danger-solid-hover: #862b35; /* 8.71:1 with white */
+    --color-primary-solid: #2e6a8e;
+    --color-primary-solid-hover: #265a79;
 
-    /* Surface & Border Tokens */
-    --color-surface: #2a2b30;
-    --color-surface-elevated: #303238;
+    --color-secondary: #95d5b2;
+    --color-secondary-hover: #b5e4ca;
+    --color-secondary-solid: #286e52;
+    --color-secondary-solid-hover: #205b43;
+
+    --color-violet: #c4b5fd;
+    --color-violet-hover: #ddd6fe;
+    --color-violet-solid: #6d48b6;
+    --color-violet-solid-hover: #5b3a9c;
+
+    --color-tertiary: #ecc98e;
+    --color-tertiary-hover: #f5dcb0;
+    --color-tertiary-solid: #9a5b13;
+    --color-tertiary-solid-hover: #824c0f;
+
+    --color-danger: #f29ca3;
+    --color-danger-solid: #9e3540;
+    --color-danger-solid-hover: #862b35;
+
+    /* Solid Elevated Surface Tokens (Dark Default) */
+    --color-surface: #282a30;
+    --color-surface-elevated: #30323a;
     --color-surface-bar: #24252a;
     --color-surface-stage: #18191d;
     --color-surface-outline: #9499aa;
@@ -85,17 +161,34 @@
 }
 
 /* ============================================
-   Base Styles
+   Base Styles & Dual-Theme Variables
    ============================================ */
 @layer base {
     :root {
-        /* Dark Mode Only - Soft Graphite */
+        /* Soft Graphite Dark (Default) */
         --background: #1f2024;
         --heading: #f4f4f5;
         --foreground: #e4e4e7;
         --muted-foreground: #a6a8b3;
-        --border: rgba(255, 255, 255, 0.14);
+        --border: rgba(255, 255, 255, 0.12);
+        --border-subtle: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.18);
         --specular-top: rgba(255, 255, 255, 0.06);
+        --specular-top-hover: rgba(255, 255, 255, 0.1);
+        --surface-overlay: rgba(255, 255, 255, 0.05);
+        --surface-overlay-hover: rgba(255, 255, 255, 0.08);
+        --dot-grid-color: rgba(255, 255, 255, 0.055);
+        --divider-start: rgba(255, 255, 255, 0.14);
+        --divider-mid: rgba(255, 255, 255, 0.06);
+        --shadow-card:
+            inset 0 1px 0 var(--specular-top), 0 1px 3px rgba(0, 0, 0, 0.32),
+            0 4px 12px rgba(0, 0, 0, 0.22);
+        --shadow-elevated:
+            inset 0 1px 0 var(--specular-top), 0 4px 12px rgba(0, 0, 0, 0.36),
+            0 12px 28px rgba(0, 0, 0, 0.28);
+        --shadow-chrome:
+            inset 0 1px 0 rgba(255, 255, 255, 0.05),
+            0 4px 18px rgba(0, 0, 0, 0.28);
         --accent: var(--color-primary);
 
         /* Motion Tokens */
@@ -105,6 +198,57 @@
 
         /* Component-specific variables */
         --icon-size-header: 1rem;
+    }
+
+    :root[data-theme="light"] {
+        color-scheme: light;
+
+        /* Clean Light Surfaces */
+        --background: #ffffff;
+        --heading: #14171f;
+        --foreground: #272c38;
+        --muted-foreground: #525969;
+        --border: rgba(15, 23, 42, 0.14);
+        --border-subtle: rgba(15, 23, 42, 0.09);
+        --border-strong: rgba(15, 23, 42, 0.22);
+        --specular-top: rgba(255, 255, 255, 0.7);
+        --specular-top-hover: rgba(255, 255, 255, 0.9);
+        --surface-overlay: rgba(15, 23, 42, 0.04);
+        --surface-overlay-hover: rgba(15, 23, 42, 0.08);
+        --dot-grid-color: rgba(15, 23, 42, 0.065);
+        --divider-start: rgba(15, 23, 42, 0.14);
+        --divider-mid: rgba(15, 23, 42, 0.06);
+        --shadow-card:
+            inset 0 1px 0 var(--specular-top), 0 1px 2px rgba(15, 23, 42, 0.06),
+            0 4px 12px rgba(15, 23, 42, 0.04);
+        --shadow-elevated:
+            inset 0 1px 0 var(--specular-top),
+            0 4px 12px rgba(15, 23, 42, 0.08),
+            0 12px 24px rgba(15, 23, 42, 0.06);
+        --shadow-chrome:
+            inset 0 1px 0 rgba(255, 255, 255, 0.7),
+            0 2px 10px rgba(15, 23, 42, 0.06);
+
+        /* Light Solid Surfaces */
+        --color-surface: #f7f8fb;
+        --color-surface-elevated: #eef1f6;
+        --color-surface-bar: #f7f8fb;
+        --color-surface-stage: #eef1f6;
+        --color-surface-outline: #646b7a;
+        /* Keep code surface dark until Phase 4 introduces dual-theme Shiki */
+        --color-code-bg: #181a20;
+        --color-code-header: #20232b;
+
+        /* Light 4-Accent Palette (WCAG AA+ on #ffffff and #f7f8fb) */
+        --color-primary: #2e6a8e;
+        --color-primary-hover: #21516e;
+        --color-secondary: #286e52;
+        --color-secondary-hover: #1d553f;
+        --color-violet: #6d48b6;
+        --color-violet-hover: #563596;
+        --color-tertiary: #824c0f;
+        --color-tertiary-hover: #673b0a;
+        --color-danger: #9e3540;
     }
 
     html {
@@ -120,18 +264,29 @@
         background-color: var(--background);
         background-image:
             radial-gradient(
-                ellipse 75% 42% at 18% -8%,
-                color-mix(in srgb, var(--color-primary) 5.5%, transparent),
-                transparent 62%
+                ellipse 70% 42% at 15% -6%,
+                color-mix(in srgb, var(--color-primary) 7%, transparent),
+                transparent 60%
             ),
             radial-gradient(
-                ellipse 65% 38% at 86% -6%,
-                color-mix(in srgb, var(--color-secondary) 4.5%, transparent),
-                transparent 60%
-            );
-        background-repeat: no-repeat;
+                ellipse 60% 38% at 88% -4%,
+                color-mix(in srgb, var(--color-secondary) 6%, transparent),
+                transparent 58%
+            ),
+            radial-gradient(
+                ellipse 50% 34% at 52% 10%,
+                color-mix(in srgb, var(--color-violet) 4.5%, transparent),
+                transparent 62%
+            ),
+            radial-gradient(var(--dot-grid-color) 1px, transparent 1px);
+        background-size:
+            100% 680px,
+            100% 680px,
+            100% 680px,
+            24px 24px;
+        background-repeat: no-repeat, no-repeat, no-repeat, repeat;
         color: var(--foreground);
-        font-family: var(--font-body-gf), ui-sans-serif, system-ui, sans-serif;
+        font-family: var(--font-body);
         font-size: 0.9375rem;
         line-height: 1.6;
     }
@@ -139,7 +294,7 @@
     ::selection {
         background-color: color-mix(
             in srgb,
-            var(--color-primary) 25%,
+            var(--color-primary) 24%,
             transparent
         );
         color: var(--heading);
@@ -150,30 +305,37 @@
     h3,
     h4,
     h5,
-    h6,
+    h6 {
+        font-family: var(--font-heading);
+        letter-spacing: -0.018em;
+    }
+
     button {
-        font-family:
-            var(--font-heading-gf), ui-sans-serif, system-ui, sans-serif;
+        font-family: var(--font-body);
     }
 
     h1 {
         font-size: 1.5rem;
         line-height: 1.2;
+        letter-spacing: -0.02em;
     }
 
     h2 {
         font-size: 1.125rem;
         line-height: 1.3;
+        letter-spacing: -0.018em;
     }
 
     h3 {
         font-size: 1.0625rem;
         line-height: 1.35;
+        letter-spacing: -0.015em;
     }
 
     h4 {
         font-size: 1rem;
         line-height: 1.4;
+        letter-spacing: -0.015em;
     }
 
     h5 {
@@ -187,7 +349,7 @@
     }
 
     p {
-        font-family: var(--font-body-gf), ui-sans-serif, system-ui, sans-serif;
+        font-family: var(--font-body);
         line-height: 1.6;
     }
 
@@ -221,21 +383,18 @@
 @utility surface-card {
     border: 1px solid var(--border);
     background-color: var(--color-surface);
-    box-shadow:
-        inset 0 1px 0 var(--specular-top),
-        0 1px 3px rgba(0, 0, 0, 0.32),
-        0 4px 12px rgba(0, 0, 0, 0.22);
+    box-shadow: var(--shadow-card);
 }
 
 @utility surface-stage {
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    border: 1px solid var(--border-subtle);
     background-color: var(--color-surface-stage);
     background-image: radial-gradient(
-        rgba(255, 255, 255, 0.055) 1px,
+        var(--dot-grid-color) 1px,
         transparent 1px
     );
     background-size: 16px 16px;
-    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.32);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.16);
 }
 
 @utility hairline-divider {
@@ -243,8 +402,8 @@
     border: 0;
     background: linear-gradient(
         90deg,
-        rgba(255, 255, 255, 0.14),
-        rgba(255, 255, 255, 0.06) 65%,
+        var(--divider-start),
+        var(--divider-mid) 65%,
         transparent
     );
 }
@@ -254,10 +413,7 @@
 }
 
 @utility shadow-elevated {
-    box-shadow:
-        inset 0 1px 0 var(--specular-top),
-        0 4px 12px rgba(0, 0, 0, 0.36),
-        0 12px 28px rgba(0, 0, 0, 0.28);
+    box-shadow: var(--shadow-elevated);
 }
 
 @utility card-chrome {
@@ -277,6 +433,10 @@
 
     &[data-accent="secondary"] {
         --card-accent: var(--color-secondary);
+    }
+
+    &[data-accent="violet"] {
+        --card-accent: var(--color-violet);
     }
 
     &[data-accent="tertiary"] {
@@ -312,15 +472,14 @@
 
     &:hover,
     &:focus-visible {
-        transform: translateY(-2px);
+        transform: translateY(-1px);
         border-color: color-mix(in srgb, var(--card-accent) 48%, transparent);
         background-color: var(--color-surface-elevated);
         box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.09),
+            inset 0 1px 0 var(--specular-top-hover),
             0 0 24px -6px
                 color-mix(in srgb, var(--card-accent) 22%, transparent),
-            0 6px 16px rgba(0, 0, 0, 0.38),
-            0 14px 30px rgba(0, 0, 0, 0.26);
+            0 6px 16px rgba(0, 0, 0, 0.18);
     }
 
     &:focus-visible {
@@ -329,25 +488,49 @@
     }
 }
 
+.badge-custom-tag {
+    color: var(--tag-color-dark);
+    border-color: color-mix(in srgb, var(--tag-color-dark) 45%, transparent);
+    background-color: var(--tag-bg-dark);
+}
+
+:root[data-theme="light"] .badge-custom-tag {
+    color: var(--tag-color-light, var(--tag-color-dark));
+    border-color: color-mix(
+        in srgb,
+        var(--tag-color-light, var(--tag-color-dark)) 42%,
+        transparent
+    );
+    background-color: var(--tag-bg-light, var(--tag-bg-dark));
+}
+
 /* ============================================
    Prose / Content Overrides
    ============================================ */
 .prose {
+    --tw-prose-body: var(--foreground);
+    --tw-prose-headings: var(--heading);
+    --tw-prose-links: var(--accent);
+    --tw-prose-bold: var(--heading);
+    --tw-prose-bullets: var(--muted-foreground);
+    --tw-prose-counters: var(--muted-foreground);
+    --tw-prose-quote-borders: var(--accent);
+    --tw-prose-quotes: var(--foreground);
+    --tw-prose-hr: var(--border);
+    --tw-prose-th-borders: var(--border-strong);
+    --tw-prose-td-borders: var(--border);
+
     --tw-prose-invert-body: var(--foreground);
     --tw-prose-invert-headings: var(--heading);
     --tw-prose-invert-links: var(--accent);
     --tw-prose-invert-bold: var(--heading);
-    --tw-prose-invert-bullets: #8a8d98;
+    --tw-prose-invert-bullets: var(--muted-foreground);
     --tw-prose-invert-counters: var(--muted-foreground);
     --tw-prose-invert-quote-borders: var(--accent);
     --tw-prose-invert-quotes: var(--foreground);
-    --tw-prose-invert-hr: color-mix(
-        in srgb,
-        var(--color-surface-outline) 60%,
-        transparent
-    );
-    --tw-prose-invert-th-borders: rgba(255, 255, 255, 0.24);
-    --tw-prose-invert-td-borders: rgba(255, 255, 255, 0.14);
+    --tw-prose-invert-hr: var(--border);
+    --tw-prose-invert-th-borders: var(--border-strong);
+    --tw-prose-invert-td-borders: var(--border);
 }
 
 .prose.prose-content h2,
@@ -355,7 +538,7 @@
 .prose.prose-content h4 {
     position: relative;
     isolation: isolate;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
 }
 
 .prose.prose-content a {
@@ -406,8 +589,7 @@
     margin-bottom: 0.65rem;
     padding-bottom: 0.5rem;
     font-size: 1.45rem;
-    border-bottom: 1px solid
-        color-mix(in srgb, var(--color-surface-outline) 50%, transparent);
+    border-bottom: 1px solid var(--border);
 }
 
 .prose.prose-content :where(h3):not(:where([class~="not-prose"] *)) {
@@ -487,7 +669,7 @@
     overflow: hidden;
     border: 1px solid var(--border);
     background: var(--color-code-bg);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 1px 0 var(--specular-top);
 }
 
 .prose [data-code-block] pre {
@@ -497,6 +679,15 @@
     border-radius: 0;
     box-shadow: none;
     background: transparent;
+}
+
+/* Keep dark-surface code block chrome legible in light mode until Phase 4 dual-theme Shiki */
+:root[data-theme="light"] .prose [data-code-block] {
+    --foreground: #e4e4e7;
+    --muted-foreground: #a6a8b3;
+    --border: rgba(255, 255, 255, 0.12);
+    border-color: rgba(15, 23, 42, 0.22);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
 }
 
 .prose pre code {
@@ -519,12 +710,12 @@
     border-radius: 0.25rem;
 }
 
-/* Inline code styling */
+/* Quiet inline code pill: neutral surface tint + warm-amber text + crisp hairline */
 .prose code:not(pre code) {
-    border: 1px solid color-mix(in srgb, var(--color-tertiary) 32%, transparent);
-    background: color-mix(in srgb, var(--color-tertiary) 12%, transparent);
+    border: 1px solid var(--border);
+    background: var(--surface-overlay);
     color: var(--color-tertiary);
-    padding: 0.2rem 0.45rem;
+    padding: 0.15rem 0.42rem;
     border-radius: 0.35rem;
     font-size: 0.875em;
     font-weight: 500;
@@ -570,7 +761,7 @@ samp {
     background: linear-gradient(
         90deg,
         var(--color-surface) 25%,
-        #373941 50%,
+        var(--color-surface-elevated) 50%,
         var(--color-surface) 75%
     );
     background-size: 200% 100%;

@@ -242,7 +242,7 @@ export function ContentListing<TItem extends { slug: string }>({
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0 z-10 flex items-start justify-center pt-16 sm:pt-20"
                         >
-                            <div className="animate-panel-in inline-flex items-center gap-3 rounded-full border border-primary/45 bg-surface-bar/92 px-5 py-2.5 font-heading text-sm font-bold tracking-wide text-heading shadow-[0_0_0_1px_rgba(142,202,230,0.14),0_0_24px_-4px_rgba(142,202,230,0.35),0_12px_28px_rgba(0,0,0,0.5)] backdrop-blur-md">
+                            <div className="animate-panel-in inline-flex items-center gap-3 rounded-full border border-primary/45 bg-surface-bar px-5 py-2.5 font-heading text-sm font-bold tracking-wide text-heading shadow-elevated">
                                 <SearchEqualizer className="h-4 gap-[2.5px] [&>span]:w-[3px]" />
                                 <span>{searchingMessage}</span>
                             </div>

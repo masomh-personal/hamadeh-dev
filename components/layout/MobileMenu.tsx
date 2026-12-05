@@ -89,7 +89,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
                             current === pathname ? null : pathname
                         )
                     }
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 text-content-muted transition-colors hover:bg-white/8 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 text-content-muted transition-colors hover:bg-(--surface-overlay-hover) hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
                     aria-label={
                         isOpen
                             ? "Close navigation menu"
@@ -110,7 +110,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
                 <div
                     ref={menuPanelRef}
                     id="mobile-navigation"
-                    className="animate-menu-in absolute inset-x-0 top-16 border-b border-(--border) bg-surface-bar/98 px-6 py-4 shadow-[0_16px_32px_rgba(0,0,0,0.45)] backdrop-blur-md"
+                    className="animate-menu-in absolute inset-x-0 top-16 border-b border-(--border) bg-surface-bar px-6 py-4 shadow-elevated"
                 >
                     <div className="mx-auto flex max-w-6xl flex-col gap-1.5">
                         {items.map((item) => {
@@ -132,7 +132,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
                                     className={`mx-0 w-full rounded-md border px-3 py-2 text-sm no-underline hover:no-underline transition-[color,background-color,border-color] duration-150 ${
                                         isActive
                                             ? "border-primary/28 bg-primary/10 text-primary"
-                                            : "border-transparent text-content-muted hover:border-white/10 hover:bg-white/5 hover:text-heading"
+                                            : "border-transparent text-content-muted hover:border-(--border) hover:bg-(--surface-overlay) hover:text-heading"
                                     }`}
                                     aria-current={isActive ? "page" : undefined}
                                 >

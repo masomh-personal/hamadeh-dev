@@ -54,23 +54,38 @@ function compositeHex8OverBackground(hex8: string, bgHex: string): string {
     return `#${channels.join("")}`;
 }
 
-const SOFT_GRAPHITE = {
+const DARK_THEME = {
     canvas: "#1f2024",
-    surface: "#2a2b30",
+    surface: "#282a30",
     heading: "#f4f4f5",
     foreground: "#e4e4e7",
     muted: "#a6a8b3",
     primary: "#8ecae6",
     secondary: "#95d5b2",
-    tertiary: "#f2c57c",
+    violet: "#c4b5fd",
+    tertiary: "#ecc98e",
     primarySolid: "#2e6a8e",
     secondarySolid: "#286e52",
+    violetSolid: "#6d48b6",
     tertiarySolid: "#9a5b13",
     dangerSolid: "#9e3540",
 } as const;
 
-describe("Soft Graphite WCAG contrast & tag palette", () => {
-    test("covers every registered blog tag with a unique color", () => {
+const LIGHT_THEME = {
+    canvas: "#ffffff",
+    surface: "#f7f8fb",
+    heading: "#14171f",
+    foreground: "#272c38",
+    muted: "#525969",
+    primary: "#2e6a8e",
+    secondary: "#286e52",
+    violet: "#6d48b6",
+    tertiary: "#824c0f",
+    danger: "#9e3540",
+} as const;
+
+describe("Dual-Theme WCAG contrast & tag palette", () => {
+    test("covers every registered blog tag with unique dark and light colors", () => {
         expect(() =>
             assertUniqueBlogTagColors(BLOG_TAG_COLOR_MAP)
         ).not.toThrow();
@@ -79,92 +94,163 @@ describe("Soft Graphite WCAG contrast & tag palette", () => {
         }
     });
 
-    test("all 23 blog tags pass WCAG AA (>= 4.5:1) on card and canvas pills", () => {
+    test("all 23 blog tags pass WCAG AA (>= 4.5:1) in dark and light modes", () => {
         for (const tag of BLOG_TAGS) {
-            const { color, bgColor } = getBlogTagPresentation(tag);
-            const pillOnCard = compositeHex8OverBackground(
+            const { color, bgColor, lightColor, lightBgColor } =
+                getBlogTagPresentation(tag);
+
+            const darkOnCard = compositeHex8OverBackground(
                 bgColor,
-                SOFT_GRAPHITE.surface
+                DARK_THEME.surface
             );
-            const pillOnCanvas = compositeHex8OverBackground(
+            const darkOnCanvas = compositeHex8OverBackground(
                 bgColor,
-                SOFT_GRAPHITE.canvas
+                DARK_THEME.canvas
+            );
+            expect(contrastRatio(color, darkOnCard)).toBeGreaterThanOrEqual(
+                4.5
+            );
+            expect(contrastRatio(color, darkOnCanvas)).toBeGreaterThanOrEqual(
+                4.5
             );
 
-            expect(contrastRatio(color, pillOnCard)).toBeGreaterThanOrEqual(
-                4.5
+            const lightOnCard = compositeHex8OverBackground(
+                lightBgColor,
+                LIGHT_THEME.surface
             );
-            expect(contrastRatio(color, pillOnCanvas)).toBeGreaterThanOrEqual(
-                4.5
+            const lightOnCanvas = compositeHex8OverBackground(
+                lightBgColor,
+                LIGHT_THEME.canvas
             );
+            expect(
+                contrastRatio(lightColor, lightOnCard)
+            ).toBeGreaterThanOrEqual(4.5);
+            expect(
+                contrastRatio(lightColor, lightOnCanvas)
+            ).toBeGreaterThanOrEqual(4.5);
         }
     });
 
-    test("all problem difficulties pass WCAG AA (>= 4.5:1) on card pills", () => {
+    test("all problem difficulties pass WCAG AA (>= 4.5:1) in dark and light modes", () => {
         for (const difficulty of ["easy", "medium", "hard"] as const) {
-            const { color, bgColor } = getDifficultyPresentation(difficulty);
-            const pillOnCard = compositeHex8OverBackground(
+            const { color, bgColor, lightColor, lightBgColor } =
+                getDifficultyPresentation(difficulty);
+            const darkOnCard = compositeHex8OverBackground(
                 bgColor,
-                SOFT_GRAPHITE.surface
+                DARK_THEME.surface
             );
-            expect(contrastRatio(color, pillOnCard)).toBeGreaterThanOrEqual(
+            const lightOnCard = compositeHex8OverBackground(
+                lightBgColor,
+                LIGHT_THEME.surface
+            );
+            expect(contrastRatio(color, darkOnCard)).toBeGreaterThanOrEqual(
                 4.5
             );
+            expect(
+                contrastRatio(lightColor, lightOnCard)
+            ).toBeGreaterThanOrEqual(4.5);
         }
     });
 
-    test("covers every registered problem tag with a unique WCAG AA+ color", () => {
+    test("covers every registered problem tag with unique WCAG AA+ dark and light colors", () => {
         expect(() =>
             assertUniqueProblemTagColors(PROBLEM_TAG_MAP)
         ).not.toThrow();
         for (const tag of PROBLEM_TAGS) {
             expect(Object.hasOwn(PROBLEM_TAG_MAP, tag)).toBe(true);
-            const { color, bgColor } = getProblemTagPresentation(tag);
-            const pillOnCard = compositeHex8OverBackground(
+            const { color, bgColor, lightColor, lightBgColor } =
+                getProblemTagPresentation(tag);
+
+            const darkOnCard = compositeHex8OverBackground(
                 bgColor,
-                SOFT_GRAPHITE.surface
+                DARK_THEME.surface
             );
-            const pillOnCanvas = compositeHex8OverBackground(
+            const darkOnCanvas = compositeHex8OverBackground(
                 bgColor,
-                SOFT_GRAPHITE.canvas
+                DARK_THEME.canvas
+            );
+            expect(contrastRatio(color, darkOnCard)).toBeGreaterThanOrEqual(
+                4.5
+            );
+            expect(contrastRatio(color, darkOnCanvas)).toBeGreaterThanOrEqual(
+                4.5
             );
 
-            expect(contrastRatio(color, pillOnCard)).toBeGreaterThanOrEqual(
-                4.5
+            const lightOnCard = compositeHex8OverBackground(
+                lightBgColor,
+                LIGHT_THEME.surface
             );
-            expect(contrastRatio(color, pillOnCanvas)).toBeGreaterThanOrEqual(
-                4.5
+            const lightOnCanvas = compositeHex8OverBackground(
+                lightBgColor,
+                LIGHT_THEME.canvas
             );
+            expect(
+                contrastRatio(lightColor, lightOnCard)
+            ).toBeGreaterThanOrEqual(4.5);
+            expect(
+                contrastRatio(lightColor, lightOnCanvas)
+            ).toBeGreaterThanOrEqual(4.5);
         }
     });
 
-    test("core surfaces, text tokens, and white-text buttons pass WCAG AA", () => {
-        for (const bg of [SOFT_GRAPHITE.canvas, SOFT_GRAPHITE.surface]) {
+    test("dark and light surfaces, text tokens, 4-accent palette, and solid CTAs pass WCAG AA", () => {
+        for (const bg of [DARK_THEME.canvas, DARK_THEME.surface]) {
             expect(
-                contrastRatio(SOFT_GRAPHITE.heading, bg)
+                contrastRatio(DARK_THEME.heading, bg)
             ).toBeGreaterThanOrEqual(7.0);
             expect(
-                contrastRatio(SOFT_GRAPHITE.foreground, bg)
+                contrastRatio(DARK_THEME.foreground, bg)
+            ).toBeGreaterThanOrEqual(7.0);
+            expect(contrastRatio(DARK_THEME.muted, bg)).toBeGreaterThanOrEqual(
+                4.5
+            );
+            expect(
+                contrastRatio(DARK_THEME.primary, bg)
+            ).toBeGreaterThanOrEqual(4.5);
+            expect(
+                contrastRatio(DARK_THEME.secondary, bg)
+            ).toBeGreaterThanOrEqual(4.5);
+            expect(contrastRatio(DARK_THEME.violet, bg)).toBeGreaterThanOrEqual(
+                4.5
+            );
+            expect(
+                contrastRatio(DARK_THEME.tertiary, bg)
+            ).toBeGreaterThanOrEqual(4.5);
+        }
+
+        for (const bg of [LIGHT_THEME.canvas, LIGHT_THEME.surface]) {
+            expect(
+                contrastRatio(LIGHT_THEME.heading, bg)
             ).toBeGreaterThanOrEqual(7.0);
             expect(
-                contrastRatio(SOFT_GRAPHITE.muted, bg)
+                contrastRatio(LIGHT_THEME.foreground, bg)
+            ).toBeGreaterThanOrEqual(7.0);
+            expect(contrastRatio(LIGHT_THEME.muted, bg)).toBeGreaterThanOrEqual(
+                4.5
+            );
+            expect(
+                contrastRatio(LIGHT_THEME.primary, bg)
             ).toBeGreaterThanOrEqual(4.5);
             expect(
-                contrastRatio(SOFT_GRAPHITE.primary, bg)
+                contrastRatio(LIGHT_THEME.secondary, bg)
             ).toBeGreaterThanOrEqual(4.5);
             expect(
-                contrastRatio(SOFT_GRAPHITE.secondary, bg)
+                contrastRatio(LIGHT_THEME.violet, bg)
             ).toBeGreaterThanOrEqual(4.5);
             expect(
-                contrastRatio(SOFT_GRAPHITE.tertiary, bg)
+                contrastRatio(LIGHT_THEME.tertiary, bg)
+            ).toBeGreaterThanOrEqual(4.5);
+            expect(
+                contrastRatio(LIGHT_THEME.danger, bg)
             ).toBeGreaterThanOrEqual(4.5);
         }
 
         for (const solidFill of [
-            SOFT_GRAPHITE.primarySolid,
-            SOFT_GRAPHITE.secondarySolid,
-            SOFT_GRAPHITE.tertiarySolid,
-            SOFT_GRAPHITE.dangerSolid,
+            DARK_THEME.primarySolid,
+            DARK_THEME.secondarySolid,
+            DARK_THEME.violetSolid,
+            DARK_THEME.tertiarySolid,
+            DARK_THEME.dangerSolid,
         ]) {
             expect(contrastRatio("#ffffff", solidFill)).toBeGreaterThanOrEqual(
                 4.5

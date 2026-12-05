@@ -22,6 +22,7 @@ import {
     SITE_DESCRIPTION,
     SITE_NAME,
 } from "@/lib/site";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import appCss from "../styles/globals.css?url";
 
 export function NotFoundContent(): React.ReactElement {
@@ -128,8 +129,11 @@ function RootDocument({
     children,
 }: Readonly<{ children: ReactNode }>): React.ReactElement {
     return (
-        <html lang="en">
+        <html lang="en" suppressHydrationWarning>
             <head>
+                <script
+                    dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+                />
                 <HeadContent />
             </head>
             <body className="min-h-screen antialiased">
@@ -173,7 +177,7 @@ export const Route = createRootRoute({
             { name: "application-name", content: SITE_NAME },
             { name: "author", content: AUTHOR_NAME },
             { name: "creator", content: AUTHOR_NAME },
-            { name: "color-scheme", content: "dark" },
+            { name: "color-scheme", content: "dark light" },
             { name: "theme-color", content: "#1f2024" },
             { name: "contact:email", content: AUTHOR_EMAIL },
             { property: "og:type", content: "website" },

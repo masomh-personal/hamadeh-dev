@@ -27,10 +27,10 @@ const variantClasses: Record<ButtonVariant, string> = {
     tertiary:
         "bg-tertiary-solid border border-tertiary/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_3px_rgba(0,0,0,0.36)] hover:border-tertiary/80 hover:bg-tertiary-solid-hover hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_0_0_1px_rgba(242,197,124,0.24),0_0_20px_-2px_rgba(242,197,124,0.42),0_6px_16px_rgba(0,0,0,0.45)] text-white font-body",
     outline:
-        "border border-white/18 bg-surface text-heading shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_1px_3px_rgba(0,0,0,0.3)] hover:border-primary/75 hover:bg-surface-elevated hover:text-primary hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_0_0_1px_rgba(142,202,230,0.2),0_0_20px_-2px_rgba(142,202,230,0.36),0_6px_14px_rgba(0,0,0,0.42)] font-body",
-    danger: "bg-danger-solid border border-danger/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_3px_rgba(0,0,0,0.36)] hover:border-danger/80 hover:bg-danger-solid-hover hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_0_0_1px_rgba(242,156,163,0.24),0_0_20px_-2px_rgba(242,156,163,0.42),0_6px_16px_rgba(0,0,0,0.45)] text-white font-body",
+        "border border-(--border-strong) bg-surface text-heading shadow-(--shadow-card) hover:border-primary/75 hover:bg-surface-elevated hover:text-primary hover:shadow-[inset_0_1px_0_var(--specular-top-hover),0_0_0_1px_color-mix(in_srgb,var(--color-primary)_20%,transparent),0_4px_14px_color-mix(in_srgb,var(--color-primary)_18%,transparent)] font-body",
+    danger: "bg-danger-solid border border-danger/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_3px_rgba(0,0,0,0.24)] hover:border-danger/80 hover:bg-danger-solid-hover hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_0_0_1px_color-mix(in_srgb,var(--color-danger)_24%,transparent),0_4px_16px_color-mix(in_srgb,var(--color-danger)_28%,transparent)] text-white font-body",
     "danger-soft":
-        "bg-danger/14 border border-danger/40 text-[#f6b4ba] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_1px_3px_rgba(0,0,0,0.28)] hover:border-danger/80 hover:bg-danger/22 hover:text-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_0_1px_rgba(242,156,163,0.2),0_0_20px_-2px_rgba(242,156,163,0.4),0_6px_14px_rgba(0,0,0,0.4)] font-body",
+        "bg-danger/14 border border-danger/45 text-danger shadow-(--shadow-card) hover:border-danger/80 hover:bg-danger/22 hover:text-danger hover:shadow-[inset_0_1px_0_var(--specular-top-hover),0_0_0_1px_color-mix(in_srgb,var(--color-danger)_20%,transparent),0_4px_14px_color-mix(in_srgb,var(--color-danger)_18%,transparent)] font-body",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

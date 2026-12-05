@@ -141,7 +141,13 @@ function PracticeDetailPage(): React.ReactElement {
                                     {tags.length > 0 ? (
                                         <div className="mt-3 flex flex-wrap gap-2">
                                             {tags.map((tag) => {
-                                                const { text, color, bgColor } =
+                                                const {
+                                                    text,
+                                                    color,
+                                                    bgColor,
+                                                    lightColor,
+                                                    lightBgColor,
+                                                } =
                                                     getProblemTagPresentation(
                                                         tag
                                                     );
@@ -154,6 +160,12 @@ function PracticeDetailPage(): React.ReactElement {
                                                         tagColor={color}
                                                         tagBackgroundColor={
                                                             bgColor
+                                                        }
+                                                        tagLightColor={
+                                                            lightColor
+                                                        }
+                                                        tagLightBackgroundColor={
+                                                            lightBgColor
                                                         }
                                                     />
                                                 );
@@ -168,8 +180,8 @@ function PracticeDetailPage(): React.ReactElement {
                                         </div>
                                     ) : null}
                                 </div>
-                                <div className="space-y-3 border-t border-white/10 pt-4 md:flex md:flex-col md:justify-center md:border-t-0 md:border-l md:pl-5 md:pt-0">
-                                    <div className="rounded-lg border border-white/10 bg-code-bg/80 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+                                <div className="space-y-3 border-t border-(--border) pt-4 md:flex md:flex-col md:justify-center md:border-t-0 md:border-l md:pl-5 md:pt-0">
+                                    <div className="rounded-lg border border-(--border) bg-surface-elevated p-3.5 shadow-[inset_0_1px_0_var(--specular-top)]">
                                         <p className="text-content-muted flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-wider">
                                             <span
                                                 aria-hidden="true"
@@ -181,7 +193,7 @@ function PracticeDetailPage(): React.ReactElement {
                                             {problem.timeComplexity}
                                         </p>
                                     </div>
-                                    <div className="rounded-lg border border-white/10 bg-code-bg/80 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+                                    <div className="rounded-lg border border-(--border) bg-surface-elevated p-3.5 shadow-[inset_0_1px_0_var(--specular-top)]">
                                         <p className="text-content-muted flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-wider">
                                             <span
                                                 aria-hidden="true"

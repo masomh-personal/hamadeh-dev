@@ -126,13 +126,13 @@ test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
             expect(metrics.h1Count, `Expected 1 <h1> on ${path}`).toBe(1);
 
             for (const font of metrics.cardExcerpts) {
-                expect(font).toContain("Lexend");
-                expect(font).not.toContain("Quicksand");
+                expect(font).toContain("Baloo 2");
+                expect(font).not.toContain("Space Grotesk");
             }
 
             if (hasProse) {
                 for (const font of metrics.proseParagraphFonts) {
-                    expect(font).toContain("Lexend");
+                    expect(font).toContain("Baloo 2");
                 }
                 if (metrics.proseParagraphMinSize !== null) {
                     expect(metrics.proseParagraphMinSize).toBe(

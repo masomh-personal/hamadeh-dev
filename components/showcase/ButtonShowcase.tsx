@@ -29,7 +29,7 @@ const pillBase =
     "cursor-pointer rounded border px-2.5 py-1 font-mono text-xs transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60";
 const pillActive = "border-primary/50 bg-primary/15 text-primary font-semibold";
 const pillIdle =
-    "border-white/12 bg-surface text-content-muted hover:border-white/25 hover:text-heading";
+    "border-(--border) bg-surface text-content-muted hover:border-(--border-strong) hover:text-heading";
 
 export function ButtonShowcase() {
     const [isSubmittingDemo, setIsSubmittingDemo] = useState(false);

@@ -239,7 +239,7 @@ function AboutPage(): React.ReactElement {
                     Experience Highlights
                 </h2>
                 <div className={SECTION_DIVIDER} />
-                <div className="relative mt-5 ml-2.5 space-y-7 border-l border-white/12 pl-6">
+                <div className="relative mt-5 ml-2.5 space-y-7 border-l border-(--border) pl-6">
                     {EXPERIENCE_ITEMS.map((item) => (
                         <article key={item.role} className="relative">
                             <span
@@ -422,7 +422,7 @@ function AboutPage(): React.ReactElement {
                                         ? "Email address copied"
                                         : "Copy email address"
                                 }
-                                className="inline-flex items-center gap-1 rounded-md border border-white/12 bg-surface-bar/80 px-2 py-1 font-mono text-[0.6875rem] font-medium text-content-muted transition-colors hover:border-primary/45 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
+                                className="inline-flex items-center gap-1 rounded-md border border-(--border) bg-surface-bar px-2 py-1 font-mono text-[0.6875rem] font-medium text-content-muted transition-colors hover:border-primary/45 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
                             >
                                 {emailCopied ? (
                                     <>

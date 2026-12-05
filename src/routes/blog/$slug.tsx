@@ -95,7 +95,7 @@ function BlogPostPage(): React.ReactElement {
             <p className="font-heading mt-1 text-sm font-bold text-heading">
                 {seriesNav.series}
             </p>
-            <div className="mt-3 space-y-1.5 border-t border-white/8 pt-3">
+            <div className="mt-3 space-y-1.5 border-t border-(--border-subtle) pt-3">
                 {seriesNav.previous ? (
                     <RouterLink
                         to="/blog/$slug"
@@ -201,7 +201,7 @@ function BlogPostPage(): React.ReactElement {
                                                         : index <
                                                             seriesNav.currentIndex
                                                           ? "h-1.5 w-4 rounded-full bg-primary/45"
-                                                          : "h-1.5 w-4 rounded-full bg-white/12"
+                                                          : "h-1.5 w-4 rounded-full bg-(--border)"
                                                 }
                                             />
                                         )
