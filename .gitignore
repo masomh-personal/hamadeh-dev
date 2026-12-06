@@ -82,3 +82,7 @@ private/
 # OS
 Thumbs.db
 .DS_Store
+
+# AI agent local config
+.cursor
+.claude
