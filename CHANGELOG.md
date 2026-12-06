@@ -2,6 +2,12 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.9.4 - 2026-12-06
+
+### Fixed
+
+- Removed an accidental local `/tmp/stellar-ds-0.1.0-alpha.1.tgz` tarball entry from `package.json` and `bun.lock` that broke `bun install` on Vercel builds.
+
 ## 4.9.3 - 2026-12-06
 
 ### Changed
