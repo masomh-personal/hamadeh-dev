@@ -2,6 +2,12 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.9.5 - 2026-12-06
+
+### Changed
+
+- Increased light-mode atmospheric radial wash luminance and architectural dot-grid contrast in `src/styles/globals.css` (`:root[data-theme="light"] body::before`) so the background glow and dot texture read clearly against white surfaces while preserving full WCAG AA+ text contrast.
+
 ## 4.9.4 - 2026-12-06
 
 ### Fixed
