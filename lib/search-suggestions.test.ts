@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
     buildSuggestionTrie,
     getPrefixSuggestions,
+    type SearchSuggestionOption,
 } from "./search-suggestions";
 
 describe("search-suggestions (TrieMap)", () => {
@@ -18,10 +19,42 @@ describe("search-suggestions (TrieMap)", () => {
                 },
             ]);
 
-            const expected = ["typescript", "TypeScript 7 Native Compiler"];
+            const expected: SearchSuggestionOption[] = [
+                { label: "typescript", kind: "tag" },
+                { label: "TypeScript 7 Native Compiler", kind: "title" },
+            ];
             const result = getPrefixSuggestions(trie, "typ");
 
             expect(result).toEqual(expected);
+        });
+
+        test("matches keywords inside titles via word-token indexing", () => {
+            const trie = buildSuggestionTrie([
+                {
+                    title: "Building stellar-ds: Zero-Dependency Data Structures",
+                    tags: ["typescript", "dsa"],
+                },
+                {
+                    title: "Memory Layout and Cache Locality",
+                    tags: ["fundamentals"],
+                },
+            ]);
+
+            const expectedStellar: SearchSuggestionOption[] = [
+                {
+                    label: "Building stellar-ds: Zero-Dependency Data Structures",
+                    kind: "title",
+                },
+            ];
+            const expectedCache: SearchSuggestionOption[] = [
+                { label: "Memory Layout and Cache Locality", kind: "title" },
+            ];
+
+            const stellarResult = getPrefixSuggestions(trie, "stel");
+            const cacheResult = getPrefixSuggestions(trie, "cac");
+
+            expect(stellarResult).toEqual(expectedStellar);
+            expect(cacheResult).toEqual(expectedCache);
         });
 
         test("respects the limit parameter and trims whitespace/case", () => {
@@ -31,7 +64,10 @@ describe("search-suggestions (TrieMap)", () => {
                 { title: "SOLID LSP", tags: ["solid"] },
             ]);
 
-            const expected = ["solid", "SOLID LSP"];
+            const expected: SearchSuggestionOption[] = [
+                { label: "solid", kind: "tag" },
+                { label: "SOLID LSP", kind: "title" },
+            ];
             const result = getPrefixSuggestions(trie, "  SoL  ", 2);
 
             expect(result).toEqual(expected);
@@ -44,7 +80,7 @@ describe("search-suggestions (TrieMap)", () => {
                 { title: "LRU Cache", tags: ["dsa"] },
             ]);
 
-            const expected: string[] = [];
+            const expected: SearchSuggestionOption[] = [];
             const emptyResult = getPrefixSuggestions(trie, "");
             const singleCharResult = getPrefixSuggestions(trie, "l");
             const unmatchedResult = getPrefixSuggestions(trie, "zzz");
@@ -61,7 +97,9 @@ describe("search-suggestions (TrieMap)", () => {
                 { title: "Binary Heap", tags: ["heap"] },
             ]);
 
-            const expected: string[] = [];
+            const expected: SearchSuggestionOption[] = [
+                { label: "Binary Heap", kind: "title" },
+            ];
             const result = getPrefixSuggestions(trie, "heap");
 
             expect(result).toEqual(expected);
