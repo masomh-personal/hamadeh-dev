@@ -100,7 +100,10 @@ function PracticeDetailPage(): React.ReactElement {
                         : undefined
                 }
             >
-                <article className="surface-card radius-card card-chrome min-w-0 p-6 md:p-10">
+                <article
+                    data-accent="secondary"
+                    className="surface-card radius-card card-chrome accent-bar-static min-w-0 p-6 pl-7 md:p-10 md:pl-11"
+                >
                     <header>
                         <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
                             <span className="text-content-muted inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide">

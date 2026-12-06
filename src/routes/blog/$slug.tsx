@@ -162,7 +162,10 @@ function BlogPostPage(): React.ReactElement {
                 }
             >
                 <div className="min-w-0">
-                    <article className="surface-card radius-card card-chrome p-6 md:p-10">
+                    <article
+                        data-accent="primary"
+                        className="surface-card radius-card card-chrome accent-bar-static p-6 pl-7 md:p-10 md:pl-11"
+                    >
                         <BlogPostHeader
                             post={post}
                             hideBackButtonOnDesktop={hasSidebar}
@@ -218,7 +221,7 @@ function BlogPostPage(): React.ReactElement {
                                         }}
                                         data-accent="primary"
                                         onPointerMove={handleCardSpotlightMove}
-                                        className="surface-card card-chrome card-hover group flex flex-col rounded-lg p-3.5"
+                                        className="surface-card card-chrome card-hover accent-bar-hover group flex flex-col rounded-lg p-3.5"
                                     >
                                         <span className="text-content-muted inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide">
                                             <HiArrowLeft

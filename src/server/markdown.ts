@@ -42,17 +42,34 @@ export const SUPPORTED_FENCE_LANGUAGES = new Set<string>([
 ]);
 
 /**
- * Ensures every token in Shiki's `vitesse-dark` theme meets >= 4.5:1 WCAG AA
- * contrast against `#15161a`.
+ * Ensures every token in Shiki's `vitesse-dark` and `vitesse-light` themes
+ * meets >= 4.5:1 WCAG AA contrast against our dark (`#15161a`) and light
+ * (`#f4f6fa`) code surfaces.
  */
 const SHIKI_CONTRAST_OVERRIDES: Record<string, string> = {
+    // vitesse-dark overrides
     "#666666": "#9094a0",
     "#758575dd": "#8ca38c",
     "#b8a96577": "#b8a965",
     "#c98a7d77": "#c98a7d",
+    // vitesse-light overrides
+    "#a0ada0": "#556455",
+    "#999999": "#5b6170",
+    "#b5695977": "#9c4a3a",
+    "#a65e2b77": "#85481a",
 };
 
 const HEADING_TAGS = new Set(["h2", "h3", "h4"]);
+
+const CALLOUT_ALERTS = {
+    NOTE: { label: "Note", accent: "primary" },
+    TIP: { label: "Tip", accent: "secondary" },
+    IMPORTANT: { label: "Important", accent: "violet" },
+    WARNING: { label: "Warning", accent: "tertiary" },
+    CAUTION: { label: "Caution", accent: "danger" },
+} as const;
+
+type CalloutAlertKey = keyof typeof CALLOUT_ALERTS;
 
 export interface TocHeading {
     id: string;
@@ -229,7 +246,7 @@ function rehypeCodeBlocks() {
                 !parent ||
                 ("properties" in parent &&
                     parent.properties &&
-                    "dataCodeBlock" in parent.properties)
+                    "dataCodeWell" in parent.properties)
             ) {
                 return;
             }
@@ -259,7 +276,7 @@ function rehypeCodeBlocks() {
                         className: [
                             "font-mono",
                             "text-[0.7rem]",
-                            "font-medium",
+                            "font-semibold",
                             "tracking-wide",
                             "select-none",
                         ],
@@ -268,18 +285,19 @@ function rehypeCodeBlocks() {
                 },
             ];
 
+            // Double-bezel frame: outer surface bezel + left-aligned header + inner recessed code well
             const wrapper: Element = {
                 type: "element",
                 tagName: "div",
                 properties: {
                     className: [
                         "my-6",
-                        "overflow-hidden",
-                        "rounded-lg",
+                        "rounded-xl",
                         "border",
-                        "border-white/10",
-                        "bg-code-bg",
-                        "shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_6px_20px_rgba(0,0,0,0.3)]",
+                        "border-(--border)",
+                        "bg-surface",
+                        "p-1.5",
+                        "shadow-(--shadow-card)",
                     ],
                     "data-code-block": "",
                 },
@@ -293,11 +311,9 @@ function rehypeCodeBlocks() {
                                 "items-center",
                                 "justify-between",
                                 "gap-3",
-                                "border-b",
-                                "border-white/10",
-                                "bg-code-header",
-                                "px-4",
-                                "py-1.5",
+                                "px-3",
+                                "pb-1.5",
+                                "pt-0.5",
                             ],
                         },
                         children: [
@@ -307,10 +323,10 @@ function rehypeCodeBlocks() {
                                 properties: {
                                     className: [
                                         "font-mono",
-                                        "text-[0.7rem]",
-                                        "font-semibold",
+                                        "text-[0.72rem]",
+                                        "font-bold",
                                         "uppercase",
-                                        "tracking-wider",
+                                        "tracking-[0.09em]",
                                         "text-content-muted",
                                         "select-none",
                                     ],
@@ -339,23 +355,24 @@ function rehypeCodeBlocks() {
                                                 "gap-1.5",
                                                 "rounded-md",
                                                 "border",
-                                                "border-transparent",
-                                                "px-2",
+                                                "border-(--border)",
+                                                "bg-surface-bar",
+                                                "px-2.5",
                                                 "py-1",
-                                                "text-content",
+                                                "text-content-muted",
                                                 "transition-[transform,color,background-color,border-color]",
-                                                "duration-200",
+                                                "duration-150",
                                                 "ease-out",
-                                                "hover:border-primary/40",
+                                                "hover:border-primary/50",
                                                 "hover:bg-primary/10",
-                                                "hover:text-primary-hover",
+                                                "hover:text-primary",
                                                 "active:scale-95",
                                                 "motion-reduce:transform-none",
                                                 "focus-visible:outline-hidden",
                                                 "focus-visible:ring-2",
                                                 "focus-visible:ring-primary/60",
                                                 "focus-visible:ring-offset-2",
-                                                "focus-visible:ring-offset-code-header",
+                                                "focus-visible:ring-offset-surface",
                                             ],
                                         },
                                         children: buttonChildren,
@@ -374,11 +391,204 @@ function rehypeCodeBlocks() {
                             },
                         ],
                     },
-                    node,
+                    {
+                        type: "element",
+                        tagName: "div",
+                        properties: {
+                            "data-code-well": "",
+                            className: [
+                                "overflow-hidden",
+                                "rounded-lg",
+                                "border",
+                                "border-(--border-subtle)",
+                                "bg-code-bg",
+                            ],
+                        },
+                        children: [node],
+                    },
                 ],
             };
 
             parent.children[index] = wrapper;
+        });
+    };
+}
+
+function isWhitespaceText(node: ElementContent): boolean {
+    return node.type === "text" && node.value.trim().length === 0;
+}
+
+function isStandaloneEmphasisParagraph(node: ElementContent): node is Element {
+    if (node.type !== "element" || node.tagName !== "p") {
+        return false;
+    }
+    const meaningful = node.children.filter((c) => !isWhitespaceText(c));
+    return (
+        meaningful.length === 1 &&
+        meaningful[0]?.type === "element" &&
+        meaningful[0].tagName === "em"
+    );
+}
+
+function rehypeTableFrames() {
+    return (tree: Root): void => {
+        visit(tree, "element", (node: Element, index, parent) => {
+            if (
+                node.tagName !== "table" ||
+                index === undefined ||
+                !parent ||
+                ("properties" in parent &&
+                    parent.properties &&
+                    "dataTableScroll" in parent.properties)
+            ) {
+                return;
+            }
+
+            const frameChildren: ElementContent[] = [
+                {
+                    type: "element",
+                    tagName: "div",
+                    properties: {
+                        "data-table-scroll": "",
+                        className: ["prose-table-scroll"],
+                    },
+                    children: [node],
+                },
+            ];
+
+            // Dock an immediately following standalone italic footnote inside the same rounded frame
+            let nextIndex = index + 1;
+            while (
+                nextIndex < parent.children.length &&
+                isWhitespaceText(parent.children[nextIndex] as ElementContent)
+            ) {
+                nextIndex++;
+            }
+            const nextSibling = parent.children[nextIndex] as
+                | ElementContent
+                | undefined;
+            if (nextSibling && isStandaloneEmphasisParagraph(nextSibling)) {
+                const emNode = nextSibling.children.find(
+                    (c): c is Element =>
+                        c.type === "element" && c.tagName === "em"
+                );
+                frameChildren.push({
+                    type: "element",
+                    tagName: "div",
+                    properties: {
+                        className: ["prose-table-legend"],
+                    },
+                    children: emNode ? emNode.children : nextSibling.children,
+                });
+                parent.children.splice(index + 1, nextIndex - index);
+            }
+
+            const frame: Element = {
+                type: "element",
+                tagName: "div",
+                properties: {
+                    "data-table-frame": "",
+                    className: ["prose-table-frame", "not-prose"],
+                },
+                children: frameChildren,
+            };
+
+            parent.children[index] = frame;
+        });
+    };
+}
+
+function parseCalloutMarker(
+    blockquote: Element
+): { label: string; accent: string } | null {
+    const firstParagraph = blockquote.children.find(
+        (c): c is Element => c.type === "element" && c.tagName === "p"
+    );
+    if (!firstParagraph || firstParagraph.children.length === 0) {
+        return null;
+    }
+
+    const firstChild = firstParagraph.children[0];
+    if (!firstChild || firstChild.type !== "text") {
+        return null;
+    }
+
+    const match = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/i.exec(
+        firstChild.value
+    );
+    if (!match?.[1]) {
+        return null;
+    }
+
+    const key = match[1].toUpperCase() as CalloutAlertKey;
+    const remainder = firstChild.value.slice(match[0].length);
+    if (remainder.length > 0) {
+        firstChild.value = remainder;
+    } else {
+        firstParagraph.children.shift();
+        const maybeBreak = firstParagraph.children[0];
+        if (maybeBreak?.type === "element" && maybeBreak.tagName === "br") {
+            firstParagraph.children.shift();
+        }
+    }
+
+    return CALLOUT_ALERTS[key];
+}
+
+function rehypeCallouts() {
+    return (tree: Root): void => {
+        visit(tree, "element", (node: Element, index, parent) => {
+            if (
+                node.tagName !== "blockquote" ||
+                index === undefined ||
+                !parent
+            ) {
+                return;
+            }
+
+            const alertMeta = parseCalloutMarker(node);
+            const accent = alertMeta?.accent ?? "violet";
+            const children: ElementContent[] = [];
+
+            if (alertMeta) {
+                children.push({
+                    type: "element",
+                    tagName: "p",
+                    properties: {
+                        className: ["prose-callout-title"],
+                    },
+                    children: [{ type: "text", value: alertMeta.label }],
+                });
+            }
+
+            children.push({
+                type: "element",
+                tagName: "div",
+                properties: {
+                    className: ["prose-callout-body"],
+                },
+                children: node.children,
+            });
+
+            const aside: Element = {
+                type: "element",
+                tagName: "aside",
+                properties: {
+                    "data-callout": "",
+                    "data-accent": accent,
+                    className: [
+                        "callout-surface",
+                        "prose-callout",
+                        "my-6",
+                        "px-4",
+                        "py-3.5",
+                        "sm:px-5",
+                    ],
+                },
+                children,
+            };
+
+            parent.children[index] = aside;
         });
     };
 }
@@ -392,7 +602,11 @@ function createProcessor() {
         .use(remarkRehype)
         .use(rehypeHeadingAnchors)
         .use(rehypeShiki, {
-            theme: "vitesse-dark",
+            themes: {
+                dark: "vitesse-dark",
+                light: "vitesse-light",
+            },
+            defaultColor: false,
             langs: [...SUPPORTED_CODE_LANGUAGES],
             fallbackLanguage: "text",
             transformers: [
@@ -420,6 +634,8 @@ function createProcessor() {
             ],
         })
         .use(rehypeCodeBlocks)
+        .use(rehypeTableFrames)
+        .use(rehypeCallouts)
         .use(rehypeStringify);
 }
 
@@ -431,9 +647,9 @@ function getProcessor() {
 }
 
 /**
- * Compiles Markdown into sanitized, Shiki-highlighted HTML with heading
- * anchors and copy-button wrappers, and extracts top-level `h2` headings
- * for table-of-contents sidebars.
+ * Compiles Markdown into sanitized, dual-theme Shiki-highlighted HTML with
+ * heading anchors, double-bezel code frames, rounded table frames, and
+ * accent-tinted callouts, and extracts top-level `h2` headings for TOC rails.
  */
 export async function renderMarkdownWithHeadings(
     markdown: string
@@ -454,8 +670,7 @@ export async function renderMarkdownWithHeadings(
 }
 
 /**
- * Compiles Markdown into sanitized, Shiki-highlighted HTML with heading
- * anchors and copy-button wrappers.
+ * Compiles Markdown into sanitized, dual-theme Shiki-highlighted HTML.
  */
 export async function renderMarkdownToHtml(markdown: string): Promise<string> {
     const { html } = await renderMarkdownWithHeadings(markdown);

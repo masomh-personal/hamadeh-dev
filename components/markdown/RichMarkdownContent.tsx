@@ -49,8 +49,9 @@ export function RichMarkdownContent({
                 if (status === "copied") {
                     button.setAttribute("aria-label", "Copied");
                     button.classList.remove(
-                        "border-transparent",
-                        "text-content",
+                        "border-(--border)",
+                        "bg-surface-bar",
+                        "text-content-muted",
                         "border-danger/45",
                         "bg-danger/14",
                         "text-danger"
@@ -74,8 +75,9 @@ export function RichMarkdownContent({
                 if (status === "failed") {
                     button.setAttribute("aria-label", "Copy failed, try again");
                     button.classList.remove(
-                        "border-transparent",
-                        "text-content",
+                        "border-(--border)",
+                        "bg-surface-bar",
+                        "text-content-muted",
                         "border-secondary/45",
                         "bg-secondary/14",
                         "text-secondary"
@@ -106,7 +108,11 @@ export function RichMarkdownContent({
                     "bg-danger/14",
                     "text-danger"
                 );
-                button.classList.add("border-transparent", "text-content");
+                button.classList.add(
+                    "border-(--border)",
+                    "bg-surface-bar",
+                    "text-content-muted"
+                );
                 copyIcon?.classList.remove("hidden", "text-danger");
                 copiedIcon?.classList.add("hidden");
                 if (copyLabel) {

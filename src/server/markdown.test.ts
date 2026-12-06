@@ -31,17 +31,48 @@ describe("renderMarkdownToHtml", () => {
         ]);
     });
 
-    test("wraps Shiki fenced code blocks with language header, focusable code region, accessible contrast, and copy button", async () => {
+    test("wraps dual-theme Shiki code blocks in a double-bezel frame with accessible contrast and copy button", async () => {
         const html = await renderMarkdownToHtml(
             "```ts\n// note\nconst answer: number = 42;\n```"
         );
 
         expect(html).toContain("data-code-block");
+        expect(html).toContain("data-code-well");
         expect(html).toContain(">typescript<");
         expect(html).toContain("data-copy-code");
         expect(html).toContain('<code tabindex="0"');
+        expect(html).toContain("--shiki-dark:");
+        expect(html).toContain("--shiki-light:");
         expect(html).not.toMatch(/<pre[^>]*style="/);
         expect(html.toLowerCase()).not.toContain("#758575dd");
         expect(html.toLowerCase()).not.toContain("#666666");
+    });
+
+    test("wraps markdown tables in a rounded frame and docks trailing italic legends", async () => {
+        const html = await renderMarkdownToHtml(
+            "| Symbol | Value |\n| --- | --- |\n| I | 1 |\n\n*Values are additive unless preceded by a smaller symbol.*"
+        );
+
+        expect(html).toContain("data-table-frame");
+        expect(html).toContain("prose-table-scroll");
+        expect(html).toContain("prose-table-legend");
+        expect(html).toContain(
+            "Values are additive unless preceded by a smaller symbol."
+        );
+    });
+
+    test("renders GFM alert blockquotes and standard blockquotes as accent-tinted callouts", async () => {
+        const alertHtml = await renderMarkdownToHtml(
+            "> [!TIP]\n> Prefer bottom-up heapify for O(n) builds."
+        );
+        const quoteHtml = await renderMarkdownToHtml(
+            "> A clean audit only checks known CVEs."
+        );
+
+        expect(alertHtml).toContain('data-callout=""');
+        expect(alertHtml).toContain('data-accent="secondary"');
+        expect(alertHtml).toContain(">Tip<");
+        expect(quoteHtml).toContain('data-callout=""');
+        expect(quoteHtml).toContain('data-accent="violet"');
     });
 });

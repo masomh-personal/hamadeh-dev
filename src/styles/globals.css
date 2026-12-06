@@ -235,9 +235,8 @@
         --color-surface-bar: #f7f8fb;
         --color-surface-stage: #eef1f6;
         --color-surface-outline: #646b7a;
-        /* Keep code surface dark until Phase 4 introduces dual-theme Shiki */
-        --color-code-bg: #181a20;
-        --color-code-header: #20232b;
+        --color-code-bg: #f4f6fa;
+        --color-code-header: #e9edf4;
 
         /* Light 4-Accent Palette (WCAG AA+ on #ffffff and #f7f8fb) */
         --color-primary: #2e6a8e;
@@ -796,13 +795,91 @@
     background: transparent;
 }
 
-/* Keep dark-surface code block chrome legible in light mode until Phase 4 dual-theme Shiki */
-:root[data-theme="light"] .prose [data-code-block] {
-    --foreground: #e4e4e7;
-    --muted-foreground: #a6a8b3;
-    --border: rgba(255, 255, 255, 0.12);
-    border-color: rgba(15, 23, 42, 0.22);
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+/* Dual-theme Shiki CSS variable tokens */
+.prose pre.shiki span {
+    color: var(--shiki-dark);
+}
+
+:root[data-theme="light"] .prose pre.shiki span {
+    color: var(--shiki-light);
+}
+
+/* Rounded table frame with uppercase mono headers, tabular-nums, and docked legend */
+.prose-table-frame {
+    margin: 1.5rem 0;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+}
+
+.prose-table-scroll {
+    overflow-x: auto;
+}
+
+.prose-table-frame table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.prose-table-frame thead th {
+    border-bottom: 1px solid var(--border);
+    background-color: var(--color-surface-bar);
+    padding: 0.65rem 0.9rem;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+}
+
+.prose-table-frame tbody td {
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.65rem 0.9rem;
+    color: var(--foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.prose-table-frame tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.prose-table-frame tbody tr:hover {
+    background-color: var(--surface-overlay);
+}
+
+.prose-table-legend {
+    border-top: 1px solid var(--border-subtle);
+    background-color: var(--color-surface-bar);
+    padding: 0.6rem 0.9rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+}
+
+/* Markdown callouts / asides */
+.prose-callout .prose-callout-title {
+    margin: 0 0 0.35rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--callout-accent);
+}
+
+.prose-callout .prose-callout-body > :first-child {
+    margin-top: 0;
+}
+
+.prose-callout .prose-callout-body > :last-child {
+    margin-bottom: 0;
 }
 
 .prose pre code {
