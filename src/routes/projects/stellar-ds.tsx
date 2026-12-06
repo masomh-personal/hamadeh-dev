@@ -17,6 +17,7 @@ import { GraphRangeWorkbench } from "@/components/projects/stellar-ds/GraphRange
 import { LinearWorkbench } from "@/components/projects/stellar-ds/LinearWorkbench";
 import { OrderedWorkbench } from "@/components/projects/stellar-ds/OrderedWorkbench";
 import { PrefixBitWorkbench } from "@/components/projects/stellar-ds/PrefixBitWorkbench";
+import { StellarSnippetsContext } from "@/components/projects/stellar-ds/WorkbenchFrame";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
     ActionChip,
@@ -34,6 +35,7 @@ import {
     type StructureId,
 } from "@/lib/stellar-ds-catalog";
 import { absoluteUrl, AUTHOR_NAME, buildPageHead } from "@/lib/site";
+import { loadStellarDsSnippets } from "@/src/data/content";
 
 const INSTALL_COMMANDS = {
     bun: "bun add stellar-ds@next",
@@ -51,6 +53,7 @@ const triggerClasses =
     "shrink-0 justify-center rounded-md border border-transparent px-3 py-1.5 text-sm data-[state=active]:border-primary/40 data-[state=active]:bg-primary/14 data-[state=active]:text-primary";
 
 export const Route = createFileRoute("/projects/stellar-ds")({
+    loader: () => loadStellarDsSnippets(),
     head: () =>
         buildPageHead({
             title: "stellar-ds — Interactive Data Structures Showcase",
@@ -62,12 +65,13 @@ export const Route = createFileRoute("/projects/stellar-ds")({
 });
 
 function StellarDsProjectPage(): React.ReactElement {
+    const snippets = Route.useLoaderData();
     const [pkgManager, setPkgManager] = useState<"bun" | "npm">("bun");
     const [copied, setCopied] = useState(false);
     const [activeCategory, setActiveCategory] =
-        useState<StructureCategoryId>("linear");
+        useState<StructureCategoryId>("caches");
     const [selectedStructure, setSelectedStructure] =
-        useState<StructureId>("stack");
+        useState<StructureId>("lru-cache");
     const playgroundRef = useRef<HTMLDivElement | null>(null);
     const copyTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
         undefined
@@ -137,6 +141,7 @@ function StellarDsProjectPage(): React.ReactElement {
             <PageHeader
                 title="stellar-ds"
                 description="A zero-dependency, pure-ESM, TypeScript-native data structures library. Every structure below is running live in your browser from real stellar-ds subpath exports — test the contracts, inspect Big-O behavior, and feel the ergonomics before you install."
+                showBackLink={false}
                 showDivider
             />
 
@@ -359,38 +364,40 @@ function StellarDsProjectPage(): React.ReactElement {
                             ))}
                         </TabsList>
 
-                        <div className="surface-card radius-card p-5 sm:p-6">
-                            <TabsContent value="linear">
-                                <LinearWorkbench
-                                    selectedId={selectedStructure}
-                                    onSelectStructure={setSelectedStructure}
-                                />
-                            </TabsContent>
-                            <TabsContent value="caches">
-                                <CacheWorkbench
-                                    selectedId={selectedStructure}
-                                    onSelectStructure={setSelectedStructure}
-                                />
-                            </TabsContent>
-                            <TabsContent value="ordered">
-                                <OrderedWorkbench
-                                    selectedId={selectedStructure}
-                                    onSelectStructure={setSelectedStructure}
-                                />
-                            </TabsContent>
-                            <TabsContent value="prefix-bit">
-                                <PrefixBitWorkbench
-                                    selectedId={selectedStructure}
-                                    onSelectStructure={setSelectedStructure}
-                                />
-                            </TabsContent>
-                            <TabsContent value="graph-range">
-                                <GraphRangeWorkbench
-                                    selectedId={selectedStructure}
-                                    onSelectStructure={setSelectedStructure}
-                                />
-                            </TabsContent>
-                        </div>
+                        <StellarSnippetsContext value={snippets}>
+                            <div className="surface-card radius-card p-5 sm:p-6">
+                                <TabsContent value="linear">
+                                    <LinearWorkbench
+                                        selectedId={selectedStructure}
+                                        onSelectStructure={setSelectedStructure}
+                                    />
+                                </TabsContent>
+                                <TabsContent value="caches">
+                                    <CacheWorkbench
+                                        selectedId={selectedStructure}
+                                        onSelectStructure={setSelectedStructure}
+                                    />
+                                </TabsContent>
+                                <TabsContent value="ordered">
+                                    <OrderedWorkbench
+                                        selectedId={selectedStructure}
+                                        onSelectStructure={setSelectedStructure}
+                                    />
+                                </TabsContent>
+                                <TabsContent value="prefix-bit">
+                                    <PrefixBitWorkbench
+                                        selectedId={selectedStructure}
+                                        onSelectStructure={setSelectedStructure}
+                                    />
+                                </TabsContent>
+                                <TabsContent value="graph-range">
+                                    <GraphRangeWorkbench
+                                        selectedId={selectedStructure}
+                                        onSelectStructure={setSelectedStructure}
+                                    />
+                                </TabsContent>
+                            </div>
+                        </StellarSnippetsContext>
                     </Tabs>
                 </div>
             </PageSection>

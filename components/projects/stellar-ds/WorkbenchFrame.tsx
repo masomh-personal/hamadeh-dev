@@ -1,8 +1,11 @@
-import type { ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
-import { HiCheck, HiClipboardCopy, HiCode } from "react-icons/hi";
+import { createContext, type ReactNode, useContext } from "react";
+import { RichMarkdownContent } from "@/components/markdown/RichMarkdownContent";
 import { Badge } from "@/components/ui";
 import type { StructureMeta } from "@/lib/stellar-ds-catalog";
+
+export const StellarSnippetsContext = createContext<
+    Readonly<Record<string, string>>
+>({});
 
 interface WorkbenchFrameProps {
     meta: StructureMeta;
@@ -15,34 +18,8 @@ export function WorkbenchFrame({
     metrics,
     children,
 }: WorkbenchFrameProps): React.ReactElement {
-    const [copied, setCopied] = useState(false);
-    const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
-        undefined
-    );
-
-    useEffect(() => {
-        return () => {
-            if (timerRef.current !== undefined) {
-                clearTimeout(timerRef.current);
-            }
-        };
-    }, []);
-
-    const handleCopySnippet = async (): Promise<void> => {
-        try {
-            await navigator.clipboard.writeText(meta.snippet);
-            setCopied(true);
-            if (timerRef.current !== undefined) {
-                clearTimeout(timerRef.current);
-            }
-            timerRef.current = setTimeout(() => {
-                setCopied(false);
-                timerRef.current = undefined;
-            }, 2000);
-        } catch {
-            // Clipboard may be unavailable in restricted contexts.
-        }
-    };
+    const snippets = useContext(StellarSnippetsContext);
+    const highlightedHtml = snippets[meta.id];
 
     return (
         <div className="space-y-5">
@@ -90,44 +67,15 @@ export function WorkbenchFrame({
 
             <div>{children}</div>
 
-            <div className="rounded-lg border border-(--border) bg-surface-bar">
-                <div className="flex items-center justify-between gap-2 border-b border-(--border) px-3 py-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-content-muted">
-                        <HiCode
-                            aria-hidden="true"
-                            className="h-3.5 w-3.5 text-primary"
-                        />
-                        <span>Usage ({meta.subpath})</span>
-                    </span>
-                    <button
-                        type="button"
-                        onClick={handleCopySnippet}
-                        aria-label={`Copy ${meta.name} code snippet`}
-                        className="inline-flex cursor-pointer items-center gap-1 rounded border border-(--border) bg-surface px-2 py-0.5 font-mono text-[0.6875rem] font-medium text-content-muted transition-colors hover:border-primary/45 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
-                    >
-                        {copied ? (
-                            <>
-                                <HiCheck
-                                    aria-hidden="true"
-                                    className="h-3 w-3 text-secondary"
-                                />
-                                <span className="text-secondary">Copied</span>
-                            </>
-                        ) : (
-                            <>
-                                <HiClipboardCopy
-                                    aria-hidden="true"
-                                    className="h-3 w-3"
-                                />
-                                <span>Copy</span>
-                            </>
-                        )}
-                    </button>
+            {highlightedHtml ? (
+                <div className="[&_.prose]:max-w-none [&_.prose_figure]:my-0">
+                    <RichMarkdownContent html={highlightedHtml} />
                 </div>
-                <pre className="overflow-x-auto p-3 font-mono text-xs leading-relaxed text-heading">
+            ) : (
+                <pre className="overflow-x-auto rounded-lg border border-(--border) bg-surface-bar p-3 font-mono text-xs leading-relaxed text-heading">
                     <code>{meta.snippet}</code>
                 </pre>
-            </div>
+            )}
         </div>
     );
 }
