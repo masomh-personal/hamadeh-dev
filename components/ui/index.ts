@@ -1,5 +1,9 @@
+export type { ActionChipAccent, ActionChipProps } from "./ActionChip";
+export { ActionChip } from "./ActionChip";
 export { Badge } from "./Badge";
 export { Button } from "./Button";
+export type { CalloutAccent, CalloutProps } from "./Callout";
+export { Callout } from "./Callout";
 export { Card } from "./Card";
 export type { FilterOption } from "./FilterList";
 export { FilterList } from "./FilterList";

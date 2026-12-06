@@ -1,4 +1,4 @@
-@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/dm-sans";
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
@@ -111,7 +111,7 @@
    ============================================ */
 @theme {
     /* Font Family */
-    --font-heading-gf: "Baloo 2 Digits", "Space Grotesk Variable";
+    --font-heading-gf: "Baloo 2 Digits", "DM Sans Variable";
     --font-body-gf: "Baloo 2";
     --font-accent-gf: "Baloo 2";
     --font-mono-hasklig: "Hasklig";
@@ -287,6 +287,7 @@
         background-repeat: no-repeat, no-repeat, no-repeat, repeat;
         color: var(--foreground);
         font-family: var(--font-body);
+        font-weight: 500;
         font-size: 0.9375rem;
         line-height: 1.6;
     }
@@ -350,6 +351,7 @@
 
     p {
         font-family: var(--font-body);
+        font-weight: 500;
         line-height: 1.6;
     }
 
@@ -417,8 +419,121 @@
 }
 
 @utility card-chrome {
+    --card-accent: var(--color-primary);
     position: relative;
     overflow: hidden;
+
+    &[data-accent="secondary"] {
+        --card-accent: var(--color-secondary);
+    }
+
+    &[data-accent="violet"] {
+        --card-accent: var(--color-violet);
+    }
+
+    &[data-accent="tertiary"] {
+        --card-accent: var(--color-tertiary);
+    }
+
+    &[data-accent="danger"] {
+        --card-accent: var(--color-danger);
+    }
+}
+
+/* 3px left-edge accent bars: static (always visible), hover (clickable tiles), hero (intensified) */
+@utility accent-bar-static {
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 3px;
+        z-index: 2;
+        pointer-events: none;
+        background-color: var(--card-accent, var(--color-primary));
+    }
+}
+
+@utility accent-bar-hover {
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 3px;
+        z-index: 2;
+        pointer-events: none;
+        background-color: var(--card-accent, var(--color-primary));
+        opacity: 0;
+        transition: opacity var(--duration-fast) ease-out;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+        opacity: 1;
+    }
+}
+
+@utility accent-bar-hero {
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 3px;
+        z-index: 2;
+        pointer-events: none;
+        background-color: var(--card-accent, var(--color-primary));
+        opacity: 0.65;
+        transition: opacity var(--duration-fast) ease-out;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+        opacity: 1;
+    }
+}
+
+/* Solid accent-tinted callout surface (10% dark / 7% light) with 30% border and 3px left bar */
+.callout-surface {
+    --callout-accent: var(--color-primary);
+    --callout-mix: 10%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--callout-accent) 30%, transparent);
+    background-color: color-mix(
+        in srgb,
+        var(--callout-accent) var(--callout-mix),
+        var(--color-surface)
+    );
+    box-shadow: inset 0 1px 0 var(--specular-top);
+}
+
+.callout-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    pointer-events: none;
+    background-color: var(--callout-accent);
+}
+
+.callout-surface[data-accent="secondary"] {
+    --callout-accent: var(--color-secondary);
+}
+
+.callout-surface[data-accent="violet"] {
+    --callout-accent: var(--color-violet);
+}
+
+.callout-surface[data-accent="tertiary"] {
+    --callout-accent: var(--color-tertiary);
+}
+
+.callout-surface[data-accent="danger"] {
+    --callout-accent: var(--color-danger);
+}
+
+:root[data-theme="light"] .callout-surface {
+    --callout-mix: 7%;
 }
 
 @utility card-hover {

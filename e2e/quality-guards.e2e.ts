@@ -127,7 +127,7 @@ test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
 
             for (const font of metrics.cardExcerpts) {
                 expect(font).toContain("Baloo 2");
-                expect(font).not.toContain("Space Grotesk");
+                expect(font).not.toContain("DM Sans");
             }
 
             if (hasProse) {

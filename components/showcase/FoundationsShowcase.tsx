@@ -29,14 +29,14 @@ const SURFACE_TOKENS: readonly ColorToken[] = [
     },
     {
         name: "Surface",
-        hex: "#2a2b30",
+        hex: "#282a30",
         token: "--color-surface",
         role: "Cards & panels",
         contrastBadge: "Surface",
     },
     {
         name: "Elevated",
-        hex: "#303238",
+        hex: "#30323a",
         token: "--color-surface-elevated",
         role: "Card hover state",
         contrastBadge: "Surface",
@@ -111,11 +111,25 @@ const ACCENT_TOKENS: readonly ColorToken[] = [
         contrastBadge: "AA 6.10:1",
     },
     {
+        name: "Violet",
+        hex: "#c4b5fd",
+        token: "--color-violet",
+        role: "Architecture, systems, depth",
+        contrastBadge: "AA 8.6:1",
+    },
+    {
+        name: "Violet Solid",
+        hex: "#6d48b6",
+        token: "--color-violet-solid",
+        role: "Violet CTA fill (white text)",
+        contrastBadge: "AA 6.32:1",
+    },
+    {
         name: "Tertiary",
-        hex: "#f2c57c",
+        hex: "#ecc98e",
         token: "--color-tertiary",
         role: "Inline code, amber accent",
-        contrastBadge: "AA 10.1:1",
+        contrastBadge: "AA 10.6:1",
     },
     {
         name: "Tertiary Solid",
@@ -142,29 +156,29 @@ const ACCENT_TOKENS: readonly ColorToken[] = [
 
 const TYPE_SPECIMENS = [
     {
-        role: "Headings & UI Labels",
-        fontName: "Quicksand Variable",
+        role: "Headings & Card Titles",
+        fontName: "DM Sans Variable + Baloo 2 Digits",
         token: "--font-heading",
         className: "font-heading text-2xl font-bold text-heading",
-        sample: "Thoughtful software, built in the open.",
+        sample: "Thoughtful software, built in 2026.",
     },
     {
-        role: "Body & Long-Form Prose",
-        fontName: "Lexend Variable",
+        role: "Body & Prose",
+        fontName: "Baloo 2 (weight 500, size-adjust: 105%)",
         token: "--font-body",
-        className: "font-body text-base text-content",
+        className: "font-body text-base font-medium text-content",
         sample: "Clear system design, honest technical tradeoffs, and code that holds up.",
     },
     {
-        role: "Brand & Tag Pills",
-        fontName: "Baloo 2",
+        role: "Brand Wordmark & CTAs",
+        fontName: "Baloo 2 (weight 600)",
         token: "--font-baloo",
         className:
-            "font-baloo text-lg font-semibold uppercase tracking-wide text-primary",
+            "font-baloo text-lg font-semibold uppercase tracking-[0.055em] text-primary",
         sample: "hamadeh.dev · architecture · typescript",
     },
     {
-        role: "Code & Telemetry",
+        role: "Code, Eyebrows & Chips",
         fontName: "Hasklig",
         token: "--font-mono",
         className: "font-mono text-sm font-medium text-tertiary",
@@ -216,7 +230,7 @@ function SwatchGrid({
                         <span className="sr-only">Copy CSS token </span>
                         <div
                             aria-hidden="true"
-                            className="h-12 w-full border-b border-white/10"
+                            className="h-12 w-full border-b border-(--border)"
                             style={{ backgroundColor: item.hex }}
                         />
                         <div className="flex flex-1 flex-col justify-between p-3">
@@ -225,7 +239,7 @@ function SwatchGrid({
                                     <span className="font-heading text-sm font-bold text-heading">
                                         {item.name}
                                     </span>
-                                    <span className="rounded border border-white/12 bg-surface-bar px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold text-content-muted">
+                                    <span className="rounded border border-(--border) bg-surface-bar px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold text-content-muted">
                                         {item.contrastBadge}
                                     </span>
                                 </div>
@@ -233,7 +247,7 @@ function SwatchGrid({
                                     {item.role}
                                 </p>
                             </div>
-                            <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-white/8 pt-2 font-mono text-[0.7rem]">
+                            <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-(--border-subtle) pt-2 font-mono text-[0.7rem]">
                                 <span
                                     className={cn(
                                         "truncate transition-colors",
@@ -365,46 +379,55 @@ export function FoundationsShowcase(): React.ReactElement {
                     </div>
                 </ShowcaseStage>
 
-                <ShowcaseStage title="Accent Hover & Motion Tokens">
+                <ShowcaseStage title="4-Accent Bars & Motion Tokens">
                     <div className="space-y-5">
-                        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                             <Card
-                                title="Primary Hover"
-                                subtitle="Used on blog posts & links"
+                                title="Sky"
+                                subtitle="Primary actions & blog"
                                 accent="primary"
                                 icon={
                                     <HiSparkles className="h-4 w-4 text-primary" />
                                 }
                             >
                                 <p className="text-sm">
-                                    Hover to preview the sky specular rim and
-                                    pointer spotlight.
+                                    Always-visible 3px left bar on static cards.
                                 </p>
                             </Card>
                             <Card
-                                title="Secondary Hover"
-                                subtitle="Used on coding practice"
+                                title="Emerald"
+                                subtitle="Practice & live status"
                                 accent="secondary"
                                 icon={
                                     <HiSparkles className="h-4 w-4 text-secondary" />
                                 }
                             >
                                 <p className="text-sm">
-                                    Hover to preview the emerald specular rim
-                                    and pointer spotlight.
+                                    Secondary actions, metrics, and resources.
                                 </p>
                             </Card>
                             <Card
-                                title="Tertiary Hover"
-                                subtitle="Used on showcase & highlights"
+                                title="Violet"
+                                subtitle="Systems & depth"
+                                accent="violet"
+                                icon={
+                                    <HiSparkles className="h-4 w-4 text-violet" />
+                                }
+                            >
+                                <p className="text-sm">
+                                    Architecture notes and technical deep dives.
+                                </p>
+                            </Card>
+                            <Card
+                                title="Amber"
+                                subtitle="Inline code & callouts"
                                 accent="tertiary"
                                 icon={
                                     <HiSparkles className="h-4 w-4 text-tertiary" />
                                 }
                             >
                                 <p className="text-sm">
-                                    Hover to preview the amber specular rim and
-                                    pointer spotlight.
+                                    Tertiary actions, highlights, and metadata.
                                 </p>
                             </Card>
                         </div>
@@ -413,7 +436,7 @@ export function FoundationsShowcase(): React.ReactElement {
                             {MOTION_TOKENS.map((motion) => (
                                 <div
                                     key={motion.token}
-                                    className="rounded-lg border border-white/10 bg-code-bg/80 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                                    className="rounded-lg border border-(--border) bg-surface-elevated p-3.5 shadow-[inset_0_1px_0_var(--specular-top)]"
                                 >
                                     <p className="font-mono text-xs font-semibold text-primary">
                                         {motion.token}
