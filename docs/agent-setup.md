@@ -11,15 +11,15 @@ How the Cursor agent is configured for this repo. Everything lives in `.cursor/`
 
 ## Rules
 
-| Rule                       | Loads                             | Covers                                                                            |
-| -------------------------- | --------------------------------- | --------------------------------------------------------------------------------- |
-| `core-standards`           | Always                            | Engineering defaults, Bun and `env bun`, repo hygiene, versioning, no attribution |
-| `solid-principles`         | Always                            | Pragmatic SOLID guidance                                                          |
-| `typescript-react-next`    | `*.ts`, `*.tsx`                   | Typing, Server Components, App Router                                             |
-| `styling-tailwind`         | `app/`, `components/` TSX and CSS | Tokens, `cn`, mobile-first                                                        |
-| `ui-library-policy`        | `components/ui`, `app/components` | Wrapper-first components and the showcase                                         |
-| `testing-strategy`         | `*.test.ts(x)`                    | Suite structure and `expected` / `result` assertions                              |
-| `blog-writing-consistency` | `content/**/*.md`                 | Voice, structure, and punctuation for posts                                       |
+| Rule                       | Loads                                        | Covers                                                                            |
+| -------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------- |
+| `core-standards`           | Always                                       | Engineering defaults, Bun and `env bun`, repo hygiene, versioning, no attribution |
+| `solid-principles`         | Always                                       | Pragmatic SOLID guidance                                                          |
+| `typescript-react-next`    | `*.ts`, `*.tsx`                              | Typing, TanStack Start static loaders, React 19                                   |
+| `styling-tailwind`         | `src/`, `components/` TSX and CSS            | Tokens, `cn`, mobile-first                                                        |
+| `ui-library-policy`        | `components/ui`, `src/routes/components.tsx` | Wrapper-first components and the showcase                                         |
+| `testing-strategy`         | `*.test.ts(x)`                               | Suite structure and `expected` / `result` assertions                              |
+| `blog-writing-consistency` | `content/**/*.md`                            | Voice, structure, and punctuation for posts                                       |
 
 ## Skills
 

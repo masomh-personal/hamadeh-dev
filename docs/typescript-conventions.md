@@ -17,7 +17,7 @@ This gives us readable component APIs plus flexible type composition.
 
 - `bun run type-check` and `bun run type-check:tests` both run TypeScript 7 through `tsc --noEmit`.
 - TypeScript 7 is installed directly as the project-local `typescript` package. The scripts call `./node_modules/typescript/bin/tsc` so the compiler choice is explicit.
-- Next.js 16.3 uses the project-local TypeScript CLI by default during `next build`. Local checks, CI, and production builds therefore use the same compiler.
+- Local checks, CI, and production builds all use the same project-local TypeScript 7 compiler.
 - TypeScript 7 still does not expose the old JavaScript compiler API. Tools that import `typescript/lib/typescript.js` need their own compatibility path, but this project does not currently have one.
 - For editor support in Cursor or VS Code, use the TypeScript 7 extension. The Native Preview extension and its `typescript.experimental.useTsgo` setting are obsolete.
 

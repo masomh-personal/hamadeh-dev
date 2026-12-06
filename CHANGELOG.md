@@ -2,6 +2,13 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.9.2 - 2026-12-06
+
+### Changed
+
+- Rewrote `README.md` to reflect the current TanStack Start + Vite 8 static architecture, v4.9 dual-theme design system, scripts, project tree, Playwright E2E/axe-core quality gates, and `VITE_*` environment variables, removing stale Next.js and dark-only references.
+- Audited and updated `docs/architecture.md`, `docs/layout-system.md`, `docs/typescript-conventions.md`, `docs/release.md`, `docs/mdx-explanation.md`, and `docs/agent-setup.md` so all repository documentation matches the current codebase.
+
 ## 4.9.1 - 2026-12-05
 
 ### Changed

@@ -27,7 +27,7 @@ This document outlines the architectural decisions, patterns, and conventions us
 
 **Patterns:**
 
-- File-based routes live in `src/routes/` (`__root.tsx`, `index.tsx`, `about.tsx`, `blog/`, `problems/`, `components.tsx`, `$.tsx`)
+- File-based routes live in `src/routes/` (`__root.tsx`, `index.tsx`, `about.tsx`, `blog/`, `practice/`, `components.tsx`, `$.tsx`)
 - `scripts/generate-static-assets.ts` precompiles Markdown to Shiki-highlighted HTML into `src/generated/` and writes RSS, sitemap, robots, search indexes, and Satori/Resvg OG PNGs into `public/`
 - Route loaders in `src/data/content.ts` read static generated JSON (with Vite `import.meta.glob` per-slug code splitting), so client-side navigation requires zero runtime server RPC calls
 - Tailwind CSS v4 runs through `@tailwindcss/vite` (no PostCSS pipeline)
@@ -100,15 +100,15 @@ For additional examples and a quick decision guide, see [`docs/typescript-conven
   and `scripts/ensure-bun.ts` fails the build if either one is not honored.
   Vercel is exempt from the range because it provisions its own Bun, and the
   range exists for development tooling rather than the production build.
-- Scripts that run our own code, and the Next.js CLI, invoke Bun explicitly.
+- Scripts that run our own code, and the Vite CLI, invoke Bun explicitly.
 - Oxc's binaries (Oxfmt, Oxlint) are launched through `node_modules/.bin`
   rather than forced onto Bun's runtime with `--bun`. They are native binaries
   behind a thin JS entry point, so the flag bought nothing and coupled the
   formatter to Bun-specific Node-API behavior. `bun run` already resolves
   `node` to Bun inside scripts, so this changes which code runs the launcher,
   not which runtime the repo standardizes on.
-- Vercel owns the managed Next.js production runtime independently from the
-  repository's local toolchain.
+- Vercel serves the prerendered static output from `dist/client/` with headers
+  defined in `vercel.json`.
 
 ### Oxfmt and Oxlint
 
@@ -164,31 +164,34 @@ For additional examples and a quick decision guide, see [`docs/typescript-conven
 
 ## Project Structure
 
-```
+```text
 hamadeh-dev/
-├── app/                    # Next.js App Router pages
-│   ├── layout.tsx         # Root layout (Server Component)
-│   ├── page.tsx           # Homepage (Server Component)
-│   ├── problems/         # Code problems (dynamic routes)
-│   ├── blog/              # Blog posts (dynamic routes)
-│   ├── about/             # Resume/about page
-├── components/            # React components
-│   ├── ui/                # Project-owned UI wrappers/components
-│   ├── layout/            # Header, Footer, Navigation
-│   ├── problems/          # Problem-specific components
-│   └── blog/              # Blog-specific components
-├── lib/                   # Utilities and helpers
-│   ├── mdx.ts            # Markdown processing utilities
-│   ├── schemas.ts        # Valibot schemas for frontmatter
-│   ├── content/          # Published blog and problem loaders
-│   ├── site.ts           # Site URL, author constants, page metadata
-│   └── utils.ts          # General utilities
-├── content/              # Markdown content files
-│   ├── problems/        # Code problems
-│   ├── blog/            # Blog posts
-├── public/              # Static assets
-├── scripts/             # Automation scripts
-└── docs/                # Documentation (this folder)
+├── src/
+│   ├── routes/           # TanStack Router file-based routes
+│   │   ├── __root.tsx    # Root document shell, zero-FOUC theme script, Header/Footer
+│   │   ├── index.tsx     # Homepage
+│   │   ├── practice/     # Coding practice listing and detail routes
+│   │   ├── blog/         # Blog listing and detail routes
+│   │   ├── about.tsx     # Career timeline and contact page
+│   │   ├── components.tsx# Interactive component showcase lab
+│   │   └── $.tsx         # Custom 404 route
+│   ├── data/             # Static loaders backed by src/generated/ JSON
+│   ├── server/           # Build-time unified + dual-theme Shiki compiler
+│   └── styles/           # Tailwind CSS v4 tokens, dual-theme surfaces, local fonts
+├── components/           # React components
+│   ├── ui/               # Project-owned UI wrappers (Button, ActionChip, Callout, Card, Badge, etc.)
+│   ├── layout/           # Header, ThemeToggle, Footer, PageContainer, BackButton
+│   ├── markdown/         # RichMarkdownContent, TableOfContents
+│   ├── problems/         # Problem-specific components
+│   ├── blog/             # Blog-specific components
+│   └── showcase/         # /components showcase tabs
+├── lib/                  # Pure domain utilities, Valibot schemas, theme helpers, Satori OG renderer
+├── content/              # Published Markdown content (blog, problems)
+├── solutions/            # Tested TypeScript problem implementations
+├── e2e/                  # Playwright desktop and mobile E2E suites
+├── public/               # Static assets and generated feeds/OG PNGs
+├── scripts/              # Static generator, static server, content validator, problem tooling
+└── docs/                 # Documentation (this folder)
 ```
 
 ---
@@ -207,7 +210,7 @@ hamadeh-dev/
 **Example:**
 
 ```typescript
-// app/problems/[slug]/page.tsx
+// src/routes/practice/$slug.tsx
 export default async function ProblemPage({ params }: PageProps) {
     const { slug } = await params;
     const problem = await getPublishedProblemBySlug(slug);
@@ -266,7 +269,7 @@ export function ThemeToggle() {
 **Pattern:**
 
 ```typescript
-// app/problems/[slug]/page.tsx
+// src/routes/practice/$slug.tsx
 interface PageProps {
     params: Promise<{ slug: string }>;
 }
@@ -296,8 +299,8 @@ export default async function ProblemPage({ params }: PageProps) {
 2. Parse frontmatter with `@11ty/gray-matter`
 3. Validate frontmatter with Valibot schemas (`lib/schemas.ts`)
 4. Memoize the parsed corpus in production and expose clean domain types through `lib/content/{blog,problems}.ts`
-5. Render Markdown on the server with `react-markdown`, `remark-gfm`, build-time heading anchors, and an explicit 5-language `rehype-highlight` allowlist
-6. Generate static pages at build time (`dynamicParams = false`)
+5. Compile Markdown at build time in `src/server/markdown.ts` with `unified`, `remark-gfm`, heading anchors, dual-theme Shiki (`vitesse-dark` and `vitesse-light` via CSS variables), double-bezel code frames, rounded table frames, and accent-tinted callouts
+6. Prerender all static routes to `dist/client/` during `bun run build`
 
 **Example:**
 
@@ -314,7 +317,7 @@ const problem = await getPublishedProblemBySlug(slug);
 ### Typed Content Errors
 
 - `lib/mdx.ts` throws `ContentNotFoundError` when a slug does not exist and lets Valibot validation errors throw directly so corrupt frontmatter fails builds loudly.
-- Dynamic routes check `isContentNotFoundError(error)` before calling Next.js `notFound()`, rethrowing unexpected errors instead of masking them as 404s.
+- Dynamic routes validate slugs in `beforeLoad` / `loader` and throw TanStack Router `notFound()` when missing, rethrowing unexpected errors instead of masking them as 404s.
 
 ```typescript
 try {
@@ -410,28 +413,24 @@ describe("Feature Name", () => {
 
 **Strategies:**
 
-- Dynamic imports for syntax highlighting (load only when viewing code)
-- Tree-shake syntax highlighting (import specific languages only)
-- Code splitting (automatic with Next.js)
-- Measure with Lighthouse and browser network tooling before and after performance changes
+- Build-time Markdown and Shiki highlighting (0 KB parser or highlighter JS in the client bundle)
+- Per-slug Vite `import.meta.glob` code splitting for static JSON payloads
+- Measure with Lighthouse and Playwright E2E before and after performance changes
 
 ### Image Optimization
 
-- Use `next/image` for all images
-- Provide `width` and `height` to prevent layout shift
-- Use appropriate image formats (WebP, AVIF)
+- Serve pre-optimized WebP images with explicit `width` and `height` to prevent layout shift
+- Preload above-the-fold hero imagery (`fetchPriority="high"`)
 
 ### Font Optimization
 
-- Use `next/font` for custom fonts
-- Preload critical fonts
-- Use system fonts when possible
+- Self-host `@fontsource-variable/dm-sans`, `@fontsource/baloo-2`, and local `Hasklig` woff2 files with `font-display: swap`
+- Zero external font CDN requests (all fonts served from `'self'`)
 
 ### Static Generation
 
-- All page routes use static rendering or `generateStaticParams`
-- Generate all pages at build time
-- Pre-render for instant page loads
+- All routes prerender to static HTML/CSS/JS under `dist/client/` at build time
+- Client-side navigation reads static bundled JSON with zero server RPC calls
 
 ---
 
@@ -439,52 +438,42 @@ describe("Feature Name", () => {
 
 ### Input Validation
 
-- Validate all user inputs with Valibot schemas
-- Sanitize user-generated content
-- Never trust client-side validation alone
+- Validate all untrusted inputs (frontmatter, route search params) with Valibot schemas
+- Keep content compilation build-time only
 
 ### Environment Variables
 
 - Never commit `.env` files
-- Use `NEXT_PUBLIC_` prefix only for client-side variables
-- Keep API keys server-side only
+- Use `VITE_` prefix only for intentionally public build-time variables
+- Keep secrets server-only
 
 ### Content Security
 
-- No eval() or Function() constructors
-- Sanitize Markdown content before allowing untrusted author input
+- No `eval()` or `Function()` constructors
+- Strict `Content-Security-Policy` served via `vercel.json`
 
 ### Response Headers
 
 `vercel.json` sends a Content Security Policy with every response (mirrored locally by `scripts/serve-static.ts`), alongside `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, and `X-Frame-Options: DENY`.
 
 - Everything loads from `'self'`. There are no third-party scripts, fonts, images, or embeds, so adding one means widening the policy on purpose.
-- `script-src` allows `'unsafe-inline'` for TanStack Start's scroll-restoration and dehydrated router bootstrap scripts.
+- `script-src` allows `'unsafe-inline'` for the zero-FOUC theme init script and TanStack Start's scroll-restoration and dehydrated router bootstrap scripts.
 - Static assets under `/assets/*` are served with `Cache-Control: public, max-age=31536000, immutable`, and `/blog/rss.xml` explicitly sets `Content-Type: application/rss+xml; charset=utf-8`.
 
 ---
 
-## Future Considerations (Phase 2)
-
-### API Routes
-
-- Place in `app/api/` directory
-- Use App Router API route handlers
-- Validate requests with Valibot
-- Rate limiting for public endpoints
-
-### Optional Backend Integration
+## Optional Future Backend Integration
 
 - Add a backend only when product requirements justify it (auth, write paths, private data)
 - Keep data-access logic isolated in `lib/backend/` or provider-specific adapters
-- Keep typed boundaries and schema validation at API edges
-- Keep secrets server-only and avoid `NEXT_PUBLIC_` for sensitive values
+- Keep typed boundaries and Valibot schema validation at API edges
+- Keep secrets server-only and never expose them via `VITE_` variables
 
 ---
 
 ## References
 
-- [Next.js App Router Documentation](https://nextjs.org/docs/app)
-- [React Server Components](https://react.dev/reference/rsc/server-components)
+- [TanStack Start Documentation](https://tanstack.com/start)
+- [Vite Documentation](https://vite.dev)
 - [TypeScript Best Practices](https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html)
-- [react-markdown Documentation](https://github.com/remarkjs/react-markdown)
+- [Shiki Documentation](https://shiki.style)

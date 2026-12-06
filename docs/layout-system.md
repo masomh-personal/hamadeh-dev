@@ -52,7 +52,7 @@ export default function MyPage() {
 ### Header
 
 - **Layout**: Sticky, full-width, with theme border and background
-- **Classes**: `sticky top-0 z-50 w-full border-b border-(--border) bg-(--background)`
+- **Classes**: `sticky top-0 z-50 w-full border-b border-(--border) bg-surface-bar shadow-(--shadow-chrome)`
 - **Content**: Constrained to `max-w-6xl px-6`
 - **Height**: Fixed at `h-16` (64px)
 
@@ -135,6 +135,6 @@ export default function HomePage() {
 
 ## Related Files
 
-- `app/layout.tsx` - Root layout with Header/Footer
+- `src/routes/__root.tsx` - Root document shell with Header/Footer and zero-FOUC theme script
 - `components/layout/Header.tsx` - Header component (layout styles colocated)
 - `components/layout/Footer.tsx` - Footer component (layout styles colocated)

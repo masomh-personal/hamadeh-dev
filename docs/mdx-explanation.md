@@ -211,15 +211,14 @@ Valibot is tiny (~1KB):
     ```
 
 2. **Build Time:**
-    - Next.js reads `content/problems/two-sum.md`
-    - `getAllProblems()` parses and validates
-    - Valibot ensures frontmatter is correct
-    - If invalid → build fails with clear error
+    - `scripts/generate-static-assets.ts` reads `content/problems/two-sum.md`
+    - `getAllProblems()` parses and validates frontmatter with Valibot
+    - `src/server/markdown.ts` compiles Markdown and highlights code with dual-theme Shiki
+    - If invalid -> build fails with a clear error
 
 3. **Static Generation:**
-    - Build generates `/practice/two-sum` page
-    - Markdown content rendered by a Server Component
-    - Code blocks highlighted with syntax highlighting
+    - Vite + TanStack Start prerenders `/practice/two-sum` from the static JSON in `src/generated/`
+    - Zero Markdown parsing or syntax highlighting JavaScript ships to the browser
     - Page is fully static (no runtime processing)
 
 4. **User Visits:**

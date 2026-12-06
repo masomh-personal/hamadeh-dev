@@ -28,7 +28,7 @@ The checks cover:
 
 - `bun audit`: verifies the lockfile has no known dependency advisories.
 - `bun run healthcheck`: runs Oxfmt, application and test type checks, Oxlint, content validation, and tests.
-- `bun run build`: verifies the production Next.js build and static generation.
+- `bun run build`: verifies the production TanStack Start / Vite build and static prerendering to `dist/client/`.
 - `bun run test:e2e`: runs the Playwright E2E suite against the built app on Desktop and Mobile viewports.
 
 ## PR Checklist
