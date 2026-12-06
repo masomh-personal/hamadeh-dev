@@ -64,6 +64,8 @@ test.describe("Homepage", () => {
 
         const nav = page.locator("header nav");
         for (const [route, label] of [
+            ["/projects", "Projects"],
+            ["/projects/stellar-ds", "Projects"],
             ["/blog", "Blog"],
             ["/practice", "Coding Practice"],
             ["/components", "Components"],
