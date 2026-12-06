@@ -206,23 +206,7 @@ export function Footer(): React.ReactElement {
                 </div>
 
                 {/* Hairline Bottom Bar */}
-                <div className="mt-7 flex flex-col items-center justify-between gap-3 border-t border-(--border) pt-5 sm:flex-row">
-                    <p className="text-content-muted flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-xs leading-tight sm:justify-start">
-                        <span>
-                            © <strong>hamadeh.dev</strong>. All rights reserved.
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="inline-flex items-center gap-1 leading-none">
-                            <span>Built with</span>
-                            <HiHeart
-                                aria-hidden="true"
-                                className="size-3 shrink-0 -translate-y-[0.5px] text-danger drop-shadow-[0_0_6px_color-mix(in_srgb,var(--color-danger)_40%,transparent)]"
-                            />
-                            <span className="sr-only">love</span>
-                            <span>in Atlanta</span>
-                        </span>
-                    </p>
-
+                <div className="mt-7 flex flex-col items-center gap-2.5 border-t border-(--border) pt-6 text-center">
                     {/* Split GitHub repository & build badge */}
                     <a
                         href={branchUrl}
@@ -265,6 +249,22 @@ export function Footer(): React.ReactElement {
                             </span>
                         </span>
                     </a>
+
+                    <p className="text-content-muted flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-xs leading-tight">
+                        <span>
+                            © <strong>hamadeh.dev</strong>. All rights reserved.
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="inline-flex items-center gap-1 leading-none">
+                            <span>Built with</span>
+                            <HiHeart
+                                aria-hidden="true"
+                                className="size-3 shrink-0 -translate-y-[0.5px] text-danger drop-shadow-[0_0_6px_color-mix(in_srgb,var(--color-danger)_40%,transparent)]"
+                            />
+                            <span className="sr-only">love</span>
+                            <span>in Atlanta</span>
+                        </span>
+                    </p>
                 </div>
             </div>
         </footer>

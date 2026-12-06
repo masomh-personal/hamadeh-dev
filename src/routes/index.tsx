@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { HiCode, HiCollection, HiDocumentText, HiUser } from "react-icons/hi";
+import { HiCode, HiCollection, HiDocumentText } from "react-icons/hi";
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageSection } from "@/components/layout/PageSection";
@@ -116,7 +116,7 @@ function HomePage(): React.ReactElement {
             {showcasePosts.length > 0 ? (
                 <PageSection>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h2 className="font-bold text-primary">
+                        <h2 className="font-bold text-heading">
                             Recent Writing
                         </h2>
                         <ActionChip href="/blog" accent="primary">
@@ -138,7 +138,7 @@ function HomePage(): React.ReactElement {
             {showcaseProblems.length > 0 ? (
                 <PageSection>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h2 className="font-bold text-secondary">
+                        <h2 className="font-bold text-heading">
                             Recent Coding Practice
                         </h2>
                         <ActionChip href="/practice" accent="secondary">
@@ -158,7 +158,7 @@ function HomePage(): React.ReactElement {
             ) : null}
 
             <PageSection>
-                <h2 className="font-bold text-violet">About Me</h2>
+                <h2 className="font-bold text-heading">About Me</h2>
                 <div
                     data-accent="violet"
                     className="surface-card radius-card card-chrome accent-bar-static mt-4 p-5 pl-6 sm:p-6 sm:pl-7"
@@ -187,29 +187,19 @@ function HomePage(): React.ReactElement {
                         this site is where I document that work in public.
                     </p>
                     <div className="hairline-divider my-5" />
-                    <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-                        <Button
-                            href="/blog"
-                            variant="secondary"
-                            size="sm"
-                            icon={<HiDocumentText />}
-                        >
+                    <div className="flex flex-wrap items-center gap-3">
+                        <ActionChip href="/blog" accent="primary">
                             Read my blog
-                        </Button>
-                        <Button
-                            href="/about"
-                            variant="violet"
-                            size="sm"
-                            icon={<HiUser />}
-                        >
+                        </ActionChip>
+                        <ActionChip href="/about" accent="violet">
                             Learn more about me
-                        </Button>
+                        </ActionChip>
                     </div>
                 </div>
             </PageSection>
 
             <PageSection>
-                <h2 className="font-bold text-tertiary">
+                <h2 className="font-bold text-heading">
                     What&apos;s On This Site
                 </h2>
                 <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -217,6 +207,7 @@ function HomePage(): React.ReactElement {
                         title="Coding Practice"
                         subtitle="Data structures, algorithms, and real coding scenarios."
                         accent="secondary"
+                        actionVariant="chip"
                         icon={
                             <span className="inline-flex rounded-md border border-secondary/25 bg-secondary/10 p-1">
                                 <HiCode className="h-4 w-4 text-secondary" />
@@ -238,6 +229,7 @@ function HomePage(): React.ReactElement {
                         title="Blog"
                         subtitle="Engineering notes, lessons learned, and build logs."
                         accent="primary"
+                        actionVariant="chip"
                         icon={
                             <span className="inline-flex rounded-md border border-primary/25 bg-primary/10 p-1">
                                 <HiDocumentText className="h-4 w-4 text-primary" />
@@ -257,6 +249,7 @@ function HomePage(): React.ReactElement {
                         title="Components"
                         subtitle="Reusable UI components and design tokens."
                         accent="tertiary"
+                        actionVariant="chip"
                         icon={
                             <span className="inline-flex rounded-md border border-tertiary/25 bg-tertiary/10 p-1">
                                 <HiCollection className="h-4 w-4 text-tertiary" />

@@ -2,6 +2,13 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.9.1 - 2026-12-05
+
+### Changed
+
+- Centered the split GitHub build badge directly above the copyright line beneath the footer hairline divider so the bottom bar aligns cleanly under the 4-column top grid (`components/layout/Footer.tsx`).
+- Toned down homepage section accents by keeping section headings neutral (`text-heading`), replacing the solid buttons inside `About Me` with quieter `ActionChip` links, and adding `actionVariant="chip"` on `Card` so the `What's On This Site` cards use accent-matched `ActionChip` links (`src/routes/index.tsx`, `components/ui/Card.tsx`).
+
 ## 4.9.0 - 2026-12-05
 
 ### Added

@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { ActionChip } from "./ActionChip";
 import { Button, type ThoughtfulButtonProps } from "./Button";
 
 const baseClasses =
@@ -34,6 +35,7 @@ export interface ThoughtfulCardProps extends Omit<
     iconClassName?: string;
     accent?: CardAccent;
     actions?: CardActions;
+    actionVariant?: "button" | "chip";
     children: ReactNode;
 }
 
@@ -49,6 +51,7 @@ export function Card({
     iconClassName,
     accent = "primary",
     actions,
+    actionVariant = "button",
     className,
     children,
     ...props
@@ -101,46 +104,77 @@ export function Card({
 
             {hasActions ? (
                 <div className="relative z-10 pt-3">
-                    <div
-                        className={cn(
-                            hasTwoActions
-                                ? "grid grid-cols-2 gap-2"
-                                : "flex w-full"
-                        )}
-                    >
-                        {visibleActions.map((action, index) => {
-                            const variantForPosition =
-                                hasTwoActions && index === 1
-                                    ? "secondary"
-                                    : "primary";
-                            const {
-                                label,
-                                className: actionClassName,
-                                ...actionProps
-                            } = action;
+                    {actionVariant === "chip" ? (
+                        <div className="flex flex-wrap items-center gap-2">
+                            {visibleActions.map((action) => {
+                                const {
+                                    label,
+                                    href,
+                                    className: actionClassName,
+                                    "aria-label": ariaLabel,
+                                } = action;
+                                if (!href) {
+                                    return null;
+                                }
+                                return (
+                                    <ActionChip
+                                        key={
+                                            typeof label === "string"
+                                                ? label
+                                                : ariaLabel
+                                        }
+                                        href={href}
+                                        accent={accent}
+                                        aria-label={ariaLabel}
+                                        className={actionClassName}
+                                    >
+                                        {label}
+                                    </ActionChip>
+                                );
+                            })}
+                        </div>
+                    ) : (
+                        <div
+                            className={cn(
+                                hasTwoActions
+                                    ? "grid grid-cols-2 gap-2"
+                                    : "flex w-full"
+                            )}
+                        >
+                            {visibleActions.map((action, index) => {
+                                const variantForPosition =
+                                    hasTwoActions && index === 1
+                                        ? "secondary"
+                                        : "primary";
+                                const {
+                                    label,
+                                    className: actionClassName,
+                                    ...actionProps
+                                } = action;
 
-                            return (
-                                <Button
-                                    key={
-                                        typeof label === "string"
-                                            ? label
-                                            : actionProps["aria-label"]
-                                    }
-                                    {...actionProps}
-                                    size="sm"
-                                    enforceMinWidth={false}
-                                    asChild={false}
-                                    variant={variantForPosition}
-                                    className={cn(
-                                        "w-full whitespace-nowrap text-center text-[0.75rem] leading-none tracking-[0.038em]",
-                                        actionClassName
-                                    )}
-                                >
-                                    {label}
-                                </Button>
-                            );
-                        })}
-                    </div>
+                                return (
+                                    <Button
+                                        key={
+                                            typeof label === "string"
+                                                ? label
+                                                : actionProps["aria-label"]
+                                        }
+                                        {...actionProps}
+                                        size="sm"
+                                        enforceMinWidth={false}
+                                        asChild={false}
+                                        variant={variantForPosition}
+                                        className={cn(
+                                            "w-full whitespace-nowrap text-center text-[0.75rem] leading-none tracking-[0.038em]",
+                                            actionClassName
+                                        )}
+                                    >
+                                        {label}
+                                    </Button>
+                                );
+                            })}
+                        </div>
+                    )}
                 </div>
             ) : null}
         </article>
