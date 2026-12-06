@@ -2,6 +2,28 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.9.0 - 2026-12-05
+
+### Added
+
+- Added full dark and light theme support (`lib/theme.ts`, `components/layout/ThemeToggle.tsx`, `src/routes/__root.tsx`) defaulting to dark with zero-FOUC theme initialization, an accessible header toggle on desktop and mobile, and dual-theme WCAG 2.1 AA contrast verification across all 40 blog and practice tags (`components/blog/theme-contrast.test.ts`, `e2e/quality-guards.e2e.ts`).
+- Added the fourth semantic accent (`violet`) alongside `sky`, `emerald`, and `amber`, plus reusable `ActionChip` (`components/ui/ActionChip.tsx`) and `Callout` (`components/ui/Callout.tsx`) primitives showcased on `/components`.
+- Added build-time dual-theme Shiki highlighting (`vitesse-dark` and `vitesse-light` via CSS variables), double-bezel code frames, rounded Markdown table frames with docked legend support, and accent-tinted Markdown callout rendering (`src/server/markdown.ts`, `src/server/markdown.test.ts`).
+
+### Changed
+
+- Replaced frosted glass (`backdrop-blur`) chrome with solid elevated opaque surfaces, crisp hairline borders, subtle top specular highlights, and a zero-JS architectural dot-grid plus multi-accent radial wash canvas (`src/styles/globals.css`).
+- Evolved the typography stack to `DM Sans Variable` paired with `Baloo 2 Digits` for headings, `Baloo 2` (weight `500` body, `600` uppercase buttons, `size-adjust: 105%`) for body and UI copy, and `Hasklig` for monospace eyebrows, chips, and code (`package.json`, `src/styles/globals.css`).
+- Applied crisp `3px` left accent bars and color-matched 4-accent section headings across `/`, `/about`, `/blog/$slug`, `/practice/$slug`, and `/components`, restricting `-1px` hover lift strictly to clickable elements.
+- Evolved `Footer` (`components/layout/Footer.tsx`) into a compact color-coded multi-column layout with subtle stack pills, crisp icons, and a hairline bottom bar retaining the dual-theme split GitHub build badge.
+- Refactored `TableOfContents` (`components/markdown/TableOfContents.tsx`) into a unified `1.5px` vertical guide rail with a centered glowing active orb, accent-matched focus rings, and eased `requestAnimationFrame` smooth scrolling with arrival-synced heading spotlights.
+- Updated `docs/color-system.md` and `docs/styling.md` to match the dual-theme design system, 4-accent palette, and typography stack.
+
+### Fixed
+
+- Fixed TOC click scrolling snapping rigidly under TanStack Router's `scrollRestoration` by gliding with cubic-out easing and deferring `history.replaceState` until arrival (`components/markdown/TableOfContents.tsx`).
+- Fixed light-mode contrast across `BackButton` hover states, `Button` `outline`/`danger-soft` variants, `FilterList` sidebar markers and active pills, and difficulty badges.
+
 ## 4.8.0 - 2026-12-04
 
 ### Added
