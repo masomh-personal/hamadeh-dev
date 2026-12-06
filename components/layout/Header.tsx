@@ -11,6 +11,7 @@ import { Logo } from "@/components/Logo";
 import { Link } from "@/components/ui/Link";
 import { MobileMenu, type MobileNavItem } from "./MobileMenu";
 import { NavLink } from "./NavLink";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface NavItem {
     name: string;
@@ -51,7 +52,7 @@ export function Header() {
     });
 
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-(--border) bg-surface-bar/92 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_4px_20px_rgba(0,0,0,0.32)]">
+        <header className="sticky top-0 z-50 w-full border-b border-(--border) bg-surface-bar shadow-(--shadow-chrome)">
             <nav
                 aria-label="Primary"
                 className="relative mx-auto max-w-6xl px-6"
@@ -73,7 +74,7 @@ export function Header() {
                                         external
                                         variant="muted"
                                         showIcon={false}
-                                        className="ml-1 inline-flex min-h-9 min-w-9 items-center justify-center rounded-md border border-transparent p-2 leading-none no-underline hover:border-white/10 hover:bg-white/5 hover:no-underline"
+                                        className="ml-1 inline-flex min-h-9 min-w-9 items-center justify-center rounded-md border border-transparent p-2 leading-none no-underline hover:border-(--border) hover:bg-(--surface-overlay) hover:no-underline"
                                         aria-label={item.name}
                                     >
                                         <Icon className="size-(--icon-size-header)" />
@@ -91,9 +92,13 @@ export function Header() {
                                 </NavLink>
                             );
                         })}
+                        <ThemeToggle className="ml-1" />
                     </div>
 
-                    <MobileMenu items={mobileItems} />
+                    <div className="flex items-center gap-2 md:hidden">
+                        <ThemeToggle />
+                        <MobileMenu items={mobileItems} />
+                    </div>
                 </div>
             </nav>
         </header>

@@ -13,9 +13,9 @@ interface BackButtonProps {
 
 const ACCENT_CLASSES: Record<BackButtonAccent, string> = {
     primary:
-        "border-primary/50 text-primary shadow-[0_0_0_1px_rgba(142,202,230,0.12),0_0_14px_-4px_rgba(142,202,230,0.24),0_2px_6px_rgba(0,0,0,0.3)]",
+        "border-primary/45 text-primary hover:border-primary/80 hover:bg-surface-elevated hover:text-primary-hover focus-visible:ring-primary/70",
     secondary:
-        "border-secondary/50 text-secondary shadow-[0_0_0_1px_rgba(149,213,178,0.12),0_0_14px_-4px_rgba(149,213,178,0.24),0_2px_6px_rgba(0,0,0,0.3)] focus-visible:ring-secondary/70",
+        "border-secondary/45 text-secondary hover:border-secondary/80 hover:bg-surface-elevated hover:text-secondary-hover focus-visible:ring-secondary/70",
 };
 
 /**
@@ -38,11 +38,7 @@ export function BackButton({
                 <HiArrowLeft className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transform-none" />
             }
             iconPosition="left"
-            className={cn(
-                "group px-3 hover:border-white/65 hover:text-white hover:shadow-[0_0_0_1px_rgba(255,255,255,0.2),0_0_20px_-2px_rgba(255,255,255,0.3),0_6px_14px_rgba(0,0,0,0.42)]",
-                ACCENT_CLASSES[accent],
-                className
-            )}
+            className={cn("group px-3", ACCENT_CLASSES[accent], className)}
         >
             {label}
         </Button>

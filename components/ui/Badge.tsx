@@ -5,11 +5,13 @@ import { cn } from "@/lib/utils";
 type BadgeStyle =
     | "primary"
     | "secondary"
+    | "violet"
     | "tertiary"
     | "brand"
     | "error"
     | "tag-primary"
     | "tag-secondary"
+    | "tag-violet"
     | "tag-tertiary"
     | "tag-brand"
     | "tag-error"
@@ -17,16 +19,24 @@ type BadgeStyle =
     | "leetcode-medium"
     | "leetcode-hard";
 type BadgeTone = "soft" | "outline" | "solid";
-type BaseTone = "primary" | "secondary" | "tertiary" | "brand" | "error";
+type BaseTone =
+    | "primary"
+    | "secondary"
+    | "violet"
+    | "tertiary"
+    | "brand"
+    | "error";
 
 const baseToneByVariant = {
     primary: "primary",
     secondary: "secondary",
+    violet: "violet",
     tertiary: "tertiary",
     brand: "brand",
     error: "error",
     "tag-primary": "primary",
     "tag-secondary": "secondary",
+    "tag-violet": "violet",
     "tag-tertiary": "tertiary",
     "tag-brand": "brand",
     "tag-error": "error",
@@ -37,25 +47,28 @@ const baseToneByVariant = {
 
 const colorClassesByTone = {
     soft: {
-        primary: "border-[#8ecae6]/40 text-[#8ecae6] bg-[#8ecae6]/14",
-        secondary: "border-[#95d5b2]/40 text-[#95d5b2] bg-[#95d5b2]/14",
-        tertiary: "border-[#f2c57c]/40 text-[#f2c57c] bg-[#f2c57c]/14",
-        brand: "border-white/18 text-content bg-white/8",
-        error: "border-[#f29ca3]/40 text-[#f29ca3] bg-[#f29ca3]/14",
+        primary: "border-primary/40 text-primary bg-primary/14",
+        secondary: "border-secondary/40 text-secondary bg-secondary/14",
+        violet: "border-violet/40 text-violet bg-violet/14",
+        tertiary: "border-tertiary/40 text-tertiary bg-tertiary/14",
+        brand: "border-(--border-strong) text-content bg-(--surface-overlay)",
+        error: "border-danger/40 text-danger bg-danger/14",
     },
     outline: {
-        primary: "border-[#8ecae6]/60 text-[#8ecae6] bg-transparent",
-        secondary: "border-[#95d5b2]/60 text-[#95d5b2] bg-transparent",
-        tertiary: "border-[#f2c57c]/60 text-[#f2c57c] bg-transparent",
-        brand: "border-white/25 text-content bg-transparent",
-        error: "border-[#f29ca3]/60 text-[#f29ca3] bg-transparent",
+        primary: "border-primary/60 text-primary bg-transparent",
+        secondary: "border-secondary/60 text-secondary bg-transparent",
+        violet: "border-violet/60 text-violet bg-transparent",
+        tertiary: "border-tertiary/60 text-tertiary bg-transparent",
+        brand: "border-(--border-strong) text-content bg-transparent",
+        error: "border-danger/60 text-danger bg-transparent",
     },
     solid: {
-        primary: "border-[#3f7fa6] bg-[#2e6a8e] text-white",
-        secondary: "border-[#378566] bg-[#286e52] text-white",
-        tertiary: "border-[#b46e1e] bg-[#9a5b13] text-white",
-        brand: "border-white/20 bg-[#484a54] text-white",
-        error: "border-[#b64753] bg-[#9e3540] text-white",
+        primary: "border-primary-solid bg-primary-solid text-white",
+        secondary: "border-secondary-solid bg-secondary-solid text-white",
+        violet: "border-violet-solid bg-violet-solid text-white",
+        tertiary: "border-tertiary-solid bg-tertiary-solid text-white",
+        brand: "border-(--border-strong) bg-[#484a54] text-white",
+        error: "border-danger-solid bg-danger-solid text-white",
     },
 } as const satisfies Record<BadgeTone, Record<BaseTone, string>>;
 
@@ -83,28 +96,39 @@ const DIFFICULTY_LEVELS = {
     "leetcode-easy": {
         activeBars: 1,
         barColor: "bg-secondary",
-        capsuleClasses: "border-secondary/35 bg-code-bg/90 text-secondary",
+        capsuleClasses: "border-secondary/40 bg-secondary/12 text-secondary",
     },
     "leetcode-medium": {
         activeBars: 2,
         barColor: "bg-tertiary",
-        capsuleClasses: "border-tertiary/35 bg-code-bg/90 text-tertiary",
+        capsuleClasses: "border-tertiary/40 bg-tertiary/12 text-tertiary",
     },
     "leetcode-hard": {
         activeBars: 3,
         barColor: "bg-danger",
-        capsuleClasses: "border-danger/35 bg-code-bg/90 text-danger",
+        capsuleClasses: "border-danger/40 bg-danger/12 text-danger",
     },
 } as const;
 
 const DIFFICULTY_BAR_HEIGHTS = ["h-[4px]", "h-[7.5px]", "h-[11px]"] as const;
 
+type CustomTagStyle =
+    | (NonNullable<ComponentProps<"span">["style"]> & {
+          "--tag-color-dark"?: string;
+          "--tag-bg-dark"?: string;
+          "--tag-color-light"?: string;
+          "--tag-bg-light"?: string;
+      })
+    | undefined;
+
 function getBlogTagInlineStyle(
     isBlogTag: boolean,
     tagColor: string | undefined,
     tagBackgroundColor: string | undefined,
+    tagLightColor: string | undefined,
+    tagLightBackgroundColor: string | undefined,
     style: ComponentProps<"span">["style"]
-): ComponentProps<"span">["style"] {
+): CustomTagStyle {
     if (!isBlogTag) {
         return style;
     }
@@ -114,9 +138,14 @@ function getBlogTagInlineStyle(
     }
 
     return {
-        borderColor: tagColor,
-        color: tagColor,
-        backgroundColor: tagBackgroundColor,
+        "--tag-color-dark": tagColor,
+        "--tag-bg-dark": tagBackgroundColor,
+        ...(tagLightColor !== undefined && {
+            "--tag-color-light": tagLightColor,
+        }),
+        ...(tagLightBackgroundColor !== undefined && {
+            "--tag-bg-light": tagLightBackgroundColor,
+        }),
         ...style,
     };
 }
@@ -131,6 +160,8 @@ export interface BadgeProps extends Omit<ComponentProps<"span">, "children"> {
     isBlogTag?: boolean;
     tagColor?: string;
     tagBackgroundColor?: string;
+    tagLightColor?: string;
+    tagLightBackgroundColor?: string;
 }
 
 /**
@@ -146,6 +177,8 @@ export function Badge({
     isBlogTag = false,
     tagColor,
     tagBackgroundColor,
+    tagLightColor,
+    tagLightBackgroundColor,
     className,
     style,
     ...props
@@ -156,7 +189,7 @@ export function Badge({
             : null;
     const hasCustomBlogTagColor = isBlogTag && Boolean(tagColor);
     const resolvedToneClasses = hasCustomBlogTagColor
-        ? ""
+        ? "badge-custom-tag"
         : difficultyMeta
           ? difficultyMeta.capsuleClasses
           : colorClassesByTone[tone][baseToneByVariant[variant]];
@@ -165,6 +198,8 @@ export function Badge({
         isBlogTag,
         tagColor,
         tagBackgroundColor,
+        tagLightColor,
+        tagLightBackgroundColor,
         style
     );
     const difficultyMeter = difficultyMeta ? (
@@ -180,7 +215,7 @@ export function Badge({
                         heightClass,
                         index < difficultyMeta.activeBars
                             ? difficultyMeta.barColor
-                            : "bg-white/16"
+                            : "bg-(--border-strong)"
                     )}
                 />
             ))}

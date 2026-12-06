@@ -19,21 +19,27 @@ const ACCENT_STYLES: Record<
     {
         eyebrow: string;
         activeLink: string;
+        activeOrb: string;
+        focusRing: string;
         badge: string;
         spotlightClass: string;
     }
 > = {
     primary: {
         eyebrow: "text-primary",
-        activeLink:
-            "border-primary/40 bg-primary/14 text-primary shadow-[0_0_16px_-4px_rgba(142,202,230,0.35)] before:bg-primary before:opacity-100",
+        activeLink: "text-primary font-semibold",
+        activeOrb:
+            "scale-100 bg-primary opacity-100 shadow-[0_0_0_3px_var(--background),0_0_10px_color-mix(in_srgb,var(--color-primary)_85%,transparent)]",
+        focusRing: "focus-visible:ring-primary/60",
         badge: "border-primary/25 bg-primary/10 text-primary",
         spotlightClass: "heading-spotlight",
     },
     secondary: {
         eyebrow: "text-secondary",
-        activeLink:
-            "border-secondary/40 bg-secondary/14 text-secondary shadow-[0_0_16px_-4px_rgba(149,213,178,0.35)] before:bg-secondary before:opacity-100",
+        activeLink: "text-secondary font-semibold",
+        activeOrb:
+            "scale-100 bg-secondary opacity-100 shadow-[0_0_0_3px_var(--background),0_0_10px_color-mix(in_srgb,var(--color-secondary)_85%,transparent)]",
+        focusRing: "focus-visible:ring-secondary/60",
         badge: "border-secondary/25 bg-secondary/10 text-secondary",
         spotlightClass: "heading-spotlight-secondary",
     },
@@ -45,6 +51,92 @@ const SPOTLIGHT_CLASSES = [
 ] as const;
 
 let spotlightCleanupTimer: ReturnType<typeof setTimeout> | undefined;
+let activeScrollCancel: (() => void) | undefined;
+
+function triggerHeadingSpotlight(target: HTMLElement, accent: TocAccent): void {
+    const spotlightClass = ACCENT_STYLES[accent].spotlightClass;
+    target.classList.remove(...SPOTLIGHT_CLASSES);
+    // Force reflow so rapid consecutive clicks replay the CSS arrival highlight.
+    void target.offsetWidth;
+    target.classList.add(spotlightClass);
+
+    if (spotlightCleanupTimer !== undefined) {
+        clearTimeout(spotlightCleanupTimer);
+    }
+    spotlightCleanupTimer = setTimeout(() => {
+        target.classList.remove(...SPOTLIGHT_CLASSES);
+        spotlightCleanupTimer = undefined;
+    }, 1600);
+}
+
+/**
+ * Smoothly glides the viewport to `target` using cubic-out easing over
+ * 320–520ms. Avoids TanStack Router's `scrollRestoration` hash-snap by
+ * updating the URL hash on arrival and cancels immediately on user input.
+ */
+function smoothScrollToTarget(target: HTMLElement, onArrive: () => void): void {
+    activeScrollCancel?.();
+
+    const scrollMarginTop =
+        Number.parseFloat(window.getComputedStyle(target).scrollMarginTop) ||
+        96;
+    const startY = window.scrollY;
+    const maxScrollY = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+    );
+    const targetY = Math.min(
+        maxScrollY,
+        Math.max(
+            0,
+            target.getBoundingClientRect().top + startY - scrollMarginTop
+        )
+    );
+    const delta = targetY - startY;
+
+    if (Math.abs(delta) < 2) {
+        onArrive();
+        return;
+    }
+
+    const duration = Math.min(520, Math.max(300, Math.abs(delta) * 0.25));
+    const startTime = performance.now();
+    let rafId = 0;
+
+    const cleanup = (): void => {
+        window.cancelAnimationFrame(rafId);
+        window.removeEventListener("wheel", cancelOnInput);
+        window.removeEventListener("touchstart", cancelOnInput);
+        window.removeEventListener("keydown", cancelOnInput);
+        activeScrollCancel = undefined;
+    };
+
+    const cancelOnInput = (): void => {
+        cleanup();
+    };
+
+    activeScrollCancel = cleanup;
+    window.addEventListener("wheel", cancelOnInput, { passive: true });
+    window.addEventListener("touchstart", cancelOnInput, { passive: true });
+    window.addEventListener("keydown", cancelOnInput, { passive: true });
+
+    const step = (now: number): void => {
+        const progress = Math.min(1, (now - startTime) / duration);
+        // Cubic ease-out for a crisp, decelerating arrival
+        const eased = 1 - Math.pow(1 - progress, 3);
+        window.scrollTo({ top: startY + delta * eased, behavior: "instant" });
+
+        if (progress < 1) {
+            rafId = window.requestAnimationFrame(step);
+            return;
+        }
+
+        cleanup();
+        onArrive();
+    };
+
+    rafId = window.requestAnimationFrame(step);
+}
 
 function navigateToSection(
     event: MouseEvent<HTMLAnchorElement>,
@@ -60,37 +152,24 @@ function navigateToSection(
 
     event.preventDefault();
     if (clickLockUntilRef) {
-        clickLockUntilRef.current = Date.now() + 900;
+        clickLockUntilRef.current = Date.now() + 700;
     }
     onSelect?.(headingId);
-    window.history.replaceState(null, "", `#${headingId}`);
 
     const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    target.scrollIntoView({
-        behavior: reducedMotion ? "auto" : "smooth",
-        block: "start",
-    });
-
     if (reducedMotion) {
+        target.scrollIntoView({ behavior: "auto", block: "start" });
+        window.history.replaceState(null, "", `#${headingId}`);
         return;
     }
 
-    const spotlightClass = ACCENT_STYLES[accent].spotlightClass;
-    target.classList.remove(...SPOTLIGHT_CLASSES);
-    // Force reflow so rapid consecutive clicks replay the CSS arrival highlight.
-    void target.offsetWidth;
-    target.classList.add(spotlightClass);
-
-    if (spotlightCleanupTimer !== undefined) {
-        clearTimeout(spotlightCleanupTimer);
-    }
-    spotlightCleanupTimer = setTimeout(() => {
-        target.classList.remove(...SPOTLIGHT_CLASSES);
-        spotlightCleanupTimer = undefined;
-    }, 1600);
+    smoothScrollToTarget(target, () => {
+        window.history.replaceState(null, "", `#${headingId}`);
+        triggerHeadingSpotlight(target, accent);
+    });
 }
 
 function useActiveHeadingId(headings: readonly TocHeading[]): {
@@ -179,9 +258,9 @@ function useActiveHeadingId(headings: readonly TocHeading[]): {
 }
 
 /**
- * Sticky desktop right-rail table of contents with deterministic scroll-spy,
- * glowing active pill, uniform font weight (no wrap jump), smooth scroll +
- * heading arrival spotlight, and optional header/footer slots.
+ * Sticky desktop right-rail table of contents with a unified 1.5px vertical
+ * guide rail, centered glowing active orb (zero double borders), tight
+ * vertical rhythm, deterministic scroll-spy, and smooth arrival spotlight.
  */
 export function TableOfContents({
     headings,
@@ -207,21 +286,30 @@ export function TableOfContents({
             {hasToc ? (
                 <nav
                     aria-label="On this page"
-                    className="min-h-0 flex-1 overflow-y-auto"
+                    className="min-h-0 flex-1 overflow-y-auto px-1"
                 >
                     <p
                         className={cn(
-                            "px-1 font-mono text-[0.7rem] font-bold uppercase tracking-widest",
+                            "font-mono text-[0.72rem] font-bold uppercase tracking-[0.1em]",
                             styles.eyebrow
                         )}
                     >
                         {title}
                     </p>
-                    <ul className="mt-2.5 space-y-1">
+                    <ul className="relative mt-2.5 ml-1.5 border-l-[1.5px] border-(--border)">
                         {headings.map((heading) => {
                             const isActive = activeId === heading.id;
                             return (
-                                <li key={heading.id}>
+                                <li key={heading.id} className="relative">
+                                    <span
+                                        aria-hidden="true"
+                                        className={cn(
+                                            "pointer-events-none absolute -left-[4.75px] top-1/2 size-2 -translate-y-1/2 rounded-full transition-[opacity,transform,box-shadow] duration-200 ease-(--ease-out-expo) motion-reduce:transition-none",
+                                            isActive
+                                                ? styles.activeOrb
+                                                : "scale-60 opacity-0"
+                                        )}
+                                    />
                                     <a
                                         href={`#${heading.id}`}
                                         onClick={(event) =>
@@ -237,12 +325,12 @@ export function TableOfContents({
                                             isActive ? "location" : undefined
                                         }
                                         className={cn(
-                                            "relative block rounded-md border py-1.5 pr-3 pl-4.5 text-[0.8125rem] font-medium leading-snug transition-[color,background-color,border-color,box-shadow] duration-150",
-                                            "before:pointer-events-none before:absolute before:left-1.5 before:top-1/2 before:h-4 before:w-1 before:-translate-y-1/2 before:rounded-full before:transition-opacity before:duration-150",
-                                            "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60",
+                                            "block rounded-r-md py-1.5 pr-2 pl-4 text-[0.8125rem] leading-snug transition-colors duration-150",
+                                            "focus-visible:outline-hidden focus-visible:ring-2",
+                                            styles.focusRing,
                                             isActive
                                                 ? styles.activeLink
-                                                : "border-transparent text-content-muted before:opacity-0 hover:border-white/10 hover:bg-white/5 hover:text-heading"
+                                                : "font-medium text-content-muted hover:text-heading"
                                         )}
                                     >
                                         {heading.text}
@@ -278,13 +366,18 @@ export function MobileTableOfContents({
     return (
         <details
             ref={detailsRef}
-            className="group mb-6 rounded-lg border border-white/10 bg-surface-bar/70 lg:hidden"
+            className="group mb-6 rounded-lg border border-(--border) bg-surface-bar lg:hidden"
         >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 text-sm font-semibold text-heading select-none focus-visible:rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 [&::-webkit-details-marker]:hidden">
+            <summary
+                className={cn(
+                    "flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 text-sm font-semibold text-heading select-none focus-visible:rounded-lg focus-visible:outline-hidden focus-visible:ring-2 [&::-webkit-details-marker]:hidden",
+                    styles.focusRing
+                )}
+            >
                 <span className="inline-flex items-center gap-2">
                     <span
                         className={cn(
-                            "font-mono text-xs uppercase tracking-wider",
+                            "font-mono text-xs font-bold uppercase tracking-[0.09em]",
                             styles.eyebrow
                         )}
                     >
@@ -292,7 +385,7 @@ export function MobileTableOfContents({
                     </span>
                     <span
                         className={cn(
-                            "rounded border px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold",
+                            "rounded border px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold tabular-nums",
                             styles.badge
                         )}
                     >
@@ -306,7 +399,7 @@ export function MobileTableOfContents({
             </summary>
             <nav
                 aria-label="Article sections"
-                className="border-t border-white/8 px-4 py-3"
+                className="border-t border-(--border-subtle) px-4 py-3"
             >
                 <ol className="space-y-1.5">
                     {headings.map((heading, index) => (
@@ -323,9 +416,12 @@ export function MobileTableOfContents({
                                         detailsRef.current.open = false;
                                     }
                                 }}
-                                className="flex items-baseline gap-2 py-0.5 text-sm text-content-muted transition-colors hover:text-heading focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
+                                className={cn(
+                                    "flex items-baseline gap-2 py-0.5 text-sm text-content-muted transition-colors hover:text-heading focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2",
+                                    styles.focusRing
+                                )}
                             >
-                                <span className="font-mono text-xs text-content-muted">
+                                <span className="font-mono text-xs text-content-muted tabular-nums">
                                     {String(index + 1).padStart(2, "0")}
                                 </span>
                                 <span>{heading.text}</span>

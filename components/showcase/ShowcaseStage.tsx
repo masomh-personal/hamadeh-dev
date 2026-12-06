@@ -60,7 +60,7 @@ export function ShowcaseStage({
                 className
             )}
         >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 bg-surface-bar/85 px-4 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-(--border-subtle) bg-surface-bar px-4 py-2">
                 <h3 className="text-content-muted font-mono text-xs font-semibold uppercase tracking-wider">
                     {title}
                 </h3>

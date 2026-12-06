@@ -1,13 +1,14 @@
 import { Link as RouterLink } from "@tanstack/react-router";
 import { useState } from "react";
 import { HiArrowRight, HiCode, HiCog, HiHome, HiRefresh } from "react-icons/hi";
-import { Button } from "@/components/ui";
+import { ActionChip, Button } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import { ShowcaseHeader, ShowcaseStage } from "./ShowcaseStage";
 
 type PlaygroundVariant =
     | "primary"
     | "secondary"
+    | "violet"
     | "tertiary"
     | "outline"
     | "danger"
@@ -18,6 +19,7 @@ type PlaygroundIconMode = "none" | "left" | "right";
 const VARIANTS: readonly PlaygroundVariant[] = [
     "primary",
     "secondary",
+    "violet",
     "tertiary",
     "outline",
     "danger",
@@ -29,7 +31,7 @@ const pillBase =
     "cursor-pointer rounded border px-2.5 py-1 font-mono text-xs transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60";
 const pillActive = "border-primary/50 bg-primary/15 text-primary font-semibold";
 const pillIdle =
-    "border-white/12 bg-surface text-content-muted hover:border-white/25 hover:text-heading";
+    "border-(--border) bg-surface text-content-muted hover:border-(--border-strong) hover:text-heading";
 
 export function ButtonShowcase() {
     const [isSubmittingDemo, setIsSubmittingDemo] = useState(false);
@@ -48,8 +50,8 @@ export function ButtonShowcase() {
         <section>
             <ShowcaseHeader
                 title="Button"
-                badge="6 Variants"
-                description="Variants, sizing rhythm, action semantics, and edge states with 1px specular bevels and tactile press feedback."
+                badge="7 Variants"
+                description="Single-font uppercase Baloo 2 buttons with subtle top specular highlights, -1px hover lift, and accent hover glows across all four semantic accents."
             />
 
             <div className="space-y-6">
@@ -183,10 +185,35 @@ export function ButtonShowcase() {
                     <div className="flex flex-wrap gap-3">
                         <Button>Primary</Button>
                         <Button variant="secondary">Secondary</Button>
+                        <Button variant="violet">Violet</Button>
                         <Button variant="tertiary">Tertiary</Button>
                         <Button variant="outline">Outline</Button>
                         <Button variant="danger">Danger</Button>
                         <Button variant="danger-soft">Danger Soft</Button>
+                    </div>
+                </ShowcaseStage>
+
+                <ShowcaseStage
+                    title="Action Chips"
+                    trailing={
+                        <span className="text-content-muted font-mono text-[0.7rem]">
+                            4 accents · 2px hover slide
+                        </span>
+                    }
+                >
+                    <div className="flex flex-wrap gap-3">
+                        <ActionChip href="/blog" accent="primary">
+                            Read Posts
+                        </ActionChip>
+                        <ActionChip href="/practice" accent="secondary">
+                            Explore Practice
+                        </ActionChip>
+                        <ActionChip href="/about" accent="violet">
+                            About &amp; Systems
+                        </ActionChip>
+                        <ActionChip href="/components" accent="tertiary">
+                            Open Showcase
+                        </ActionChip>
                     </div>
                 </ShowcaseStage>
 

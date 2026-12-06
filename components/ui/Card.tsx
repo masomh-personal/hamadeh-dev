@@ -1,10 +1,9 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Button, type ThoughtfulButtonProps } from "./Button";
-import { handleCardSpotlightMove } from "./component-utils";
 
 const baseClasses =
-    "surface-card radius-card card-chrome card-hover flex h-full min-w-0 flex-col p-3 text-content sm:p-4";
+    "surface-card radius-card card-chrome accent-bar-static flex h-full min-w-0 flex-col p-4 pl-5 text-content sm:p-5 sm:pl-6";
 type CardActionBase = Omit<
     ThoughtfulButtonProps,
     "children" | "variant" | "enforceMinWidth" | "asChild"
@@ -23,7 +22,7 @@ type CardAction = CardActionWithTextLabel | CardActionWithCustomLabel;
 
 type CardActions = [] | [CardAction] | [CardAction, CardAction];
 
-export type CardAccent = "primary" | "secondary" | "tertiary";
+export type CardAccent = "primary" | "secondary" | "violet" | "tertiary";
 
 export interface ThoughtfulCardProps extends Omit<
     ComponentProps<"article">,
@@ -51,7 +50,6 @@ export function Card({
     accent = "primary",
     actions,
     className,
-    onPointerMove,
     children,
     ...props
 }: ThoughtfulCardProps) {
@@ -62,10 +60,6 @@ export function Card({
     return (
         <article
             data-accent={accent}
-            onPointerMove={(event) => {
-                handleCardSpotlightMove(event);
-                onPointerMove?.(event);
-            }}
             className={cn(baseClasses, className)}
             {...props}
         >

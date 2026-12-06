@@ -95,7 +95,7 @@ function BlogPostPage(): React.ReactElement {
             <p className="font-heading mt-1 text-sm font-bold text-heading">
                 {seriesNav.series}
             </p>
-            <div className="mt-3 space-y-1.5 border-t border-white/8 pt-3">
+            <div className="mt-3 space-y-1.5 border-t border-(--border-subtle) pt-3">
                 {seriesNav.previous ? (
                     <RouterLink
                         to="/blog/$slug"
@@ -162,7 +162,10 @@ function BlogPostPage(): React.ReactElement {
                 }
             >
                 <div className="min-w-0">
-                    <article className="surface-card radius-card card-chrome p-6 md:p-10">
+                    <article
+                        data-accent="primary"
+                        className="surface-card radius-card card-chrome accent-bar-static p-6 pl-7 md:p-10 md:pl-11"
+                    >
                         <BlogPostHeader
                             post={post}
                             hideBackButtonOnDesktop={hasSidebar}
@@ -201,7 +204,7 @@ function BlogPostPage(): React.ReactElement {
                                                         : index <
                                                             seriesNav.currentIndex
                                                           ? "h-1.5 w-4 rounded-full bg-primary/45"
-                                                          : "h-1.5 w-4 rounded-full bg-white/12"
+                                                          : "h-1.5 w-4 rounded-full bg-(--border)"
                                                 }
                                             />
                                         )
@@ -218,7 +221,7 @@ function BlogPostPage(): React.ReactElement {
                                         }}
                                         data-accent="primary"
                                         onPointerMove={handleCardSpotlightMove}
-                                        className="surface-card card-chrome card-hover group flex flex-col rounded-lg p-3.5"
+                                        className="surface-card card-chrome card-hover accent-bar-hover group flex flex-col rounded-lg p-3.5"
                                     >
                                         <span className="text-content-muted inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide">
                                             <HiArrowLeft

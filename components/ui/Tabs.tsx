@@ -28,7 +28,7 @@ export function TabsTrigger({ className, ...props }: TabsTriggerProps) {
     return (
         <TabsPrimitive.Trigger
             className={cn(
-                "cursor-pointer rounded-sm border border-transparent px-3 py-1.5 font-heading text-sm font-semibold text-content-muted transition-[color,background-color,border-color,box-shadow] duration-200 ease-out hover:border-white/14 hover:bg-white/6 hover:text-heading",
+                "cursor-pointer rounded-sm border border-transparent px-3 py-1.5 font-heading text-sm font-semibold text-content-muted transition-[color,background-color,border-color,box-shadow] duration-200 ease-out hover:border-(--border) hover:bg-(--surface-overlay) hover:text-heading",
                 "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)",
                 "data-[state=active]:border-primary/40 data-[state=active]:bg-primary/14 data-[state=active]:text-primary",
                 "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-60",

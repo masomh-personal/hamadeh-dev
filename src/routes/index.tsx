@@ -1,17 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-    HiArrowRight,
-    HiCode,
-    HiCollection,
-    HiDocumentText,
-    HiUser,
-} from "react-icons/hi";
+import { HiCode, HiCollection, HiDocumentText, HiUser } from "react-icons/hi";
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageSection } from "@/components/layout/PageSection";
 import { ProblemPostCard } from "@/components/problems/ProblemPostCard";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Button, Card } from "@/components/ui";
+import { ActionChip, Button, Card } from "@/components/ui";
 import {
     absoluteUrl,
     AUTHOR_NAME,
@@ -122,28 +116,12 @@ function HomePage(): React.ReactElement {
             {showcasePosts.length > 0 ? (
                 <PageSection>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h2 className="font-bold text-heading">
+                        <h2 className="font-bold text-primary">
                             Recent Writing
                         </h2>
-                        <Button
-                            href="/blog"
-                            variant="outline"
-                            size="sm"
-                            icon={
-                                <HiArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none" />
-                            }
-                            iconPosition="right"
-                            enforceMinWidth={false}
-                            className="group px-3.5"
-                        >
-                            <span className="inline-flex items-center gap-1.5">
-                                <span>View all</span>
-                                <span className="rounded bg-primary/18 px-1.5 py-0.5 font-mono text-xs font-bold text-primary">
-                                    {totalPosts}
-                                </span>
-                                <span>posts</span>
-                            </span>
-                        </Button>
+                        <ActionChip href="/blog" accent="primary">
+                            View all {totalPosts} posts
+                        </ActionChip>
                     </div>
                     <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
                         {showcasePosts.map((post) => (
@@ -160,28 +138,12 @@ function HomePage(): React.ReactElement {
             {showcaseProblems.length > 0 ? (
                 <PageSection>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h2 className="font-bold text-heading">
+                        <h2 className="font-bold text-secondary">
                             Recent Coding Practice
                         </h2>
-                        <Button
-                            href="/practice"
-                            variant="outline"
-                            size="sm"
-                            icon={
-                                <HiArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none" />
-                            }
-                            iconPosition="right"
-                            enforceMinWidth={false}
-                            className="group px-3.5 hover:border-secondary/75 hover:text-secondary hover:shadow-[0_0_0_1px_rgba(149,213,178,0.2),0_0_20px_-2px_rgba(149,213,178,0.38),0_6px_14px_rgba(0,0,0,0.42)]"
-                        >
-                            <span className="inline-flex items-center gap-1.5">
-                                <span>View all</span>
-                                <span className="rounded bg-secondary/18 px-1.5 py-0.5 font-mono text-xs font-bold text-secondary">
-                                    {totalProblems}
-                                </span>
-                                <span>entries</span>
-                            </span>
-                        </Button>
+                        <ActionChip href="/practice" accent="secondary">
+                            View all {totalProblems} entries
+                        </ActionChip>
                     </div>
                     <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
                         {showcaseProblems.map((problem) => (
@@ -196,8 +158,11 @@ function HomePage(): React.ReactElement {
             ) : null}
 
             <PageSection>
-                <h2 className="font-bold text-heading">About Me</h2>
-                <div className="surface-card radius-card mt-4 p-5 sm:p-6">
+                <h2 className="font-bold text-violet">About Me</h2>
+                <div
+                    data-accent="violet"
+                    className="surface-card radius-card card-chrome accent-bar-static mt-4 p-5 pl-6 sm:p-6 sm:pl-7"
+                >
                     <p className="text-content">
                         I&apos;m a full-stack software engineer at Stord,
                         working on the Commerce team to build applications that
@@ -233,7 +198,7 @@ function HomePage(): React.ReactElement {
                         </Button>
                         <Button
                             href="/about"
-                            variant="tertiary"
+                            variant="violet"
                             size="sm"
                             icon={<HiUser />}
                         >
@@ -244,17 +209,17 @@ function HomePage(): React.ReactElement {
             </PageSection>
 
             <PageSection>
-                <h2 className="font-bold text-heading">
+                <h2 className="font-bold text-tertiary">
                     What&apos;s On This Site
                 </h2>
                 <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
                     <Card
                         title="Coding Practice"
                         subtitle="Data structures, algorithms, and real coding scenarios."
-                        accent="primary"
+                        accent="secondary"
                         icon={
-                            <span className="inline-flex rounded-md border border-primary/25 bg-primary/10 p-1">
-                                <HiCode className="h-4 w-4 text-primary" />
+                            <span className="inline-flex rounded-md border border-secondary/25 bg-secondary/10 p-1">
+                                <HiCode className="h-4 w-4 text-secondary" />
                             </span>
                         }
                         iconClassName="[&_svg]:h-4 [&_svg]:w-4"
@@ -272,10 +237,10 @@ function HomePage(): React.ReactElement {
                     <Card
                         title="Blog"
                         subtitle="Engineering notes, lessons learned, and build logs."
-                        accent="secondary"
+                        accent="primary"
                         icon={
-                            <span className="inline-flex rounded-md border border-secondary/25 bg-secondary/10 p-1">
-                                <HiDocumentText className="h-4 w-4 text-secondary" />
+                            <span className="inline-flex rounded-md border border-primary/25 bg-primary/10 p-1">
+                                <HiDocumentText className="h-4 w-4 text-primary" />
                             </span>
                         }
                         iconClassName="[&_svg]:h-4 [&_svg]:w-4"
