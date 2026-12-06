@@ -2,6 +2,12 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.9.7 - 2026-12-06
+
+### Changed
+
+- Removed local AI agent configuration (`.cursor/`, `.cursorignore`, `docs/agent-setup.md`, and `scripts/hooks/require-env-bun.*`) from version control and added `.cursor` and `.claude` to `.gitignore`.
+
 ## 4.9.6 - 2026-12-06
 
 ### Changed
