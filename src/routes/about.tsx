@@ -196,9 +196,12 @@ function AboutPage(): React.ReactElement {
             />
 
             <PageSection className="animate-reveal grid grid-cols-1 gap-4 md:grid-cols-2">
-                <article className="surface-card radius-card p-5">
-                    <h2 className="inline-flex items-center gap-2 font-bold text-heading">
-                        <HiUser className="h-4 w-4 text-primary" />
+                <article
+                    data-accent="primary"
+                    className="surface-card radius-card card-chrome accent-bar-static p-5 pl-6"
+                >
+                    <h2 className="inline-flex items-center gap-2 font-bold text-primary">
+                        <HiUser className="h-4 w-4" />
                         Professional Snapshot
                     </h2>
                     <div className={SECTION_DIVIDER} />
@@ -213,9 +216,12 @@ function AboutPage(): React.ReactElement {
                     </p>
                 </article>
 
-                <article className="surface-card radius-card p-5">
-                    <h2 className="inline-flex items-center gap-2 font-bold text-heading">
-                        <HiLightningBolt className="h-4 w-4 text-tertiary" />
+                <article
+                    data-accent="tertiary"
+                    className="surface-card radius-card card-chrome accent-bar-static p-5 pl-6"
+                >
+                    <h2 className="inline-flex items-center gap-2 font-bold text-tertiary">
+                        <HiLightningBolt className="h-4 w-4" />
                         Current Focus
                     </h2>
                     <div className={SECTION_DIVIDER} />
@@ -231,11 +237,12 @@ function AboutPage(): React.ReactElement {
             </PageSection>
 
             <PageSection
-                className="animate-reveal surface-card radius-card p-6"
+                data-accent="secondary"
+                className="animate-reveal surface-card radius-card card-chrome accent-bar-static p-6 pl-7"
                 style={{ animationDelay: "60ms" }}
             >
-                <h2 className="inline-flex items-center gap-2 font-bold text-heading">
-                    <HiCode className="h-4 w-4 text-secondary" />
+                <h2 className="inline-flex items-center gap-2 font-bold text-secondary">
+                    <HiCode className="h-4 w-4" />
                     Experience Highlights
                 </h2>
                 <div className={SECTION_DIVIDER} />
@@ -280,9 +287,12 @@ function AboutPage(): React.ReactElement {
             </PageSection>
 
             <PageSection className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <article className="surface-card radius-card p-5">
-                    <h2 className="inline-flex items-center gap-2 font-bold text-heading">
-                        <HiAcademicCap className="h-4 w-4 text-primary" />
+                <article
+                    data-accent="violet"
+                    className="surface-card radius-card card-chrome accent-bar-static p-5 pl-6"
+                >
+                    <h2 className="inline-flex items-center gap-2 font-bold text-violet">
+                        <HiAcademicCap className="h-4 w-4" />
                         Education
                     </h2>
                     <div className={SECTION_DIVIDER} />
@@ -290,7 +300,7 @@ function AboutPage(): React.ReactElement {
                         <li className="flex items-start gap-2">
                             <span
                                 aria-hidden="true"
-                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-primary/70"
+                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-violet/70"
                             />
                             <span>
                                 <strong>M.S. Software Engineering</strong> (in
@@ -301,7 +311,7 @@ function AboutPage(): React.ReactElement {
                         <li className="flex items-start gap-2">
                             <span
                                 aria-hidden="true"
-                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-primary/70"
+                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-violet/70"
                             />
                             <span>
                                 <strong>
@@ -315,7 +325,7 @@ function AboutPage(): React.ReactElement {
                         <li className="flex items-start gap-2">
                             <span
                                 aria-hidden="true"
-                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-primary/70"
+                                className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-violet/70"
                             />
                             <span>
                                 <strong>B.S. Computer Science</strong>, Kennesaw
@@ -325,9 +335,12 @@ function AboutPage(): React.ReactElement {
                     </ul>
                 </article>
 
-                <article className="surface-card radius-card p-5">
-                    <h2 className="inline-flex items-center gap-2 font-bold text-heading">
-                        <HiChip className="h-4 w-4 text-secondary" />
+                <article
+                    data-accent="secondary"
+                    className="surface-card radius-card card-chrome accent-bar-static p-5 pl-6"
+                >
+                    <h2 className="inline-flex items-center gap-2 font-bold text-secondary">
+                        <HiChip className="h-4 w-4" />
                         Technical Strengths
                     </h2>
                     <div className={SECTION_DIVIDER} />
@@ -389,9 +402,12 @@ function AboutPage(): React.ReactElement {
                 </article>
             </PageSection>
 
-            <PageSection className="surface-card radius-card p-6">
-                <h2 className="inline-flex items-center gap-2 font-bold text-heading">
-                    <HiMail className="h-4 w-4 text-primary" />
+            <PageSection
+                data-accent="primary"
+                className="surface-card radius-card card-chrome accent-bar-static p-6 pl-7"
+            >
+                <h2 className="inline-flex items-center gap-2 font-bold text-primary">
+                    <HiMail className="h-4 w-4" />
                     Get in Touch
                 </h2>
                 <div className={SECTION_DIVIDER} />
@@ -403,8 +419,7 @@ function AboutPage(): React.ReactElement {
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                     <div
                         data-accent="primary"
-                        onPointerMove={handleCardSpotlightMove}
-                        className="surface-card card-chrome card-hover flex flex-col justify-between gap-3 rounded-lg p-4"
+                        className="surface-card card-chrome accent-bar-static flex flex-col justify-between gap-3 rounded-lg p-4 pl-5"
                     >
                         <div className="flex items-center justify-between gap-2">
                             <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
@@ -422,7 +437,7 @@ function AboutPage(): React.ReactElement {
                                         ? "Email address copied"
                                         : "Copy email address"
                                 }
-                                className="inline-flex items-center gap-1 rounded-md border border-(--border) bg-surface-bar px-2 py-1 font-mono text-[0.6875rem] font-medium text-content-muted transition-colors hover:border-primary/45 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
+                                className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-(--border) bg-surface-bar px-2 py-1 font-mono text-[0.6875rem] font-medium text-content-muted transition-colors hover:border-primary/45 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
                             >
                                 {emailCopied ? (
                                     <>
@@ -460,12 +475,12 @@ function AboutPage(): React.ReactElement {
                         href={LINKEDIN_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        data-accent="primary"
+                        data-accent="violet"
                         onPointerMove={handleCardSpotlightMove}
-                        className="surface-card card-chrome card-hover group flex flex-col justify-between gap-3 rounded-lg p-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
+                        className="surface-card card-chrome card-hover accent-bar-hover group flex flex-col justify-between gap-3 rounded-lg p-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-violet/60"
                     >
                         <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
+                            <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-violet">
                                 <FaLinkedin
                                     aria-hidden="true"
                                     className="h-4 w-4 shrink-0"
@@ -474,10 +489,10 @@ function AboutPage(): React.ReactElement {
                             </span>
                             <HiArrowRight
                                 aria-hidden="true"
-                                className="h-3.5 w-3.5 text-content-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-primary motion-reduce:transform-none"
+                                className="h-3.5 w-3.5 text-content-muted transition-transform duration-150 group-hover:translate-x-[2px] group-hover:text-violet motion-reduce:transform-none"
                             />
                         </div>
-                        <span className="font-mono text-sm font-medium text-heading transition-colors group-hover:text-primary">
+                        <span className="font-mono text-sm font-medium text-heading transition-colors group-hover:text-violet">
                             /in/masomh
                         </span>
                     </a>
@@ -488,7 +503,7 @@ function AboutPage(): React.ReactElement {
                         rel="noopener noreferrer"
                         data-accent="secondary"
                         onPointerMove={handleCardSpotlightMove}
-                        className="surface-card card-chrome card-hover group flex flex-col justify-between gap-3 rounded-lg p-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-secondary/60"
+                        className="surface-card card-chrome card-hover accent-bar-hover group flex flex-col justify-between gap-3 rounded-lg p-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-secondary/60"
                     >
                         <div className="flex items-center justify-between gap-2">
                             <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-secondary">
@@ -500,7 +515,7 @@ function AboutPage(): React.ReactElement {
                             </span>
                             <HiArrowRight
                                 aria-hidden="true"
-                                className="h-3.5 w-3.5 text-content-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-secondary motion-reduce:transform-none"
+                                className="h-3.5 w-3.5 text-content-muted transition-transform duration-150 group-hover:translate-x-[2px] group-hover:text-secondary motion-reduce:transform-none"
                             />
                         </div>
                         <span className="font-mono text-sm font-medium text-heading transition-colors group-hover:text-secondary">

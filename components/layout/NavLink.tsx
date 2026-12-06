@@ -46,7 +46,7 @@ export function NavLink({ href, icon, children }: NavLinkProps) {
             iconPosition="left"
             className={`relative mx-0 inline-flex h-full items-center px-1.5 text-sm no-underline hover:no-underline transition-colors duration-150 ${
                 isActive
-                    ? "text-primary after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-t-full after:bg-primary after:shadow-[0_0_10px_rgba(142,202,230,0.6)]"
+                    ? "text-primary after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-t-full after:bg-primary after:shadow-[0_0_10px_color-mix(in_srgb,var(--color-primary)_50%,transparent)]"
                     : "text-content-muted hover:text-heading"
             }`}
             aria-current={isActive ? "page" : undefined}
