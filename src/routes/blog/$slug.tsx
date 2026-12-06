@@ -14,6 +14,7 @@ import {
     MobileTableOfContents,
     TableOfContents,
 } from "@/components/markdown/TableOfContents";
+import { SidebarProjectPromo } from "@/components/projects/SidebarProjectPromo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { handleCardSpotlightMove } from "@/components/ui/component-utils";
 import { absoluteUrl, AUTHOR_NAME, buildPageHead } from "@/lib/site";
@@ -313,7 +314,12 @@ function BlogPostPage(): React.ReactElement {
                         headings={headings}
                         accent="primary"
                         header={sidebarHeader}
-                        footer={seriesOverviewCard}
+                        footer={
+                            <>
+                                {seriesOverviewCard}
+                                <SidebarProjectPromo accent="primary" />
+                            </>
+                        }
                     />
                 ) : null}
             </div>

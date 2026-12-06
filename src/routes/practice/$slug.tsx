@@ -9,6 +9,7 @@ import {
     TableOfContents,
 } from "@/components/markdown/TableOfContents";
 import { getProblemTagPresentation } from "@/components/problems/problem-tags";
+import { SidebarProjectPromo } from "@/components/projects/SidebarProjectPromo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui";
 import { formatReadingTime } from "@/lib/reading-time";
@@ -230,6 +231,7 @@ function PracticeDetailPage(): React.ReactElement {
                         headings={headings}
                         accent="secondary"
                         header={sidebarHeader}
+                        footer={<SidebarProjectPromo accent="secondary" />}
                     />
                 ) : null}
             </div>
