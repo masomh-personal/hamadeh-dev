@@ -29,7 +29,7 @@ const ACCENT_STYLES: Record<
         eyebrow: "text-primary",
         activeLink: "text-primary font-semibold",
         activeOrb:
-            "bg-primary opacity-100 shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-primary)_20%,transparent),0_0_10px_color-mix(in_srgb,var(--color-primary)_75%,transparent)]",
+            "scale-100 bg-primary opacity-100 shadow-[0_0_0_3px_var(--background),0_0_10px_color-mix(in_srgb,var(--color-primary)_85%,transparent)]",
         focusRing: "focus-visible:ring-primary/60",
         badge: "border-primary/25 bg-primary/10 text-primary",
         spotlightClass: "heading-spotlight",
@@ -38,7 +38,7 @@ const ACCENT_STYLES: Record<
         eyebrow: "text-secondary",
         activeLink: "text-secondary font-semibold",
         activeOrb:
-            "bg-secondary opacity-100 shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-secondary)_20%,transparent),0_0_10px_color-mix(in_srgb,var(--color-secondary)_75%,transparent)]",
+            "scale-100 bg-secondary opacity-100 shadow-[0_0_0_3px_var(--background),0_0_10px_color-mix(in_srgb,var(--color-secondary)_85%,transparent)]",
         focusRing: "focus-visible:ring-secondary/60",
         badge: "border-secondary/25 bg-secondary/10 text-secondary",
         spotlightClass: "heading-spotlight-secondary",
@@ -51,7 +51,7 @@ const SPOTLIGHT_CLASSES = [
 ] as const;
 
 let spotlightCleanupTimer: ReturnType<typeof setTimeout> | undefined;
-let spotlightTriggerTimer: ReturnType<typeof setTimeout> | undefined;
+let activeScrollCancel: (() => void) | undefined;
 
 function triggerHeadingSpotlight(target: HTMLElement, accent: TocAccent): void {
     const spotlightClass = ACCENT_STYLES[accent].spotlightClass;
@@ -69,6 +69,75 @@ function triggerHeadingSpotlight(target: HTMLElement, accent: TocAccent): void {
     }, 1600);
 }
 
+/**
+ * Smoothly glides the viewport to `target` using cubic-out easing over
+ * 320–520ms. Avoids TanStack Router's `scrollRestoration` hash-snap by
+ * updating the URL hash on arrival and cancels immediately on user input.
+ */
+function smoothScrollToTarget(target: HTMLElement, onArrive: () => void): void {
+    activeScrollCancel?.();
+
+    const scrollMarginTop =
+        Number.parseFloat(window.getComputedStyle(target).scrollMarginTop) ||
+        96;
+    const startY = window.scrollY;
+    const maxScrollY = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+    );
+    const targetY = Math.min(
+        maxScrollY,
+        Math.max(
+            0,
+            target.getBoundingClientRect().top + startY - scrollMarginTop
+        )
+    );
+    const delta = targetY - startY;
+
+    if (Math.abs(delta) < 2) {
+        onArrive();
+        return;
+    }
+
+    const duration = Math.min(520, Math.max(300, Math.abs(delta) * 0.25));
+    const startTime = performance.now();
+    let rafId = 0;
+
+    const cleanup = (): void => {
+        window.cancelAnimationFrame(rafId);
+        window.removeEventListener("wheel", cancelOnInput);
+        window.removeEventListener("touchstart", cancelOnInput);
+        window.removeEventListener("keydown", cancelOnInput);
+        activeScrollCancel = undefined;
+    };
+
+    const cancelOnInput = (): void => {
+        cleanup();
+    };
+
+    activeScrollCancel = cleanup;
+    window.addEventListener("wheel", cancelOnInput, { passive: true });
+    window.addEventListener("touchstart", cancelOnInput, { passive: true });
+    window.addEventListener("keydown", cancelOnInput, { passive: true });
+
+    const step = (now: number): void => {
+        const progress = Math.min(1, (now - startTime) / duration);
+        // Cubic ease-out for a crisp, decelerating arrival
+        const eased = 1 - Math.pow(1 - progress, 3);
+        window.scrollTo({ top: startY + delta * eased, behavior: "instant" });
+
+        if (progress < 1) {
+            rafId = window.requestAnimationFrame(step);
+            return;
+        }
+
+        cleanup();
+        onArrive();
+    };
+
+    rafId = window.requestAnimationFrame(step);
+}
+
 function navigateToSection(
     event: MouseEvent<HTMLAnchorElement>,
     headingId: string,
@@ -83,56 +152,24 @@ function navigateToSection(
 
     event.preventDefault();
     if (clickLockUntilRef) {
-        clickLockUntilRef.current = Date.now() + 900;
+        clickLockUntilRef.current = Date.now() + 700;
     }
     onSelect?.(headingId);
-    window.history.replaceState(null, "", `#${headingId}`);
 
     const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const distance = Math.abs(target.getBoundingClientRect().top - 96);
-
-    target.scrollIntoView({
-        behavior: reducedMotion ? "auto" : "smooth",
-        block: "start",
-    });
-
     if (reducedMotion) {
+        target.scrollIntoView({ behavior: "auto", block: "start" });
+        window.history.replaceState(null, "", `#${headingId}`);
         return;
     }
 
-    if (spotlightTriggerTimer !== undefined) {
-        clearTimeout(spotlightTriggerTimer);
-        spotlightTriggerTimer = undefined;
-    }
-
-    if (distance < 240) {
+    smoothScrollToTarget(target, () => {
+        window.history.replaceState(null, "", `#${headingId}`);
         triggerHeadingSpotlight(target, accent);
-        return;
-    }
-
-    // Fire arrival spotlight once scrolling settles (with a fallback timer).
-    let fired = false;
-    const fireOnce = (): void => {
-        if (fired) {
-            return;
-        }
-        fired = true;
-        window.removeEventListener("scrollend", fireOnce);
-        if (spotlightTriggerTimer !== undefined) {
-            clearTimeout(spotlightTriggerTimer);
-            spotlightTriggerTimer = undefined;
-        }
-        triggerHeadingSpotlight(target, accent);
-    };
-
-    window.addEventListener("scrollend", fireOnce, {
-        once: true,
-        passive: true,
     });
-    spotlightTriggerTimer = setTimeout(fireOnce, 420);
 }
 
 function useActiveHeadingId(headings: readonly TocHeading[]): {
@@ -267,10 +304,10 @@ export function TableOfContents({
                                     <span
                                         aria-hidden="true"
                                         className={cn(
-                                            "pointer-events-none absolute -left-[4.75px] top-1/2 size-2 -translate-y-1/2 rounded-full transition-[opacity,box-shadow] duration-150",
+                                            "pointer-events-none absolute -left-[4.75px] top-1/2 size-2 -translate-y-1/2 rounded-full transition-[opacity,transform,box-shadow] duration-200 ease-(--ease-out-expo) motion-reduce:transition-none",
                                             isActive
                                                 ? styles.activeOrb
-                                                : "opacity-0"
+                                                : "scale-60 opacity-0"
                                         )}
                                     />
                                     <a
