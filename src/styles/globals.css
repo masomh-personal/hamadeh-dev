@@ -252,6 +252,7 @@
 
     html {
         color-scheme: dark;
+        background-color: var(--background);
         font-feature-settings:
             "rlig" 1,
             "calt" 1;
@@ -260,35 +261,107 @@
     }
 
     body {
-        background-color: var(--background);
-        background-image:
-            radial-gradient(
-                ellipse 70% 42% at 15% -6%,
-                color-mix(in srgb, var(--color-primary) 7%, transparent),
-                transparent 60%
-            ),
-            radial-gradient(
-                ellipse 60% 38% at 88% -4%,
-                color-mix(in srgb, var(--color-secondary) 6%, transparent),
-                transparent 58%
-            ),
-            radial-gradient(
-                ellipse 50% 34% at 52% 10%,
-                color-mix(in srgb, var(--color-violet) 4.5%, transparent),
-                transparent 62%
-            ),
-            radial-gradient(var(--dot-grid-color) 1px, transparent 1px);
-        background-size:
-            100% 680px,
-            100% 680px,
-            100% 680px,
-            24px 24px;
-        background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+        position: relative;
+        background: transparent;
         color: var(--foreground);
         font-family: var(--font-body);
         font-weight: 500;
         font-size: 0.9375rem;
         line-height: 1.6;
+    }
+
+    /* Fixed viewport atmospheric wash + architectural dot-grid (avoids Chrome fixed-bg tile flashes) */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+            radial-gradient(
+                ellipse 58% 44% at 84% 6%,
+                rgba(142, 202, 230, 0.16),
+                transparent 66%
+            ),
+            radial-gradient(
+                ellipse 48% 40% at 14% 12%,
+                rgba(196, 181, 253, 0.13),
+                transparent 64%
+            ),
+            radial-gradient(
+                ellipse 44% 36% at 68% 44%,
+                rgba(149, 213, 178, 0.09),
+                transparent 62%
+            ),
+            radial-gradient(
+                ellipse 38% 32% at 10% 78%,
+                rgba(236, 201, 142, 0.07),
+                transparent 60%
+            ),
+            radial-gradient(
+                1.25px 1.25px at 12px 12px,
+                rgba(244, 244, 245, 0.13),
+                transparent 100%
+            ),
+            radial-gradient(
+                1.75px 1.75px at 12px 12px,
+                rgba(142, 202, 230, 0.34),
+                transparent 100%
+            ),
+            radial-gradient(
+                1.5px 1.5px at 84px 60px,
+                rgba(149, 213, 178, 0.28),
+                transparent 100%
+            );
+        background-size:
+            100% 100%,
+            100% 100%,
+            100% 100%,
+            100% 100%,
+            24px 24px,
+            144px 144px,
+            192px 168px;
+        background-repeat:
+            no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, repeat;
+    }
+
+    :root[data-theme="light"] body::before {
+        background-image:
+            radial-gradient(
+                ellipse 58% 44% at 84% 6%,
+                rgba(46, 106, 142, 0.12),
+                transparent 66%
+            ),
+            radial-gradient(
+                ellipse 48% 40% at 14% 12%,
+                rgba(109, 72, 182, 0.09),
+                transparent 64%
+            ),
+            radial-gradient(
+                ellipse 44% 36% at 68% 44%,
+                rgba(40, 110, 82, 0.09),
+                transparent 62%
+            ),
+            radial-gradient(
+                ellipse 38% 32% at 10% 78%,
+                rgba(130, 76, 15, 0.06),
+                transparent 60%
+            ),
+            radial-gradient(
+                1.25px 1.25px at 12px 12px,
+                rgba(15, 23, 42, 0.13),
+                transparent 100%
+            ),
+            radial-gradient(
+                1.75px 1.75px at 12px 12px,
+                rgba(46, 106, 142, 0.28),
+                transparent 100%
+            ),
+            radial-gradient(
+                1.5px 1.5px at 84px 60px,
+                rgba(40, 110, 82, 0.24),
+                transparent 100%
+            );
     }
 
     ::selection {

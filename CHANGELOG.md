@@ -2,6 +2,12 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.9.3 - 2026-12-06
+
+### Changed
+
+- Upgraded the site canvas to a fixed `body::before` atmospheric layer (`src/styles/globals.css`) pairing a 4-accent radial wash (Sky, Violet, Emerald, Amber) with a crisp `24px` architectural dot-grid and subtle Sky/Emerald intersection nodes tuned for both dark and light themes.
+
 ## 4.9.2 - 2026-12-06
 
 ### Changed

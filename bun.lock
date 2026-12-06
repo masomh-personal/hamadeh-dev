@@ -15,6 +15,7 @@
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "react-icons": "^5.7.0",
+        "stellar-ds": "/tmp/stellar-ds-0.1.0-alpha.1.tgz",
         "tailwind-merge": "^3.7.0",
         "valibot": "^1.5.0",
       },
@@ -765,6 +766,8 @@
     "space-separated-tokens": ["space-separated-tokens@2.0.2", "", {}, "sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q=="],
 
     "srvx": ["srvx@1.0.8", "", { "bin": { "srvx": "./bin/srvx.mjs" } }, "sha512-ngFS/J6St4PJfHRHGjr78xkPPtbyXtdMOLNE4x/XZunEK3OhV7aGUWMHf9WTUEy6wm1U0W4okkd82ZFFWRVQTw=="],
+
+    "stellar-ds": ["stellar-ds@/tmp/stellar-ds-0.1.0-alpha.1.tgz", {}, "sha512-dQqdcFC0RJ28uT5Nk7N3Ek2iK8n73die0LH3/5J6VxKzndaj2DfFEbvbBo/9zqlip7meFdcZdPWuOjeYbe6Sgw=="],
 
     "string.prototype.codepointat": ["string.prototype.codepointat@0.2.1", "", {}, "sha512-2cBVCj6I4IOvEnjgO/hWqXjqBGsY+zwPmHl12Srk9IXSZ56Jwwmy+66XO5Iut/oQVR7t5ihYdLB0GMa4alEUcg=="],
 
