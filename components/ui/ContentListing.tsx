@@ -55,6 +55,8 @@ interface ContentListingProps<TItem extends { slug: string }> {
     buildSearchParams: (
         q: string | null
     ) => Record<string, string | number | undefined>;
+    /** Optional prefix suggestion resolver (e.g. TrieMap autocomplete). */
+    getSuggestions?: (query: string) => string[];
     resultsAriaLabel: string;
     singularNoun: string;
     pluralNoun: string;
@@ -85,6 +87,7 @@ export function ContentListing<TItem extends { slug: string }>({
     getFilterHref,
     getPageHref,
     buildSearchParams,
+    getSuggestions,
     resultsAriaLabel,
     singularNoun,
     pluralNoun,
@@ -143,6 +146,12 @@ export function ContentListing<TItem extends { slug: string }>({
                         onClear={handleClearSearch}
                         onPrepareIndex={ensureBodyIndex}
                         isSearching={isSearching}
+                        suggestions={
+                            getSuggestions
+                                ? getSuggestions(inputValue)
+                                : undefined
+                        }
+                        onSelectSuggestion={handleSubmitImmediate}
                     />
                 </div>
                 <FilterList

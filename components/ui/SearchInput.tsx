@@ -1,5 +1,5 @@
 import type { ComponentProps, KeyboardEvent } from "react";
-import { useId } from "react";
+import { useId, useState } from "react";
 import { FaMagnifyingGlass, FaXmark } from "react-icons/fa6";
 import { HiTerminal } from "react-icons/hi";
 import { cn } from "@/lib/utils";
@@ -20,6 +20,9 @@ export interface SearchInputProps extends Omit<
     isSearching?: boolean;
     /** Visual style of the inline searching indicator. */
     loadingIndicator?: SearchLoadingIndicator;
+    /** Optional prefix autocomplete suggestions (e.g. from TrieMap). */
+    suggestions?: readonly string[];
+    onSelectSuggestion?: (suggestion: string) => void;
 }
 
 const EQUALIZER_DELAYS_MS = [0, 140, 280] as const;
@@ -78,14 +81,38 @@ export function SearchInput({
     onPrepareIndex,
     isSearching = false,
     loadingIndicator = "equalizer",
+    suggestions,
+    onSelectSuggestion,
     disabled = false,
     className,
     onFocus,
+    onBlur,
     onKeyDown,
     ...props
 }: SearchInputProps): React.ReactElement {
     const generatedId = useId();
     const inputId = id ?? generatedId;
+    const listboxId = `${inputId}-suggestions`;
+    const [isFocused, setIsFocused] = useState(false);
+    const [activeIndex, setActiveIndex] = useState(-1);
+
+    const visibleSuggestions =
+        isFocused && !disabled && suggestions && suggestions.length > 0
+            ? suggestions
+            : [];
+    const safeActiveIndex =
+        activeIndex >= visibleSuggestions.length ? -1 : activeIndex;
+
+    function selectSuggestion(suggestion: string): void {
+        setActiveIndex(-1);
+        setIsFocused(false);
+        if (onSelectSuggestion) {
+            onSelectSuggestion(suggestion);
+        } else {
+            onValueChange?.(suggestion);
+            onSubmitImmediate?.(suggestion);
+        }
+    }
 
     function handleKeyDown(event: KeyboardEvent<HTMLInputElement>): void {
         onKeyDown?.(event);
@@ -93,12 +120,46 @@ export function SearchInput({
             return;
         }
 
+        if (visibleSuggestions.length > 0) {
+            if (event.key === "ArrowDown") {
+                event.preventDefault();
+                setActiveIndex(
+                    (safeActiveIndex + 1) % visibleSuggestions.length
+                );
+                return;
+            }
+            if (event.key === "ArrowUp") {
+                event.preventDefault();
+                setActiveIndex(
+                    safeActiveIndex <= 0
+                        ? visibleSuggestions.length - 1
+                        : safeActiveIndex - 1
+                );
+                return;
+            }
+            if (event.key === "Enter" && safeActiveIndex >= 0) {
+                const chosen = visibleSuggestions[safeActiveIndex];
+                if (chosen !== undefined) {
+                    event.preventDefault();
+                    selectSuggestion(chosen);
+                    return;
+                }
+            }
+        }
+
         if (event.key === "Enter") {
             event.preventDefault();
+            setIsFocused(false);
             onSubmitImmediate?.(value);
-        } else if (event.key === "Escape" && value) {
-            event.preventDefault();
-            onClear?.();
+        } else if (event.key === "Escape") {
+            if (visibleSuggestions.length > 0) {
+                event.preventDefault();
+                setIsFocused(false);
+                setActiveIndex(-1);
+            } else if (value) {
+                event.preventDefault();
+                onClear?.();
+            }
         }
     }
 
@@ -120,12 +181,21 @@ export function SearchInput({
                 placeholder={placeholder}
                 autoComplete="off"
                 spellCheck={false}
+                aria-autocomplete={suggestions ? "list" : undefined}
                 aria-busy={isSearching || undefined}
                 onFocus={(event) => {
+                    setIsFocused(true);
                     onPrepareIndex?.();
                     onFocus?.(event);
                 }}
+                onBlur={(event) => {
+                    setIsFocused(false);
+                    setActiveIndex(-1);
+                    onBlur?.(event);
+                }}
                 onChange={(event) => {
+                    setIsFocused(true);
+                    setActiveIndex(-1);
                     onPrepareIndex?.();
                     onValueChange?.(event.target.value);
                 }}
@@ -153,6 +223,38 @@ export function SearchInput({
                 >
                     <FaXmark aria-hidden="true" className="h-3 w-3" />
                 </button>
+            ) : null}
+
+            {visibleSuggestions.length > 0 ? (
+                <ul
+                    id={listboxId}
+                    aria-label="Search suggestions"
+                    className="shadow-elevated absolute right-0 left-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-md border border-(--border) bg-surface p-1"
+                >
+                    {visibleSuggestions.map((suggestion, index) => {
+                        const isActive = index === safeActiveIndex;
+                        return (
+                            <li key={suggestion}>
+                                <button
+                                    type="button"
+                                    tabIndex={-1}
+                                    onMouseDown={(event) => {
+                                        event.preventDefault();
+                                        selectSuggestion(suggestion);
+                                    }}
+                                    className={cn(
+                                        "block w-full cursor-pointer truncate rounded px-2.5 py-1.5 text-left font-sans text-xs transition-colors",
+                                        isActive
+                                            ? "bg-primary/14 font-semibold text-primary"
+                                            : "text-content hover:bg-surface-bar hover:text-heading"
+                                    )}
+                                >
+                                    {suggestion}
+                                </button>
+                            </li>
+                        );
+                    })}
+                </ul>
             ) : null}
         </search>
     );

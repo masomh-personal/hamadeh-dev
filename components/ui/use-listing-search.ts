@@ -1,5 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { LRUCache } from "stellar-ds/lru-cache";
 import {
     type BlogBodyIndex,
     normalizeSearchQuery,
@@ -10,7 +11,7 @@ import {
     createBlogSearchScheduler,
 } from "@/lib/blog-search-scheduler";
 
-const cachedIndexes = new Map<string, BlogBodyIndex>();
+const cachedIndexes = new LRUCache<string, BlogBodyIndex>(8);
 const inFlightRequests = new Map<string, Promise<BlogBodyIndex>>();
 
 async function fetchSearchIndex(indexUrl: string): Promise<BlogBodyIndex> {
