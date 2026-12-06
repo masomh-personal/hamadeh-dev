@@ -3,6 +3,7 @@ import { FaLinkedin } from "react-icons/fa";
 import {
     HiCode,
     HiCollection,
+    HiCube,
     HiDocumentText,
     HiHeart,
     HiHome,
@@ -81,6 +82,18 @@ export function Footer(): React.ReactElement {
                                         className="h-3.5 w-3.5 shrink-0 text-primary/80"
                                     />
                                     <span>Home</span>
+                                </RouterLink>
+                            </li>
+                            <li>
+                                <RouterLink
+                                    to="/projects"
+                                    className={`${linkBase} hover:text-primary`}
+                                >
+                                    <HiCube
+                                        aria-hidden="true"
+                                        className="h-3.5 w-3.5 shrink-0 text-primary/80"
+                                    />
+                                    <span>Projects</span>
                                 </RouterLink>
                             </li>
                             <li>

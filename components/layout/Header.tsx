@@ -3,6 +3,7 @@ import { FaLinkedin } from "react-icons/fa";
 import {
     HiCode,
     HiCollection,
+    HiCube,
     HiDocumentText,
     HiHome,
     HiUser,
@@ -23,6 +24,7 @@ interface NavItem {
 
 const NAVIGATION: readonly NavItem[] = [
     { name: "Home", href: "/", icon: HiHome },
+    { name: "Projects", href: "/projects", icon: HiCube },
     { name: "Components", href: "/components", icon: HiCollection },
     { name: "Coding Practice", href: "/practice", icon: HiCode },
     { name: "Blog", href: "/blog", icon: HiDocumentText },

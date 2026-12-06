@@ -32,6 +32,7 @@ import { getAllBlogPosts, getAllProblems } from "@/lib/mdx";
 import { renderOgImagePng } from "@/lib/og";
 import { getProblemTagCounts } from "@/lib/problem-listing";
 import { splitProblemSections } from "@/lib/problem-markdown";
+import { getProjectRoutes } from "@/lib/projects";
 import { selectMostRecent } from "@/lib/recent-content";
 import { absoluteUrl, AUTHOR_EMAIL, AUTHOR_NAME, SITE_NAME } from "@/lib/site";
 import {
@@ -105,6 +106,11 @@ function buildSitemapXml(
         priority: string;
     }> = [
         { url: absoluteUrl("/"), changefreq: "monthly", priority: "1.0" },
+        ...getProjectRoutes().map((route) => ({
+            url: absoluteUrl(route),
+            changefreq: "monthly",
+            priority: route === "/projects" ? "0.9" : "0.85",
+        })),
         { url: absoluteUrl("/about"), changefreq: "yearly", priority: "0.7" },
         { url: absoluteUrl("/blog"), changefreq: "weekly", priority: "0.9" },
         {
