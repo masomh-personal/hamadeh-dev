@@ -25,8 +25,17 @@ export function BlogListing({
     search,
 }: BlogListingProps): React.ReactElement {
     const tagOptions: FilterOption[] = tagCounts.map(({ tag, count }) => {
-        const { text, color, bgColor } = getBlogTagPresentation(tag);
-        return { value: tag, label: text, color, bgColor, count };
+        const { text, color, bgColor, lightColor, lightBgColor } =
+            getBlogTagPresentation(tag);
+        return {
+            value: tag,
+            label: text,
+            color,
+            bgColor,
+            lightColor,
+            lightBgColor,
+            count,
+        };
     });
 
     return (

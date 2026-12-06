@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { expect, test } from "./fixtures";
+import { assertNoHorizontalOverflow, expect, test } from "./fixtures";
 
 async function waitForFiniteAnimations(page: Page): Promise<void> {
     await page.evaluate(async () => {
@@ -58,6 +58,45 @@ test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
             expect(
                 results.violations,
                 `Axe violations on /components tab #${i}:\n${JSON.stringify(results.violations, null, 2)}`
+            ).toEqual([]);
+        }
+    });
+
+    test("passes WCAG 2.1 AA axe-core audit and zero horizontal overflow in light mode", async ({
+        page,
+    }) => {
+        await page.goto("/");
+        const toggle = page.getByRole("button", {
+            name: "Switch to light theme",
+        });
+        await toggle.click();
+        await expect(
+            page.getByRole("button", { name: "Switch to dark theme" })
+        ).toBeVisible();
+
+        for (const path of [
+            "/",
+            "/about",
+            "/blog",
+            "/practice",
+            "/blog/parse-dont-validate-illegal-states",
+            "/practice/roman-to-integer",
+        ]) {
+            await page.goto(path);
+            await waitForFiniteAnimations(page);
+            await expect(page.locator("html")).toHaveAttribute(
+                "data-theme",
+                "light"
+            );
+            await assertNoHorizontalOverflow(page);
+
+            const results = await new AxeBuilder({ page })
+                .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+                .analyze();
+
+            expect(
+                results.violations,
+                `Light-mode Axe violations on ${path}:\n${JSON.stringify(results.violations, null, 2)}`
             ).toEqual([]);
         }
     });

@@ -25,8 +25,17 @@ export function ProblemListing({
     search,
 }: ProblemListingProps): React.ReactElement {
     const tagOptions: FilterOption[] = tagCounts.map(({ tag, count }) => {
-        const { text, color, bgColor } = getProblemTagPresentation(tag);
-        return { value: tag, label: text, color, bgColor, count };
+        const { text, color, bgColor, lightColor, lightBgColor } =
+            getProblemTagPresentation(tag);
+        return {
+            value: tag,
+            label: text,
+            color,
+            bgColor,
+            lightColor,
+            lightBgColor,
+            count,
+        };
     });
 
     return (

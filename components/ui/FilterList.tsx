@@ -1,17 +1,29 @@
 import { Link as RouterLink } from "@tanstack/react-router";
+import type { CSSProperties } from "react";
 import { FaTag } from "react-icons/fa6";
 import { cn } from "@/lib/utils";
 import { parseInternalHref } from "./component-utils";
+
+type FilterTagStyle = CSSProperties & {
+    "--tag-color-dark": string;
+    "--tag-bg-dark": string;
+    "--tag-color-light"?: string;
+    "--tag-bg-light"?: string;
+};
 
 export interface FilterOption {
     /** Raw value passed back to `getHref`. */
     value: string;
     /** Display label (e.g. uppercased, formatted). */
     label: string;
-    /** Foreground hex color for the marker, border, and active text. */
+    /** Foreground hex color for the marker, border, and active text (dark theme). */
     color: string;
-    /** Background hex color (semi-transparent) used when active. */
+    /** Background hex color (semi-transparent) used when active (dark theme). */
     bgColor: string;
+    /** Optional high-contrast foreground hex color for light theme. */
+    lightColor?: string;
+    /** Optional light-theme active background hex color. */
+    lightBgColor?: string;
     /** Number of items that match this option. */
     count: number;
 }
@@ -110,57 +122,69 @@ export function FilterList({
                         </span>
                     </RouterLink>
                 </li>
-                {options.map(({ value, label, color, bgColor, count }) => {
-                    const isActive = value === activeValue;
-                    const optionHref = parseInternalHref(getHref(value));
+                {options.map(
+                    ({
+                        value,
+                        label,
+                        color,
+                        bgColor,
+                        lightColor,
+                        lightBgColor,
+                        count,
+                    }) => {
+                        const isActive = value === activeValue;
+                        const optionHref = parseInternalHref(getHref(value));
+                        const tagVars: FilterTagStyle = {
+                            "--tag-color-dark": color,
+                            "--tag-bg-dark": bgColor,
+                            ...(lightColor !== undefined && {
+                                "--tag-color-light": lightColor,
+                            }),
+                            ...(lightBgColor !== undefined && {
+                                "--tag-bg-light": lightBgColor,
+                            }),
+                        };
 
-                    return (
-                        <li key={value} className="contents">
-                            <RouterLink
-                                to={optionHref.to}
-                                search={optionHref.search}
-                                hash={optionHref.hash}
-                                preload={false}
-                                resetScroll={false}
-                                aria-current={isActive ? "page" : undefined}
-                                className={cn(
-                                    itemBase,
-                                    itemLayout,
-                                    !isActive && cn(itemIdle, idleLayout)
-                                )}
-                                style={
-                                    isActive
-                                        ? {
-                                              borderColor: color,
-                                              color,
-                                              backgroundColor: bgColor,
-                                          }
-                                        : undefined
-                                }
-                            >
-                                <span className="inline-flex items-center gap-1.5 transition-transform duration-150 lg:group-hover:translate-x-0.5 motion-reduce:transform-none">
-                                    {marker === "tag" ? (
-                                        <FaTag
-                                            aria-hidden="true"
-                                            className="h-2.75 w-2.75 shrink-0"
-                                            style={{ color }}
-                                        />
-                                    ) : (
-                                        <span
-                                            aria-hidden="true"
-                                            className="size-2 shrink-0 rounded-full"
-                                            style={{ backgroundColor: color }}
-                                        />
+                        return (
+                            <li key={value} className="contents">
+                                <RouterLink
+                                    to={optionHref.to}
+                                    search={optionHref.search}
+                                    hash={optionHref.hash}
+                                    preload={false}
+                                    resetScroll={false}
+                                    aria-current={isActive ? "page" : undefined}
+                                    className={cn(
+                                        itemBase,
+                                        itemLayout,
+                                        isActive
+                                            ? "badge-custom-tag"
+                                            : cn(itemIdle, idleLayout)
                                     )}
-                                    {label}
-                                </span>
-                                <span className="font-mono text-[0.65rem] opacity-90">
-                                    {count}
-                                </span>
-                            </RouterLink>
-                        </li>
-                    );
-                })}
+                                    style={tagVars}
+                                >
+                                    <span className="inline-flex items-center gap-1.5 transition-transform duration-150 lg:group-hover:translate-x-0.5 motion-reduce:transform-none">
+                                        {marker === "tag" ? (
+                                            <FaTag
+                                                aria-hidden="true"
+                                                className="filter-marker-color h-2.75 w-2.75 shrink-0"
+                                            />
+                                        ) : (
+                                            <span
+                                                aria-hidden="true"
+                                                className="filter-marker-dot size-2 shrink-0 rounded-full"
+                                            />
+                                        )}
+                                        {label}
+                                    </span>
+                                    <span className="font-mono text-[0.65rem] opacity-90 tabular-nums">
+                                        {count}
+                                    </span>
+                                </RouterLink>
+                            </li>
+                        );
+                    }
+                )}
             </ul>
         </nav>
     );

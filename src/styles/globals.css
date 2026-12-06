@@ -618,6 +618,22 @@
     background-color: var(--tag-bg-light, var(--tag-bg-dark));
 }
 
+.filter-marker-color {
+    color: var(--tag-color-dark);
+}
+
+:root[data-theme="light"] .filter-marker-color {
+    color: var(--tag-color-light, var(--tag-color-dark));
+}
+
+.filter-marker-dot {
+    background-color: var(--tag-color-dark);
+}
+
+:root[data-theme="light"] .filter-marker-dot {
+    background-color: var(--tag-color-light, var(--tag-color-dark));
+}
+
 /* ============================================
    Prose / Content Overrides
    ============================================ */
