@@ -2,6 +2,13 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.9.6 - 2026-12-06
+
+### Changed
+
+- Updated the `/components` **Foundations** showcase (`components/showcase/FoundationsShowcase.tsx`) to live dual-theme CSS variable swatches with dark/light hex readouts and added a **Visual Ideology** stage documenting solid surfaces, the fixed atmospheric dot-grid canvas, 4-accent restraint, and clickable-only lift.
+- Expanded `docs/styling.md` and `docs/color-system.md` with the finalized visual ideology, fixed `body::before` canvas calibration, and eased TOC navigation notes.
+
 ## 4.9.5 - 2026-12-06
 
 ### Changed

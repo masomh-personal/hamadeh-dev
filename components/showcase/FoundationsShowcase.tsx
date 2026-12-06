@@ -1,12 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import { HiCheck, HiClipboardCopy, HiSparkles } from "react-icons/hi";
-import { Card } from "@/components/ui";
+import {
+    HiCheck,
+    HiClipboardCopy,
+    HiColorSwatch,
+    HiEye,
+    HiSparkles,
+} from "react-icons/hi";
+import { Callout, Card } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import { ShowcaseHeader, ShowcaseStage } from "./ShowcaseStage";
 
 interface ColorToken {
     name: string;
     hex: string;
+    lightHex?: string;
     token: string;
     role: string;
     contrastBadge: string;
@@ -16,43 +23,49 @@ const SURFACE_TOKENS: readonly ColorToken[] = [
     {
         name: "Canvas",
         hex: "#1f2024",
+        lightHex: "#ffffff",
         token: "--background",
-        role: "Page background",
+        role: "Page background under fixed wash",
         contrastBadge: "Base",
     },
     {
         name: "Bar",
         hex: "#24252a",
+        lightHex: "#f7f8fb",
         token: "--color-surface-bar",
-        role: "Header, footer, inputs",
+        role: "Opaque header, footer, inputs",
         contrastBadge: "Surface",
     },
     {
         name: "Surface",
         hex: "#282a30",
+        lightHex: "#f7f8fb",
         token: "--color-surface",
-        role: "Cards & panels",
+        role: "Solid cards & panels",
         contrastBadge: "Surface",
     },
     {
         name: "Elevated",
         hex: "#30323a",
+        lightHex: "#eef1f6",
         token: "--color-surface-elevated",
-        role: "Card hover state",
+        role: "Clickable hover state & tiles",
         contrastBadge: "Surface",
     },
     {
         name: "Stage",
         hex: "#18191d",
+        lightHex: "#eef1f6",
         token: "--color-surface-stage",
-        role: "Recessed lab stage",
+        role: "Recessed dot-grid lab stage",
         contrastBadge: "Stage",
     },
     {
         name: "Code Bg",
         hex: "#15161a",
+        lightHex: "#f4f6fa",
         token: "--color-code-bg",
-        role: "Shiki code & stat tiles",
+        role: "Dual-theme Shiki code well",
         contrastBadge: "Code",
     },
 ];
@@ -61,33 +74,37 @@ const TEXT_TOKENS: readonly ColorToken[] = [
     {
         name: "Heading",
         hex: "#f4f4f5",
+        lightHex: "#14171f",
         token: "--heading",
         role: "Titles & strong emphasis",
-        contrastBadge: "AAA 14.8:1",
+        contrastBadge: "AAA >= 7:1",
     },
     {
         name: "Foreground",
         hex: "#e4e4e7",
+        lightHex: "#272c38",
         token: "--foreground",
         role: "Body prose & card copy",
-        contrastBadge: "AAA 12.8:1",
+        contrastBadge: "AAA >= 7:1",
     },
     {
         name: "Muted",
         hex: "#a6a8b3",
+        lightHex: "#525969",
         token: "--muted-foreground",
         role: "Metadata & subtle labels",
-        contrastBadge: "AA 6.8:1",
+        contrastBadge: "AA >= 4.5:1",
     },
 ];
 
 const ACCENT_TOKENS: readonly ColorToken[] = [
     {
-        name: "Primary",
+        name: "Primary (Sky)",
         hex: "#8ecae6",
+        lightHex: "#2e6a8e",
         token: "--color-primary",
-        role: "Links, active nav, blog",
-        contrastBadge: "AA 9.1:1",
+        role: "Primary actions, links, blog",
+        contrastBadge: "AA+",
     },
     {
         name: "Primary Solid",
@@ -97,11 +114,12 @@ const ACCENT_TOKENS: readonly ColorToken[] = [
         contrastBadge: "AA 5.89:1",
     },
     {
-        name: "Secondary",
+        name: "Secondary (Emerald)",
         hex: "#95d5b2",
+        lightHex: "#286e52",
         token: "--color-secondary",
-        role: "Coding practice, success",
-        contrastBadge: "AA 9.8:1",
+        role: "Coding practice, live status",
+        contrastBadge: "AA+",
     },
     {
         name: "Secondary Solid",
@@ -113,9 +131,10 @@ const ACCENT_TOKENS: readonly ColorToken[] = [
     {
         name: "Violet",
         hex: "#c4b5fd",
+        lightHex: "#6d48b6",
         token: "--color-violet",
         role: "Architecture, systems, depth",
-        contrastBadge: "AA 8.6:1",
+        contrastBadge: "AA+",
     },
     {
         name: "Violet Solid",
@@ -125,11 +144,12 @@ const ACCENT_TOKENS: readonly ColorToken[] = [
         contrastBadge: "AA 6.32:1",
     },
     {
-        name: "Tertiary",
+        name: "Tertiary (Amber)",
         hex: "#ecc98e",
+        lightHex: "#824c0f",
         token: "--color-tertiary",
-        role: "Inline code, amber accent",
-        contrastBadge: "AA 10.6:1",
+        role: "Inline code, callouts, metadata",
+        contrastBadge: "AA+",
     },
     {
         name: "Tertiary Solid",
@@ -139,11 +159,12 @@ const ACCENT_TOKENS: readonly ColorToken[] = [
         contrastBadge: "AA 5.41:1",
     },
     {
-        name: "Danger",
+        name: "Danger (Coral)",
         hex: "#f29ca3",
+        lightHex: "#9e3540",
         token: "--color-danger",
-        role: "Errors, hard badge",
-        contrastBadge: "AA 8.0:1",
+        role: "Errors, hard difficulty badge",
+        contrastBadge: "AA+",
     },
     {
         name: "Danger Solid",
@@ -153,6 +174,33 @@ const ACCENT_TOKENS: readonly ColorToken[] = [
         contrastBadge: "AA 6.91:1",
     },
 ];
+
+const IDEOLOGY_PILLARS = [
+    {
+        title: "Solid Elevated Surfaces",
+        accent: "primary",
+        icon: <HiColorSwatch />,
+        body: "Zero frosted glass or backdrop-blur. Cards and chrome sit as solid opaque layers with crisp hairline borders and subtle top specular rims (0.06 dark / 0.7 light).",
+    },
+    {
+        title: "Atmospheric Dot-Grid Canvas",
+        accent: "secondary",
+        icon: <HiSparkles />,
+        body: "A fixed body::before layer pairs a 4-accent radial wash with a 24px architectural dot-grid and subtle Sky/Emerald intersection nodes calibrated independently for dark and light modes.",
+    },
+    {
+        title: "4-Accent Restraint & 3px Bars",
+        accent: "violet",
+        icon: <HiEye />,
+        body: "Keep major section headings neutral and let crisp 3px left accent bars, icons, and ActionChips carry semantic color without repeating blue across 4-item groups.",
+    },
+    {
+        title: "Clickable-Only Lift & Reduced Motion",
+        accent: "tertiary",
+        icon: <HiCheck />,
+        body: "Apply -1px hover lift and hover-revealed bars strictly to clickable elements, never static cards. Every transform, spotlight, and smooth scroll honors prefers-reduced-motion.",
+    },
+] as const;
 
 const TYPE_SPECIMENS = [
     {
@@ -191,13 +239,13 @@ const MOTION_TOKENS = [
         name: "Fast Interaction",
         token: "--duration-fast",
         value: "150ms",
-        detail: "Nav pills, filter links, arrow glides",
+        detail: "Nav pills, filter links, 2px arrow glides",
     },
     {
         name: "Base Elevation",
         token: "--duration-base",
         value: "220ms",
-        detail: "Card lift, button glow, spotlight fade",
+        detail: "Clickable -1px lift, button glow, spotlight fade",
     },
     {
         name: "Expo Curve",
@@ -220,6 +268,9 @@ function SwatchGrid({
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {items.map((item) => {
                 const isCopied = copiedToken === item.token;
+                const hexSummary = item.lightHex
+                    ? `${item.hex} / ${item.lightHex}`
+                    : item.hex;
                 return (
                     <button
                         key={item.token}
@@ -231,7 +282,7 @@ function SwatchGrid({
                         <div
                             aria-hidden="true"
                             className="h-12 w-full border-b border-(--border)"
-                            style={{ backgroundColor: item.hex }}
+                            style={{ backgroundColor: `var(${item.token})` }}
                         />
                         <div className="flex flex-1 flex-col justify-between p-3">
                             <div>
@@ -247,7 +298,7 @@ function SwatchGrid({
                                     {item.role}
                                 </p>
                             </div>
-                            <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-(--border-subtle) pt-2 font-mono text-[0.7rem]">
+                            <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-(--border-subtle) pt-2 font-mono text-[0.68rem]">
                                 <span
                                     className={cn(
                                         "truncate transition-colors",
@@ -259,7 +310,9 @@ function SwatchGrid({
                                     {isCopied ? "Copied token!" : item.token}
                                 </span>
                                 <span className="inline-flex shrink-0 items-center gap-1 text-content-muted">
-                                    {item.hex}
+                                    <span className="max-w-[9.5rem] truncate">
+                                        {hexSummary}
+                                    </span>
                                     {isCopied ? (
                                         <HiCheck
                                             aria-hidden="true"
@@ -310,8 +363,8 @@ export function FoundationsShowcase(): React.ReactElement {
         <section>
             <ShowcaseHeader
                 title="Foundations"
-                badge="Soft Graphite"
-                description="Core surface elevation, WCAG-verified color tokens, typography hierarchy, and GPU-only motion primitives. Click any swatch to copy its CSS variable."
+                badge="Dual Theme"
+                description="Design ideology, solid dual-theme surface elevation, WCAG-verified 4-accent tokens, typography pairing, and GPU-only motion primitives. Toggle dark/light in the header to inspect live tokens; click any swatch to copy its CSS variable."
             />
 
             <output aria-live="polite" className="sr-only">
@@ -320,10 +373,32 @@ export function FoundationsShowcase(): React.ReactElement {
 
             <div className="space-y-6">
                 <ShowcaseStage
-                    title="Accents & Semantic CTAs"
+                    title="Visual Ideology"
                     trailing={
                         <span className="text-content-muted font-mono text-[0.7rem]">
-                            Click swatch to copy
+                            Solid surfaces · Atmospheric dot-grid · 4 accents
+                        </span>
+                    }
+                >
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        {IDEOLOGY_PILLARS.map((pillar) => (
+                            <Callout
+                                key={pillar.title}
+                                title={pillar.title}
+                                accent={pillar.accent}
+                                icon={pillar.icon}
+                            >
+                                {pillar.body}
+                            </Callout>
+                        ))}
+                    </div>
+                </ShowcaseStage>
+
+                <ShowcaseStage
+                    title="4-Accent Palette & Semantic CTAs"
+                    trailing={
+                        <span className="text-content-muted font-mono text-[0.7rem]">
+                            Dark / Light · Click swatch to copy
                         </span>
                     }
                 >

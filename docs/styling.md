@@ -6,12 +6,13 @@ This document is the single source of truth for styling decisions in **hamadeh.d
 
 ---
 
-## Design Philosophy
+## Visual Ideology & Design Philosophy
 
-- **Solid elevated surfaces:** Opaque surfaces with crisp hairline borders and `1px` top specular rims (`0.06` dark / `0.7` light), zero `backdrop-filter` glassmorphism.
-- **Architectural canvas texture:** Zero-JS `24px` dot-grid layered with a subtle 3-accent radial wash (`sky`, `emerald`, `violet`) tuned for both dark and light modes.
+- **Solid elevated surfaces (no frosted glass):** Opaque surfaces with crisp hairline borders and `1px` top specular rims (`0.06` dark / `0.7` light), zero `backdrop-filter` glassmorphism.
+- **Fixed atmospheric dot-grid canvas (`body::before`):** A `position: fixed; inset: 0; z-index: -1; pointer-events: none` layer pairs a 4-accent radial wash (`sky`, `violet`, `emerald`, `amber`) with a `24px` architectural dot-grid and subtle Sky/Emerald intersection nodes. Using a fixed pseudo-element over `html { background-color: var(--background) }` keeps the texture present on tall posts while avoiding Chrome's `background-attachment: fixed` tile-flashing bug. Light mode uses higher-luminance pastel washes (`0.18–0.34`) and `1.5px` (`0.22`) dots so the texture reads clearly against `#ffffff` without reducing text contrast.
+- **4-accent restraint & `3px` left accent bars:** Keep major homepage section headings neutral (`text-heading`) and let `3px` left accent bars, icons, and `ActionChip` links carry semantic color (`sky`, `emerald`, `violet`, `amber`) without repeating blue across 4-item groups.
 - **Dual-theme by default:** Dark default with zero-FOUC theme initialization (`lib/theme.ts` + `ThemeToggle.tsx` in the header) and full WCAG 2.1 AA contrast in both dark and light modes.
-- **Zero-JS prose & GPU scroll polish:** Build-time dual-theme Shiki (`vitesse-dark` + `vitesse-light` via CSS variables) in `src/server/markdown.ts`, double-bezel code frames, rounded table frames, accent-tinted Markdown callouts, and a unified `1.5px` vertical TOC guide rail with a centered glowing active orb.
+- **Zero-JS prose & smooth TOC navigation:** Build-time dual-theme Shiki (`vitesse-dark` + `vitesse-light` via CSS variables) in `src/server/markdown.ts`, double-bezel code frames, rounded table frames with docked legends, accent-tinted Markdown callouts, and a unified `1.5px` vertical TOC guide rail with a centered glowing orb and eased `requestAnimationFrame` smooth scrolling (deferring `history.replaceState` until arrival so TanStack Router's `scrollRestoration` never snaps the glide).
 
 ---
 
