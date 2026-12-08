@@ -2,6 +2,12 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.9.8 - 2026-12-07
+
+### Added
+
+- Added `docs/todo.md` as a lightweight repository task tracker with `P0`–`P3` priority guidelines and `Active`, `Waiting / Blocked`, and `Completed` sections.
+
 ## 4.9.7 - 2026-12-06
 
 ### Changed
