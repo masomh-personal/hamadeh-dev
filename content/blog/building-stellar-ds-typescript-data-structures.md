@@ -60,11 +60,11 @@ So on this site, I put `stellar-ds` to work in two places right away:
 2. **Bounded client caching.** The search index loader uses `LRUCache` instead of an unbounded `Map` so client memory stays capped by design.
 3. **An interactive playground for all 18 structures.** Over on the [`stellar-ds` project showcase](/projects/stellar-ds), every structure runs live in the browser directly from its ESM subpath export. You can watch `LRUCache` and `LFUCache` react side-by-side to scan pollution, trace Dijkstra on a weighted service graph, tune a `BloomFilter`, or tweak a `SegmentTree` range query in real time.
 
-Running the exact packed npm artifact inside a real TanStack Start + Vite 8 + TypeScript 7 app immediately validated package exports, `.d.ts` resolution, and tree-shaking in a way unit tests alone never fully capture.
+Running the published `stellar-ds@1.0.1` package inside a real TanStack Start + Vite 8 + TypeScript 7 app immediately validated package exports, `.d.ts` resolution, and tree-shaking in a way unit tests alone never fully capture.
 
-## Testing the Package Like a Consumer
+## Testing and Shipping the Package Like a Consumer
 
-The 258 unit tests verify algorithmic invariants, boundary errors, and fail-fast iterators, while `publint` and a Node ESM smoke script verify that the published tarball works outside Bun too. Full API guides and complexity notes live at [stellar-ds.hamadeh.dev](https://stellar-ds.hamadeh.dev).
+The 258 unit tests verify algorithmic invariants, boundary errors, and fail-fast iterators, while `publint` and a Node ESM smoke script verify that the package works cleanly outside Bun too. Releases publish through npm OIDC Trusted Publishing with SLSA v1 provenance attestations, so consumers can verify the exact commit and workflow that built each tarball. Full API guides and complexity notes live at [stellar-ds.hamadeh.dev](https://stellar-ds.hamadeh.dev).
 
 I also made a deliberate effort to document when _not_ to use `stellar-ds`. If you need CommonJS support, HTTP TTL caching, or a massive graph analytics ecosystem, mature packages like `lru-cache`, `mnemonist`, or `graphology` are still great picks. Honest tradeoffs build more trust than claiming your package replaces everything.
 

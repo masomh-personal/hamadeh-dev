@@ -10,6 +10,23 @@ test.describe("Homepage", () => {
             page.getByRole("heading", { level: 1, name: /Hi! I'm Masom/i })
         ).toBeVisible();
         await expect(
+            page.getByRole("heading", { level: 2, name: "Featured Projects" })
+        ).toBeVisible();
+        await expect(
+            page.getByRole("heading", {
+                level: 3,
+                name: "stellar-ds",
+                exact: true,
+            })
+        ).toBeVisible();
+        await expect(
+            page.getByRole("heading", {
+                level: 3,
+                name: "stellar-time",
+                exact: true,
+            })
+        ).toBeVisible();
+        await expect(
             page.getByRole("heading", { level: 2, name: "Recent Writing" })
         ).toBeVisible();
         await expect(
@@ -66,6 +83,7 @@ test.describe("Homepage", () => {
         for (const [route, label] of [
             ["/projects", "Projects"],
             ["/projects/stellar-ds", "Projects"],
+            ["/projects/stellar-time", "Projects"],
             ["/blog", "Blog"],
             ["/practice", "Coding Practice"],
             ["/components", "Components"],

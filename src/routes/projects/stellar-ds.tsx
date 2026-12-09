@@ -38,8 +38,8 @@ import { absoluteUrl, AUTHOR_NAME, buildPageHead } from "@/lib/site";
 import { loadStellarDsSnippets } from "@/src/data/content";
 
 const INSTALL_COMMANDS = {
-    bun: "bun add stellar-ds@next",
-    npm: "npm install stellar-ds@next",
+    bun: "bun add stellar-ds",
+    npm: "npm install stellar-ds",
 } as const;
 
 const HIGHLIGHT_STATS = [
@@ -153,13 +153,13 @@ function StellarDsProjectPage(): React.ReactElement {
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-2">
                             <Badge
-                                text="v0.1.0-alpha.1"
+                                text="v1.0.1"
                                 variant="primary"
                                 icon={<HiCube />}
                             />
                             <Badge text="Pure ESM" variant="secondary" />
                             <Badge text="Zero Deps" variant="violet" />
-                            <Badge text="MIT License" variant="brand" />
+                            <Badge text="SLSA Provenance" variant="brand" />
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2">

@@ -43,7 +43,7 @@ export const Route = createFileRoute("/projects/")({
         buildPageHead({
             title: "Projects",
             description:
-                "Open-source TypeScript libraries and interactive engineering showcases built by Masom Hamadeh, including stellar-ds and upcoming Temporal date utilities.",
+                "Open-source TypeScript libraries and interactive engineering showcases built by Masom Hamadeh, including stellar-ds and stellar-time.",
             path: "/projects",
         }),
     component: ProjectsPage,

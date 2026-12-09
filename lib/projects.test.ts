@@ -18,13 +18,16 @@ describe("projects registry", () => {
 
             expect(resultTotal).toBe(expectedTotal);
             expect(active.some((p) => p.slug === "stellar-ds")).toBe(true);
-            expect(
-                upcoming.some((p) => p.slug === "temporal-date-library")
-            ).toBe(true);
+            expect(active.some((p) => p.slug === "stellar-time")).toBe(true);
+            expect(upcoming).toEqual([]);
         });
 
-        test("returns prerenderable project routes including hub and active showcase", () => {
-            const expected = ["/projects", "/projects/stellar-ds"];
+        test("returns prerenderable project routes including hub and active showcases", () => {
+            const expected = [
+                "/projects",
+                "/projects/stellar-ds",
+                "/projects/stellar-time",
+            ];
             const result = getProjectRoutes();
 
             expect(result).toEqual(expected);

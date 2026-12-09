@@ -7,7 +7,7 @@ import { ProblemPostCard } from "@/components/problems/ProblemPostCard";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ActionChip, Button, Card } from "@/components/ui";
-import { getProjectBySlug } from "@/lib/projects";
+import { getActiveProjects } from "@/lib/projects";
 import {
     absoluteUrl,
     AUTHOR_NAME,
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
 function HomePage(): React.ReactElement {
     const { showcasePosts, showcaseProblems, totalPosts, totalProblems } =
         Route.useLoaderData();
-    const featuredProject = getProjectBySlug("stellar-ds");
+    const featuredProjects = getActiveProjects();
 
     const jsonLd = {
         "@context": "https://schema.org",
@@ -116,22 +116,25 @@ function HomePage(): React.ReactElement {
                 </div>
             </PageSection>
 
-            {featuredProject ? (
+            {featuredProjects.length > 0 ? (
                 <PageSection>
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <h2 className="font-bold text-heading">
-                            Featured Project
+                            Featured Projects
                         </h2>
                         <ActionChip href="/projects" accent="primary">
                             All projects
                         </ActionChip>
                     </div>
-                    <div className="mt-4">
-                        <ProjectCard
-                            project={featuredProject}
-                            headingAs="h3"
-                            compact
-                        />
+                    <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+                        {featuredProjects.map((project) => (
+                            <ProjectCard
+                                key={project.slug}
+                                project={project}
+                                headingAs="h3"
+                                compact
+                            />
+                        ))}
                     </div>
                 </PageSection>
             ) : null}

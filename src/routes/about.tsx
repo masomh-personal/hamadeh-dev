@@ -235,6 +235,13 @@ function AboutPage(): React.ReactElement {
                             className="font-mono text-sm font-semibold"
                         >
                             stellar-ds
+                        </Link>{" "}
+                        and{" "}
+                        <Link
+                            href="/projects/stellar-time"
+                            className="font-mono text-sm font-semibold"
+                        >
+                            stellar-time
                         </Link>
                         . I&apos;m also working toward my M.S. in Software
                         Engineering and use this site to document what I build

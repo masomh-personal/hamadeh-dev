@@ -19,6 +19,9 @@ async function waitForFiniteAnimations(page: Page): Promise<void> {
 
 const ROUTE_OUTLINE_CASES = [
     { path: "/", hasProse: false },
+    { path: "/projects", hasProse: false },
+    { path: "/projects/stellar-ds", hasProse: false },
+    { path: "/projects/stellar-time", hasProse: false },
     { path: "/about", hasProse: false },
     { path: "/blog", hasProse: false },
     { path: "/practice", hasProse: false },

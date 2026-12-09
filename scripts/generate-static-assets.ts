@@ -20,6 +20,8 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
+import { format as formatTemporal } from "stellar-time/format";
+import { parsePlainDate } from "stellar-time/parse";
 import {
     getRelatedPosts,
     getSeriesNavigation,
@@ -35,6 +37,7 @@ import { splitProblemSections } from "@/lib/problem-markdown";
 import { getProjectRoutes } from "@/lib/projects";
 import { selectMostRecent } from "@/lib/recent-content";
 import { STELLAR_STRUCTURES } from "@/lib/stellar-ds-catalog";
+import { STELLAR_TIME_SUBPATHS } from "@/lib/stellar-time-catalog";
 import { absoluteUrl, AUTHOR_EMAIL, AUTHOR_NAME, SITE_NAME } from "@/lib/site";
 import {
     renderMarkdownToHtml,
@@ -68,15 +71,45 @@ async function writeFileEnsured(
     await writeFile(fullPath, contents);
 }
 
+function formatRssPubDate(publishedAt?: string): string | null {
+    if (!publishedAt) {
+        return null;
+    }
+    try {
+        const plainDate = parsePlainDate(publishedAt, "YYYY-MM-DD");
+        return formatTemporal(plainDate, "ddd, DD MMM YYYY [00:00:00 GMT]", {
+            locale: "en-US",
+        });
+    } catch {
+        return null;
+    }
+}
+
+function formatSitemapLastmod(publishedAt?: string): string | null {
+    if (!publishedAt) {
+        return null;
+    }
+    try {
+        const plainDate = parsePlainDate(publishedAt, "YYYY-MM-DD");
+        return formatTemporal(plainDate, "YYYY-MM-DD");
+    } catch {
+        return null;
+    }
+}
+
 function buildRssXml(posts: ReturnType<typeof toBlogPostSummary>[]): string {
     const items = posts
         .map((post) => {
             const url = escapeXml(absoluteUrl(`/blog/${post.slug}`));
+            const pubDate = formatRssPubDate(post.publishedAt);
+            const pubDateLine = pubDate
+                ? `\n    <pubDate>${escapeXml(pubDate)}</pubDate>`
+                : "";
 
             return `<item>
     <title>${escapeXml(post.title)}</title>
     <link>${url}</link>
-    <guid isPermaLink="true">${url}</guid>
+    <guid isPermaLink="true">${url}</guid>${pubDateLine}
     <description>${escapeXml(post.excerpt)}</description>
 </item>`;
         })
@@ -105,6 +138,7 @@ function buildSitemapXml(
         url: string;
         changefreq: string;
         priority: string;
+        lastmod?: string | null;
     }> = [
         { url: absoluteUrl("/"), changefreq: "monthly", priority: "1.0" },
         ...getProjectRoutes().map((route) => ({
@@ -123,6 +157,7 @@ function buildSitemapXml(
             url: absoluteUrl(`/blog/${post.slug}`),
             changefreq: "monthly",
             priority: "0.8",
+            lastmod: formatSitemapLastmod(post.publishedAt),
         })),
         ...problems.map((problem) => ({
             url: absoluteUrl(`/practice/${problem.slug}`),
@@ -132,13 +167,16 @@ function buildSitemapXml(
     ];
 
     const urlNodes = entries
-        .map(
-            (entry) => `  <url>
-    <loc>${escapeXml(entry.url)}</loc>
+        .map((entry) => {
+            const lastmodLine = entry.lastmod
+                ? `\n    <lastmod>${escapeXml(entry.lastmod)}</lastmod>`
+                : "";
+            return `  <url>
+    <loc>${escapeXml(entry.url)}</loc>${lastmodLine}
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority}</priority>
-  </url>`
-        )
+  </url>`;
+        })
         .join("\n");
 
     return `<?xml version="1.0" encoding="UTF-8"?>
@@ -315,6 +353,21 @@ async function generateStaticAssets(): Promise<void> {
             await writeFileEnsured(
                 GENERATED_DIR,
                 "projects/stellar-ds.json",
+                JSON.stringify(Object.fromEntries(snippetEntries))
+            );
+        })(),
+        (async () => {
+            const snippetEntries = await Promise.all(
+                STELLAR_TIME_SUBPATHS.map(async (item) => {
+                    const html = await renderMarkdownToHtml(
+                        `\`\`\`typescript\n${item.snippet}\n\`\`\``
+                    );
+                    return [item.id, html] as const;
+                })
+            );
+            await writeFileEnsured(
+                GENERATED_DIR,
+                "projects/stellar-time.json",
                 JSON.stringify(Object.fromEntries(snippetEntries))
             );
         })(),

@@ -7,6 +7,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import matter from "@11ty/gray-matter";
 import { getReadingTimeMinutes } from "./reading-time";
+import { compareByRecency } from "./recent-content";
 import {
     type BlogFrontmatter,
     type ProblemFrontmatter,
@@ -93,10 +94,16 @@ export async function getProblemBySlug(slug: string): Promise<ProblemPost> {
 }
 
 /**
- * Returns all parsed blog posts, sorted alphabetically by title.
+ * Returns all parsed blog posts, sorted newest-first by `publishedAt`
+ * (with alphabetical tie-breaking on same-day or undated posts).
  */
 export async function getAllBlogPosts(): Promise<BlogPost[]> {
-    return readContentCollection("blog", validateBlogFrontmatter, "blog");
+    const posts = await readContentCollection(
+        "blog",
+        validateBlogFrontmatter,
+        "blog"
+    );
+    return posts.sort(compareByRecency);
 }
 
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost> {

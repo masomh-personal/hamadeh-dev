@@ -2,6 +2,23 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.10.0 - 2026-12-09
+
+### Added
+
+- Added the `/projects` hub (`src/routes/projects/index.tsx`, `lib/projects.ts`) and navigation links in the header and footer showcasing `stellar-ds@1.0.1` and `stellar-time@1.0.1` (both published GA with SLSA v1 provenance).
+- Added the interactive `/projects/stellar-ds` showcase with live browser workbenches for all 18 data structures and build-time Shiki syntax-highlighted usage snippets.
+- Added the interactive `/projects/stellar-time` showcase with live browser workbenches covering all 12 `Temporal` subpath exports, build-time Shiki snippets, and lazy `temporal-polyfill` loading gated by `stellar-time/probe`.
+- Added `TrieMap` prefix search autocomplete (`lib/search-suggestions.ts`) and bounded `LRUCache` search index caching (`components/ui/use-listing-search.ts`) on `/blog` and `/practice` powered by `stellar-ds`.
+- Added a dual-library `SidebarProjectPromo` tabbed CTA (`stellar-ds` | `stellar-time`) beneath `On This Page` on blog posts and coding practice entries.
+- Added launch blog posts for `stellar-ds` (`content/blog/building-stellar-ds-typescript-data-structures.md`) and `stellar-time` (`content/blog/building-stellar-time-temporal-typescript.md`).
+- Added unit tests for the projects registry and library catalogs (`lib/projects.test.ts`, `lib/stellar-catalogs.test.ts`) and extended Playwright E2E and WCAG 2.1 AA axe-core coverage across `/projects`, `/projects/stellar-ds`, and `/projects/stellar-time`.
+
+### Changed
+
+- Updated the homepage (`src/routes/index.tsx`) with a side-by-side **Featured Projects** spotlight for `stellar-ds` and `stellar-time`, and linked both libraries in the About page **Current Focus** section.
+- Updated `/blog` and homepage recency sorting (`lib/recent-content.ts`, `lib/mdx.ts`) to sort newest-first using `stellar-time/parse` and `stellar-time/compare`, and updated `scripts/generate-static-assets.ts` to emit `<pubDate>` in `rss.xml` and `<lastmod>` in `sitemap.xml` via `stellar-time/format`.
+
 ## 4.9.8 - 2026-12-07
 
 ### Added
