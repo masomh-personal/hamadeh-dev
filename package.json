@@ -1,6 +1,6 @@
 {
     "name": "hamadeh-dev",
-    "version": "4.9.8",
+    "version": "4.10.0",
     "private": true,
     "type": "module",
     "scripts": {
@@ -41,7 +41,10 @@
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "react-icons": "^5.7.0",
+        "stellar-ds": "^1.0.1",
+        "stellar-time": "^1.0.1",
         "tailwind-merge": "^3.7.0",
+        "temporal-polyfill": "^1.0.9",
         "valibot": "^1.5.0"
     },
     "devDependencies": {

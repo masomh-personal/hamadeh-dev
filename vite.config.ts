@@ -87,6 +87,9 @@ export default defineConfig({
             },
             pages: [
                 { path: "/" },
+                { path: "/projects" },
+                { path: "/projects/stellar-ds" },
+                { path: "/projects/stellar-time" },
                 { path: "/about" },
                 { path: "/blog" },
                 { path: "/practice" },

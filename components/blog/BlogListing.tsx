@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { type FilterOption } from "@/components/ui";
 import { ContentListing } from "@/components/ui/ContentListing";
 import {
@@ -6,6 +7,10 @@ import {
     type TagCount,
 } from "@/lib/blog-listing";
 import type { BlogPostSummary } from "@/lib/content/blog";
+import {
+    buildSuggestionTrie,
+    getPrefixSuggestions,
+} from "@/lib/search-suggestions";
 import { BlogPostCard } from "./BlogPostCard";
 import { getBlogTagPresentation } from "./blog-tags";
 
@@ -24,6 +29,8 @@ export function BlogListing({
     tagCounts,
     search,
 }: BlogListingProps): React.ReactElement {
+    const suggestionTrie = useMemo(() => buildSuggestionTrie(posts), [posts]);
+
     const tagOptions: FilterOption[] = tagCounts.map(({ tag, count }) => {
         const { text, color, bgColor, lightColor, lightBgColor } =
             getBlogTagPresentation(tag);
@@ -78,6 +85,9 @@ export function BlogListing({
                 })
             }
             buildSearchParams={(q) => (q ? { q } : {})}
+            getSuggestions={(query) =>
+                getPrefixSuggestions(suggestionTrie, query)
+            }
             resultsAriaLabel="Blog posts"
             singularNoun="post"
             pluralNoun="posts"

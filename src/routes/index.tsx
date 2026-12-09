@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { HiCode, HiCollection, HiDocumentText } from "react-icons/hi";
+import { HiCode, HiCollection, HiCube, HiDocumentText } from "react-icons/hi";
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageSection } from "@/components/layout/PageSection";
 import { ProblemPostCard } from "@/components/problems/ProblemPostCard";
+import { ProjectCard } from "@/components/projects/ProjectCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ActionChip, Button, Card } from "@/components/ui";
+import { getActiveProjects } from "@/lib/projects";
 import {
     absoluteUrl,
     AUTHOR_NAME,
@@ -29,6 +31,7 @@ export const Route = createFileRoute("/")({
 function HomePage(): React.ReactElement {
     const { showcasePosts, showcaseProblems, totalPosts, totalProblems } =
         Route.useLoaderData();
+    const featuredProjects = getActiveProjects();
 
     const jsonLd = {
         "@context": "https://schema.org",
@@ -112,6 +115,29 @@ function HomePage(): React.ReactElement {
                     </div>
                 </div>
             </PageSection>
+
+            {featuredProjects.length > 0 ? (
+                <PageSection>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                        <h2 className="font-bold text-heading">
+                            Featured Projects
+                        </h2>
+                        <ActionChip href="/projects" accent="primary">
+                            All projects
+                        </ActionChip>
+                    </div>
+                    <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+                        {featuredProjects.map((project) => (
+                            <ProjectCard
+                                key={project.slug}
+                                project={project}
+                                headingAs="h3"
+                                compact
+                            />
+                        ))}
+                    </div>
+                </PageSection>
+            ) : null}
 
             {showcasePosts.length > 0 ? (
                 <PageSection>
@@ -202,7 +228,30 @@ function HomePage(): React.ReactElement {
                 <h2 className="font-bold text-heading">
                     What&apos;s On This Site
                 </h2>
-                <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <Card
+                        title="Projects"
+                        subtitle="Open-source TypeScript libraries with interactive playgrounds."
+                        accent="violet"
+                        actionVariant="chip"
+                        icon={
+                            <span className="inline-flex rounded-md border border-violet/25 bg-violet/10 p-1">
+                                <HiCube className="h-4 w-4 text-violet" />
+                            </span>
+                        }
+                        iconClassName="[&_svg]:h-4 [&_svg]:w-4"
+                        className="min-h-56"
+                        actions={[
+                            { label: "Explore projects", href: "/projects" },
+                        ]}
+                    >
+                        <p>
+                            Libraries focused on CS fundamentals, zero
+                            dependencies, and clean modern TypeScript — starting
+                            with stellar-ds.
+                        </p>
+                    </Card>
+
                     <Card
                         title="Coding Practice"
                         subtitle="Data structures, algorithms, and real coding scenarios."

@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { type FilterOption } from "@/components/ui";
 import { ContentListing } from "@/components/ui/ContentListing";
 import type { ProblemSummary } from "@/lib/content/problems";
@@ -6,6 +7,10 @@ import {
     getProblemListingPath,
     type ProblemTagCount,
 } from "@/lib/problem-listing";
+import {
+    buildSuggestionTrie,
+    getPrefixSuggestions,
+} from "@/lib/search-suggestions";
 import { ProblemPostCard } from "./ProblemPostCard";
 import { getProblemTagPresentation } from "./problem-tags";
 
@@ -24,6 +29,11 @@ export function ProblemListing({
     tagCounts,
     search,
 }: ProblemListingProps): React.ReactElement {
+    const suggestionTrie = useMemo(
+        () => buildSuggestionTrie(problems),
+        [problems]
+    );
+
     const tagOptions: FilterOption[] = tagCounts.map(({ tag, count }) => {
         const { text, color, bgColor, lightColor, lightBgColor } =
             getProblemTagPresentation(tag);
@@ -79,6 +89,9 @@ export function ProblemListing({
                 })
             }
             buildSearchParams={(q) => (q ? { q } : {})}
+            getSuggestions={(query) =>
+                getPrefixSuggestions(suggestionTrie, query)
+            }
             resultsAriaLabel="Coding practice"
             singularNoun="entry"
             pluralNoun="entries"

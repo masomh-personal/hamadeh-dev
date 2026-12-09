@@ -6,6 +6,7 @@ import {
     PaginationNav,
 } from "@/components/ui";
 import type { BlogBodyIndex } from "@/lib/blog-search";
+import type { SearchSuggestionOption } from "@/lib/search-suggestions";
 import { cn } from "@/lib/utils";
 import { SearchEqualizer, SearchInput } from "./SearchInput";
 import { useListingSearch } from "./use-listing-search";
@@ -55,6 +56,8 @@ interface ContentListingProps<TItem extends { slug: string }> {
     buildSearchParams: (
         q: string | null
     ) => Record<string, string | number | undefined>;
+    /** Optional prefix suggestion resolver (e.g. TrieMap autocomplete). */
+    getSuggestions?: (query: string) => SearchSuggestionOption[];
     resultsAriaLabel: string;
     singularNoun: string;
     pluralNoun: string;
@@ -85,6 +88,7 @@ export function ContentListing<TItem extends { slug: string }>({
     getFilterHref,
     getPageHref,
     buildSearchParams,
+    getSuggestions,
     resultsAriaLabel,
     singularNoun,
     pluralNoun,
@@ -132,7 +136,7 @@ export function ContentListing<TItem extends { slug: string }>({
     return (
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-8">
             <aside className="-mx-6 min-w-0 px-6 lg:sticky lg:top-24 lg:-mx-1.5 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto lg:px-1.5 lg:py-1">
-                <div className="mb-3">
+                <div className="relative z-20 mb-3">
                     <SearchInput
                         id={searchInputId}
                         label={searchLabel}
@@ -143,6 +147,12 @@ export function ContentListing<TItem extends { slug: string }>({
                         onClear={handleClearSearch}
                         onPrepareIndex={ensureBodyIndex}
                         isSearching={isSearching}
+                        suggestions={
+                            getSuggestions
+                                ? getSuggestions(inputValue)
+                                : undefined
+                        }
+                        onSelectSuggestion={handleSubmitImmediate}
                     />
                 </div>
                 <FilterList

@@ -17,6 +17,7 @@ import { PageContainer } from "@/components/layout/PageContainer";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageSection } from "@/components/layout/PageSection";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Link } from "@/components/ui";
 import { handleCardSpotlightMove } from "@/components/ui/component-utils";
 import { formatTenureRange, type YearMonth } from "@/lib/experience-duration";
 import {
@@ -228,10 +229,23 @@ function AboutPage(): React.ReactElement {
                     <p className="text-content">
                         Building maintainable full-stack systems at Stord while
                         writing about software engineering, system design, and
-                        the decisions that shape how good software gets made.
-                        I&apos;m also working toward my M.S. in Software
-                        Engineering and use this site to document what I learn
-                        as I go.
+                        open-source TypeScript libraries like{" "}
+                        <Link
+                            href="/projects/stellar-ds"
+                            className="font-mono text-sm font-semibold"
+                        >
+                            stellar-ds
+                        </Link>{" "}
+                        and{" "}
+                        <Link
+                            href="/projects/stellar-time"
+                            className="font-mono text-sm font-semibold"
+                        >
+                            stellar-time
+                        </Link>
+                        . I&apos;m also working toward my M.S. in Software
+                        Engineering and use this site to document what I build
+                        and learn as I go.
                     </p>
                 </article>
             </PageSection>

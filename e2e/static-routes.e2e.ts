@@ -94,6 +94,9 @@ test.describe("Static pages and machine-readable routes", () => {
         expect(sitemap.status()).toBe(200);
         const sitemapBody = await sitemap.text();
         expect(sitemapBody).toContain("<urlset");
+        expect(sitemapBody).toContain("/projects");
+        expect(sitemapBody).toContain("/projects/stellar-ds");
+        expect(sitemapBody).toContain("/projects/stellar-time");
         expect(sitemapBody).toContain("/blog/");
         expect(sitemapBody).toContain("/practice/");
 

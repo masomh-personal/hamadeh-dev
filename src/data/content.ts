@@ -101,3 +101,15 @@ export async function loadProblemDetailData(
     const mod = await loader();
     return mod.default;
 }
+
+export async function loadStellarDsSnippets(): Promise<Record<string, string>> {
+    const mod = await import("../generated/projects/stellar-ds.json");
+    return mod.default as Record<string, string>;
+}
+
+export async function loadStellarTimeSnippets(): Promise<
+    Record<string, string>
+> {
+    const mod = await import("../generated/projects/stellar-time.json");
+    return mod.default as Record<string, string>;
+}
