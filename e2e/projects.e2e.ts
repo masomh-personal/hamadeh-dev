@@ -37,7 +37,7 @@ test.describe("Projects hub and stellar library showcases", () => {
         ).toBeVisible();
     });
 
-    test("renders /projects/stellar-ds with all 18 structures and interactive workbenches", async ({
+    test("renders /projects/stellar-ds with slim header, 5 flagship demos, and searchable 27-structure catalog", async ({
         page,
     }) => {
         await page.goto("/projects/stellar-ds");
@@ -45,55 +45,69 @@ test.describe("Projects hub and stellar library showcases", () => {
         await expect(
             page.getByRole("heading", { level: 1, name: "stellar-ds" })
         ).toBeVisible();
+        await expect(page.getByText("v2.0.0", { exact: true })).toBeVisible();
+
+        // Flagship demo 1: Cache Eviction
         await expect(
             page.getByRole("heading", {
-                level: 2,
-                name: "All 18 Structures — Quick Jump",
+                level: 3,
+                name: "LRUCache vs LFUCache",
             })
-        ).toBeVisible();
-
-        // Jump to LRUCache and run the scan pollution demo
-        await page
-            .getByRole("button", { name: /LRUCache/i })
-            .first()
-            .click();
-        await expect(
-            page.getByRole("heading", { level: 3, name: "LRUCache" })
         ).toBeVisible();
         await page
             .getByRole("button", { name: "Run Scan Pollution Demo" })
             .click();
         await expect(page.getByText(/LFU kept "user:ada" hot/i)).toBeVisible();
 
-        // Jump to Graph and switch traversal algorithm
-        await page
-            .getByRole("button", { name: /^Graph\s/i })
-            .first()
-            .click();
+        // Flagship demo 2: Graph v2 (A* + Kruskal MST + Topo)
+        await page.getByRole("tab", { name: "Graph v2" }).click();
         await expect(
-            page.getByRole("heading", { level: 3, name: "Graph" })
+            page.getByRole("heading", { level: 3, name: "Graph Algorithms" })
         ).toBeVisible();
-        await page.getByRole("button", { name: "Topological Sort" }).click();
+        await page.getByRole("button", { name: "Kruskal MST (v2)" }).click();
         await expect(
-            page.getByText(/topologicalSort\(graph\):/i)
+            page.getByText(/minimumSpanningTree\(undirected\):/i)
         ).toBeVisible();
 
-        // Jump to TrieMap and verify longestPrefixOf output
-        await page
-            .getByRole("button", { name: /TrieMap/i })
-            .first()
-            .click();
+        // Flagship demo 3: Prefix Routing (v2 RadixTree)
+        await page.getByRole("tab", { name: "Prefix Routing" }).click();
         await expect(
-            page.getByRole("heading", { level: 3, name: "TrieMap" })
+            page.getByRole("heading", { level: 3, name: "RadixTree" })
         ).toBeVisible();
         await expect(
-            page.getByText(/\/api\/v1\/users -> users-v1/)
+            page.getByText(/\/api\/v2\/users -> users-v2/)
         ).toBeVisible();
+
+        // Flagship demo 4: Interval Tree (v2)
+        await page.getByRole("tab", { name: "Interval Tree" }).click();
+        await expect(
+            page.getByRole("heading", { level: 3, name: "IntervalTree" })
+        ).toBeVisible();
+
+        // Flagship demo 5: Probabilistic (v2 CountMinSketch + BloomFilter)
+        await page.getByRole("tab", { name: "Probabilistic" }).click();
+        await expect(
+            page.getByRole("heading", {
+                level: 3,
+                name: "CountMinSketch & BloomFilter",
+            })
+        ).toBeVisible();
+
+        // Searchable API Catalog
+        await expect(
+            page.getByRole("heading", { level: 2, name: "API Catalog" })
+        ).toBeVisible();
+        const filterInput = page.getByRole("searchbox", {
+            name: /Filter structures/i,
+        });
+        await filterInput.fill("BiMap");
+        await expect(page.getByText("stellar-ds/bi-map")).toBeVisible();
+        await expect(page.getByText("stellar-ds/lru-cache")).toHaveCount(0);
 
         await assertNoHorizontalOverflow(page);
     });
 
-    test("renders /projects/stellar-time with all 12 subpaths and interactive Temporal workbenches", async ({
+    test("renders /projects/stellar-time with slim header, 5 flagship demos, and searchable 12-subpath catalog", async ({
         page,
     }) => {
         await page.goto("/projects/stellar-time");
@@ -101,84 +115,50 @@ test.describe("Projects hub and stellar library showcases", () => {
         await expect(
             page.getByRole("heading", { level: 1, name: "stellar-time" })
         ).toBeVisible();
+        await expect(page.getByText("v2.0.0", { exact: true })).toBeVisible();
+
+        // Flagship demo 1: DST Traps
         await expect(
             page.getByRole("heading", {
-                level: 2,
-                name: "All 12 Subpath Exports — Quick Jump",
+                level: 3,
+                name: "DST Wall-Clock Classification",
             })
         ).toBeVisible();
-
-        // Wait for Temporal workbench initialization
         await expect(
-            page.getByRole("heading", { level: 3, name: "Format" })
-        ).toBeVisible();
-        await expect(
-            page.getByText("Thursday, October 15, 2026")
+            page.getByText('status: "skipped"', { exact: true })
         ).toBeVisible();
 
-        // Check Strict Parse rejection (2026-02-30 never silently rolls over)
-        await page.getByRole("button", { name: "Strict Parse" }).click();
-        await expect(page.getByText(/Rejected with RangeError/i)).toBeVisible();
-
-        // Check Calendar & Fiscal monthGrid
-        await page.getByRole("button", { name: "Calendar & Fiscal" }).click();
-        await expect(page.getByText(/FY2027 Q1/i).first()).toBeVisible();
-
-        // Jump to Timezone & DST and check spring-forward skipped classification
-        await page
-            .getByRole("button", { name: /Timezone & DST/i })
-            .first()
-            .click();
-        await expect(
-            page.getByRole("heading", { level: 3, name: "Timezone & DST" })
-        ).toBeVisible();
-        await expect(page.getByText('status: "skipped"')).toBeVisible();
-
-        // Switch to Fall-Back Fold
         await page.getByRole("button", { name: /Fall-Back Fold/i }).click();
         await expect(page.getByText('status: "ambiguous"')).toBeVisible();
 
-        // Jump to Intervals and verify free-busy subtractAll output
-        await page
-            .getByRole("button", { name: /Intervals/i })
-            .first()
-            .click();
-        await expect(
-            page.getByRole("heading", { level: 3, name: "Intervals" })
-        ).toBeVisible();
+        // Flagship demo 2: Free-Busy & v2 eachInterval
+        await page.getByRole("tab", { name: "Free-Busy" }).click();
         await expect(
             page.getByText(/subtractAll\(work, booked\)/i)
         ).toBeVisible();
+        await expect(page.getByText(/2026-02-28 → 2026-03-31/)).toBeVisible();
 
-        // Jump to Business & SLA and verify observed holiday skipping
-        await page
-            .getByRole("button", { name: /Business & SLA/i })
-            .first()
-            .click();
-        await expect(
-            page.getByRole("heading", { level: 3, name: "Business & SLA" })
-        ).toBeVisible();
-        await expect(page.getByText(/SLA Due:/i)).toBeVisible();
+        // Flagship demo 3: Business SLA (v2 subtractBusinessHours & nextWorkingTime)
+        await page.getByRole("tab", { name: "Business SLA" }).click();
+        await expect(page.getByText(/SLA Due/i)).toBeVisible();
+        await expect(page.getByText(/v2 subtractBusinessHours/i)).toBeVisible();
 
-        // Jump to Recurrence (RRULE) and verify serialized rule
-        await page
-            .getByRole("button", { name: /Recurrence \(RRULE\)/i })
-            .first()
-            .click();
-        await expect(
-            page.getByRole("heading", { level: 3, name: "Recurrence (RRULE)" })
-        ).toBeVisible();
+        // Flagship demo 4: RRULE & Cron (v2 Vixie AND)
+        await page.getByRole("tab", { name: "RRULE & Cron" }).click();
         await expect(page.getByText(/toRRule\(rule\):/i)).toBeVisible();
 
-        // Jump to Cron Schedules and verify next runs render
-        await page
-            .getByRole("button", { name: /Cron Schedules/i })
-            .first()
-            .click();
-        await expect(
-            page.getByRole("heading", { level: 3, name: "Cron Schedules" })
-        ).toBeVisible();
-        await expect(page.getByText(/Next 5 Runs/i)).toBeVisible();
+        // Flagship demo 5: Format & Calendar (strict parse + v2 localeWeekSettings + formatCalendarRelative)
+        await page.getByRole("tab", { name: "Format & Calendar" }).click();
+        await expect(page.getByText(/Rejected with RangeError/i)).toBeVisible();
+        await expect(page.getByText(/FY2027 Q1/i).first()).toBeVisible();
+
+        // Searchable API Catalog
+        const filterInput = page.getByRole("searchbox", {
+            name: /Filter modules/i,
+        });
+        await filterInput.fill("probe");
+        await expect(page.getByText("stellar-time/probe")).toBeVisible();
+        await expect(page.getByText("stellar-time/cron")).toHaveCount(0);
 
         await assertNoHorizontalOverflow(page);
     });

@@ -36,8 +36,8 @@ import { getProblemTagCounts } from "@/lib/problem-listing";
 import { splitProblemSections } from "@/lib/problem-markdown";
 import { getProjectRoutes } from "@/lib/projects";
 import { selectMostRecent } from "@/lib/recent-content";
-import { STELLAR_STRUCTURES } from "@/lib/stellar-ds-catalog";
-import { STELLAR_TIME_SUBPATHS } from "@/lib/stellar-time-catalog";
+import { STELLAR_DS_DEMOS } from "@/lib/stellar-ds-catalog";
+import { STELLAR_TIME_DEMOS } from "@/lib/stellar-time-catalog";
 import { absoluteUrl, AUTHOR_EMAIL, AUTHOR_NAME, SITE_NAME } from "@/lib/site";
 import {
     renderMarkdownToHtml,
@@ -343,7 +343,7 @@ async function generateStaticAssets(): Promise<void> {
         }),
         (async () => {
             const snippetEntries = await Promise.all(
-                STELLAR_STRUCTURES.map(async (item) => {
+                STELLAR_DS_DEMOS.map(async (item) => {
                     const html = await renderMarkdownToHtml(
                         `\`\`\`typescript\n${item.snippet}\n\`\`\``
                     );
@@ -358,7 +358,7 @@ async function generateStaticAssets(): Promise<void> {
         })(),
         (async () => {
             const snippetEntries = await Promise.all(
-                STELLAR_TIME_SUBPATHS.map(async (item) => {
+                STELLAR_TIME_DEMOS.map(async (item) => {
                     const html = await renderMarkdownToHtml(
                         `\`\`\`typescript\n${item.snippet}\n\`\`\``
                     );

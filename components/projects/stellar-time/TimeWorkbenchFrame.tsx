@@ -1,14 +1,13 @@
 import { createContext, type ReactNode, useContext } from "react";
 import { RichMarkdownContent } from "@/components/markdown/RichMarkdownContent";
-import { Badge } from "@/components/ui";
-import type { TimeSubpathMeta } from "@/lib/stellar-time-catalog";
+import type { StellarTimeDemoMeta } from "@/lib/stellar-time-catalog";
 
 export const StellarTimeSnippetsContext = createContext<
     Readonly<Record<string, string>>
 >({});
 
 interface TimeWorkbenchFrameProps {
-    meta: TimeSubpathMeta;
+    meta: StellarTimeDemoMeta;
     metrics?: readonly { label: string; value: string | number }[];
     children: ReactNode;
 }
@@ -25,19 +24,16 @@ export function TimeWorkbenchFrame({
         <div className="space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-(--border) pb-4">
                 <div className="min-w-0 space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-baseline gap-2.5">
                         <h3 className="font-heading text-lg font-bold text-heading sm:text-xl">
-                            {meta.name}
+                            {meta.title}
                         </h3>
-                        <Badge text={meta.subpath} variant="violet" size="sm" />
+                        <code className="font-mono text-xs text-violet">
+                            {meta.subpath}
+                        </code>
                     </div>
                     <p className="text-content-muted text-xs sm:text-sm">
-                        <span className="font-medium text-content">
-                            {meta.summary}
-                        </span>
-                    </p>
-                    <p className="text-content-muted font-mono text-[0.7rem]">
-                        Exports: {meta.keyExports}
+                        {meta.summary}
                     </p>
                 </div>
 
