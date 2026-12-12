@@ -27,10 +27,10 @@ export const PROJECTS: readonly ProjectEntry[] = [
         name: "stellar-ds",
         tagline: "Zero-dependency, pure-ESM, TypeScript-native data structures",
         summary:
-            "A focused collection of 18 classic and systems-grade data structures built from scratch with modern TypeScript, strict contracts, and tree-shakeable subpath exports. Published GA with SLSA v1 provenance to bring clean syntax, predictable Big-O behavior, and zero runtime bloat to Node.js, Bun, Deno, and browser apps.",
+            "A focused collection of 27 classic and systems-grade data structures built from scratch with modern TypeScript, strict contracts, and 29 tree-shakeable subpath exports. Published v2.0 with SLSA v1 provenance to bring clean syntax, predictable Big-O behavior, and zero runtime bloat to Node.js, Bun, Deno, and browser apps.",
         status: "active",
-        statusLabel: "v1.0.1",
-        version: "1.0.1",
+        statusLabel: "v2.0.0",
+        version: "2.0.0",
         accent: "primary",
         href: "/projects/stellar-ds",
         docsUrl: "https://stellar-ds.hamadeh.dev",
@@ -41,13 +41,13 @@ export const PROJECTS: readonly ProjectEntry[] = [
             "TypeScript-Native",
             "Zero Dependencies",
             "Pure ESM",
-            "18 Structures",
+            "27 Structures",
             "SLSA Provenance",
         ],
         highlights: [
-            "Every structure shares a consistent API contract (size, isEmpty, clear, iterable, toArray) with fail-fast structural iteration.",
-            "Tree-shakeable per-structure subpath exports (stellar-ds/lru-cache, stellar-ds/trie, stellar-ds/graph, and 17 more) with sideEffects: false.",
-            "Verified across 258 unit tests, Node ESM smoke checks, publint validation, and SLSA v1 OIDC Trusted Publishing.",
+            "Consistent API contract (size, isEmpty, clear, iterable, toArray) with fail-fast structural iteration across 27 structures including BiMap, IntervalTree, RadixTree, SkipList, and CountMinSketch.",
+            "Tree-shakeable per-structure subpath exports (29 subpaths, sideEffects: false) plus standalone graph algorithms: BFS, DFS, Topological Sort, Dijkstra, A*, Kruskal MST, SCC, and cycle detection.",
+            "Verified with standalone consumer type checks, Red-Black/AVL invariant checks, gzip bundle budgets, and SLSA v1 OIDC Trusted Publishing.",
         ],
     },
     {
@@ -56,10 +56,10 @@ export const PROJECTS: readonly ProjectEntry[] = [
         tagline:
             "Zero-dependency, pure-ESM date, time, and scheduling utilities built on TC39 Temporal",
         summary:
-            "12 tree-shakeable ESM subpath exports built directly on TC39 Stage 4 Temporal with zero wrapper classes. Covers token formatting, strict parsing, calendar grids, DST-safe timezone inspection, free-busy intervals, business-day SLAs, RFC 5545 recurrence rules, and cron schedules.",
+            "12 tree-shakeable ESM subpath exports built directly on TC39 Stage 4 Temporal with zero wrapper classes. Covers token formatting, strict RFC 3339/9557 and ISO week-date parsing, CLDR locale calendar grids, DST-safe timezone inspection, free-busy intervals, business-day SLAs, RFC 5545 recurrence rules, and Vixie cron schedules.",
         status: "active",
-        statusLabel: "v1.0.1",
-        version: "1.0.1",
+        statusLabel: "v2.0.0",
+        version: "2.0.0",
         accent: "violet",
         href: "/projects/stellar-time",
         docsUrl: "https://stellar-time.hamadeh.dev",
@@ -74,9 +74,9 @@ export const PROJECTS: readonly ProjectEntry[] = [
             "SLSA Provenance",
         ],
         highlights: [
-            "Pure functions operating directly on Temporal.PlainDate, PlainDateTime, ZonedDateTime, Instant, and Duration with no custom wrapper types.",
-            "DST-safe timezone classification (unique, ambiguous, skipped), interval set algebra, business-day SLA calendars, RFC 5545 RRULEs, and cron schedules.",
-            "Verified across 116 unit tests, Node native and polyfill smoke checks, and SLSA v1 OIDC Trusted Publishing.",
+            "Pure functions operating directly on Temporal.PlainDate, PlainDateTime, ZonedDateTime, Instant, and Duration with zero custom wrapper types.",
+            "DST-safe wall-time classification, non-drifting interval splits (eachInterval/splitBy), bidirectional business-hour SLAs (add/subtractBusinessHours, nextWorkingTime), RFC 5545 RRULEs, and Vixie cron.",
+            "Verified with packed-tarball consumer checks (Node 22/24/26, Bun, TS 6/7), native and polyfilled example execution, gzip budgets, and SLSA v1 OIDC Trusted Publishing.",
         ],
     },
 ];

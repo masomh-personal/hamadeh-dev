@@ -31,7 +31,7 @@ const PROMO_META: Record<
 > = {
     "stellar-ds": {
         shortLabel: "stellar-ds",
-        subtitle: "18 TypeScript DS · 0 deps",
+        subtitle: "27 TypeScript DS · 0 deps",
         blurb: "Pure-ESM, tree-shakeable data structures built for Node, Bun, and browsers.",
         defaultInstall: "bun add stellar-ds",
         defaultHref: "/projects/stellar-ds",
