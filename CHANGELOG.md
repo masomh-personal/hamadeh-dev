@@ -2,6 +2,20 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.11.0 - 2026-12-12
+
+### Added
+
+- Added a shared slim showcase header (`components/projects/ProjectShowcaseHeader.tsx`) with a 4-way package manager switcher (`bun`, `npm`, `pnpm`, `yarn`) that shifts the card's semantic accent color and updates the copyable install command.
+- Added a shared searchable, filterable, and expandable `LibraryCatalog` component (`components/projects/LibraryCatalog.tsx`) featuring a concise TL;DR, "When to use it" guidance, build-time Shiki syntax-highlighted code examples with copy buttons, `Try demo` links, and direct `stellar-*.hamadeh.dev/examples/<id>/` documentation links.
+
+### Changed
+
+- Upgraded `stellar-ds` and `stellar-time` to `^2.0.0` in `package.json` and `bun.lock`, updating project metadata and sidebar promos across `/projects` and content pages.
+- Redesigned `/projects/stellar-ds` around 5 flagship live demos (Caches, Graph v2 with A\* and Kruskal MST, Prefix Routing, Interval Tree, and CountMinSketch/BloomFilter) with consistent plain-English callouts and a 27-structure API catalog.
+- Redesigned `/projects/stellar-time` around 5 flagship live Temporal demos (DST Traps, Free-Busy & non-drifting month-end splits, bidirectional Business SLA, RRULE & Vixie Cron, and Strict Parse/Format/Calendar) with consistent plain-English callouts and a 12-subpath API catalog.
+- Updated `scripts/generate-static-assets.ts` to precompile Shiki HTML for both flagship demos and all 39 API catalog examples, and updated unit and Playwright E2E tests for the v2 showcases.
+
 ## 4.10.0 - 2026-12-09
 
 ### Added
