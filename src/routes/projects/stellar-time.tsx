@@ -158,54 +158,57 @@ function StellarTimeProjectPage(): React.ReactElement {
                         </span>
                     </div>
 
-                    {temporalMode === "loading" ? (
-                        <div className="surface-card radius-card py-10 text-center font-mono text-xs text-content-muted">
-                            Initializing interactive Temporal demos...
-                        </div>
-                    ) : (
-                        <Tabs
-                            value={activeDemo}
-                            onValueChange={(next) =>
-                                setActiveDemo(next as StellarTimeDemoId)
-                            }
-                            className="space-y-4"
+                    <Tabs
+                        value={activeDemo}
+                        onValueChange={(next) =>
+                            setActiveDemo(next as StellarTimeDemoId)
+                        }
+                        className="space-y-4"
+                    >
+                        <TabsList
+                            aria-label="stellar-time flagship demos"
+                            className="flex w-full items-center gap-2 overflow-x-auto rounded-lg border border-(--border) bg-surface p-2"
                         >
-                            <TabsList
-                                aria-label="stellar-time flagship demos"
-                                className="flex w-full items-center gap-2 overflow-x-auto rounded-lg border border-(--border) bg-surface p-2"
-                            >
-                                {STELLAR_TIME_DEMOS.map((demo) => (
-                                    <TabsTrigger
-                                        key={demo.id}
-                                        value={demo.id}
-                                        className={triggerClasses}
-                                    >
-                                        {demo.tabLabel}
-                                    </TabsTrigger>
-                                ))}
-                            </TabsList>
+                            {STELLAR_TIME_DEMOS.map((demo) => (
+                                <TabsTrigger
+                                    key={demo.id}
+                                    value={demo.id}
+                                    className={triggerClasses}
+                                >
+                                    {demo.tabLabel}
+                                </TabsTrigger>
+                            ))}
+                        </TabsList>
 
-                            <StellarTimeSnippetsContext value={snippets.demos}>
-                                <div className="surface-card radius-card p-5 sm:p-6">
-                                    <TabsContent value="dst">
-                                        <TimezoneDstWorkbench />
-                                    </TabsContent>
-                                    <TabsContent value="intervals">
-                                        <IntervalWorkbench />
-                                    </TabsContent>
-                                    <TabsContent value="business">
-                                        <BusinessSlaWorkbench />
-                                    </TabsContent>
-                                    <TabsContent value="schedules">
-                                        <RecurrenceCronWorkbench />
-                                    </TabsContent>
-                                    <TabsContent value="format-calendar">
-                                        <FormatCalendarWorkbench />
-                                    </TabsContent>
-                                </div>
-                            </StellarTimeSnippetsContext>
-                        </Tabs>
-                    )}
+                        <StellarTimeSnippetsContext value={snippets.demos}>
+                            <div className="surface-card radius-card min-h-[44rem] p-5 sm:min-h-[36rem] sm:p-6">
+                                {temporalMode === "loading" ? (
+                                    <div className="flex min-h-[40rem] items-center justify-center font-mono text-xs text-content-muted sm:min-h-[32rem]">
+                                        Initializing interactive Temporal
+                                        demos...
+                                    </div>
+                                ) : (
+                                    <>
+                                        <TabsContent value="dst">
+                                            <TimezoneDstWorkbench />
+                                        </TabsContent>
+                                        <TabsContent value="intervals">
+                                            <IntervalWorkbench />
+                                        </TabsContent>
+                                        <TabsContent value="business">
+                                            <BusinessSlaWorkbench />
+                                        </TabsContent>
+                                        <TabsContent value="schedules">
+                                            <RecurrenceCronWorkbench />
+                                        </TabsContent>
+                                        <TabsContent value="format-calendar">
+                                            <FormatCalendarWorkbench />
+                                        </TabsContent>
+                                    </>
+                                )}
+                            </div>
+                        </StellarTimeSnippetsContext>
+                    </Tabs>
                 </div>
             </PageSection>
 
