@@ -94,6 +94,12 @@ export function RadixRoutingWorkbench(): React.ReactElement {
                     </button>
                 </div>
 
+                <p className="rounded-md border border-(--border) bg-surface-bar/70 px-3.5 py-2.5 text-xs leading-relaxed text-content">
+                    {match
+                        ? `Request "${requestPath}" matched the most specific route "${match[0]}" (${match[1]}) in O(m) time. Try adding /api/v2/billing or editing either input.`
+                        : `No registered prefix matched "${requestPath}". Pick a sample path or type a URL starting with /api/ or /blog.`}
+                </p>
+
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div className="space-y-2 rounded-lg border border-(--border) bg-surface-bar p-4">
                         <label

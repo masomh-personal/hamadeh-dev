@@ -36,8 +36,11 @@ import { getProblemTagCounts } from "@/lib/problem-listing";
 import { splitProblemSections } from "@/lib/problem-markdown";
 import { getProjectRoutes } from "@/lib/projects";
 import { selectMostRecent } from "@/lib/recent-content";
-import { STELLAR_DS_DEMOS } from "@/lib/stellar-ds-catalog";
-import { STELLAR_TIME_DEMOS } from "@/lib/stellar-time-catalog";
+import { STELLAR_DS_DEMOS, STELLAR_STRUCTURES } from "@/lib/stellar-ds-catalog";
+import {
+    STELLAR_TIME_DEMOS,
+    STELLAR_TIME_SUBPATHS,
+} from "@/lib/stellar-time-catalog";
 import { absoluteUrl, AUTHOR_EMAIL, AUTHOR_NAME, SITE_NAME } from "@/lib/site";
 import {
     renderMarkdownToHtml,
@@ -342,33 +345,59 @@ async function generateStaticAssets(): Promise<void> {
             );
         }),
         (async () => {
-            const snippetEntries = await Promise.all(
-                STELLAR_DS_DEMOS.map(async (item) => {
-                    const html = await renderMarkdownToHtml(
-                        `\`\`\`typescript\n${item.snippet}\n\`\`\``
-                    );
-                    return [item.id, html] as const;
-                })
-            );
+            const [demoEntries, catalogEntries] = await Promise.all([
+                Promise.all(
+                    STELLAR_DS_DEMOS.map(async (item) => {
+                        const html = await renderMarkdownToHtml(
+                            `\`\`\`typescript\n${item.snippet}\n\`\`\``
+                        );
+                        return [item.id, html] as const;
+                    })
+                ),
+                Promise.all(
+                    STELLAR_STRUCTURES.map(async (item) => {
+                        const html = await renderMarkdownToHtml(
+                            `\`\`\`typescript\n${item.example}\n\`\`\``
+                        );
+                        return [item.id, html] as const;
+                    })
+                ),
+            ]);
             await writeFileEnsured(
                 GENERATED_DIR,
                 "projects/stellar-ds.json",
-                JSON.stringify(Object.fromEntries(snippetEntries))
+                JSON.stringify({
+                    demos: Object.fromEntries(demoEntries),
+                    catalog: Object.fromEntries(catalogEntries),
+                })
             );
         })(),
         (async () => {
-            const snippetEntries = await Promise.all(
-                STELLAR_TIME_DEMOS.map(async (item) => {
-                    const html = await renderMarkdownToHtml(
-                        `\`\`\`typescript\n${item.snippet}\n\`\`\``
-                    );
-                    return [item.id, html] as const;
-                })
-            );
+            const [demoEntries, catalogEntries] = await Promise.all([
+                Promise.all(
+                    STELLAR_TIME_DEMOS.map(async (item) => {
+                        const html = await renderMarkdownToHtml(
+                            `\`\`\`typescript\n${item.snippet}\n\`\`\``
+                        );
+                        return [item.id, html] as const;
+                    })
+                ),
+                Promise.all(
+                    STELLAR_TIME_SUBPATHS.map(async (item) => {
+                        const html = await renderMarkdownToHtml(
+                            `\`\`\`typescript\n${item.example}\n\`\`\``
+                        );
+                        return [item.id, html] as const;
+                    })
+                ),
+            ]);
             await writeFileEnsured(
                 GENERATED_DIR,
                 "projects/stellar-time.json",
-                JSON.stringify(Object.fromEntries(snippetEntries))
+                JSON.stringify({
+                    demos: Object.fromEntries(demoEntries),
+                    catalog: Object.fromEntries(catalogEntries),
+                })
             );
         })(),
     ]);

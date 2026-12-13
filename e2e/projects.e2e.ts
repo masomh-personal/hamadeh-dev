@@ -55,7 +55,7 @@ test.describe("Projects hub and stellar library showcases", () => {
             })
         ).toBeVisible();
         await page
-            .getByRole("button", { name: "Run Scan Pollution Demo" })
+            .getByRole("button", { name: /Run Scan Pollution Demo/i })
             .click();
         await expect(page.getByText(/LFU kept "user:ada" hot/i)).toBeVisible();
 
@@ -93,7 +93,7 @@ test.describe("Projects hub and stellar library showcases", () => {
             })
         ).toBeVisible();
 
-        // Searchable API Catalog
+        // Searchable & expandable API Catalog
         await expect(
             page.getByRole("heading", { level: 2, name: "API Catalog" })
         ).toBeVisible();
@@ -103,6 +103,8 @@ test.describe("Projects hub and stellar library showcases", () => {
         await filterInput.fill("BiMap");
         await expect(page.getByText("stellar-ds/bi-map")).toBeVisible();
         await expect(page.getByText("stellar-ds/lru-cache")).toHaveCount(0);
+        await page.getByRole("button", { name: /BiMap/i }).click();
+        await expect(page.getByText(/When to use it/i)).toBeVisible();
 
         await assertNoHorizontalOverflow(page);
     });

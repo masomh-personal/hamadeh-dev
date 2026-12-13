@@ -111,6 +111,12 @@ export function FormatCalendarWorkbench(): React.ReactElement {
                     </button>
                 </div>
 
+                <p className="rounded-md border border-(--border) bg-surface-bar/70 px-3.5 py-2.5 text-xs leading-relaxed text-content">
+                    {parseResult.ok
+                        ? `Valid date "${parseInput}" parsed cleanly and mapped to ISO week ${parseResult.isoWeek}. Switch locales above to see how week start days and calendar-relative labels adapt.`
+                        : `Unlike JS Date (which silently rolls Feb 30 into Mar 2), strict parsePlainDate immediately rejects "${parseInput}". Try clicking "Test ISO Week Edge (2027-01-01)" next.`}
+                </p>
+
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div className="space-y-2 rounded-lg border border-(--border) bg-surface-bar p-4">
                         <label

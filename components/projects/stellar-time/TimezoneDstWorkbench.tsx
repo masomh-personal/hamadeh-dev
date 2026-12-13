@@ -75,6 +75,10 @@ export function TimezoneDstWorkbench(): React.ReactElement {
                     ))}
                 </div>
 
+                <p className="rounded-md border border-(--border) bg-surface-bar/70 px-3.5 py-2.5 text-xs leading-relaxed text-content">
+                    {scenario.note}
+                </p>
+
                 <div className="space-y-3 rounded-lg border border-(--border) bg-surface-bar p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                         <span className="text-heading">
@@ -85,10 +89,6 @@ export function TimezoneDstWorkbench(): React.ReactElement {
                             status: &quot;{result.classification.status}&quot;
                         </span>
                     </div>
-
-                    <p className="text-xs leading-relaxed text-content-muted">
-                        {scenario.note}
-                    </p>
 
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {result.classification.status === "ambiguous" ? (

@@ -102,14 +102,17 @@ export async function loadProblemDetailData(
     return mod.default;
 }
 
-export async function loadStellarDsSnippets(): Promise<Record<string, string>> {
-    const mod = await import("../generated/projects/stellar-ds.json");
-    return mod.default as Record<string, string>;
+export interface ProjectShowcaseSnippets {
+    demos: Record<string, string>;
+    catalog: Record<string, string>;
 }
 
-export async function loadStellarTimeSnippets(): Promise<
-    Record<string, string>
-> {
+export async function loadStellarDsSnippets(): Promise<ProjectShowcaseSnippets> {
+    const mod = await import("../generated/projects/stellar-ds.json");
+    return mod.default as ProjectShowcaseSnippets;
+}
+
+export async function loadStellarTimeSnippets(): Promise<ProjectShowcaseSnippets> {
     const mod = await import("../generated/projects/stellar-time.json");
-    return mod.default as Record<string, string>;
+    return mod.default as ProjectShowcaseSnippets;
 }

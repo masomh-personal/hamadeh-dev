@@ -92,6 +92,13 @@ export function BusinessSlaWorkbench(): React.ReactElement {
                     ))}
                 </div>
 
+                <p className="rounded-md border border-(--border) bg-surface-bar/70 px-3.5 py-2.5 text-xs leading-relaxed text-content">
+                    A support ticket opens Thu Jul 2, 2026 at 4:00 PM EDT (1
+                    hour before closing). Because Fri Jul 3 is observed
+                    Independence Day, adding {slaHours} working hours skips the
+                    holiday and weekend automatically.
+                </p>
+
                 <div className="space-y-3 rounded-lg border border-(--border) bg-surface-bar p-4">
                     <p className="font-mono text-xs text-content-muted">
                         Ticket opened{" "}

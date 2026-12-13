@@ -99,6 +99,15 @@ export function IntervalWorkbench(): React.ReactElement {
                     ))}
                 </div>
 
+                <p className="rounded-md border border-(--border) bg-surface-bar/70 px-3.5 py-2.5 text-xs leading-relaxed text-content">
+                    Toggle meetings above to subtract them from a 09:00–17:00
+                    UTC workday ({bookedIds.length} booked, {freeSlots.length}{" "}
+                    open slots totaling {totalFreeMinutes} minutes). On the
+                    right, v2 <code className="font-mono">eachInterval</code>{" "}
+                    splits month-end billing cycles without drifting from the
+                    31st.
+                </p>
+
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div className="space-y-2 rounded-lg border border-(--border) bg-surface-bar p-4">
                         <p className="font-mono text-xs font-bold text-violet">

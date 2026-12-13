@@ -28,7 +28,7 @@ const ENGINEERING_PILLARS = [
         accent: "violet" as const,
         icon: HiChip,
         description:
-            "Focused, well-tested foundations with no transitive bloat — built to inspect, understand, and ship cleanly to npm.",
+            "Focused, well-tested foundations with no transitive bloat, built to inspect, understand, and ship cleanly to npm.",
     },
 ] as const;
 
@@ -79,7 +79,7 @@ function ProjectsPage(): React.ReactElement {
 
             <PageHeader
                 title="Projects"
-                description="Open-source libraries and tools I build in the open. Each project focuses on CS fundamentals, clean modern TypeScript syntax, predictable performance, and zero-dependency reliability — with live interactive showcases so you can feel how they behave before installing."
+                description="Open-source libraries and tools I build in the open. Each project focuses on CS fundamentals, clean modern TypeScript syntax, predictable performance, and zero-dependency reliability, with live interactive showcases so you can feel how they behave before installing."
                 showDivider
             />
 

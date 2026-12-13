@@ -37,7 +37,9 @@ const CATALOG_ITEMS: readonly CatalogRowItem[] = STELLAR_TIME_SUBPATHS.map(
         subpath: item.subpath,
         category: item.category,
         detail: item.keyExports,
-        summary: item.summary,
+        tldr: item.tldr,
+        whenToUse: item.whenToUse,
+        example: item.example,
         docsUrl: item.docsUrl,
         demoId: item.demoId,
     })
@@ -52,7 +54,7 @@ export const Route = createFileRoute("/projects/stellar-time")({
     loader: () => loadStellarTimeSnippets(),
     head: () =>
         buildPageHead({
-            title: "stellar-time — Interactive Temporal Date & Time Showcase",
+            title: "stellar-time: Interactive Temporal Date & Time Showcase",
             description:
                 "Explore stellar-time v2.0.0: 12 zero-dependency, pure-ESM subpath exports built on TC39 Stage 4 Temporal with live demos and a searchable API catalog.",
             path: "/projects/stellar-time",
@@ -135,7 +137,6 @@ function StellarTimeProjectPage(): React.ReactElement {
                 <ProjectShowcaseHeader
                     packageName="stellar-time"
                     version="2.0.0"
-                    accent="violet"
                     docsUrl="https://stellar-time.hamadeh.dev"
                     repoUrl="https://github.com/masomh-personal/stellar-time"
                     npmUrl="https://www.npmjs.com/package/stellar-time"
@@ -184,7 +185,7 @@ function StellarTimeProjectPage(): React.ReactElement {
                                 ))}
                             </TabsList>
 
-                            <StellarTimeSnippetsContext value={snippets}>
+                            <StellarTimeSnippetsContext value={snippets.demos}>
                                 <div className="surface-card radius-card p-5 sm:p-6">
                                     <TabsContent value="dst">
                                         <TimezoneDstWorkbench />
@@ -216,6 +217,7 @@ function StellarTimeProjectPage(): React.ReactElement {
                     accent="violet"
                     categories={CATALOG_CATEGORIES}
                     items={CATALOG_ITEMS}
+                    highlightedExamples={snippets.catalog}
                     onTryDemo={handleTryDemo}
                 />
             </PageSection>

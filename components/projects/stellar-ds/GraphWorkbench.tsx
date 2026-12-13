@@ -83,6 +83,9 @@ export function GraphWorkbench(): React.ReactElement {
             });
             return {
                 cyclic,
+                narrative: path
+                    ? `A* guided the search from edge to db using Manhattan distance and found the lowest-latency route (${path.distance}ms): ${path.path.join(" -> ")}.`
+                    : "No path found between edge and db.",
                 headline: path
                     ? `aStar(graph, "edge", "db", h): ${path.path.join(" -> ")} (${path.distance}ms)`
                     : "No path found",
@@ -107,6 +110,7 @@ export function GraphWorkbench(): React.ReactElement {
             );
             return {
                 cyclic,
+                narrative: `Kruskal's MST connects all 5 services with ${mstEdges.length} edges and zero loops, minimizing total link weight to ${totalWeight}ms.`,
                 headline: `minimumSpanningTree(undirected): ${mstEdges.length} edges, total weight ${totalWeight}ms`,
                 rows: EDGES.map(([u, v, w]) => ({
                     label: `${u} <-> ${v}`,
@@ -122,6 +126,8 @@ export function GraphWorkbench(): React.ReactElement {
             const distances = dijkstra(directed, "edge");
             return {
                 cyclic,
+                narrative:
+                    "Dijkstra computes the shortest cumulative latency from edge to every reachable service in a single pass.",
                 headline: `dijkstra(graph, "edge"): shortest latency to every service`,
                 rows: [...distances.entries()].map(([vertex, entry]) => ({
                     label: vertex,
@@ -135,6 +141,9 @@ export function GraphWorkbench(): React.ReactElement {
             const order = topologicalSort(directed);
             return {
                 cyclic,
+                narrative: order
+                    ? "No cycles exist, so topologicalSort returns a valid dependency order where every upstream service runs before its dependents."
+                    : "A cycle (db -> auth) was injected, so no valid dependency order exists. topologicalSort safely returns undefined.",
                 headline: order
                     ? `topologicalSort(graph): ${order.join(" -> ")}`
                     : "topologicalSort(graph): undefined (cycle detected via hasCycle === true)",
@@ -151,6 +160,8 @@ export function GraphWorkbench(): React.ReactElement {
         const visited = [...bfs(directed, "edge")];
         return {
             cyclic,
+            narrative:
+                "Breadth-first search visits services layer by layer from edge, discovering every 1-hop neighbor before moving deeper.",
             headline: `bfs(graph, "edge"): ${visited.join(" -> ")}`,
             rows: visited.map((v, i) => ({
                 label: `Hop #${i + 1}`,
@@ -195,6 +206,10 @@ export function GraphWorkbench(): React.ReactElement {
                             : "Inject Cycle (db -> auth)"}
                     </button>
                 </div>
+
+                <p className="rounded-md border border-(--border) bg-surface-bar/70 px-3.5 py-2.5 text-xs leading-relaxed text-content">
+                    {result.narrative}
+                </p>
 
                 <div className="rounded-lg border border-(--border) bg-surface-bar p-4">
                     <p className="font-mono text-xs font-semibold text-primary">

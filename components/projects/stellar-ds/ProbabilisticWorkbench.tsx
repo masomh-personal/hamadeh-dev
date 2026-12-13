@@ -100,6 +100,13 @@ export function ProbabilisticWorkbench(): React.ReactElement {
                     </button>
                 </div>
 
+                <p className="rounded-md border border-(--border) bg-surface-bar/70 px-3.5 py-2.5 text-xs leading-relaxed text-content">
+                    Click any route button to stream traffic into both
+                    fixed-size sketches. CountMinSketch estimates frequencies
+                    without storing every key, while BloomFilter checks
+                    membership with zero false negatives.
+                </p>
+
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div className="space-y-2 rounded-lg border border-(--border) bg-surface-bar p-4">
                         <p className="font-mono text-xs font-bold text-primary">

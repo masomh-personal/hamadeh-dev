@@ -20,14 +20,6 @@ interface CachePair {
 }
 
 const CAPACITY = 3;
-const SAMPLE_KEYS = [
-    "user:ada",
-    "user:linus",
-    "post:42",
-    "scan:1",
-    "scan:2",
-    "scan:3",
-] as const;
 
 function createSeededCaches(): CachePair {
     const lru = new LRUCache<string, string>(CAPACITY);
@@ -72,8 +64,8 @@ export function CacheWorkbench(): React.ReactElement {
         misses: 0,
         evictions: 0,
     });
-    const [lastAction, setLastAction] = useState(
-        'Seeded both caches (cap 3). "user:ada" has 3 accesses. Run the scan demo to compare eviction.'
+    const [narrative, setNarrative] = useState(
+        'Both caches start with capacity 3: "user:ada" is hot (3 accesses) and "user:linus" is warm (1 access). Click step 1 to flood both caches with 3 one-off scan keys.'
     );
 
     const meta = getStellarDsDemoById("caches");
@@ -108,8 +100,8 @@ export function CacheWorkbench(): React.ReactElement {
             misses: s.misses + (lfuHit ? 0 : 1),
             evictions: s.evictions + (lfuEvicted ? 1 : 0),
         }));
-        setLastAction(
-            `Access "${key}": LRU ${lruHit ? "HIT" : "MISS"}${lruEvicted ? " (evicted)" : ""} · LFU ${lfuHit ? "HIT" : "MISS"}${lfuEvicted ? " (evicted)" : ""}`
+        setNarrative(
+            `Read "${key}": LRU was a ${lruHit ? "HIT" : "MISS (had to reload)"} while LFU was a ${lfuHit ? "HIT (still cached)" : "MISS"}.`
         );
         syncViews();
     }
@@ -147,8 +139,8 @@ export function CacheWorkbench(): React.ReactElement {
             misses: s.misses + lfuMiss,
             evictions: s.evictions + lfuEvict,
         }));
-        setLastAction(
-            'Scan burst (scan:1..3): LRU evicted "user:ada", while LFU kept "user:ada" hot.'
+        setNarrative(
+            'Scan burst (scan:1..3) finished: LRU evicted "user:ada" because the scans were newer. LFU kept "user:ada" hot because frequency 3 beat the one-off scans. Now click step 2.'
         );
         syncViews();
     }
@@ -164,7 +156,9 @@ export function CacheWorkbench(): React.ReactElement {
         caches.lfu.get("user:ada");
         setLruStats({ hits: 2, misses: 0, evictions: 0 });
         setLfuStats({ hits: 2, misses: 0, evictions: 0 });
-        setLastAction("Reset both caches to seeded state.");
+        setNarrative(
+            'Reset to initial state (capacity 3): "user:ada" has 3 accesses and "user:linus" has 1. Click step 1 to run the scan burst.'
+        );
         syncViews();
     }
 
@@ -184,18 +178,22 @@ export function CacheWorkbench(): React.ReactElement {
                         onClick={runScanPollution}
                         className={primaryControlButtonClasses}
                     >
-                        Run Scan Pollution Demo
+                        1. Run Scan Pollution Demo
                     </button>
-                    {SAMPLE_KEYS.map((key) => (
-                        <button
-                            key={key}
-                            type="button"
-                            onClick={() => accessKey(key)}
-                            className={controlButtonClasses}
-                        >
-                            {key}
-                        </button>
-                    ))}
+                    <button
+                        type="button"
+                        onClick={() => accessKey("user:ada")}
+                        className={controlButtonClasses}
+                    >
+                        2. Read hot key (user:ada)
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => accessKey("post:42")}
+                        className={controlButtonClasses}
+                    >
+                        3. Insert post:42
+                    </button>
                     <button
                         type="button"
                         onClick={handleReset}
@@ -205,15 +203,19 @@ export function CacheWorkbench(): React.ReactElement {
                     </button>
                 </div>
 
+                <p className="rounded-lg border border-(--border) bg-surface-bar/70 px-3.5 py-2.5 text-xs leading-relaxed text-content">
+                    {narrative}
+                </p>
+
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div className="rounded-lg border border-(--border) bg-surface-bar p-4">
-                        <div className="flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="font-mono text-xs font-bold text-primary">
-                                LRUCache (linked list · LRU → MRU)
+                                LRUCache (evicts oldest read)
                             </span>
                             <span className="font-mono text-[0.7rem] text-content-muted">
-                                {lruStats.hits}H / {lruStats.misses}M /{" "}
-                                {lruStats.evictions}E
+                                Hits {lruStats.hits} · Misses {lruStats.misses}{" "}
+                                · Evicted {lruStats.evictions}
                             </span>
                         </div>
                         <ol className="mt-3 space-y-1.5">
@@ -229,7 +231,7 @@ export function CacheWorkbench(): React.ReactElement {
                                         {idx === 0
                                             ? "LRU (next evict)"
                                             : idx === lruEntries.length - 1
-                                              ? "MRU"
+                                              ? "Most recent"
                                               : "cached"}
                                     </span>
                                 </li>
@@ -238,13 +240,13 @@ export function CacheWorkbench(): React.ReactElement {
                     </div>
 
                     <div className="rounded-lg border border-(--border) bg-surface-bar p-4">
-                        <div className="flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="font-mono text-xs font-bold text-secondary">
-                                LFUCache (frequency buckets)
+                                LFUCache (evicts lowest frequency)
                             </span>
                             <span className="font-mono text-[0.7rem] text-content-muted">
-                                {lfuStats.hits}H / {lfuStats.misses}M /{" "}
-                                {lfuStats.evictions}E
+                                Hits {lfuStats.hits} · Misses {lfuStats.misses}{" "}
+                                · Evicted {lfuStats.evictions}
                             </span>
                         </div>
                         <ol className="mt-3 space-y-1.5">
@@ -265,10 +267,6 @@ export function CacheWorkbench(): React.ReactElement {
                         </ol>
                     </div>
                 </div>
-
-                <p className="font-mono text-xs text-content-muted">
-                    {lastAction}
-                </p>
             </div>
         </WorkbenchFrame>
     );

@@ -97,6 +97,13 @@ export function IntervalTreeWorkbench(): React.ReactElement {
                     </div>
                 </div>
 
+                <p className="rounded-md border border-(--border) bg-surface-bar/70 px-3.5 py-2.5 text-xs leading-relaxed text-content">
+                    Drag the hour slider to check which maintenance windows are
+                    active at {stabHour}:00 (marked &ldquo;hit&rdquo;), or pick
+                    a time window preset to highlight every overlapping block
+                    between {rangeStart}:00 and {rangeEnd}:00.
+                </p>
+
                 <div className="space-y-2 rounded-lg border border-(--border) bg-surface-bar p-4">
                     <div className="flex justify-between font-mono text-[0.65rem] text-content-muted">
                         <span>08:00</span>

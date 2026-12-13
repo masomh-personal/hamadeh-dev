@@ -70,61 +70,74 @@ export function RecurrenceCronWorkbench(): React.ReactElement {
                 { label: "Cron Next Runs", value: cronRuns.length },
             ]}
         >
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div className="space-y-3 rounded-lg border border-(--border) bg-surface-bar p-4">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                        {RRULE_PRESETS.map((preset, idx) => (
-                            <button
-                                key={preset.label}
-                                type="button"
-                                onClick={() => setRruleIndex(idx)}
-                                className={timePillClasses(rruleIndex === idx)}
-                            >
-                                {preset.label}
-                            </button>
-                        ))}
-                    </div>
-                    <p className="font-mono text-[0.7rem] text-violet">
-                        toRRule(rule): {rruleResult.serialized}
-                    </p>
-                    <ul className="space-y-1.5">
-                        {rruleResult.dates.map((dateStr) => (
-                            <li
-                                key={dateStr}
-                                className="rounded-md border border-(--border) bg-surface px-3 py-1.5 font-mono text-xs text-heading"
-                            >
-                                {dateStr}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+            <div className="space-y-4">
+                <p className="rounded-md border border-(--border) bg-surface-bar/70 px-3.5 py-2.5 text-xs leading-relaxed text-content">
+                    Compare RFC 5545 calendar recurrence rules on the left with
+                    5-field Vixie cron schedules on the right. Switch presets to
+                    see how each engine resolves the next timezone-aware runs in
+                    America/New_York.
+                </p>
 
-                <div className="space-y-3 rounded-lg border border-(--border) bg-surface-bar p-4">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                        {CRON_PRESETS.map((preset, idx) => (
-                            <button
-                                key={preset.label}
-                                type="button"
-                                onClick={() => setCronIndex(idx)}
-                                className={timePillClasses(cronIndex === idx)}
-                            >
-                                {preset.label}
-                            </button>
-                        ))}
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <div className="space-y-3 rounded-lg border border-(--border) bg-surface-bar p-4">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                            {RRULE_PRESETS.map((preset, idx) => (
+                                <button
+                                    key={preset.label}
+                                    type="button"
+                                    onClick={() => setRruleIndex(idx)}
+                                    className={timePillClasses(
+                                        rruleIndex === idx
+                                    )}
+                                >
+                                    {preset.label}
+                                </button>
+                            ))}
+                        </div>
+                        <p className="font-mono text-[0.7rem] text-violet">
+                            toRRule(rule): {rruleResult.serialized}
+                        </p>
+                        <ul className="space-y-1.5">
+                            {rruleResult.dates.map((dateStr) => (
+                                <li
+                                    key={dateStr}
+                                    className="rounded-md border border-(--border) bg-surface px-3 py-1.5 font-mono text-xs text-heading"
+                                >
+                                    {dateStr}
+                                </li>
+                            ))}
+                        </ul>
                     </div>
-                    <p className="text-xs text-content-muted">
-                        {cronPreset.note}
-                    </p>
-                    <ul className="space-y-1.5">
-                        {cronRuns.map((run) => (
-                            <li
-                                key={run}
-                                className="rounded-md border border-(--border) bg-surface px-3 py-1.5 font-mono text-xs text-heading"
-                            >
-                                {run}
-                            </li>
-                        ))}
-                    </ul>
+
+                    <div className="space-y-3 rounded-lg border border-(--border) bg-surface-bar p-4">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                            {CRON_PRESETS.map((preset, idx) => (
+                                <button
+                                    key={preset.label}
+                                    type="button"
+                                    onClick={() => setCronIndex(idx)}
+                                    className={timePillClasses(
+                                        cronIndex === idx
+                                    )}
+                                >
+                                    {preset.label}
+                                </button>
+                            ))}
+                        </div>
+                        <p className="text-xs text-content-muted">
+                            {cronPreset.note}
+                        </p>
+                        <ul className="space-y-1.5">
+                            {cronRuns.map((run) => (
+                                <li
+                                    key={run}
+                                    className="rounded-md border border-(--border) bg-surface px-3 py-1.5 font-mono text-xs text-heading"
+                                >
+                                    {run}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
                 </div>
             </div>
         </TimeWorkbenchFrame>

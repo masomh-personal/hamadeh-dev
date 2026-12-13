@@ -36,9 +36,10 @@ export interface TimeSubpathMeta {
     name: string;
     subpath: string;
     category: TimeCategoryId;
-    summary: string;
+    tldr: string;
     keyExports: string;
-    useCase: string;
+    whenToUse: string;
+    example: string;
     docsUrl: string;
     demoId?: StellarTimeDemoId;
 }
@@ -84,12 +85,12 @@ export const STELLAR_TIME_DEMOS: readonly StellarTimeDemoMeta[] = [
         title: "DST Wall-Clock Classification",
         subpath: "stellar-time/timezone",
         summary:
-            "Classify spring-forward gaps, fall-back folds, and upcoming IANA transitions without guessing.",
+            "Inspect whether a local wall-clock time is unique, skipped during spring-forward, or repeated during fall-back.",
         snippet: `import { classifyWallTime, nextDSTTransition } from "stellar-time/timezone";
 
 const springGap = Temporal.PlainDateTime.from("2026-03-08T02:30:00");
 classifyWallTime(springGap, "America/New_York");
-// { status: "skipped", ... }
+// { status: "skipped", earlier, later }
 
 nextDSTTransition(
     Temporal.ZonedDateTime.from("2026-01-15T12:00[America/New_York]")
@@ -101,7 +102,7 @@ nextDSTTransition(
         title: "Intervals & Non-Drifting Splits",
         subpath: "stellar-time/interval",
         summary:
-            "Compute free-busy availability with O(n log n) set algebra and non-drifting calendar splits via eachInterval.",
+            "Subtract booked meetings from a workday to find open slots, and split month-end ranges without calendar drift.",
         snippet: `import { dateRange, eachInterval, instantInterval, subtractAll } from "stellar-time/interval";
 
 const free = subtractAll([workWindow], bookedMeetings);
@@ -120,7 +121,7 @@ const cycles = [...eachInterval(billing, { months: 1 })];`,
         title: "Business-Day & Working-Hours SLA",
         subpath: "stellar-time/business",
         summary:
-            "Holiday-aware business calendars with DST-safe addBusinessHours, subtractBusinessHours, and nextWorkingTime.",
+            "Calculate forward and backward SLA deadlines across observed holidays, weekends, and working-hours windows.",
         snippet: `import {
     addBusinessHours,
     createBusinessCalendar,
@@ -148,7 +149,7 @@ nextWorkingTime(start.add({ hours: 2 }), us);   // Mon Jul 6 09:00 EDT`,
         title: "Recurrence Rules & Vixie Cron",
         subpath: "stellar-time/recurrence · stellar-time/cron",
         summary:
-            "RFC 5545 RRULE round-tripping alongside v2 Vixie cron day-of-month/day-of-week AND/OR semantics.",
+            "Generate RFC 5545 recurring meeting series alongside Vixie cron runs with AND/OR day matching.",
         snippet: `import { nextCronRun, parseCron } from "stellar-time/cron";
 import { occurrences, parseRRule } from "stellar-time/recurrence";
 
@@ -158,7 +159,7 @@ const rule = parseRRule(
 );
 const meetings = [...occurrences(rule)];
 
-// v2 Vixie matching: "0 0 */2 * MON" ANDs wildcard-step DOM with MON
+// v2 Vixie matching: "0 9 */2 * MON" ANDs wildcard-step DOM with MON
 const cron = parseCron("0 9 */2 * MON", { timeZone: "America/New_York" });
 nextCronRun(cron, Temporal.ZonedDateTime.from("2026-06-01T00:00[America/New_York]"));`,
     },
@@ -168,7 +169,7 @@ nextCronRun(cron, Temporal.ZonedDateTime.from("2026-06-01T00:00[America/New_York
         title: "Strict Parse, ISO Weeks & Locale Grids",
         subpath: "stellar-time/format · parse · calendar · relative",
         summary:
-            "Zero-rollover parsing, ISO week dates, CLDR localeWeekSettings month grids, and calendar-aware relative labels.",
+            "Reject impossible dates instead of rolling them over, convert ISO week dates, and read CLDR locale week settings.",
         snippet: `import { localeWeekSettings, monthGrid } from "stellar-time/calendar";
 import { format, formatIsoWeekDate } from "stellar-time/format";
 import { parsePlainDate } from "stellar-time/parse";
@@ -192,10 +193,13 @@ export const STELLAR_TIME_SUBPATHS: readonly TimeSubpathMeta[] = [
         name: "Format",
         subpath: "stellar-time/format",
         category: "format-calendar",
-        summary:
-            "Calendar-faithful token formatter with SSSSSS/SSSSSSSSS & ISO week dates",
+        tldr: "Calendar-faithful token formatter supporting microsecond/nanosecond tokens (SSSSSS/SSSSSSSSS) and ISO week dates.",
         keyExports: "format, formatIsoWeekDate",
-        useCase: "Human-readable dates, sub-ms timestamps, ISO week strings",
+        whenToUse:
+            "Human-readable dates, sub-millisecond log timestamps, and ISO 8601 week strings.",
+        example: `import { format, formatIsoWeekDate } from "stellar-time/format";
+format(Temporal.PlainDate.from("2026-06-15"), "dddd, MMM D, YYYY");
+formatIsoWeekDate(Temporal.PlainDate.from("2027-01-01")); // "2026-W53-5"`,
         docsUrl: `${DOCS_BASE}/format/`,
         demoId: "format-calendar",
     },
@@ -204,11 +208,14 @@ export const STELLAR_TIME_SUBPATHS: readonly TimeSubpathMeta[] = [
         name: "Parse",
         subpath: "stellar-time/parse",
         category: "format-calendar",
-        summary:
-            "Strict pattern, ISO date/week, and RFC 3339/9557 interchange parsers",
+        tldr: "Strict pattern, ISO date/week, and RFC 3339/9557 parsers that throw on impossible dates instead of rolling over.",
         keyExports:
             "parsePlainDate, parseIsoDate, parseIsoWeekDate, parseRfc3339Instant, parseRfc9557ZonedDateTime",
-        useCase: "Validating API timestamps and user input without rollover",
+        whenToUse:
+            "Validating API timestamps, form inputs, and strict interchange formats.",
+        example: `import { parsePlainDate, parseRfc3339Instant } from "stellar-time/parse";
+parsePlainDate("2026-02-30", "YYYY-MM-DD"); // throws RangeError
+parseRfc3339Instant("2026-06-15T12:00:00Z");`,
         docsUrl: `${DOCS_BASE}/parse/`,
         demoId: "format-calendar",
     },
@@ -217,11 +224,14 @@ export const STELLAR_TIME_SUBPATHS: readonly TimeSubpathMeta[] = [
         name: "Calendar",
         subpath: "stellar-time/calendar",
         category: "format-calendar",
-        summary:
-            "DST-safe boundaries, monthGrid, fiscal quarters, and CLDR localeWeekSettings",
+        tldr: "DST-safe day/week/month boundaries, 2D date-picker grids, fiscal quarters, and CLDR locale week settings.",
         keyExports:
             "monthGrid, localeWeekSettings, fiscalYear, fiscalQuarter, startOfWeek, endOfDay",
-        useCase: "Date pickers, financial reporting periods, week rollups",
+        whenToUse:
+            "Calendar UIs, financial reporting quarters, and locale-aware week rollups.",
+        example: `import { localeWeekSettings, monthGrid } from "stellar-time/calendar";
+const { firstDay } = localeWeekSettings("en-US");
+monthGrid(Temporal.PlainYearMonth.from("2026-10"), { weekStartsOn: firstDay });`,
         docsUrl: `${DOCS_BASE}/calendar/`,
         demoId: "format-calendar",
     },
@@ -230,10 +240,13 @@ export const STELLAR_TIME_SUBPATHS: readonly TimeSubpathMeta[] = [
         name: "Compare",
         subpath: "stellar-time/compare",
         category: "format-calendar",
-        summary: "Type-safe comparators, range predicates, clamp, and sorting",
+        tldr: "Type-safe comparators, range predicates, clamping, and non-mutating ascending/descending sorts.",
         keyExports:
             "compareTemporal, isBefore, isAfter, isBetween, clamp, sortAsc, sortDesc",
-        useCase: "Deterministic chronological sorting and date-bound guards",
+        whenToUse:
+            "Sorting Temporal collections and enforcing date-range bounds.",
+        example: `import { sortAsc } from "stellar-time/compare";
+sortAsc([Temporal.PlainDate.from("2026-12-09"), Temporal.PlainDate.from("2026-06-01")]);`,
         docsUrl: `${DOCS_BASE}/compare/`,
     },
     {
@@ -241,12 +254,14 @@ export const STELLAR_TIME_SUBPATHS: readonly TimeSubpathMeta[] = [
         name: "Timezone & DST",
         subpath: "stellar-time/timezone",
         category: "timezone-dst",
-        summary:
-            "Wall-time DST classification, offset diffing, and transition lookup",
+        tldr: "IANA zone validation, DST transition lookup, and wall-time classification (unique, ambiguous, or skipped).",
         keyExports:
             "classifyWallTime, nextDSTTransition, isDST, inTimeZone, compareTimeZones",
-        useCase:
-            "Detecting spring-forward gaps, fall-back folds, and global offsets",
+        whenToUse:
+            "Catching spring-forward gaps, fall-back folds, and comparing offsets across zones.",
+        example: `import { classifyWallTime } from "stellar-time/timezone";
+classifyWallTime(Temporal.PlainDateTime.from("2026-03-08T02:30"), "America/New_York").status;
+// "skipped"`,
         docsUrl: `${DOCS_BASE}/timezone/`,
         demoId: "dst",
     },
@@ -255,10 +270,15 @@ export const STELLAR_TIME_SUBPATHS: readonly TimeSubpathMeta[] = [
         name: "Relative & Duration",
         subpath: "stellar-time/relative",
         category: "timezone-dst",
-        summary:
-            "Deterministic relative time, calendar-aware relative units, and duration formatting",
+        tldr: "Deterministic relative time, calendar-aware relative units (formatCalendarRelative), and duration formatting.",
         keyExports: "formatRelative, formatCalendarRelative, formatDuration",
-        useCase: "Activity feeds, calendar-unit labels, SLA elapsed readouts",
+        whenToUse:
+            "Activity feeds, calendar-accurate month/year labels, and human-readable elapsed durations.",
+        example: `import { formatCalendarRelative } from "stellar-time/relative";
+formatCalendarRelative(Temporal.PlainDate.from("2026-11-15"), {
+    now: Temporal.PlainDate.from("2026-10-15"),
+    unit: "month",
+}); // "next month"`,
         docsUrl: `${DOCS_BASE}/relative/`,
         demoId: "format-calendar",
     },
@@ -267,12 +287,14 @@ export const STELLAR_TIME_SUBPATHS: readonly TimeSubpathMeta[] = [
         name: "Interop",
         subpath: "stellar-time/interop",
         category: "timezone-dst",
-        summary:
-            "Lossless bridges between legacy Date, sub-ms Unix epochs, and Temporal.Instant",
+        tldr: "Lossless adapters between legacy JS Date, sub-millisecond Unix epochs, and Temporal.Instant.",
         keyExports:
             "fromDate, toDate, fromUnixSeconds, toUnixSeconds, fromUnixMilliseconds",
-        useCase:
-            "Boundary adapters for databases, JWT claims, and browser APIs",
+        whenToUse:
+            "Database drivers, JWT exp/iat claims, and third-party APIs still using Date or epoch numbers.",
+        example: `import { fromDate, toUnixSeconds } from "stellar-time/interop";
+const instant = fromDate(new Date("2026-06-15T12:00:00Z"));
+toUnixSeconds(instant); // 1781524800`,
         docsUrl: `${DOCS_BASE}/interop/`,
     },
     {
@@ -280,10 +302,14 @@ export const STELLAR_TIME_SUBPATHS: readonly TimeSubpathMeta[] = [
         name: "Runtime Probe",
         subpath: "stellar-time/probe",
         category: "timezone-dst",
-        summary: "Stage 4 Temporal capability check for lazy polyfill loading",
+        tldr: "Tiny runtime feature check for native Stage 4 Temporal support.",
         keyExports: "hasTemporalSupport, assertTemporalSupport",
-        useCase:
-            "Loading temporal-polyfill only when native Temporal is absent",
+        whenToUse:
+            "Lazy-loading temporal-polyfill only in runtimes that do not ship Temporal natively.",
+        example: `import { hasTemporalSupport } from "stellar-time/probe";
+if (!hasTemporalSupport()) {
+    await import("temporal-polyfill/global");
+}`,
         docsUrl: `${DOCS_BASE}/probe/`,
     },
     {
@@ -291,11 +317,14 @@ export const STELLAR_TIME_SUBPATHS: readonly TimeSubpathMeta[] = [
         name: "Intervals",
         subpath: "stellar-time/interval",
         category: "interval-business",
-        summary:
-            "Immutable date/instant/zoned intervals, set algebra, and non-drifting eachInterval",
+        tldr: "Immutable date, instant, and zoned intervals with O(n log n) set algebra and non-drifting lazy splits.",
         keyExports:
             "dateRange, instantInterval, zonedInterval, subtractAll, merge, gaps, splitBy, eachInterval",
-        useCase: "Free-busy availability, billing splits, overlap detection",
+        whenToUse:
+            "Calendar free-busy availability, billing cycle splits, and overlap/gap detection.",
+        example: `import { dateRange, eachInterval } from "stellar-time/interval";
+const range = dateRange(Temporal.PlainDate.from("2026-01-31"), Temporal.PlainDate.from("2026-04-30"), "[)");
+[...eachInterval(range, { months: 1 })];`,
         docsUrl: `${DOCS_BASE}/interval/`,
         demoId: "intervals",
     },
@@ -304,11 +333,14 @@ export const STELLAR_TIME_SUBPATHS: readonly TimeSubpathMeta[] = [
         name: "Business & SLA",
         subpath: "stellar-time/business",
         category: "interval-business",
-        summary:
-            "Holiday-aware business calendars and bidirectional DST-safe working-hours SLAs",
+        tldr: "Holiday-aware business calendars and bidirectional DST-safe working-hours SLA helpers.",
         keyExports:
             "createBusinessCalendar, addBusinessHours, subtractBusinessHours, nextWorkingTime, eachWorkingInterval",
-        useCase: "Support SLA deadlines, settlement dates, holiday observances",
+        whenToUse:
+            "Support ticket SLA deadlines, banking settlement dates, and observed holiday rules.",
+        example: `import { addBusinessHours, createBusinessCalendar } from "stellar-time/business";
+const cal = createBusinessCalendar();
+addBusinessHours(Temporal.Instant.from("2026-06-12T16:00Z"), { hours: 3 }, cal);`,
         docsUrl: `${DOCS_BASE}/business/`,
         demoId: "business",
     },
@@ -317,11 +349,14 @@ export const STELLAR_TIME_SUBPATHS: readonly TimeSubpathMeta[] = [
         name: "Recurrence (RRULE)",
         subpath: "stellar-time/recurrence",
         category: "recurrence-cron",
-        summary:
-            "Lazy DST-safe RFC 5545 recurrence generator with exdates & strict serialization",
+        tldr: "Lazy DST-safe RFC 5545 recurrence generator with exdates and strict RRULE serialization.",
         keyExports:
             "createRecurrenceRule, parseRRule, toRRule, occurrences, occurrencesBetween, nextOccurrence",
-        useCase: "Calendar series, billing cycles, nth-weekday meetings",
+        whenToUse:
+            "Recurring calendar series, subscription billing dates, and nth-weekday schedules.",
+        example: `import { occurrences, parseRRule } from "stellar-time/recurrence";
+const rule = parseRRule("FREQ=MONTHLY;BYDAY=3TU;COUNT=3", Temporal.ZonedDateTime.from("2026-01-01T09:00[UTC]"));
+[...occurrences(rule)];`,
         docsUrl: `${DOCS_BASE}/recurrence/`,
         demoId: "schedules",
     },
@@ -330,12 +365,14 @@ export const STELLAR_TIME_SUBPATHS: readonly TimeSubpathMeta[] = [
         name: "Cron Schedules",
         subpath: "stellar-time/cron",
         category: "recurrence-cron",
-        summary:
-            "5- and 6-field Vixie cron with AND/OR day matching, fast jumping & DST policies",
+        tldr: "5- and 6-field Vixie cron engine with AND/OR day matching, fast jumping, and explicit DST policies.",
         keyExports:
             "parseCron, nextCronRun, previousCronRun, cronRunsBetween, matchesCron",
-        useCase:
-            "Background job schedulers, timezone-aware maintenance triggers",
+        whenToUse:
+            "Background job schedulers, timezone-aware maintenance windows, and cron validation.",
+        example: `import { nextCronRun, parseCron } from "stellar-time/cron";
+const job = parseCron("0 9 */2 * MON", { timeZone: "America/New_York" });
+nextCronRun(job, Temporal.ZonedDateTime.from("2026-06-01T00:00[America/New_York]"));`,
         docsUrl: `${DOCS_BASE}/cron/`,
         demoId: "schedules",
     },

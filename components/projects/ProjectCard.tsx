@@ -245,7 +245,7 @@ export function ProjectCard({
             ) : (
                 <div className="relative z-10 mt-5 border-t border-(--border) pt-4">
                     <p className="font-mono text-xs text-content-muted">
-                        In design &amp; prototyping — interactive showcase and
+                        In design &amp; prototyping. Interactive showcase and
                         npm release coming soon.
                     </p>
                 </div>

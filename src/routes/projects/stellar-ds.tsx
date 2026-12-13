@@ -36,7 +36,9 @@ const CATALOG_ITEMS: readonly CatalogRowItem[] = STELLAR_STRUCTURES.map(
         subpath: item.subpath,
         category: item.category,
         detail: item.complexity,
-        summary: `${item.backing} — ${item.useCase}`,
+        tldr: item.tldr,
+        whenToUse: item.whenToUse,
+        example: item.example,
         docsUrl: item.docsUrl,
         demoId: item.demoId,
     })
@@ -51,7 +53,7 @@ export const Route = createFileRoute("/projects/stellar-ds")({
     loader: () => loadStellarDsSnippets(),
     head: () =>
         buildPageHead({
-            title: "stellar-ds — Interactive Data Structures Showcase",
+            title: "stellar-ds: Interactive Data Structures Showcase",
             description:
                 "Explore stellar-ds v2.0.0: 27 zero-dependency, pure-ESM, TypeScript-native data structures with live demos and a searchable API catalog.",
             path: "/projects/stellar-ds",
@@ -99,7 +101,7 @@ function StellarDsProjectPage(): React.ReactElement {
 
             <PageHeader
                 title="stellar-ds"
-                description="Zero-dependency, pure-ESM, TypeScript-native data structures — 27 structures and 29 subpath exports running live in your browser."
+                description="Zero-dependency, pure-ESM, TypeScript-native data structures. 27 structures and 29 subpath exports running live in your browser."
                 showBackLink={false}
                 showDivider
             />
@@ -108,7 +110,6 @@ function StellarDsProjectPage(): React.ReactElement {
                 <ProjectShowcaseHeader
                     packageName="stellar-ds"
                     version="2.0.0"
-                    accent="primary"
                     docsUrl="https://stellar-ds.hamadeh.dev"
                     repoUrl="https://github.com/masomh-personal/stellar-ds"
                     npmUrl="https://www.npmjs.com/package/stellar-ds"
@@ -148,7 +149,7 @@ function StellarDsProjectPage(): React.ReactElement {
                             ))}
                         </TabsList>
 
-                        <StellarSnippetsContext value={snippets}>
+                        <StellarSnippetsContext value={snippets.demos}>
                             <div className="surface-card radius-card p-5 sm:p-6">
                                 <TabsContent value="caches">
                                     <CacheWorkbench />
@@ -179,6 +180,7 @@ function StellarDsProjectPage(): React.ReactElement {
                     accent="primary"
                     categories={CATALOG_CATEGORIES}
                     items={CATALOG_ITEMS}
+                    highlightedExamples={snippets.catalog}
                     onTryDemo={handleTryDemo}
                 />
             </PageSection>
