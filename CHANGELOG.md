@@ -2,6 +2,12 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.11.1 - 2026-12-12
+
+### Fixed
+
+- Eliminated Cumulative Layout Shift (CLS `0.181` to `0.001` on mobile, `0` on desktop) on `/projects/stellar-time` by rendering the playground tab bar immediately and reserving matching card height while `Temporal` initializes, bringing Lighthouse Performance to 100 across mobile and desktop.
+
 ## 4.11.0 - 2026-12-12
 
 ### Added
