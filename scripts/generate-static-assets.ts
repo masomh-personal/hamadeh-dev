@@ -21,7 +21,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 import { format as formatTemporal } from "stellar-time/format";
-import { parsePlainDate } from "stellar-time/parse";
+import { parseIsoDate } from "stellar-time/parse";
 import {
     getRelatedPosts,
     getSeriesNavigation,
@@ -79,7 +79,7 @@ function formatRssPubDate(publishedAt?: string): string | null {
         return null;
     }
     try {
-        const plainDate = parsePlainDate(publishedAt, "YYYY-MM-DD");
+        const plainDate = parseIsoDate(publishedAt);
         return formatTemporal(plainDate, "ddd, DD MMM YYYY [00:00:00 GMT]", {
             locale: "en-US",
         });
@@ -93,7 +93,7 @@ function formatSitemapLastmod(publishedAt?: string): string | null {
         return null;
     }
     try {
-        const plainDate = parsePlainDate(publishedAt, "YYYY-MM-DD");
+        const plainDate = parseIsoDate(publishedAt);
         return formatTemporal(plainDate, "YYYY-MM-DD");
     } catch {
         return null;
@@ -166,6 +166,7 @@ function buildSitemapXml(
             url: absoluteUrl(`/practice/${problem.slug}`),
             changefreq: "monthly",
             priority: "0.7",
+            lastmod: formatSitemapLastmod(problem.publishedAt),
         })),
     ];
 

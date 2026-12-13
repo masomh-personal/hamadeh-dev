@@ -56,7 +56,7 @@ interface ContentListingProps<TItem extends { slug: string }> {
     buildSearchParams: (
         q: string | null
     ) => Record<string, string | number | undefined>;
-    /** Optional prefix suggestion resolver (e.g. TrieMap autocomplete). */
+    /** Optional prefix suggestion resolver (e.g. RadixTree autocomplete). */
     getSuggestions?: (query: string) => SearchSuggestionOption[];
     resultsAriaLabel: string;
     singularNoun: string;

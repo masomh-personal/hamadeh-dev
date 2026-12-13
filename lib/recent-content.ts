@@ -1,5 +1,5 @@
 import { compareTemporal } from "stellar-time/compare";
-import { parsePlainDate } from "stellar-time/parse";
+import { parseIsoDate } from "stellar-time/parse";
 
 export interface RecencySortable {
     title: string;
@@ -11,7 +11,7 @@ function tryParsePublishedDate(value?: string): Temporal.PlainDate | null {
         return null;
     }
     try {
-        return parsePlainDate(value, "YYYY-MM-DD");
+        return parseIsoDate(value);
     } catch {
         return null;
     }

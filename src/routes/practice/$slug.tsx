@@ -59,6 +59,7 @@ function PracticeDetailPage(): React.ReactElement {
         "@type": "TechArticle",
         headline: problem.title,
         description: problem.excerpt,
+        ...(problem.publishedAt ? { datePublished: problem.publishedAt } : {}),
         inLanguage: "en-US",
         wordCount,
         image: absoluteUrl(`/practice/${problem.slug}/opengraph-image.png`),

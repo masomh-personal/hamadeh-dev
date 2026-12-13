@@ -67,6 +67,7 @@ function BlogPostPage(): React.ReactElement {
         "@type": "BlogPosting",
         headline: post.title,
         description: post.excerpt,
+        ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
         inLanguage: "en-US",
         wordCount,
         image: absoluteUrl(`/blog/${post.slug}/opengraph-image.png`),

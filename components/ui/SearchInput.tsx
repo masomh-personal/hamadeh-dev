@@ -23,7 +23,7 @@ export interface SearchInputProps extends Omit<
     isSearching?: boolean;
     /** Visual style of the inline searching indicator. */
     loadingIndicator?: SearchLoadingIndicator;
-    /** Optional prefix autocomplete suggestions (e.g. from TrieMap). */
+    /** Optional prefix autocomplete suggestions (e.g. from RadixTree). */
     suggestions?: readonly SearchInputSuggestion[];
     onSelectSuggestion?: (suggestion: string) => void;
 }
@@ -109,7 +109,7 @@ function SearchingIndicator({
 
 /**
  * Compact search input with built-in keyboard shortcuts (Enter to submit
- * immediately, Escape to clear), optional TrieMap prefix suggestion dropdown,
+ * immediately, Escape to clear), optional RadixTree prefix suggestion dropdown,
  * and an inline searching indicator that replaces the clear button while searching.
  */
 export function SearchInput({
