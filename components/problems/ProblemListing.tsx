@@ -8,7 +8,7 @@ import {
     type ProblemTagCount,
 } from "@/lib/problem-listing";
 import {
-    buildSuggestionTrie,
+    buildSuggestionIndex,
     getPrefixSuggestions,
 } from "@/lib/search-suggestions";
 import { ProblemPostCard } from "./ProblemPostCard";
@@ -29,8 +29,8 @@ export function ProblemListing({
     tagCounts,
     search,
 }: ProblemListingProps): React.ReactElement {
-    const suggestionTrie = useMemo(
-        () => buildSuggestionTrie(problems),
+    const suggestionIndex = useMemo(
+        () => buildSuggestionIndex(problems),
         [problems]
     );
 
@@ -90,7 +90,7 @@ export function ProblemListing({
             }
             buildSearchParams={(q) => (q ? { q } : {})}
             getSuggestions={(query) =>
-                getPrefixSuggestions(suggestionTrie, query)
+                getPrefixSuggestions(suggestionIndex, query)
             }
             resultsAriaLabel="Coding practice"
             singularNoun="entry"

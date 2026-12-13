@@ -1,4 +1,4 @@
-import { TrieMap } from "stellar-ds/trie";
+import { RadixTree } from "stellar-ds/radix-tree";
 import { normalizeSearchQuery } from "./blog-search";
 
 export interface SuggestionSourceItem {
@@ -57,14 +57,15 @@ function extractTitleTokens(title: string): string[] {
 }
 
 /**
- * Builds a `TrieMap`-backed prefix index from tags, full titles, and title
- * word tokens so `/blog` and `/practice` search boxes offer O(m + k)
- * autocomplete whether the user types a topic tag, title start, or keyword.
+ * Builds a path-compressed `RadixTree` prefix index from tags, full titles,
+ * and title word tokens so `/blog` and `/practice` search boxes offer O(m + k)
+ * autocomplete with compact edge storage whether the user types a topic tag,
+ * title start, or keyword.
  */
-export function buildSuggestionTrie(
+export function buildSuggestionIndex(
     items: readonly SuggestionSourceItem[]
-): TrieMap<SearchSuggestion[]> {
-    const trie = new TrieMap<SearchSuggestion[]>();
+): RadixTree<SearchSuggestion[]> {
+    const index = new RadixTree<SearchSuggestion[]>();
 
     const addEntry = (
         rawKey: string,
@@ -76,7 +77,7 @@ export function buildSuggestionTrie(
         if (key.length < MIN_TERM_LENGTH) {
             return;
         }
-        const bucket = trie.get(key) ?? [];
+        const bucket = index.get(key) ?? [];
         const existingIndex = bucket.findIndex(
             (entry) =>
                 entry.label.toLowerCase() === label.toLowerCase() &&
@@ -89,7 +90,7 @@ export function buildSuggestionTrie(
             }
         } else {
             bucket.push({ label, kind, weight });
-            trie.set(key, bucket);
+            index.set(key, bucket);
         }
     };
 
@@ -110,15 +111,15 @@ export function buildSuggestionTrie(
         }
     }
 
-    return trie;
+    return index;
 }
 
 /**
- * Queries a prebuilt `TrieMap` for up to `limit` prefix suggestions matching
+ * Queries a prebuilt `RadixTree` for up to `limit` prefix suggestions matching
  * the normalized user input.
  */
 export function getPrefixSuggestions(
-    trie: TrieMap<SearchSuggestion[]>,
+    index: RadixTree<SearchSuggestion[]>,
     rawQuery: string,
     limit = 6
 ): SearchSuggestionOption[] {
@@ -132,7 +133,7 @@ export function getPrefixSuggestions(
     }
 
     const matches = new Map<string, SearchSuggestion>();
-    for (const [, bucket] of trie.prefixEntries(normalized)) {
+    for (const [, bucket] of index.prefixEntries(normalized)) {
         for (const suggestion of bucket) {
             if (suggestion.label.toLowerCase() === normalized) {
                 continue;

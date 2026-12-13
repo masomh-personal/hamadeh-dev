@@ -8,7 +8,7 @@ import {
 } from "@/lib/blog-listing";
 import type { BlogPostSummary } from "@/lib/content/blog";
 import {
-    buildSuggestionTrie,
+    buildSuggestionIndex,
     getPrefixSuggestions,
 } from "@/lib/search-suggestions";
 import { BlogPostCard } from "./BlogPostCard";
@@ -29,7 +29,7 @@ export function BlogListing({
     tagCounts,
     search,
 }: BlogListingProps): React.ReactElement {
-    const suggestionTrie = useMemo(() => buildSuggestionTrie(posts), [posts]);
+    const suggestionIndex = useMemo(() => buildSuggestionIndex(posts), [posts]);
 
     const tagOptions: FilterOption[] = tagCounts.map(({ tag, count }) => {
         const { text, color, bgColor, lightColor, lightBgColor } =
@@ -86,7 +86,7 @@ export function BlogListing({
             }
             buildSearchParams={(q) => (q ? { q } : {})}
             getSuggestions={(query) =>
-                getPrefixSuggestions(suggestionTrie, query)
+                getPrefixSuggestions(suggestionIndex, query)
             }
             resultsAriaLabel="Blog posts"
             singularNoun="post"

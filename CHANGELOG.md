@@ -2,6 +2,17 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.11.2 - 2026-12-12
+
+### Changed
+
+- Upgraded `/blog` and `/practice` prefix search autocomplete (`lib/search-suggestions.ts`) from `TrieMap` (`stellar-ds/trie`) to path-compressed `RadixTree` (`stellar-ds/radix-tree`), collapsing long title chains into compact edges and sharing the `0.98 kB` gzipped chunk across listings and `/projects/stellar-ds`.
+- Switched build-time ISO date parsing in `lib/recent-content.ts` and `scripts/generate-static-assets.ts` to `parseIsoDate` (`stellar-time/parse`), added `<lastmod>` to `/practice/*` entries in `sitemap.xml`, and emitted `datePublished` in `BlogPosting` and `TechArticle` JSON-LD.
+
+### Fixed
+
+- Enforced strict calendar date validation for frontmatter `publishedAt` in `lib/schemas.ts` via `stellar-time/parse` (`parseIsoDate`) with unit test coverage in `lib/schemas.test.ts`, rejecting impossible dates such as `2026-02-29` and `2026-02-30` at build time.
+
 ## 4.11.1 - 2026-12-12
 
 ### Fixed

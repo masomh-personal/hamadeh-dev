@@ -3,6 +3,7 @@
  * Lightweight (~1KB vs Zod's ~14KB) with excellent TypeScript inference
  */
 
+import { parseIsoDate } from "stellar-time/parse";
 import * as v from "valibot";
 
 /**
@@ -66,6 +67,23 @@ export type ProblemTag = (typeof PROBLEM_TAGS)[number];
 export const SLUG_REGEX = /^[a-z0-9-]+$/;
 export const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
+function isValidIsoDate(value: string): boolean {
+    try {
+        parseIsoDate(value);
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+const PublishedAtSchema = v.optional(
+    v.pipe(
+        v.string(),
+        v.regex(ISO_DATE_REGEX, "publishedAt must use YYYY-MM-DD format"),
+        v.check(isValidIsoDate, "publishedAt must be a valid calendar date")
+    )
+);
+
 /**
  * Problem Frontmatter Schema
  * Validates required fields for code problem markdown files
@@ -115,12 +133,7 @@ export const ProblemFrontmatterSchema = v.object({
             v.maxLength(3, "At most 3 tags are allowed")
         )
     ),
-    publishedAt: v.optional(
-        v.pipe(
-            v.string(),
-            v.regex(ISO_DATE_REGEX, "publishedAt must use YYYY-MM-DD format")
-        )
-    ),
+    publishedAt: PublishedAtSchema,
     featured: v.optional(v.boolean()),
 });
 
@@ -151,12 +164,7 @@ export const BlogFrontmatterSchema = v.object({
             v.maxLength(3, "At most 3 tags are allowed")
         )
     ),
-    publishedAt: v.optional(
-        v.pipe(
-            v.string(),
-            v.regex(ISO_DATE_REGEX, "publishedAt must use YYYY-MM-DD format")
-        )
-    ),
+    publishedAt: PublishedAtSchema,
     featured: v.optional(v.boolean()),
     series: v.optional(v.pipe(v.string(), v.minLength(1))),
     seriesOrder: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1))),
