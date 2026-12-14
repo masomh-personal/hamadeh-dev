@@ -7,14 +7,12 @@ import {
     HiTerminal,
 } from "react-icons/hi";
 import { SiGithub, SiNpm } from "react-icons/si";
-import { Badge } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
 type PackageManager = "bun" | "npm" | "pnpm" | "yarn";
 
 interface ProjectShowcaseHeaderProps {
     packageName: string;
-    version: string;
     docsUrl: string;
     repoUrl: string;
     npmUrl: string;
@@ -31,7 +29,6 @@ const PM_THEMES: Record<
     PackageManager,
     {
         dataAccent: "secondary" | "danger" | "tertiary" | "primary";
-        badgeVariant: "secondary" | "error" | "tertiary" | "primary";
         activePm: string;
         terminal: string;
         focusRing: string;
@@ -41,7 +38,6 @@ const PM_THEMES: Record<
 > = {
     bun: {
         dataAccent: "secondary",
-        badgeVariant: "secondary",
         activePm: "bg-secondary/18 text-secondary",
         terminal: "text-secondary",
         focusRing: "focus-visible:ring-secondary/60",
@@ -50,7 +46,6 @@ const PM_THEMES: Record<
     },
     npm: {
         dataAccent: "danger",
-        badgeVariant: "error",
         activePm: "bg-danger/18 text-danger",
         terminal: "text-danger",
         focusRing: "focus-visible:ring-danger/60",
@@ -59,7 +54,6 @@ const PM_THEMES: Record<
     },
     pnpm: {
         dataAccent: "tertiary",
-        badgeVariant: "tertiary",
         activePm: "bg-tertiary/18 text-tertiary",
         terminal: "text-tertiary",
         focusRing: "focus-visible:ring-tertiary/60",
@@ -68,7 +62,6 @@ const PM_THEMES: Record<
     },
     yarn: {
         dataAccent: "primary",
-        badgeVariant: "primary",
         activePm: "bg-primary/18 text-primary",
         terminal: "text-primary",
         focusRing: "focus-visible:ring-primary/60",
@@ -79,7 +72,6 @@ const PM_THEMES: Record<
 
 export function ProjectShowcaseHeader({
     packageName,
-    version,
     docsUrl,
     repoUrl,
     npmUrl,
@@ -123,32 +115,25 @@ export function ProjectShowcaseHeader({
             className="surface-card radius-card card-chrome accent-bar-static flex flex-col gap-3 p-4 pl-5 lg:flex-row lg:items-center lg:justify-between"
         >
             <div className="flex min-w-0 flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-                <div className="flex items-center justify-between gap-2 sm:contents">
-                    <Badge
-                        text={`v${version}`}
-                        variant={theme.badgeVariant}
-                        size="sm"
-                    />
-                    <fieldset className="inline-flex shrink-0 rounded border border-(--border) bg-surface p-0.5 font-mono text-[0.6875rem] sm:hidden">
-                        <legend className="sr-only">Package manager</legend>
-                        {PACKAGE_MANAGERS.map((pm) => (
-                            <button
-                                key={pm}
-                                type="button"
-                                onClick={() => setPkgManager(pm)}
-                                aria-pressed={pkgManager === pm}
-                                className={cn(
-                                    "cursor-pointer rounded px-1.5 py-0.5 font-semibold transition-colors",
-                                    pkgManager === pm
-                                        ? theme.activePm
-                                        : "text-content-muted hover:text-heading"
-                                )}
-                            >
-                                {pm}
-                            </button>
-                        ))}
-                    </fieldset>
-                </div>
+                <fieldset className="inline-flex w-fit shrink-0 rounded border border-(--border) bg-surface p-0.5 font-mono text-[0.6875rem] sm:hidden">
+                    <legend className="sr-only">Package manager</legend>
+                    {PACKAGE_MANAGERS.map((pm) => (
+                        <button
+                            key={pm}
+                            type="button"
+                            onClick={() => setPkgManager(pm)}
+                            aria-pressed={pkgManager === pm}
+                            className={cn(
+                                "cursor-pointer rounded px-1.5 py-0.5 font-semibold transition-colors",
+                                pkgManager === pm
+                                    ? theme.activePm
+                                    : "text-content-muted hover:text-heading"
+                            )}
+                        >
+                            {pm}
+                        </button>
+                    ))}
+                </fieldset>
 
                 <div className="flex w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-(--border) bg-surface-bar px-2.5 py-1.5 sm:w-auto">
                     <div className="flex min-w-0 items-center gap-2">

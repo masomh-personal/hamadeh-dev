@@ -45,7 +45,6 @@ test.describe("Projects hub and stellar library showcases", () => {
         await expect(
             page.getByRole("heading", { level: 1, name: "stellar-ds" })
         ).toBeVisible();
-        await expect(page.getByText("v2.0.0", { exact: true })).toBeVisible();
 
         // Flagship demo 1: Cache Eviction
         await expect(
@@ -117,7 +116,6 @@ test.describe("Projects hub and stellar library showcases", () => {
         await expect(
             page.getByRole("heading", { level: 1, name: "stellar-time" })
         ).toBeVisible();
-        await expect(page.getByText("v2.0.0", { exact: true })).toBeVisible();
 
         // Flagship demo 1: DST Traps
         await expect(

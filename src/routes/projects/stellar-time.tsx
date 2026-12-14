@@ -56,7 +56,7 @@ export const Route = createFileRoute("/projects/stellar-time")({
         buildPageHead({
             title: "stellar-time: Interactive Temporal Date & Time Showcase",
             description:
-                "Explore stellar-time v2.0.0: 12 zero-dependency, pure-ESM subpath exports built on TC39 Stage 4 Temporal with live demos and a searchable API catalog.",
+                "Explore stellar-time: 12 zero-dependency, pure-ESM subpath exports built on TC39 Stage 4 Temporal with live demos and a searchable API catalog.",
             path: "/projects/stellar-time",
         }),
     component: StellarTimeProjectPage,
@@ -136,7 +136,6 @@ function StellarTimeProjectPage(): React.ReactElement {
             <PageSection>
                 <ProjectShowcaseHeader
                     packageName="stellar-time"
-                    version="2.0.0"
                     docsUrl="https://stellar-time.hamadeh.dev"
                     repoUrl="https://github.com/masomh-personal/stellar-time"
                     npmUrl="https://www.npmjs.com/package/stellar-time"

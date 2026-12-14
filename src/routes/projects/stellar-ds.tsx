@@ -55,7 +55,7 @@ export const Route = createFileRoute("/projects/stellar-ds")({
         buildPageHead({
             title: "stellar-ds: Interactive Data Structures Showcase",
             description:
-                "Explore stellar-ds v2.0.0: 27 zero-dependency, pure-ESM, TypeScript-native data structures with live demos and a searchable API catalog.",
+                "Explore stellar-ds: 27 zero-dependency, pure-ESM, TypeScript-native data structures with live demos and a searchable API catalog.",
             path: "/projects/stellar-ds",
         }),
     component: StellarDsProjectPage,
@@ -109,7 +109,6 @@ function StellarDsProjectPage(): React.ReactElement {
             <PageSection>
                 <ProjectShowcaseHeader
                     packageName="stellar-ds"
-                    version="2.0.0"
                     docsUrl="https://stellar-ds.hamadeh.dev"
                     repoUrl="https://github.com/masomh-personal/stellar-ds"
                     npmUrl="https://www.npmjs.com/package/stellar-ds"
@@ -123,7 +122,7 @@ function StellarDsProjectPage(): React.ReactElement {
                             Live Playground
                         </h2>
                         <span className="font-mono text-xs text-content-muted">
-                            5 flagship demos powered by stellar-ds v2.0.0
+                            5 flagship demos powered by stellar-ds
                         </span>
                     </div>
 
