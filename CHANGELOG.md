@@ -2,6 +2,12 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.11.3 - 2026-12-14
+
+### Changed
+
+- Removed static version badges and hardcoded `v2.0.0` strings from `stellar-ds` and `stellar-time` project cards (`lib/projects.ts`, `components/projects/ProjectCard.tsx`) and interactive showcase headers (`components/projects/ProjectShowcaseHeader.tsx`, `src/routes/projects/stellar-ds.tsx`, `src/routes/projects/stellar-time.tsx`) so library cards do not go stale between package releases.
+
 ## 4.11.2 - 2026-12-12
 
 ### Changed

@@ -108,11 +108,15 @@ export function ProjectCard({
                             <Heading className="font-heading text-xl font-bold text-heading sm:text-2xl">
                                 {project.name}
                             </Heading>
-                            <Badge
-                                text={project.statusLabel}
-                                variant={STATUS_BADGE_VARIANT[project.status]}
-                                size="sm"
-                            />
+                            {project.statusLabel ? (
+                                <Badge
+                                    text={project.statusLabel}
+                                    variant={
+                                        STATUS_BADGE_VARIANT[project.status]
+                                    }
+                                    size="sm"
+                                />
+                            ) : null}
                         </div>
                         <p className="text-content-muted mt-1 text-sm leading-relaxed">
                             {project.tagline}

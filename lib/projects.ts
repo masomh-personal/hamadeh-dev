@@ -8,8 +8,7 @@ export interface ProjectEntry {
     tagline: string;
     summary: string;
     status: ProjectStatus;
-    statusLabel: string;
-    version?: string;
+    statusLabel?: string;
     accent: CardAccent;
     /** Internal showcase route when the project has an interactive page. */
     href?: string;
@@ -29,8 +28,6 @@ export const PROJECTS: readonly ProjectEntry[] = [
         summary:
             "A focused collection of 27 classic and systems-grade data structures built from scratch with modern TypeScript, strict contracts, and 29 tree-shakeable subpath exports. Published v2.0 with SLSA v1 provenance to bring clean syntax, predictable Big-O behavior, and zero runtime bloat to Node.js, Bun, Deno, and browser apps.",
         status: "active",
-        statusLabel: "v2.0.0",
-        version: "2.0.0",
         accent: "primary",
         href: "/projects/stellar-ds",
         docsUrl: "https://stellar-ds.hamadeh.dev",
@@ -58,8 +55,6 @@ export const PROJECTS: readonly ProjectEntry[] = [
         summary:
             "12 tree-shakeable ESM subpath exports built directly on TC39 Stage 4 Temporal with zero wrapper classes. Covers token formatting, strict RFC 3339/9557 and ISO week-date parsing, CLDR locale calendar grids, DST-safe timezone inspection, free-busy intervals, business-day SLAs, RFC 5545 recurrence rules, and Vixie cron schedules.",
         status: "active",
-        statusLabel: "v2.0.0",
-        version: "2.0.0",
         accent: "violet",
         href: "/projects/stellar-time",
         docsUrl: "https://stellar-time.hamadeh.dev",
