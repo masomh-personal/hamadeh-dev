@@ -51,7 +51,7 @@ export const PROJECTS: readonly ProjectEntry[] = [
         slug: "stellar-time",
         name: "stellar-time",
         tagline:
-            "Zero-dependency, pure-ESM date, time, and scheduling utilities built on TC39 Temporal",
+            "Zero-dependency, pure-ESM Temporal date, time, and scheduling",
         summary:
             "12 tree-shakeable ESM subpath exports built directly on TC39 Stage 4 Temporal with zero wrapper classes. Covers token formatting, strict RFC 3339/9557 and ISO week-date parsing, CLDR locale calendar grids, DST-safe timezone inspection, free-busy intervals, business-day SLAs, RFC 5545 recurrence rules, and Vixie cron schedules.",
         status: "active",

@@ -2,6 +2,12 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.11.4 - 2026-12-14
+
+### Changed
+
+- Shortened the `stellar-time` project card tagline in `lib/projects.ts` to match `stellar-ds`'s single-line length so side-by-side Featured Projects cards align cleanly.
+
 ## 4.11.3 - 2026-12-14
 
 ### Changed
