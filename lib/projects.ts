@@ -16,6 +16,10 @@ export interface ProjectEntry {
     repoUrl?: string;
     npmPackage?: string;
     installCommand?: string;
+    /** Showcase card semver line (e.g. `v2.0`). */
+    version?: string;
+    /** Three short monospace facts for the project card stat strip. */
+    stats?: readonly [string, string, string];
     focusAreas: readonly string[];
     highlights: readonly string[];
 }
@@ -34,6 +38,8 @@ export const PROJECTS: readonly ProjectEntry[] = [
         repoUrl: "https://github.com/masomh-personal/stellar-ds",
         npmPackage: "stellar-ds",
         installCommand: "bun add stellar-ds",
+        version: "v2.0",
+        stats: ["27 structures", "0 runtime deps", "SLSA v1"],
         focusAreas: [
             "TypeScript-Native",
             "Zero Dependencies",
@@ -61,6 +67,8 @@ export const PROJECTS: readonly ProjectEntry[] = [
         repoUrl: "https://github.com/masomh-personal/stellar-time",
         npmPackage: "stellar-time",
         installCommand: "bun add stellar-time",
+        version: "v1.0",
+        stats: ["12 ESM modules", "Stage 4 Temporal", "0 wrappers"],
         focusAreas: [
             "TC39 Temporal",
             "Zero Wrapper Classes",
