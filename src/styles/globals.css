@@ -419,6 +419,35 @@
     text-transform: uppercase;
 }
 
+@utility nav-hover {
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        pointer-events: none;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--surface-overlay);
+        opacity: 0;
+        transition: opacity 200ms ease-out;
+    }
+
+    @media (hover: hover) {
+        &:hover::before {
+            opacity: 1;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &::before {
+            transition: none;
+        }
+    }
+}
+
 @utility editorial-row {
     position: relative;
 

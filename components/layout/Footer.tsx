@@ -22,9 +22,9 @@ const GITHUB_PROFILE_URL = "https://github.com/masomh-personal";
 const STACK_PILLS = ["TypeScript", "React", "Systems", "Bun"] as const;
 
 const linkBase =
-    "inline-flex items-center gap-2 text-sm text-content-muted transition-colors duration-150 hover:text-heading focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60";
+    "nav-hover inline-flex items-center gap-2 text-sm font-semibold text-content-muted transition-colors duration-200 ease-out before:-inset-x-2 before:-inset-y-1 hover:text-heading focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60";
 
-const iconClass = "h-3.5 w-3.5 shrink-0 text-content-muted";
+const iconClass = "h-3.5 w-3.5 shrink-0";
 
 export function Footer(): React.ReactElement {
     const version = import.meta.env.VITE_APP_VERSION ?? "?.?.?";
@@ -217,7 +217,7 @@ export function Footer(): React.ReactElement {
                         />
                         <RouterLink
                             to="/projects/hamadeh-dev/case-study"
-                            className="group inline-flex items-center gap-1.5 rounded-sm font-semibold text-primary hover:underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
+                            className="group nav-hover inline-flex items-center gap-1.5 rounded-sm font-semibold text-primary transition-colors duration-200 ease-out before:-inset-x-2 before:-inset-y-1 hover:text-primary-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
                         >
                             How this site is built
                             <HiArrowRight
@@ -232,7 +232,7 @@ export function Footer(): React.ReactElement {
                         target="_blank"
                         rel="noopener noreferrer"
                         title={title || "View GitHub repository"}
-                        className="inline-flex max-w-full items-center gap-2 rounded-md border border-(--border) bg-surface px-2.5 py-1 font-mono text-[0.7rem] text-content-muted transition-colors duration-150 hover:border-(--border-strong) hover:text-heading focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
+                        className="inline-flex max-w-full items-center gap-2 rounded-md border border-(--border) bg-surface px-2.5 py-1 font-mono text-[0.7rem] text-content-muted transition-colors duration-200 ease-out hover:border-(--border-strong) hover:bg-(--surface-overlay) hover:text-heading focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
                     >
                         <span className="sr-only">
                             View GitHub repository:{" "}

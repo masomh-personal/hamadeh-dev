@@ -52,10 +52,10 @@ export function NavLink({ href, icon, accent, children }: NavLinkProps) {
             showIcon={Boolean(icon)}
             data-accent={accent}
             className={cn(
-                "section-tone relative mx-0 inline-flex h-full items-center gap-1.5 px-1 text-xs font-extrabold uppercase tracking-wider no-underline hover:no-underline transition-colors duration-150",
+                "section-tone nav-hover mx-0 inline-flex h-full items-center gap-1.5 px-1 text-xs font-extrabold uppercase tracking-wider no-underline hover:no-underline transition-colors duration-200 before:-inset-x-0.5 before:inset-y-3.5 lg:before:-inset-x-1.25",
                 isActive
                     ? "text-(--section-color) after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-t-full after:bg-(--section-color)"
-                    : "text-content-muted hover:text-heading [&_[data-nav-icon]]:opacity-80 hover:[&_[data-nav-icon]]:opacity-100"
+                    : "text-content-muted hover:text-heading [&_[data-nav-icon]]:opacity-80 [&_[data-nav-icon]]:transition-opacity [&_[data-nav-icon]]:duration-200 hover:[&_[data-nav-icon]]:opacity-100"
             )}
             aria-current={isActive ? "page" : undefined}
         >
