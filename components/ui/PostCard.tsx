@@ -7,9 +7,9 @@ import { handleCardSpotlightMove, parseInternalHref } from "./component-utils";
 
 const titleHoverClasses: Record<CardAccent, string> = {
     primary: "group-hover:text-primary",
-    secondary: "group-hover:text-secondary",
-    violet: "group-hover:text-violet",
-    tertiary: "group-hover:text-tertiary",
+    secondary: "group-hover:text-primary",
+    violet: "group-hover:text-primary",
+    tertiary: "group-hover:text-primary",
 };
 
 interface PostCardProps {
@@ -54,7 +54,7 @@ export function PostCard({
             hash={hash}
             data-accent={accent}
             onPointerMove={handleCardSpotlightMove}
-            className="surface-card radius-card card-chrome card-hover accent-bar-hover group flex h-full min-w-0 flex-col p-4 text-content sm:p-5"
+            className="surface-card radius-card card-chrome card-hover group flex h-full min-w-0 flex-col p-4 text-content sm:p-5"
         >
             <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-1.5">

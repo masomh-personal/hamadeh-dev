@@ -9,13 +9,20 @@ import {
     shouldUseNativeAnchor,
 } from "./component-utils";
 
-export type ActionChipAccent = "primary" | "secondary" | "violet" | "tertiary";
+export type ActionChipAccent =
+    | "primary"
+    | "secondary"
+    | "neutral"
+    | "violet"
+    | "tertiary";
 
 const accentClasses: Record<ActionChipAccent, string> = {
     primary:
         "border-primary/35 bg-primary/10 text-primary hover:border-primary/70 hover:bg-primary/16 focus-visible:ring-primary/70",
     secondary:
         "border-secondary/35 bg-secondary/10 text-secondary hover:border-secondary/70 hover:bg-secondary/16 focus-visible:ring-secondary/70",
+    neutral:
+        "border-(--border) bg-(--surface-overlay) text-content-muted hover:border-(--border-strong) hover:bg-(--surface-overlay-hover) hover:text-heading focus-visible:ring-primary/70",
     violet: "border-violet/35 bg-violet/10 text-violet hover:border-violet/70 hover:bg-violet/16 focus-visible:ring-violet/70",
     tertiary:
         "border-tertiary/35 bg-tertiary/10 text-tertiary hover:border-tertiary/70 hover:bg-tertiary/16 focus-visible:ring-tertiary/70",

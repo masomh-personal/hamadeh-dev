@@ -2,6 +2,8 @@ import { cn } from "@/lib/utils";
 import { BackButton } from "./BackButton";
 
 interface PageHeaderProps {
+    /** Monospace eyebrow kicker rendered above the title */
+    eyebrow?: string;
     /** Main page title (h1) */
     title: string;
     /** Optional avatar/headshot shown to the left of the title */
@@ -23,12 +25,13 @@ interface PageHeaderProps {
 }
 
 const titleSizeClasses = {
-    default: "font-bold text-heading",
-    large: "font-heading text-3xl font-bold leading-tight tracking-tight text-heading md:text-4xl",
+    default: "font-bold tracking-[-0.025em] text-heading",
+    large: "font-heading text-3xl font-bold leading-tight tracking-[-0.032em] text-heading md:text-4xl",
 };
 const PAGE_HEADER_BASE_CLASS = "mb-8 md:mb-10";
 
 export function PageHeader({
+    eyebrow,
     title,
     avatar,
     description,
@@ -41,6 +44,11 @@ export function PageHeader({
 }: PageHeaderProps) {
     const content = (
         <>
+            {eyebrow != null ? (
+                <p className="section-kicker mb-2 text-center md:text-left">
+                    {eyebrow}
+                </p>
+            ) : null}
             <div className="flex flex-col items-center gap-3 md:flex-row md:items-center md:justify-between">
                 <h1
                     className={cn(

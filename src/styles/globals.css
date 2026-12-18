@@ -178,6 +178,8 @@
         --surface-overlay: rgba(255, 255, 255, 0.05);
         --surface-overlay-hover: rgba(255, 255, 255, 0.08);
         --dot-grid-color: rgba(255, 255, 255, 0.055);
+        --hero-light: 14%;
+        --spot-strength: 7%;
         --divider-start: rgba(255, 255, 255, 0.14);
         --divider-mid: rgba(255, 255, 255, 0.06);
         --shadow-card:
@@ -216,6 +218,8 @@
         --surface-overlay: rgba(15, 23, 42, 0.04);
         --surface-overlay-hover: rgba(15, 23, 42, 0.08);
         --dot-grid-color: rgba(15, 23, 42, 0.065);
+        --hero-light: 9%;
+        --spot-strength: 5.5%;
         --divider-start: rgba(15, 23, 42, 0.14);
         --divider-mid: rgba(15, 23, 42, 0.06);
         --shadow-card:
@@ -270,98 +274,26 @@
         line-height: 1.6;
     }
 
-    /* Fixed viewport atmospheric wash + architectural dot-grid (avoids Chrome fixed-bg tile flashes) */
-    body::before {
+    body:has(.hero-luminous-text)::before {
         content: "";
-        position: fixed;
-        inset: 0;
+        position: absolute;
+        inset: 0 0 auto;
+        height: 36rem;
         z-index: -1;
         pointer-events: none;
-        background-image:
+        background:
+            radial-gradient(var(--dot-grid-color) 1px, transparent 1px) center
+                top / 22px 22px,
             radial-gradient(
-                ellipse 58% 44% at 84% 6%,
-                rgba(142, 202, 230, 0.16),
-                transparent 66%
-            ),
-            radial-gradient(
-                ellipse 48% 40% at 14% 12%,
-                rgba(196, 181, 253, 0.13),
-                transparent 64%
-            ),
-            radial-gradient(
-                ellipse 44% 36% at 68% 44%,
-                rgba(149, 213, 178, 0.09),
-                transparent 62%
-            ),
-            radial-gradient(
-                ellipse 38% 32% at 10% 78%,
-                rgba(236, 201, 142, 0.07),
-                transparent 60%
-            ),
-            radial-gradient(
-                1.25px 1.25px at 12px 12px,
-                rgba(244, 244, 245, 0.13),
-                transparent 100%
-            ),
-            radial-gradient(
-                1.75px 1.75px at 12px 12px,
-                rgba(142, 202, 230, 0.34),
-                transparent 100%
-            ),
-            radial-gradient(
-                1.5px 1.5px at 84px 60px,
-                rgba(149, 213, 178, 0.28),
-                transparent 100%
+                ellipse 50% 90% at 82% 5%,
+                color-mix(
+                    in srgb,
+                    var(--color-primary) var(--hero-light),
+                    transparent
+                ),
+                transparent
             );
-        background-size:
-            100% 100%,
-            100% 100%,
-            100% 100%,
-            100% 100%,
-            24px 24px,
-            144px 144px,
-            192px 168px;
-        background-repeat:
-            no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, repeat;
-    }
-
-    :root[data-theme="light"] body::before {
-        background-image:
-            radial-gradient(
-                ellipse 60% 46% at 84% 6%,
-                rgba(96, 174, 214, 0.34),
-                transparent 66%
-            ),
-            radial-gradient(
-                ellipse 50% 42% at 14% 12%,
-                rgba(154, 128, 232, 0.24),
-                transparent 64%
-            ),
-            radial-gradient(
-                ellipse 46% 38% at 68% 44%,
-                rgba(104, 194, 148, 0.26),
-                transparent 62%
-            ),
-            radial-gradient(
-                ellipse 40% 34% at 10% 78%,
-                rgba(224, 168, 86, 0.18),
-                transparent 60%
-            ),
-            radial-gradient(
-                1.5px 1.5px at 12px 12px,
-                rgba(15, 23, 42, 0.22),
-                transparent 100%
-            ),
-            radial-gradient(
-                2px 2px at 12px 12px,
-                rgba(46, 106, 142, 0.5),
-                transparent 100%
-            ),
-            radial-gradient(
-                1.75px 1.75px at 84px 60px,
-                rgba(40, 110, 82, 0.45),
-                transparent 100%
-            );
+        mask-image: linear-gradient(black 32%, transparent);
     }
 
     ::selection {
@@ -388,9 +320,9 @@
     }
 
     h1 {
-        font-size: 1.5rem;
+        font-size: 1.75rem;
         line-height: 1.2;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.025em;
     }
 
     h2 {
@@ -429,7 +361,7 @@
 
     @media (min-width: 768px) {
         h1 {
-            font-size: 1.75rem;
+            font-size: 2.125rem;
         }
 
         h2 {
@@ -444,6 +376,64 @@
 
 @utility text-heading {
     color: var(--heading);
+}
+
+@utility hero-luminous-text {
+    color: var(--heading);
+
+    @supports (background-clip: text) {
+        @media (forced-colors: none) {
+            background-image: linear-gradient(
+                110deg,
+                var(--heading),
+                var(--color-primary)
+            );
+            background-clip: text;
+            color: transparent;
+        }
+    }
+}
+
+@utility portrait-bezel {
+    padding: 1px;
+    background: linear-gradient(
+        135deg,
+        var(--color-primary),
+        var(--color-violet)
+    );
+    box-shadow:
+        var(--shadow-elevated),
+        0 0 40px
+            color-mix(
+                in srgb,
+                var(--color-primary) var(--hero-light),
+                transparent
+            );
+}
+
+@utility section-kicker {
+    font: 600 0.75rem/1.5 var(--font-mono);
+    color: var(--color-primary);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+@utility editorial-row {
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 22% auto 22% 0;
+        width: 2px;
+        background: var(--color-primary);
+        opacity: 0;
+        transition: opacity var(--duration-fast);
+    }
+
+    &:is(:hover, :focus-visible)::before {
+        opacity: 1;
+    }
 }
 
 @utility text-content {
@@ -512,57 +502,6 @@
     }
 }
 
-/* 3px left-edge accent bars: static (always visible), hover (clickable tiles), hero (intensified) */
-@utility accent-bar-static {
-    &::after {
-        content: "";
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: 3px;
-        z-index: 2;
-        pointer-events: none;
-        background-color: var(--card-accent, var(--color-primary));
-    }
-}
-
-@utility accent-bar-hover {
-    &::after {
-        content: "";
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: 3px;
-        z-index: 2;
-        pointer-events: none;
-        background-color: var(--card-accent, var(--color-primary));
-        opacity: 0;
-        transition: opacity var(--duration-fast) ease-out;
-    }
-
-    &:hover::after,
-    &:focus-visible::after {
-        opacity: 1;
-    }
-}
-
-@utility accent-bar-hero {
-    &::after {
-        content: "";
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: 3px;
-        z-index: 2;
-        pointer-events: none;
-        background-color: var(--card-accent, var(--color-primary));
-        opacity: 0.65;
-        transition: opacity var(--duration-fast) ease-out;
-    }
-
-    &:hover::after,
-    &:focus-visible::after {
-        opacity: 1;
-    }
-}
-
 /* Solid accent-tinted callout surface (10% dark / 7% light) with 30% border and 3px left bar */
 .callout-surface {
     --callout-accent: var(--color-primary);
@@ -608,48 +547,52 @@
     --callout-mix: 7%;
 }
 
-@utility card-hover {
-    --card-accent: var(--color-primary);
+@utility card-top-rim {
     position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0 16px auto;
+        height: 1px;
+        pointer-events: none;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            var(--card-accent, var(--color-primary)),
+            transparent
+        );
+        opacity: 0.65;
+    }
+}
+
+@utility card-hover {
+    @apply card-chrome;
     isolation: isolate;
     transition:
         transform var(--duration-base) var(--ease-out-expo),
-        border-color var(--duration-base) ease-out,
-        box-shadow var(--duration-base) ease-out,
-        background-color var(--duration-base) ease-out;
+        border-color var(--duration-fast) ease-out,
+        box-shadow var(--duration-fast) ease-out,
+        background-color var(--duration-fast) ease-out;
 
-    &[data-accent="secondary"] {
-        --card-accent: var(--color-secondary);
-    }
-
-    &[data-accent="violet"] {
-        --card-accent: var(--color-violet);
-    }
-
-    &[data-accent="tertiary"] {
-        --card-accent: var(--color-tertiary);
-    }
-
-    & > * {
-        position: relative;
-        z-index: 1;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
         &::before {
             content: "";
             position: absolute;
             inset: 0;
-            z-index: 0;
-            border-radius: inherit;
+            z-index: -1;
             pointer-events: none;
-            opacity: 0;
             background: radial-gradient(
                 320px circle at var(--spot-x, 50%) var(--spot-y, 0%),
-                color-mix(in srgb, var(--card-accent) 8.5%, transparent),
-                transparent 65%
+                color-mix(
+                    in srgb,
+                    var(--card-accent) var(--spot-strength),
+                    transparent
+                ),
+                transparent
             );
-            transition: opacity var(--duration-base) ease-out;
+            opacity: 0;
+            transition: opacity var(--duration-base);
         }
 
         &:hover::before {
@@ -659,14 +602,9 @@
 
     &:hover,
     &:focus-visible {
-        transform: translateY(-1px);
-        border-color: color-mix(in srgb, var(--card-accent) 48%, transparent);
-        background-color: var(--color-surface-elevated);
-        box-shadow:
-            inset 0 1px 0 var(--specular-top-hover),
-            0 0 24px -6px
-                color-mix(in srgb, var(--card-accent) 22%, transparent),
-            0 6px 16px rgba(0, 0, 0, 0.18);
+        transform: translateY(-2px);
+        border-color: color-mix(in srgb, var(--card-accent) 44%, transparent);
+        box-shadow: var(--shadow-elevated);
     }
 
     &:focus-visible {
@@ -1142,19 +1080,11 @@ samp {
     transform-origin: left center;
     transform: scaleX(0);
     will-change: transform;
-    background: linear-gradient(
-        90deg,
-        var(--color-primary),
-        var(--color-secondary)
-    );
+    background-color: var(--color-primary);
 }
 
 .reading-progress-bar-secondary {
-    background: linear-gradient(
-        90deg,
-        var(--color-secondary),
-        var(--color-primary)
-    );
+    background-color: var(--color-primary);
 }
 
 @keyframes headingSpotlight {
@@ -1213,8 +1143,9 @@ samp {
         animation-duration: 0.01ms !important;
     }
 
-    .card-hover::before {
-        display: none;
+    .card-hover,
+    .editorial-row::before {
+        transition: none;
     }
 
     .card-hover:hover,

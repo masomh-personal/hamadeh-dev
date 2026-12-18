@@ -1,22 +1,25 @@
-import type { PointerEvent } from "react";
+let spotlightMedia: MediaQueryList | undefined;
+
+/** Track fine pointers without re-rendering cards or reading layout on touch. */
+export function handleCardSpotlightMove(
+    event: React.PointerEvent<HTMLElement>
+): void {
+    if (event.pointerType === "touch") return;
+    spotlightMedia ??= window.matchMedia(
+        "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+    );
+    if (!spotlightMedia.matches) return;
+
+    const card = event.currentTarget;
+    const { left, top } = card.getBoundingClientRect();
+    card.style.setProperty("--spot-x", `${event.clientX - left}px`);
+    card.style.setProperty("--spot-y", `${event.clientY - top}px`);
+}
 
 /**
  * Shared UI link helpers used by wrapper components (for example, Button/Link).
  * Keep routing and anchor safety behavior consistent in one place.
  */
-export function handleCardSpotlightMove(
-    event: PointerEvent<HTMLElement>
-): void {
-    if (event.pointerType !== "mouse") {
-        return;
-    }
-
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    event.currentTarget.style.setProperty("--spot-x", `${x}px`);
-    event.currentTarget.style.setProperty("--spot-y", `${y}px`);
-}
 export function shouldUseNativeAnchor(href: string | undefined): boolean {
     if (!href) {
         return false;
