@@ -1,6 +1,7 @@
 import { Link as RouterLink } from "@tanstack/react-router";
 import { FaLinkedin } from "react-icons/fa";
 import {
+    HiArrowRight,
     HiCode,
     HiCollection,
     HiCube,
@@ -203,10 +204,28 @@ export function Footer(): React.ReactElement {
                 </div>
 
                 {/* Hairline Bottom Bar */}
-                <div className="mt-7 flex flex-col items-center justify-between gap-3 border-t border-(--border) pt-6 text-center sm:flex-row sm:text-left">
-                    <p className="text-content-muted text-xs leading-tight">
-                        © <strong>hamadeh.dev</strong> · Built in Atlanta
-                    </p>
+                <div className="mt-7 flex flex-col items-center justify-between gap-3 border-t border-(--border) pt-6 text-center md:flex-row md:text-left">
+                    <div className="flex flex-col items-center gap-2 text-xs sm:flex-row sm:gap-4">
+                        <p className="text-content-muted leading-tight">
+                            © <strong>hamadeh.dev</strong> · Built with{" "}
+                            <span aria-hidden="true">❤️</span>
+                            <span className="sr-only">love</span> in Atlanta
+                        </p>
+                        <span
+                            aria-hidden="true"
+                            className="hidden h-4 border-l border-(--border-strong) sm:block"
+                        />
+                        <RouterLink
+                            to="/projects/hamadeh-dev/case-study"
+                            className="group inline-flex items-center gap-1.5 rounded-sm font-semibold text-primary hover:underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
+                        >
+                            How this site is built
+                            <HiArrowRight
+                                aria-hidden="true"
+                                className="size-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none"
+                            />
+                        </RouterLink>
+                    </div>
 
                     <a
                         href={branchUrl}

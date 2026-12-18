@@ -65,6 +65,21 @@ test.describe("Homepage", () => {
         await assertNoHorizontalOverflow(page);
     });
 
+    test("opens the site case study from the footer", async ({ page }) => {
+        await page.goto("/");
+        await page
+            .getByRole("contentinfo")
+            .getByRole("link", { name: "How this site is built" })
+            .click();
+        await expect(page).toHaveURL(/\/projects\/hamadeh-dev\/case-study$/);
+        await expect(
+            page.getByRole("heading", {
+                level: 1,
+                name: "How I built hamadeh.dev",
+            })
+        ).toBeVisible();
+    });
+
     test("featured projects copy the bare install command by keyboard", async ({
         page,
         context,
