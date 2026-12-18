@@ -63,6 +63,7 @@ const itemBase =
     "group inline-flex shrink-0 snap-start items-center gap-2 rounded-full border px-3 py-2 font-baloo text-xs font-semibold uppercase leading-none tracking-[0.03em] whitespace-nowrap transition-[color,background-color,border-color] duration-150 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--section-color)_60%,transparent)] focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
 const itemIdle =
     "border-(--border) bg-(--surface-overlay) text-content-muted hover:border-(--border-strong) hover:bg-(--surface-overlay-hover) hover:text-heading";
+const countClasses = "text-[0.8125rem] leading-none font-bold tabular-nums";
 
 /**
  * Single-select filter made of real links, so the selection lives in the URL.
@@ -131,7 +132,7 @@ export function FilterList({
                         </span>
                         <span
                             className={cn(
-                                "font-mono text-[0.65rem]",
+                                countClasses,
                                 isAllActive
                                     ? "text-white/90"
                                     : "text-content-muted"
@@ -212,7 +213,12 @@ export function FilterList({
                                         )}
                                         {label}
                                     </span>
-                                    <span className="font-mono text-[0.65rem] opacity-90 tabular-nums">
+                                    <span
+                                        className={cn(
+                                            countClasses,
+                                            "opacity-90"
+                                        )}
+                                    >
                                         {count}
                                     </span>
                                 </RouterLink>
