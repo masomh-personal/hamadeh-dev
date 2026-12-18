@@ -19,7 +19,7 @@ test.describe("Static pages and machine-readable routes", () => {
         await expect(
             page.getByRole("heading", {
                 level: 2,
-                name: "Experience Highlights",
+                name: "Experience",
             })
         ).toBeVisible();
         await expect(
