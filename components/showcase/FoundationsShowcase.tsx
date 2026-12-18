@@ -180,7 +180,7 @@ const IDEOLOGY_PILLARS = [
         title: "Solid Elevated Surfaces",
         accent: "primary",
         icon: <HiColorSwatch />,
-        body: "Zero frosted glass or backdrop-blur. Cards and chrome sit as solid opaque layers with crisp hairline borders and subtle top specular rims (0.06 dark / 0.7 light).",
+        body: "Cards and chrome use solid, opaque surfaces with hairline borders and subtle top rims. Only the command palette and loading overlays blur the content behind them.",
     },
     {
         title: "Atmospheric Dot-Grid Canvas",

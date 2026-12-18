@@ -510,6 +510,19 @@
     box-shadow: var(--shadow-elevated);
 }
 
+@utility modal-glow {
+    &.surface-card {
+        border-color: color-mix(
+            in srgb,
+            var(--color-primary) 45%,
+            var(--border)
+        );
+        box-shadow:
+            0 0 18px color-mix(in srgb, var(--color-primary) 18%, transparent),
+            var(--shadow-elevated);
+    }
+}
+
 @utility card-chrome {
     --card-accent: var(--color-primary);
     position: relative;
