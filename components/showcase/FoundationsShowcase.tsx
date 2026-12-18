@@ -226,7 +226,7 @@ const TYPE_SPECIMENS = [
         sample: "hamadeh.dev · architecture · typescript",
     },
     {
-        role: "Code, Eyebrows & Chips",
+        role: "Code, Eyebrows & Tags",
         fontName: "Hasklig",
         token: "--font-mono",
         className: "font-mono text-sm font-medium text-tertiary",

@@ -1,6 +1,26 @@
 import { assertNoHorizontalOverflow, expect, test } from "./fixtures";
 
 test.describe("Components showcase", () => {
+    test("action chips use Baloo 2 and support keyboard navigation", async ({
+        page,
+    }) => {
+        await page.goto("/components");
+        const posts = page.getByRole("link", {
+            name: "Read Posts",
+            exact: true,
+        });
+        await expect(posts).toHaveCSS("font-family", /Baloo 2/);
+        await posts.focus();
+        await page.keyboard.press("Tab");
+        const practice = page.getByRole("link", {
+            name: "Explore Practice",
+            exact: true,
+        });
+        await expect(practice).toBeFocused();
+        await page.keyboard.press("Enter");
+        await expect(page).toHaveURL(/\/practice$/);
+    });
+
     test("switches tabs via click and keyboard navigation", async ({
         page,
     }) => {

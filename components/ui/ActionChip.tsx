@@ -29,7 +29,7 @@ const accentClasses: Record<ActionChipAccent, string> = {
 };
 
 const baseClasses =
-    "group inline-flex min-h-8 items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono text-xs font-bold tracking-[0.04em] whitespace-nowrap shadow-[inset_0_1px_0_var(--specular-top)] transition-[color,background-color,border-color,transform] duration-150 ease-out hover:-translate-y-px active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
+    "group inline-flex min-h-8 items-center gap-1.5 rounded-md border px-3 py-1.5 font-baloo text-sm font-semibold tracking-[0.015em] whitespace-nowrap shadow-[inset_0_1px_0_var(--specular-top)] transition-[color,background-color,border-color,transform] duration-150 ease-out hover:-translate-y-px active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
 
 export interface ActionChipProps extends Omit<
     ComponentProps<"a">,
@@ -43,7 +43,7 @@ export interface ActionChipProps extends Omit<
 }
 
 /**
- * Accent-tinted bold monospace action chip with a subtle 2px right-sliding
+ * Accent-tinted action chip with a subtle 2px right-sliding
  * arrow on hover (e.g. `View all posts ->`, `Read Post ->`, `View Source ->`).
  */
 export function ActionChip({
