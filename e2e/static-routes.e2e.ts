@@ -11,6 +11,12 @@ test.describe("Static pages and machine-readable routes", () => {
             page.getByRole("heading", { level: 1, name: "About Me" })
         ).toBeVisible();
         await expect(
+            page.getByRole("link", { name: "Email me", exact: true })
+        ).toHaveAttribute("href", "mailto:masom@hamadeh.dev");
+        await expect(
+            page.getByRole("heading", { level: 2, name: "How I Lead" })
+        ).toBeVisible();
+        await expect(
             page.getByRole("heading", {
                 level: 2,
                 name: "Professional Snapshot",

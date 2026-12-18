@@ -16,7 +16,7 @@ import { PageContainer } from "@/components/layout/PageContainer";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageSection } from "@/components/layout/PageSection";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Link } from "@/components/ui";
+import { ActionChip, Link } from "@/components/ui";
 import { handleCardSpotlightMove } from "@/components/ui/component-utils";
 import { formatTenureRange, type YearMonth } from "@/lib/experience-duration";
 import {
@@ -84,6 +84,7 @@ interface ExperienceItem {
     end: YearMonth | "present";
     isCurrent?: boolean;
     summary: string;
+    details?: readonly string[];
 }
 
 const EXPERIENCE_ITEMS: readonly ExperienceItem[] = [
@@ -93,14 +94,17 @@ const EXPERIENCE_ITEMS: readonly ExperienceItem[] = [
         end: "present",
         isCurrent: true,
         summary:
-            "On the Commerce team, building full-stack applications with TypeScript, React, and Tailwind CSS that power shipping, fulfillment, and upselling workflows across the Stord product ecosystem.",
+            "I build full-stack applications and help guide technical decisions. I’ve pushed for more consistent ways to handle money in software and explored internationalization at my first hackathon. Both are good reminders that a small detail in the code can make a big difference to the person using it.",
     },
     {
         role: "Senior Software Engineer, Converse (Nike)",
         start: { year: 2025, month: 5 },
         end: { year: 2026, month: 2 },
         summary:
-            "Transitioned into a technical lead role for a team of 4 engineers, supporting sprint planning, backlog refinement, and code reviews while staying hands-on. Contributed to the DDS component library (30+ components in Storybook), translated functional specs into technical specifications and API contracts, and built customer-facing commerce features with React, TypeScript, and Salesforce Commerce Cloud (PWA Kit). Authored content schemas in Amplience CMS, integrated RESTful APIs for commerce workflows, and supported CI/CD with GitHub Actions and Jenkins.",
+            "By the end of my time at Converse, I was the technical lead for a team of four engineers. I set our technical direction and planned sprints around dependencies. We worked backward from our quarterly commitments to figure out what had to happen first and leave room for surprises.",
+        details: [
+            "I chose the frameworks for DDS, our component library, and helped build it out to more than 30 components in Storybook. I stayed hands-on with code reviews and customer-facing features in React, TypeScript and Salesforce Commerce Cloud.",
+        ],
     },
     {
         role: "Freelance Software Engineer, MHDesigns",
@@ -114,7 +118,7 @@ const EXPERIENCE_ITEMS: readonly ExperienceItem[] = [
         start: { year: 2020, month: 10 },
         end: { year: 2022, month: 2 },
         summary:
-            "Retained through Uber's acquisition of Routematch and supported integration efforts across teams serving transit agencies. Contributed to the migration of 3 legacy monoliths to service-oriented architecture using Node.js and JavaScript. Built RESTful APIs and internal tools for transit routing and scheduling, maintained Angular and Vue applications, increased unit and API test coverage by 15% with Mocha, Chai, and Postman, and participated in on-call response for 24/7 transit operations.",
+            "After Uber acquired Routematch, I helped move our transit software into Uber and split three legacy monoliths into services using Node.js and JavaScript. I built routing and scheduling APIs and internal tools, increased unit and API test coverage by 15%, and took on-call shifts for the transit agencies that relied on those systems around the clock.",
     },
     {
         role: "Software Engineer, Routematch (Acquired by Uber)",
@@ -216,52 +220,62 @@ function AboutPage(): React.ReactElement {
                     </div>
                 }
                 title="About Me"
-                description="I'm a full-stack software engineer based in Atlanta. I build production software for a living, write about engineering decisions and system design, and use this site to practice the craft in public. I care about maintainable systems, clear technical communication, and shipping things that hold up over time."
+                description="I’m Masom, a senior full-stack software engineer based in Atlanta. I love writing code, leading teams and figuring out which problems are worth solving. My favorite part of the job is when all three happen in the same room."
                 descriptionClassName="max-w-4xl"
+                actions={
+                    <ActionChip
+                        href={`mailto:${AUTHOR_EMAIL}`}
+                        accent="tertiary"
+                    >
+                        Email me
+                    </ActionChip>
+                }
                 showDivider
             />
 
-            {/* Snapshot & Current Focus — Open 2-column typographic layout */}
+            {/* Snapshot & leadership */}
             <PageSection className="animate-reveal grid grid-cols-1 gap-8 md:grid-cols-2">
                 <div>
                     <h2 className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-tertiary">
                         Professional Snapshot
                     </h2>
                     <p className="text-content mt-3 leading-relaxed">
-                        I specialize in full-stack web applications, RESTful API
-                        design, and modern frontend systems using TypeScript,
-                        React, Node.js, and Tailwind CSS, with Bun in my
-                        workflow for runtime and tooling. I currently work as a
-                        Senior Software Engineer at Stord on the Commerce team,
-                        building applications that power shipping, fulfillment,
-                        and commerce workflows.
-                    </p>
-                </div>
-
-                <div>
-                    <h2 className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-tertiary">
-                        Current Focus
-                    </h2>
-                    <p className="text-content mt-3 leading-relaxed">
-                        Building maintainable full-stack systems at Stord while
-                        writing about software engineering, system design, and
-                        open-source TypeScript libraries like{" "}
+                        I’m a Senior Software Engineer at Stord. I’ve built
+                        software for health insurance enrollment, transit
+                        planning and online shopping. I’m also pursuing an M.S.
+                        in Software Engineering, writing about the decisions
+                        behind my code and building two open-source TypeScript
+                        libraries,{" "}
                         <Link
                             href="/projects/stellar-ds"
-                            className="font-mono text-sm font-semibold"
+                            showIcon={false}
+                            className="inline font-body text-[length:inherit] leading-[inherit] font-semibold whitespace-nowrap"
                         >
                             stellar-ds
                         </Link>{" "}
                         and{" "}
                         <Link
                             href="/projects/stellar-time"
-                            className="font-mono text-sm font-semibold"
+                            showIcon={false}
+                            className="inline font-body text-[length:inherit] leading-[inherit] font-semibold whitespace-nowrap"
                         >
                             stellar-time
                         </Link>
-                        . I&apos;m also working toward my M.S. in Software
-                        Engineering and use this site to document what I build
-                        and learn as I go.
+                        .
+                    </p>
+                </div>
+
+                <div>
+                    <h2 className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-tertiary">
+                        How I Lead
+                    </h2>
+                    <p className="text-content mt-3 leading-relaxed">
+                        My mom always told me, “ABL. Always be learning.” That
+                        includes learning from the people I mentor. I want to
+                        sit at the same table as my team, understand what’s
+                        getting in their way and help clear it. I expect all of
+                        us, myself included, to speak up early when something’s
+                        off and follow through on what we promise.
                     </p>
                 </div>
             </PageSection>
@@ -309,6 +323,14 @@ function AboutPage(): React.ReactElement {
                             <p className="text-content mt-2 leading-relaxed">
                                 {item.summary}
                             </p>
+                            {item.details?.map((detail) => (
+                                <p
+                                    key={detail}
+                                    className="text-content mt-2 leading-relaxed"
+                                >
+                                    {detail}
+                                </p>
+                            ))}
                         </article>
                     ))}
                 </div>
