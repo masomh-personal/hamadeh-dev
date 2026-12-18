@@ -1,7 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { FaLinkedin } from "react-icons/fa";
-import { HiArrowRight, HiCheck, HiClipboardCopy, HiMail } from "react-icons/hi";
+import {
+    HiAcademicCap,
+    HiArrowRight,
+    HiBriefcase,
+    HiChatAlt2,
+    HiCheck,
+    HiClipboardCopy,
+    HiCode,
+    HiMail,
+} from "react-icons/hi";
 import { SiGithub } from "react-icons/si";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -21,11 +30,34 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/masomh/";
 const GITHUB_URL = "https://github.com/masomh-personal";
 
 const TIMELINE_NODE_PAST =
-    "absolute -left-[31px] top-1.5 h-2.5 w-2.5 rounded-full border border-(--border-strong) bg-surface-elevated";
+    "absolute -left-[31px] top-1.5 h-2.5 w-2.5 rounded-full border border-tertiary/40 bg-surface-elevated";
 const TIMELINE_DATE_TEXT =
     "shrink-0 font-mono text-xs text-content-muted tabular-nums";
 
 const emptySubscribe = (): (() => void) => () => {};
+
+interface SectionHeadingProps {
+    icon: React.ComponentType<{ className?: string }>;
+    children: React.ReactNode;
+}
+
+function SectionHeading({
+    icon: Icon,
+    children,
+}: SectionHeadingProps): React.ReactElement {
+    return (
+        <h2 className="flex items-center gap-2.5 font-extrabold text-heading">
+            <span
+                className="section-icon section-tone"
+                data-accent="tertiary"
+                aria-hidden="true"
+            >
+                <Icon className="size-5" aria-hidden />
+            </span>
+            {children}
+        </h2>
+    );
+}
 
 function getBuildMonthKey(): string {
     const year = import.meta.env.VITE_BUILD_YEAR ?? "2026";
@@ -168,6 +200,7 @@ function AboutPage(): React.ReactElement {
         <PageContainer>
             <JsonLd data={jsonLd} />
             <PageHeader
+                section="about"
                 eyebrow="Profile"
                 avatar={
                     <div className="portrait-bezel rounded-full">
@@ -191,7 +224,7 @@ function AboutPage(): React.ReactElement {
             {/* Snapshot & Current Focus — Open 2-column typographic layout */}
             <PageSection className="animate-reveal grid grid-cols-1 gap-8 md:grid-cols-2">
                 <div>
-                    <h2 className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-content-muted">
+                    <h2 className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-tertiary">
                         Professional Snapshot
                     </h2>
                     <p className="text-content mt-3 leading-relaxed">
@@ -206,7 +239,7 @@ function AboutPage(): React.ReactElement {
                 </div>
 
                 <div>
-                    <h2 className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-content-muted">
+                    <h2 className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-tertiary">
                         Current Focus
                     </h2>
                     <p className="text-content mt-3 leading-relaxed">
@@ -238,28 +271,28 @@ function AboutPage(): React.ReactElement {
                 className="animate-reveal border-t border-(--border) pt-8"
                 style={{ animationDelay: "50ms" }}
             >
-                <h2 className="font-bold text-heading">Experience</h2>
-                <div className="relative mt-6 ml-2 space-y-8 border-l border-(--border) pl-6">
+                <SectionHeading icon={HiBriefcase}>Experience</SectionHeading>
+                <div className="relative mt-6 ml-2 space-y-8 border-l border-tertiary/30 pl-6">
                     {EXPERIENCE_ITEMS.map((item) => (
                         <article key={item.role} className="relative">
                             <span
                                 aria-hidden="true"
                                 className={
                                     item.isCurrent
-                                        ? "absolute -left-[32px] top-1.5 size-3 rounded-full bg-secondary ring-4 ring-secondary/20"
+                                        ? "absolute -left-[32px] top-1.5 size-3 rounded-full bg-tertiary ring-4 ring-tertiary/25"
                                         : TIMELINE_NODE_PAST
                                 }
                             />
                             <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                                 <div className="flex flex-wrap items-center gap-2">
-                                    <h3 className="font-semibold text-heading">
+                                    <h3 className="font-bold text-heading">
                                         {item.role}
                                     </h3>
                                     {item.isCurrent ? (
-                                        <span className="inline-flex items-center gap-1.5 rounded-full border border-secondary/35 bg-secondary/12 px-2 py-0.5 font-mono text-[0.6875rem] font-semibold uppercase tracking-wide text-secondary">
+                                        <span className="inline-flex items-center gap-1.5 rounded-full border border-tertiary/35 bg-tertiary/12 px-2 py-0.5 font-mono text-[0.6875rem] font-semibold uppercase tracking-wide text-tertiary">
                                             <span
                                                 aria-hidden="true"
-                                                className="h-1.5 w-1.5 rounded-full bg-secondary"
+                                                className="h-1.5 w-1.5 rounded-full bg-tertiary"
                                             />
                                             Current
                                         </span>
@@ -284,12 +317,14 @@ function AboutPage(): React.ReactElement {
             {/* Education & Technical Strengths */}
             <PageSection className="grid grid-cols-1 gap-8 border-t border-(--border) pt-8 md:grid-cols-2">
                 <div>
-                    <h2 className="font-bold text-heading">Education</h2>
+                    <SectionHeading icon={HiAcademicCap}>
+                        Education
+                    </SectionHeading>
                     <ul className="text-content mt-4 space-y-3">
                         <li className="flex items-start gap-2.5">
                             <span
                                 aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
+                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-tertiary"
                             />
                             <span>
                                 <strong>M.S. Software Engineering</strong> (in
@@ -300,7 +335,7 @@ function AboutPage(): React.ReactElement {
                         <li className="flex items-start gap-2.5">
                             <span
                                 aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
+                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-tertiary"
                             />
                             <span>
                                 <strong>
@@ -314,7 +349,7 @@ function AboutPage(): React.ReactElement {
                         <li className="flex items-start gap-2.5">
                             <span
                                 aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
+                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-tertiary"
                             />
                             <span>
                                 <strong>B.S. Computer Science</strong>, Kennesaw
@@ -325,9 +360,9 @@ function AboutPage(): React.ReactElement {
                 </div>
 
                 <div>
-                    <h2 className="font-bold text-heading">
+                    <SectionHeading icon={HiCode}>
                         Technical Strengths
-                    </h2>
+                    </SectionHeading>
                     <ul className="text-content mt-4 space-y-3">
                         <li className="flex items-start gap-2.5">
                             <span
@@ -386,9 +421,8 @@ function AboutPage(): React.ReactElement {
                 </div>
             </PageSection>
 
-            {/* Monochrome Contact Strip */}
             <PageSection className="border-t border-(--border) pt-8">
-                <h2 className="font-bold text-heading">Get in Touch</h2>
+                <SectionHeading icon={HiChatAlt2}>Get in Touch</SectionHeading>
                 <p className="text-content-muted mt-1.5 text-sm">
                     Always happy to connect about software architecture,
                     engineering craft, or interesting projects.
@@ -396,15 +430,19 @@ function AboutPage(): React.ReactElement {
 
                 <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
                     <div
-                        className="surface-card card-hover card-top-rim flex flex-col justify-between gap-3 rounded-lg p-4"
+                        data-accent="tertiary"
+                        className="surface-card card-chrome card-hover card-top-rim flex flex-col justify-between gap-3 rounded-lg p-4"
                         onPointerMove={handleCardSpotlightMove}
                     >
                         <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-content-muted">
-                                <HiMail
+                            <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-heading">
+                                <span
+                                    className="section-icon section-tone"
+                                    data-accent="tertiary"
                                     aria-hidden="true"
-                                    className="h-4 w-4 shrink-0"
-                                />
+                                >
+                                    <HiMail className="size-5" aria-hidden />
+                                </span>
                                 Email
                             </span>
                             <button
@@ -415,7 +453,7 @@ function AboutPage(): React.ReactElement {
                                         ? "Email address copied"
                                         : "Copy email address"
                                 }
-                                className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-(--border) bg-surface-bar px-2 py-1 font-mono text-[0.6875rem] font-medium text-content-muted transition-colors hover:border-(--border-strong) hover:text-heading focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
+                                className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-(--border) bg-surface-bar px-2 py-1 font-mono text-[0.6875rem] font-medium text-content-muted transition-colors hover:border-tertiary/45 hover:text-tertiary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tertiary/70"
                             >
                                 {emailCopied ? (
                                     <>
@@ -440,7 +478,7 @@ function AboutPage(): React.ReactElement {
                         </div>
                         <a
                             href={`mailto:${AUTHOR_EMAIL}`}
-                            className="font-mono text-sm font-medium text-heading transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
+                            className="font-mono text-sm font-bold text-heading transition-colors hover:text-tertiary focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tertiary/70"
                         >
                             {AUTHOR_EMAIL}
                         </a>
@@ -453,15 +491,22 @@ function AboutPage(): React.ReactElement {
                         href={LINKEDIN_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="surface-card card-hover card-top-rim group flex flex-col justify-between gap-3 rounded-lg p-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
+                        data-accent="primary"
+                        className="surface-card card-chrome card-hover card-top-rim group flex flex-col justify-between gap-3 rounded-lg p-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/70"
                         onPointerMove={handleCardSpotlightMove}
                     >
                         <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-content-muted">
-                                <FaLinkedin
+                            <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-heading">
+                                <span
+                                    className="section-icon section-tone"
+                                    data-accent="primary"
                                     aria-hidden="true"
-                                    className="h-4 w-4 shrink-0"
-                                />
+                                >
+                                    <FaLinkedin
+                                        className="size-5"
+                                        aria-hidden
+                                    />
+                                </span>
                                 LinkedIn
                             </span>
                             <HiArrowRight
@@ -469,7 +514,7 @@ function AboutPage(): React.ReactElement {
                                 className="h-3.5 w-3.5 text-content-muted transition-transform duration-150 group-hover:translate-x-[2px] group-hover:text-primary motion-reduce:transform-none"
                             />
                         </div>
-                        <span className="font-mono text-sm font-medium text-heading transition-colors group-hover:text-primary">
+                        <span className="font-mono text-sm font-bold text-heading transition-colors group-hover:text-primary">
                             /in/masomh
                         </span>
                     </a>
@@ -478,23 +523,25 @@ function AboutPage(): React.ReactElement {
                         href={GITHUB_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="surface-card card-hover card-top-rim group flex flex-col justify-between gap-3 rounded-lg p-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
+                        className="surface-card card-hover group flex flex-col justify-between gap-3 rounded-lg p-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--border-strong)"
                         onPointerMove={handleCardSpotlightMove}
                     >
                         <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-content-muted">
-                                <SiGithub
+                            <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-heading">
+                                <span
+                                    className="section-icon inline-flex items-center justify-center rounded-lg border border-(--border) bg-(--surface-overlay) text-heading shadow-[inset_0_1px_0_var(--specular-top)]"
                                     aria-hidden="true"
-                                    className="h-4 w-4 shrink-0"
-                                />
+                                >
+                                    <SiGithub className="size-5" aria-hidden />
+                                </span>
                                 GitHub
                             </span>
                             <HiArrowRight
                                 aria-hidden="true"
-                                className="h-3.5 w-3.5 text-content-muted transition-transform duration-150 group-hover:translate-x-[2px] group-hover:text-primary motion-reduce:transform-none"
+                                className="h-3.5 w-3.5 text-content-muted transition-transform duration-150 group-hover:translate-x-[2px] group-hover:text-heading motion-reduce:transform-none"
                             />
                         </div>
-                        <span className="font-mono text-sm font-medium text-heading transition-colors group-hover:text-primary">
+                        <span className="font-mono text-sm font-bold text-heading transition-colors group-hover:text-content">
                             @masomh-personal
                         </span>
                     </a>

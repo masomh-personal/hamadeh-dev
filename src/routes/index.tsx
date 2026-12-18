@@ -2,6 +2,7 @@ import { createFileRoute, Link as RouterLink } from "@tanstack/react-router";
 import { HiChevronRight, HiCube, HiUser } from "react-icons/hi";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageSection } from "@/components/layout/PageSection";
+import { sections, type SiteSection } from "@/components/layout/sections";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ActionChip, Badge, Button } from "@/components/ui";
@@ -26,6 +27,42 @@ export const Route = createFileRoute("/")({
         }),
     component: HomePage,
 });
+
+function SectionHeading({
+    section,
+    title,
+    action,
+}: {
+    section: Exclude<SiteSection, "components">;
+    title: string;
+    action?: string;
+}): React.ReactElement {
+    const { icon: Icon, accent } = sections[section];
+    return (
+        <div
+            className="section-tone flex flex-wrap items-center gap-3"
+            data-accent={accent}
+        >
+            <h2 className="flex items-center gap-3 font-extrabold text-heading">
+                <span className="section-icon" aria-hidden="true">
+                    <Icon className="size-5" />
+                </span>
+                {title}
+            </h2>
+            {action && (
+                <>
+                    <span
+                        className="hairline-divider hidden flex-1 sm:block"
+                        aria-hidden="true"
+                    />
+                    <ActionChip href={`/${section}`} accent={accent}>
+                        {action}
+                    </ActionChip>
+                </>
+            )}
+        </div>
+    );
+}
 
 function HomePage(): React.ReactElement {
     const { showcasePosts, showcaseProblems, totalPosts, totalProblems } =
@@ -68,7 +105,7 @@ function HomePage(): React.ReactElement {
                         Senior Software Engineer · Atlanta
                     </p>
                     <h1
-                        className="animate-reveal mt-4 text-center text-[2.125rem] font-bold leading-[1.08] tracking-[-0.032em] text-balance text-heading sm:text-[2.75rem] md:text-left md:text-[3.125rem]"
+                        className="animate-reveal mt-4 text-center text-[2.125rem] font-black leading-[1.08] tracking-[-0.032em] text-balance text-heading sm:text-[2.75rem] md:text-left md:text-[3.125rem]"
                         style={{ animationDelay: "30ms" }}
                     >
                         Hi, I&apos;m Masom.
@@ -125,15 +162,11 @@ function HomePage(): React.ReactElement {
             {/* Featured Projects */}
             {featuredProjects.length > 0 ? (
                 <PageSection>
-                    <p className="section-kicker mb-1">01 · Open Source</p>
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h2 className="font-bold text-heading">
-                            Featured Projects
-                        </h2>
-                        <ActionChip href="/projects" accent="primary">
-                            All projects
-                        </ActionChip>
-                    </div>
+                    <SectionHeading
+                        section="projects"
+                        title="Featured Projects"
+                        action="All projects"
+                    />
                     <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
                         {featuredProjects.map((project) => (
                             <ProjectCard
@@ -149,16 +182,15 @@ function HomePage(): React.ReactElement {
 
             {/* Recent Writing — Editorial Row List */}
             {showcasePosts.length > 0 ? (
-                <PageSection>
-                    <p className="section-kicker mb-1">02 · Notebook</p>
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h2 className="font-bold text-heading">
-                            Recent Writing
-                        </h2>
-                        <ActionChip href="/blog" accent="neutral">
-                            View all {totalPosts} posts
-                        </ActionChip>
-                    </div>
+                <PageSection
+                    className="section-tone"
+                    data-accent={sections.blog.accent}
+                >
+                    <SectionHeading
+                        section="blog"
+                        title="Recent Writing"
+                        action={`View all ${totalPosts} posts`}
+                    />
                     <ul className="mt-4 divide-y divide-(--border) border-y border-(--border)">
                         {showcasePosts.map((post) => (
                             <li key={post.slug}>
@@ -168,7 +200,7 @@ function HomePage(): React.ReactElement {
                                     className="editorial-row group -mx-3 flex items-center justify-between gap-4 rounded-lg px-3 py-4 transition-colors hover:bg-(--surface-overlay) focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
                                 >
                                     <div className="min-w-0">
-                                        <h3 className="font-heading text-base font-semibold text-heading transition-colors group-hover:text-primary sm:text-lg">
+                                        <h3 className="font-heading text-base font-bold text-heading transition-colors group-hover:text-(--section-color) sm:text-lg">
                                             {post.title}
                                         </h3>
                                         <p className="text-content-muted mt-0.5 line-clamp-1 text-sm">
@@ -183,7 +215,7 @@ function HomePage(): React.ReactElement {
                                         </span>
                                         <HiChevronRight
                                             aria-hidden="true"
-                                            className="h-4 w-4 text-content-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-primary motion-reduce:transform-none"
+                                            className="h-4 w-4 text-content-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-(--section-color) motion-reduce:transform-none"
                                         />
                                     </div>
                                 </RouterLink>
@@ -195,16 +227,15 @@ function HomePage(): React.ReactElement {
 
             {/* Recent Coding Practice — Editorial Row List */}
             {showcaseProblems.length > 0 ? (
-                <PageSection>
-                    <p className="section-kicker mb-1">03 · Practice</p>
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h2 className="font-bold text-heading">
-                            Recent Coding Practice
-                        </h2>
-                        <ActionChip href="/practice" accent="neutral">
-                            View all {totalProblems} entries
-                        </ActionChip>
-                    </div>
+                <PageSection
+                    className="section-tone"
+                    data-accent={sections.practice.accent}
+                >
+                    <SectionHeading
+                        section="practice"
+                        title="Recent Coding Practice"
+                        action={`View all ${totalProblems} entries`}
+                    />
                     <ul className="mt-4 divide-y divide-(--border) border-y border-(--border)">
                         {showcaseProblems.map((problem) => {
                             const difficultyVariant =
@@ -218,7 +249,7 @@ function HomePage(): React.ReactElement {
                                         className="editorial-row group -mx-3 flex items-center justify-between gap-4 rounded-lg px-3 py-4 transition-colors hover:bg-(--surface-overlay) focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
                                     >
                                         <div className="min-w-0">
-                                            <h3 className="font-heading text-base font-semibold text-heading transition-colors group-hover:text-primary sm:text-lg">
+                                            <h3 className="font-heading text-base font-bold text-heading transition-colors group-hover:text-(--section-color) sm:text-lg">
                                                 {problem.title}
                                             </h3>
                                             <p className="text-content-muted mt-0.5 line-clamp-1 text-sm">
@@ -233,7 +264,7 @@ function HomePage(): React.ReactElement {
                                             />
                                             <HiChevronRight
                                                 aria-hidden="true"
-                                                className="h-4 w-4 text-content-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-primary motion-reduce:transform-none"
+                                                className="h-4 w-4 text-content-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-(--section-color) motion-reduce:transform-none"
                                             />
                                         </div>
                                     </RouterLink>
@@ -246,10 +277,13 @@ function HomePage(): React.ReactElement {
 
             {/* Concise About Strip */}
             <PageSection>
-                <div className="surface-card card-top-rim radius-card p-5 sm:p-6">
+                <div
+                    className="surface-card card-chrome card-top-rim radius-card p-5 sm:p-6"
+                    data-accent={sections.about.accent}
+                >
                     <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
                         <div className="max-w-2xl">
-                            <h2 className="font-bold text-heading">About</h2>
+                            <SectionHeading section="about" title="About" />
                             <p className="text-content mt-2.5 text-sm leading-relaxed sm:text-base">
                                 I&apos;m a Senior Software Engineer at Stord
                                 focused on full-stack TypeScript systems, clean
@@ -262,7 +296,7 @@ function HomePage(): React.ReactElement {
                         </div>
                         <ActionChip
                             href="/about"
-                            accent="primary"
+                            accent={sections.about.accent}
                             className="w-fit shrink-0"
                         >
                             More about me

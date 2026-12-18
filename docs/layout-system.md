@@ -40,7 +40,7 @@ hamadeh.dev uses a consistent layout system with a fixed max-width content conta
 - **Layout**: Sticky, full-width, with theme border and background
 - **Classes**: `sticky top-0 z-50 w-full border-b border-(--border) bg-surface-bar shadow-(--shadow-chrome)`
 - **Content**: Constrained to `max-w-6xl px-6`, fixed height `h-16` (64px)
-- **Primary links**: 4 clean text links on desktop (**Projects**, **Blog**, **Practice**, **About**); logo links home and **Components** (`noindex`) lives in the footer
+- **Primary links**: **Projects**, **Components**, **Blog**, **Practice**, **About**. Below 56rem the same five links move into the mobile menu.
 - **Utility cluster**: `Search ⌘K` command palette trigger, GitHub + LinkedIn icons, and `ThemeToggle`
 
 ### Command Palette (`components/layout/CommandPalette.tsx`)

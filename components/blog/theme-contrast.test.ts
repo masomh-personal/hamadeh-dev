@@ -59,6 +59,7 @@ const DARK_THEME = {
     primary: "#8ecae6",
     secondary: "#95d5b2",
     violet: "#c4b5fd",
+    rose: "#f5aecb",
     tertiary: "#ecc98e",
     danger: "#f29ca3",
     primarySolid: "#2e6a8e",
@@ -77,6 +78,7 @@ const LIGHT_THEME = {
     primary: "#2e6a8e",
     secondary: "#286e52",
     violet: "#6d48b6",
+    rose: "#98365f",
     tertiary: "#824c0f",
     danger: "#9e3540",
 } as const;
@@ -161,11 +163,13 @@ describe("Dual-Theme WCAG contrast & neutral tag palette", () => {
         }
     });
 
-    test("Violet project signatures pass AA on both themes' canvases and cards", () => {
+    test("Violet and Rose accents pass AA on both themes' canvases and cards", () => {
         for (const theme of [DARK_THEME, LIGHT_THEME]) {
             for (const background of [theme.canvas, theme.surface]) {
-                const ratio = contrastRatio(theme.violet, background);
-                expect(ratio).toBeGreaterThanOrEqual(4.5);
+                for (const accent of [theme.violet, theme.rose]) {
+                    const ratio = contrastRatio(accent, background);
+                    expect(ratio).toBeGreaterThanOrEqual(4.5);
+                }
             }
         }
     });

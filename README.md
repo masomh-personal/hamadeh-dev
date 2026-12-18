@@ -24,9 +24,9 @@ Built as a fully static, prerendered site with zero runtime server RPCs and zero
 The UI shares the visual language of `stellar-ds`, adapted for long-form engineering writing:
 
 - **Dual Theme (Dark Default + Clean Light)**: Soft Graphite dark surfaces (`#1f2024` canvas, `#24252a` chrome, `#282a30` cards) and Clean Light surfaces (`#ffffff` canvas, `#f7f8fb` cards, `#eef1f6` hover) with zero-FOUC initialization (`lib/theme.ts`) and an accessible header toggle (`components/layout/ThemeToggle.tsx`).
-- **Solid Surfaces & Subtle Depth**: Opaque elevated containers with crisp hairline borders, `1px` top specular rims, and a zero-JS architectural dot-grid plus multi-accent radial wash canvas (no `backdrop-blur` glassmorphism).
-- **4-Accent Semantic Palette**: `sky`, `emerald`, `violet`, and `amber` tokens with automated WCAG 2.1 AA contrast verification (`>= 4.5:1` for accents and all 40 blog/practice tags, `>= 7.0:1` for core copy) in both dark and light modes.
-- **Typography**: `DM Sans Variable` paired with `Baloo 2 Digits` for headings, `Baloo 2` (`500` body, `600` uppercase buttons, `size-adjust: 105%`) for body and UI copy, and local `Hasklig` for monospace eyebrows, chips, tables, and code.
+- **Solid Surfaces & Subtle Depth**: Opaque elevated containers with crisp hairline borders, `1px` top specular rims, and a zero-JS architectural dot-grid with a single Sky light on the homepage (no `backdrop-blur` glassmorphism).
+- **4-Accent Semantic Palette**: `sky`, `emerald`, `violet`, and `amber` tokens with automated WCAG 2.1 AA contrast verification (`>= 4.5:1` for accents and neutral blog/practice tags, `>= 7.0:1` for core copy) in both dark and light modes.
+- **Typography**: `Nunito Variable` for headings, `Baloo 2` (`500` body, `600` uppercase buttons, `size-adjust: 105%`) for body and UI copy, and local `Hasklig` for monospace eyebrows, chips, tables, and code.
 - **Reading Experience**: Build-time dual-theme Shiki (`vitesse-dark` and `vitesse-light` via CSS variables) inside double-bezel code frames, rounded Markdown table frames with docked legends, accent-tinted callouts, and a unified `1.5px` vertical TOC guide rail with eased smooth scrolling and arrival spotlights.
 
 See [`docs/color-system.md`](docs/color-system.md) and [`docs/styling.md`](docs/styling.md) for full token ladders and conventions.

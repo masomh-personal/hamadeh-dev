@@ -129,7 +129,7 @@ function PracticeDetailPage(): React.ReactElement {
                             <div className="grid grid-cols-1 gap-6 md:grid-cols-[3fr_1fr]">
                                 <div>
                                     <div className="inline-flex flex-wrap items-center gap-3">
-                                        <h1 className="font-heading inline-block text-xl font-bold tracking-tight text-heading md:text-2xl">
+                                        <h1 className="font-heading inline-block text-xl font-extrabold tracking-tight text-heading md:text-2xl">
                                             {problem.title}
                                         </h1>
                                         <Badge

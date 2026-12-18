@@ -1,7 +1,9 @@
 import { cn } from "@/lib/utils";
 import { BackButton } from "./BackButton";
+import { sections, type SiteSection } from "./sections";
 
 interface PageHeaderProps {
+    section?: SiteSection;
     /** Monospace eyebrow kicker rendered above the title */
     eyebrow?: string;
     /** Main page title (h1) */
@@ -25,12 +27,13 @@ interface PageHeaderProps {
 }
 
 const titleSizeClasses = {
-    default: "font-bold tracking-[-0.025em] text-heading",
-    large: "font-heading text-3xl font-bold leading-tight tracking-[-0.032em] text-heading md:text-4xl",
+    default: "font-extrabold tracking-[-0.025em] text-heading",
+    large: "font-heading text-3xl font-extrabold leading-tight tracking-[-0.032em] text-heading md:text-4xl",
 };
 const PAGE_HEADER_BASE_CLASS = "mb-8 md:mb-10";
 
 export function PageHeader({
+    section,
     eyebrow,
     title,
     avatar,
@@ -42,8 +45,10 @@ export function PageHeader({
     actions,
     showDivider = false,
 }: PageHeaderProps) {
+    const identity = section && sections[section];
+    const Icon = identity?.icon;
     const content = (
-        <>
+        <div className="section-tone" data-accent={identity?.accent}>
             {eyebrow != null ? (
                 <p className="section-kicker mb-2 text-center md:text-left">
                     {eyebrow}
@@ -53,9 +58,14 @@ export function PageHeader({
                 <h1
                     className={cn(
                         titleSizeClasses[titleSize],
-                        "text-center md:text-left"
+                        "flex items-center gap-3 text-center md:text-left"
                     )}
                 >
+                    {Icon && (
+                        <span className="section-icon" aria-hidden="true">
+                            <Icon className="size-5" />
+                        </span>
+                    )}
                     {title}
                 </h1>
                 {showBackLink ? (
@@ -81,7 +91,7 @@ export function PageHeader({
                     {actions}
                 </div>
             )}
-        </>
+        </div>
     );
 
     if (avatar != null) {
@@ -91,7 +101,7 @@ export function PageHeader({
                     <div className="shrink-0 place-self-center pr-4 md:place-self-start md:border-r-2 md:border-(--border) md:pr-8">
                         {avatar}
                     </div>
-                    <div>{content}</div>
+                    {content}
                 </div>
                 {showDivider ? <hr className="hairline-divider mt-6" /> : null}
             </header>

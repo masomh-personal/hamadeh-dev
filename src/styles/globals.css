@@ -1,8 +1,8 @@
-@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/nunito";
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Baloo 2 body/UI font with 105% size-adjust to match Space Grotesk x-height */
+/* Baloo 2 body/UI font */
 @font-face {
     font-family: "Baloo 2";
     src: url("@fontsource/baloo-2/files/baloo-2-latin-400-normal.woff2")
@@ -43,37 +43,6 @@
     size-adjust: 105%;
 }
 
-/* Clean Baloo 2 numerals paired ahead of Space Grotesk on headings */
-@font-face {
-    font-family: "Baloo 2 Digits";
-    src: url("@fontsource/baloo-2/files/baloo-2-latin-500-normal.woff2")
-        format("woff2");
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-    unicode-range: U+0030-0039;
-}
-
-@font-face {
-    font-family: "Baloo 2 Digits";
-    src: url("@fontsource/baloo-2/files/baloo-2-latin-600-normal.woff2")
-        format("woff2");
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-    unicode-range: U+0030-0039;
-}
-
-@font-face {
-    font-family: "Baloo 2 Digits";
-    src: url("@fontsource/baloo-2/files/baloo-2-latin-700-normal.woff2")
-        format("woff2");
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-    unicode-range: U+0030-0039;
-}
-
 @font-face {
     font-family: "Hasklig";
     src: url("./fonts/Hasklig-Regular.woff2") format("woff2");
@@ -111,7 +80,7 @@
    ============================================ */
 @theme {
     /* Font Family */
-    --font-heading-gf: "Baloo 2 Digits", "DM Sans Variable";
+    --font-heading-gf: "Nunito Variable";
     --font-body-gf: "Baloo 2";
     --font-accent-gf: "Baloo 2";
     --font-mono-hasklig: "Hasklig";
@@ -147,6 +116,7 @@
     --color-tertiary-solid-hover: #824c0f;
 
     --color-danger: #f29ca3;
+    --color-rose: #f5aecb;
     --color-danger-solid: #9e3540;
     --color-danger-solid-hover: #862b35;
 
@@ -252,6 +222,7 @@
         --color-tertiary: #824c0f;
         --color-tertiary-hover: #673b0a;
         --color-danger: #9e3540;
+        --color-rose: #98365f;
     }
 
     html {
@@ -411,9 +382,39 @@
             );
 }
 
+@utility section-tone {
+    --section-color: var(--color-primary);
+    &[data-accent="rose"] {
+        --section-color: var(--color-rose);
+    }
+    &[data-accent="secondary"] {
+        --section-color: var(--color-secondary);
+    }
+    &[data-accent="violet"] {
+        --section-color: var(--color-violet);
+    }
+    &[data-accent="tertiary"] {
+        --section-color: var(--color-tertiary);
+    }
+}
+
+@utility section-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.625rem;
+    color: var(--section-color);
+    border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    box-shadow: inset 0 1px var(--specular-top);
+}
+
 @utility section-kicker {
     font: 600 0.75rem/1.5 var(--font-mono);
-    color: var(--color-primary);
+    color: var(--section-color, var(--color-primary));
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
@@ -426,7 +427,7 @@
         position: absolute;
         inset: 22% auto 22% 0;
         width: 2px;
-        background: var(--color-primary);
+        background: var(--section-color);
         opacity: 0;
         transition: opacity var(--duration-fast);
     }

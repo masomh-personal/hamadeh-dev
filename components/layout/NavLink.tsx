@@ -1,6 +1,10 @@
 import { useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Link } from "@/components/ui/Link";
+import { cn } from "@/lib/utils";
+import { sections } from "./sections";
+
+export type SectionAccent = (typeof sections)[keyof typeof sections]["accent"];
 
 export function isNavRouteActive(
     pathname: string | null,
@@ -18,6 +22,7 @@ export function isNavRouteActive(
 interface NavLinkProps {
     href: string;
     icon?: ReactNode;
+    accent?: SectionAccent;
     children: ReactNode;
 }
 
@@ -35,7 +40,7 @@ export function useActivePathname(): string | null {
     });
 }
 
-export function NavLink({ href, icon, children }: NavLinkProps) {
+export function NavLink({ href, icon, accent, children }: NavLinkProps) {
     const pathname = useActivePathname();
     const isActive = isNavRouteActive(pathname, href);
 
@@ -45,11 +50,13 @@ export function NavLink({ href, icon, children }: NavLinkProps) {
             icon={icon}
             iconPosition="left"
             showIcon={Boolean(icon)}
-            className={`relative mx-0 inline-flex h-full items-center px-1.5 text-sm font-medium no-underline hover:no-underline transition-colors duration-150 ${
+            data-accent={accent}
+            className={cn(
+                "section-tone relative mx-0 inline-flex h-full items-center gap-1.5 px-1 text-xs font-extrabold uppercase tracking-wider no-underline hover:no-underline transition-colors duration-150",
                 isActive
-                    ? "text-heading after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-t-full after:bg-primary"
-                    : "text-content-muted hover:text-heading"
-            }`}
+                    ? "text-(--section-color) after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-t-full after:bg-(--section-color)"
+                    : "text-content-muted hover:text-heading [&_[data-nav-icon]]:opacity-80 hover:[&_[data-nav-icon]]:opacity-100"
+            )}
             aria-current={isActive ? "page" : undefined}
         >
             {children}

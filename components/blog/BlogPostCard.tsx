@@ -15,11 +15,11 @@ export function BlogPostCard({ post, headingAs }: BlogPostCardProps) {
     return (
         <PostCard
             href={`/blog/${post.slug}`}
-            accent="primary"
+            accent="violet"
             icon={
                 <HiDocumentText
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-primary"
+                    className="h-4 w-4 shrink-0 text-violet"
                 />
             }
             readingTimeMinutes={post.readingTimeMinutes}

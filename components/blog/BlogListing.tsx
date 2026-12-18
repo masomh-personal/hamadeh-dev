@@ -51,6 +51,7 @@ export function BlogListing({
             searchLabel="Search all blog posts"
             searchPlaceholder="Search all posts..."
             filterAriaLabel="Filter by topic"
+            filterAccent="violet"
             filterOptions={tagOptions}
             getListing={({ filter, q, page }, bodyIndex) => {
                 const res = getBlogListing(

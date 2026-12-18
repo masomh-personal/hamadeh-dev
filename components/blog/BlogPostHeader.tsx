@@ -38,7 +38,7 @@ export function BlogPostHeader({
                 />
             </div>
 
-            <Heading className="font-heading text-xl font-bold tracking-tight text-heading md:text-2xl lg:text-3xl">
+            <Heading className="font-heading text-xl font-extrabold tracking-tight text-heading md:text-2xl lg:text-3xl">
                 {title}
             </Heading>
 

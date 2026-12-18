@@ -45,6 +45,7 @@ function PracticePage(): React.ReactElement {
     return (
         <PageContainer>
             <PageHeader
+                section="practice"
                 eyebrow="DSA & Fundamentals"
                 title="Coding Practice"
                 description="Practicing engineering fundamentals in the open: data structures, algorithms, and coding scenarios solved locally with tests and concise tradeoff write-ups."

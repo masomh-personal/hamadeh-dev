@@ -19,6 +19,9 @@ test.describe("Mobile navigation and responsive layout", () => {
         await openButton.click();
         await expect(menuPanel).toBeVisible();
         await expect(menuPanel.locator("a[href]").first()).toBeFocused();
+        await expect(
+            menuPanel.getByRole("link", { name: "Components" })
+        ).toHaveAttribute("href", "/components");
 
         // Close on Escape and return focus to menu toggle button
         await page.keyboard.press("Escape");

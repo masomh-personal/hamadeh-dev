@@ -80,6 +80,7 @@ export function BlogShowcase() {
                             </p>
                             <FilterList
                                 ariaLabel="Showcase topic filter"
+                                accent="violet"
                                 options={showcaseTagOptions}
                                 activeValue="dsa"
                                 totalCount={30}

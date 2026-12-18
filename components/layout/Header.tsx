@@ -1,35 +1,30 @@
-import type { IconType } from "react-icons";
 import { FaLinkedin } from "react-icons/fa";
-import {
-    HiCode,
-    HiCube,
-    HiDocumentText,
-    HiSearch,
-    HiUser,
-} from "react-icons/hi";
+import { HiSearch } from "react-icons/hi";
 import { SiGithub } from "react-icons/si";
 import { Logo } from "@/components/Logo";
 import { Link } from "@/components/ui/Link";
 import { prefetchCommandIndex } from "./CommandPalette";
 import { MobileMenu, type MobileNavItem } from "./MobileMenu";
 import { NavLink } from "./NavLink";
+import { sections } from "./sections";
 import { ThemeToggle } from "./ThemeToggle";
 
-interface NavItem {
+interface SocialLink {
     name: string;
     href: string;
-    icon: IconType;
-    external?: boolean;
+    icon: typeof SiGithub;
+    external: true;
 }
 
-const PRIMARY_NAVIGATION: readonly NavItem[] = [
-    { name: "Projects", href: "/projects", icon: HiCube },
-    { name: "Blog", href: "/blog", icon: HiDocumentText },
-    { name: "Practice", href: "/practice", icon: HiCode },
-    { name: "About", href: "/about", icon: HiUser },
-];
+const PRIMARY_NAVIGATION = [
+    { name: "Projects", href: "/projects", ...sections.projects },
+    { name: "Components", href: "/components", ...sections.components },
+    { name: "Blog", href: "/blog", ...sections.blog },
+    { name: "Practice", href: "/practice", ...sections.practice },
+    { name: "About", href: "/about", ...sections.about },
+] as const;
 
-const SOCIAL_LINKS: readonly NavItem[] = [
+const SOCIAL_LINKS: readonly SocialLink[] = [
     {
         name: "GitHub",
         href: "https://github.com/masomh-personal",
@@ -50,22 +45,36 @@ interface HeaderProps {
 
 export function Header({ onOpenCommandPalette }: HeaderProps) {
     const mobileItems: MobileNavItem[] = [
-        ...PRIMARY_NAVIGATION,
-        ...SOCIAL_LINKS,
-    ].map((item) => {
-        const Icon = item.icon;
-        return {
-            name: item.name,
-            href: item.href,
-            external: item.external,
-            icon: (
-                <Icon
-                    aria-hidden="true"
-                    className={item.external ? "h-3.5 w-3.5 pr-0.5" : "h-4 w-4"}
-                />
-            ),
-        };
-    });
+        ...PRIMARY_NAVIGATION.map((item) => {
+            const Icon = item.icon;
+            return {
+                name: item.name,
+                href: item.href,
+                accent: item.accent,
+                icon: (
+                    <Icon
+                        data-nav-icon
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 text-(--section-color)"
+                    />
+                ),
+            };
+        }),
+        ...SOCIAL_LINKS.map((item) => {
+            const Icon = item.icon;
+            return {
+                name: item.name,
+                href: item.href,
+                external: item.external,
+                icon: (
+                    <Icon
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 shrink-0 pr-0.5"
+                    />
+                ),
+            };
+        }),
+    ];
 
     return (
         <header className="sticky top-0 z-50 w-full border-b border-(--border) bg-surface-bar shadow-(--shadow-chrome)">
@@ -73,20 +82,34 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                 aria-label="Primary"
                 className="relative mx-auto max-w-6xl px-2 sm:px-3 lg:px-6"
             >
-                <div className="flex h-16 items-center justify-between gap-2 lg:gap-4">
+                <div className="flex h-16 items-center justify-between gap-1.5 sm:gap-2 lg:gap-4">
                     <Logo size="default" />
 
                     {/* Desktop Navigation */}
-                    <div className="hidden h-full items-center gap-5 md:flex">
-                        <div className="flex h-full items-center gap-4">
-                            {PRIMARY_NAVIGATION.map((item) => (
-                                <NavLink key={item.name} href={item.href}>
-                                    {item.name}
-                                </NavLink>
-                            ))}
+                    <div className="hidden h-full min-w-0 items-center gap-2 min-[56rem]:flex lg:gap-4">
+                        <div className="flex h-full min-w-0 items-center gap-1.5 lg:gap-3">
+                            {PRIMARY_NAVIGATION.map((item) => {
+                                const Icon = item.icon;
+                                return (
+                                    <NavLink
+                                        key={item.name}
+                                        href={item.href}
+                                        accent={item.accent}
+                                        icon={
+                                            <Icon
+                                                data-nav-icon
+                                                aria-hidden="true"
+                                                className="h-4 w-4 shrink-0 text-(--section-color)"
+                                            />
+                                        }
+                                    >
+                                        {item.name}
+                                    </NavLink>
+                                );
+                            })}
                         </div>
 
-                        <div className="flex items-center gap-1.5 border-l border-(--border) pl-4">
+                        <div className="flex shrink-0 items-center gap-1 border-l border-(--border) pl-2 lg:gap-1.5 lg:pl-3">
                             <button
                                 type="button"
                                 onClick={() => onOpenCommandPalette?.()}
@@ -98,17 +121,19 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                                 }}
                                 aria-keyshortcuts="Meta+K Control+K"
                                 title="Search site (Cmd/Ctrl+K)"
-                                className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-md border border-(--border) bg-surface px-2.5 py-1.5 text-xs text-content-muted transition-[color,background-color,border-color] duration-150 hover:border-(--border-strong) hover:bg-surface-elevated hover:text-heading focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
+                                className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-md border border-(--border) bg-surface px-2 py-1.5 text-xs text-content-muted transition-[color,background-color,border-color] duration-150 hover:border-(--border-strong) hover:bg-surface-elevated hover:text-heading focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background) lg:gap-2 lg:px-2.5"
                             >
                                 <HiSearch
                                     aria-hidden="true"
                                     className="h-3.5 w-3.5 shrink-0"
                                 />
-                                <span>Search</span>
+                                <span className="sr-only lg:not-sr-only">
+                                    Search
+                                </span>
                                 <span className="sr-only"> site</span>
                                 <kbd
                                     aria-hidden="true"
-                                    className="rounded border border-(--border) bg-(--surface-overlay) px-1 py-0.5 font-mono text-[0.65rem] leading-none text-content-muted"
+                                    className="hidden rounded border border-(--border) bg-(--surface-overlay) px-1 py-0.5 font-mono text-[0.65rem] leading-none text-content-muted lg:inline"
                                 >
                                     ⌘K
                                 </kbd>
@@ -139,7 +164,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                     </div>
 
                     {/* Mobile Actions */}
-                    <div className="flex items-center gap-1.5 md:hidden">
+                    <div className="flex items-center gap-1 min-[56rem]:hidden">
                         <button
                             type="button"
                             onClick={() => onOpenCommandPalette?.()}

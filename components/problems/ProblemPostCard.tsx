@@ -16,11 +16,11 @@ export function ProblemPostCard({ problem, headingAs }: ProblemPostCardProps) {
     return (
         <PostCard
             href={`/practice/${problem.slug}`}
-            accent="primary"
+            accent="secondary"
             icon={
                 <HiCode
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-primary"
+                    className="h-4 w-4 shrink-0 text-secondary"
                 />
             }
             readingTimeMinutes={problem.readingTimeMinutes}

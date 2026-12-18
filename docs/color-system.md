@@ -1,14 +1,14 @@
 # Color System - Dual-Theme Soft Graphite & Clean Light
 
-This document explains hamadeh.dev's **Soft Graphite (Dark Default) + Clean Light** dual-theme color system, its **restrained dual-accent palette**, and how contrast, solid elevation, and neutral tags stay consistent across all components.
+This document explains hamadeh.dev's **Soft Graphite (Dark Default) + Clean Light** dual-theme color system, its **five section accents**, and how contrast, solid elevation, and neutral tags stay consistent across all components.
 
 ## Philosophy: Calm Canvas, Solid Elevated Surfaces & Dual-Theme WCAG AA+
 
 - **Single source of truth:** Define color and surface tokens in `src/styles/globals.css` (`@theme`, `:root` for dark default, and `:root[data-theme="light"]` for light mode).
 - **Solid opaque surfaces:** Use solid elevated surfaces with crisp hairline borders and subtle top specular highlights (`inset 0 1px 0 rgba(255, 255, 255, 0.06)` in dark mode / `0.7` in light mode).
 - **Homepage atmosphere (`body::before`):** A masked 22px dot grid and one upper-right Sky light (14% dark / 9% light) fade out below the hero. Reading pages keep the plain canvas.
-- **Unified neutral tags:** All blog and coding practice topic tags render as calm neutral pills (`border-(--border)`, `bg-(--surface-overlay)`, `text-content-muted`) and highlight with the Sky primary accent when active in `FilterList`.
-- **Automated contrast gate:** `components/blog/theme-contrast.test.ts` enforces WCAG AA (`>= 4.5:1`) in **both dark and light modes** for neutral tag pills, active filter pills, difficulty levels, dual-accent tokens, solid CTAs, and muted metadata, plus `>= 7.0:1` (AAA) for core heading and body copy.
+- **Unified neutral tags:** All blog and coding practice topic tags render as calm neutral pills (`border-(--border)`, `bg-(--surface-overlay)`, `text-content-muted`) and highlight with the section accent when active in `FilterList`.
+- **Automated contrast gate:** `components/blog/theme-contrast.test.ts` enforces WCAG AA (`>= 4.5:1`) in **both dark and light modes** for neutral tag pills, active filter pills, difficulty levels, section colors, solid CTAs, and muted metadata, plus `>= 7.0:1` (AAA) for core heading and body copy.
 
 ---
 
@@ -32,16 +32,18 @@ This document explains hamadeh.dev's **Soft Graphite (Dark Default) + Clean Ligh
 | **Content** | `#e4e4e7` | `#272c38` | `text-content`       | Primary body copy and prose                  |
 | **Muted**   | `#a6a8b3` | `#525969` | `text-content-muted` | Metadata, timestamps, neutral tag pills      |
 
-## Restrained Dual-Accent & Semantic Palette
+## Section & Semantic Palette
 
-Keep interactive emphasis focused on Sky (`primary`) and reserve Emerald (`secondary`) for live/status states, while Amber (`tertiary`) and Coral (`danger`) stay strictly semantic:
+Section icons, navigation, listing spotlights and active topic filters follow their section. Global actions stay Sky and difficulty badges keep their semantic colors.
 
-| Role                    | Dark Accent                  | Light Accent                 | Solid CTA Fill (White Text)                | Usage                                                 |
-| ----------------------- | ---------------------------- | ---------------------------- | ------------------------------------------ | ----------------------------------------------------- |
-| **Primary (Sky)**       | `#8ecae6` (`text-primary`)   | `#2e6a8e` (`text-primary`)   | `#2e6a8e` (`bg-primary-solid`, `5.89:1`)   | Primary CTAs, links, active nav, active filters       |
-| **Secondary (Emerald)** | `#95d5b2` (`text-secondary`) | `#286e52` (`text-secondary`) | `#286e52` (`bg-secondary-solid`, `6.10:1`) | Live/current status badges, copy confirmation, `easy` |
-| **Tertiary (Amber)**    | `#ecc98e` (`text-tertiary`)  | `#824c0f` (`text-tertiary`)  | `#9a5b13` (`bg-tertiary-solid`, `5.41:1`)  | Inline code, warning callouts, `medium` difficulty    |
-| **Danger (Coral)**      | `#f29ca3` (`text-danger`)    | `#9e3540` (`text-danger`)    | `#9e3540` (`bg-danger-solid`, `6.91:1`)    | Destructive actions, errors, `hard` difficulty        |
+| Role                    | Dark Accent                  | Light Accent                 | Solid CTA Fill (White Text)                | Usage                                                     |
+| ----------------------- | ---------------------------- | ---------------------------- | ------------------------------------------ | --------------------------------------------------------- |
+| **Primary (Sky)**       | `#8ecae6` (`text-primary`)   | `#2e6a8e` (`text-primary`)   | `#2e6a8e` (`bg-primary-solid`, `5.89:1`)   | Projects, primary CTAs, links                             |
+| **Secondary (Emerald)** | `#95d5b2` (`text-secondary`) | `#286e52` (`text-secondary`) | `#286e52` (`bg-secondary-solid`, `6.10:1`) | Practice, live status, copy confirmation, `easy`          |
+| **Rose**                | `#f5aecb` (`text-rose`)      | `#98365f` (`text-rose`)      | —                                          | Components showcase                                       |
+| **Violet**              | `#c4b5fd` (`text-violet`)    | `#6d48b6` (`text-violet`)    | —                                          | Blog, stellar-time                                        |
+| **Tertiary (Amber)**    | `#ecc98e` (`text-tertiary`)  | `#824c0f` (`text-tertiary`)  | `#9a5b13` (`bg-tertiary-solid`, `5.41:1`)  | About, inline code, warning callouts, `medium` difficulty |
+| **Danger (Coral)**      | `#f29ca3` (`text-danger`)    | `#9e3540` (`text-danger`)    | `#9e3540` (`bg-danger-solid`, `6.91:1`)    | Destructive actions, errors, `hard` difficulty            |
 
 ---
 

@@ -7,9 +7,9 @@ import { handleCardSpotlightMove, parseInternalHref } from "./component-utils";
 
 const titleHoverClasses: Record<CardAccent, string> = {
     primary: "group-hover:text-primary",
-    secondary: "group-hover:text-primary",
-    violet: "group-hover:text-primary",
-    tertiary: "group-hover:text-primary",
+    secondary: "group-hover:text-secondary",
+    violet: "group-hover:text-violet",
+    tertiary: "group-hover:text-tertiary",
 };
 
 interface PostCardProps {
@@ -69,7 +69,7 @@ export function PostCard({
             <Heading
                 title={title}
                 className={cn(
-                    "font-heading mt-2 truncate text-xl font-semibold text-heading transition-colors duration-200",
+                    "font-heading mt-2 truncate text-xl font-bold text-heading transition-colors duration-200",
                     titleHoverClasses[accent]
                 )}
             >

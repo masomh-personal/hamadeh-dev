@@ -69,6 +69,7 @@ function ProjectsPage(): React.ReactElement {
             <JsonLd data={jsonLd} />
 
             <PageHeader
+                section="projects"
                 eyebrow="Open Source"
                 title="Projects"
                 description="Open-source libraries and tools I build in the open. Each project focuses on CS fundamentals, clean modern TypeScript syntax, predictable performance, and zero-dependency reliability, with live interactive showcases so you can feel how they behave before installing."
@@ -101,7 +102,9 @@ function ProjectsPage(): React.ReactElement {
 
             <PageSection>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="font-bold text-heading">Active Projects</h2>
+                    <h2 className="font-extrabold text-heading">
+                        Active Projects
+                    </h2>
                     <span className="font-mono text-xs text-content-muted">
                         {activeProjects.length}{" "}
                         {activeProjects.length === 1 ? "library" : "libraries"}
@@ -121,7 +124,7 @@ function ProjectsPage(): React.ReactElement {
             {upcomingProjects.length > 0 ? (
                 <PageSection>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h2 className="font-bold text-heading">
+                        <h2 className="font-extrabold text-heading">
                             Up Next / In Progress
                         </h2>
                         <span className="font-mono text-xs text-content-muted">

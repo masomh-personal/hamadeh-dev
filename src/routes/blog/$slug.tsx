@@ -315,7 +315,9 @@ function BlogPostPage(): React.ReactElement {
 
             {relatedPosts.length > 0 ? (
                 <section aria-label="Related posts" className="mt-8">
-                    <h2 className="font-bold text-heading">Related Posts</h2>
+                    <h2 className="font-extrabold text-heading">
+                        Related Posts
+                    </h2>
                     <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
                         {relatedPosts.map((related) => (
                             <BlogPostCard

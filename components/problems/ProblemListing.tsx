@@ -55,6 +55,7 @@ export function ProblemListing({
             searchPlaceholder="Search all practice..."
             filterAriaLabel="Filter by topic"
             filterMarker="tag"
+            filterAccent="secondary"
             filterOptions={tagOptions}
             getListing={({ filter, q, page }, bodyIndex) => {
                 const res = getProblemListing(

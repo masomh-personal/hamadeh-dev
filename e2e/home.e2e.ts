@@ -49,7 +49,7 @@ test.describe("Homepage", () => {
         isMobile,
     }) => {
         await page.setViewportSize({
-            width: isMobile ? 320 : 768,
+            width: isMobile ? 320 : 896,
             height: 800,
         });
         await page.goto("/");
@@ -121,6 +121,7 @@ test.describe("Homepage", () => {
             ["/projects", "Projects"],
             ["/projects/stellar-ds", "Projects"],
             ["/projects/stellar-time", "Projects"],
+            ["/components", "Components"],
             ["/blog", "Blog"],
             ["/practice", "Practice"],
             ["/about", "About"],

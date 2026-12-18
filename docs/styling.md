@@ -10,7 +10,7 @@ This document is the single source of truth for styling decisions in **hamadeh.d
 
 - **Solid elevated surfaces:** Opaque surfaces with crisp hairline borders and `1px` top specular rims (`0.06` dark / `0.7` light).
 - **Luminous Studio hero:** `body:has(.hero-luminous-text)::before` masks a 22px dot grid and a single top-right Sky light. The layer scrolls away with the homepage hero. `.portrait-bezel` frames portraits in a 1px Sky-to-Violet gradient.
-- **Dual-accent restraint & neutral tags:** Sky (`primary`) carries interactive focus (CTAs, links, active nav/filters, reading progress), Emerald (`secondary`) is reserved for live/current status and success feedback, and all topic tags render as unified neutral pills. Left-edge `3px` bars are reserved strictly for Markdown callouts (`.callout-surface`).
+- **Section colors:** `components/layout/sections.ts` pairs Projects with Sky, Components with Rose, Blog with Violet, Practice with Emerald and About with Amber. Use `.section-tone` and `data-accent` to color icons, active navigation and row markers. Sky remains the global primary action color. Topic pills stay neutral.
 - **Dual-theme by default:** Dark default with zero-FOUC theme initialization (`lib/theme.ts` + `ThemeToggle.tsx` in the header) and full WCAG 2.1 AA contrast in both dark and light modes.
 - **Zero-JS prose & smooth TOC navigation:** Build-time dual-theme Shiki (`vitesse-dark` + `vitesse-light` via CSS variables) in `src/server/markdown.ts`, double-bezel code frames, rounded table frames with docked legends, accent-tinted Markdown callouts, and a unified `1.5px` vertical TOC guide rail with eased `requestAnimationFrame` smooth scrolling.
 
@@ -40,18 +40,18 @@ This document is the single source of truth for styling decisions in **hamadeh.d
 
 ## Typography System
 
-Page titles scale from 1.75rem to 2.125rem with `-0.025em` tracking. The homepage display scales from 2.125rem through 2.75rem to 3.125rem. `.hero-luminous-text` falls back to solid heading text. `.section-kicker` sets uppercase Sky monospace labels.
+Nunito uses 900 for the homepage display, 800 for main page and section headings, and 700 for card titles. Page titles scale from 1.75rem to 2.125rem. The homepage display scales from 2.125rem through 2.75rem to 3.125rem. `.section-kicker` uses the section accent.
 
 Loaded locally via `@fontsource` / `@fontsource-variable` and `src/styles/fonts/`:
 
 | Role                       | Font                                 | Token                             |
 | -------------------------- | ------------------------------------ | --------------------------------- |
-| **Headings & Card Titles** | DM Sans Variable + Baloo 2 Digits    | `--font-heading` (`font-heading`) |
+| **Headings & Card Titles** | Nunito Variable                      | `--font-heading` (`font-heading`) |
 | **Body & Prose**           | Baloo 2 (`500`, `size-adjust: 105%`) | `--font-body` (`font-body`)       |
 | **Brand Wordmark & CTAs**  | Baloo 2 (`600` uppercase buttons)    | `--font-baloo` (`font-baloo`)     |
 | **Code, Eyebrows & Chips** | Hasklig                              | `--font-mono` (`font-mono`)       |
 
-> **Guardrail:** `e2e/quality-guards.e2e.ts` enforces that `.prose.prose-content p` and `li` match `body` font-size (`0.9375rem`) and use `Baloo 2`, and that card excerpts (`a p.font-body`) render in `Baloo 2` rather than `DM Sans`.
+> **Guardrail:** `e2e/quality-guards.e2e.ts` checks Nunito page titles, Baloo 2 card excerpts and body-sized prose (`0.9375rem`).
 
 ---
 
@@ -59,7 +59,7 @@ Loaded locally via `@fontsource` / `@fontsource-variable` and `src/styles/fonts/
 
 - **Standard curve:** `--ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1)` with `--duration-fast: 150ms` and `--duration-base: 220ms`.
 - **Card spotlight:** Pair `card-hover` with `onPointerMove={handleCardSpotlightMove}` to position the radial highlight using `--spot-x` and `--spot-y` without React state. The handler ignores touch and reduced motion.
-- **Editorial links:** `.editorial-row` reveals a 2px Sky marker on hover or keyboard focus only.
+- **Editorial links:** `.editorial-row` reveals a 2px section-colored marker on hover or keyboard focus only.
 - **Reduced motion:** All animations, hover lifts, arrow slides, view transitions, and reading progress bars disable cleanly inside `@media (prefers-reduced-motion: reduce)` and `motion-reduce:*` utilities (verified by `e2e/reduced-motion.e2e.ts`).
 
 ---
