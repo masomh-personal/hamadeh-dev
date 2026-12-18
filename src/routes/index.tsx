@@ -135,6 +135,7 @@ function HomePage(): React.ReactElement {
                             href="/about"
                             size="md"
                             variant="outline"
+                            className="border-tertiary/35 bg-tertiary/10 text-tertiary hover:border-tertiary/70 hover:bg-tertiary/16 hover:text-tertiary focus-visible:ring-tertiary/70"
                             icon={<HiUser />}
                         >
                             About Me
