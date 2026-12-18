@@ -190,9 +190,11 @@ export function Badge({
     const hasCustomBlogTagColor = isBlogTag && Boolean(tagColor);
     const resolvedToneClasses = hasCustomBlogTagColor
         ? "badge-custom-tag"
-        : difficultyMeta
-          ? difficultyMeta.capsuleClasses
-          : colorClassesByTone[tone][baseToneByVariant[variant]];
+        : isBlogTag
+          ? "border-(--border) bg-(--surface-overlay) text-content-muted"
+          : difficultyMeta
+            ? difficultyMeta.capsuleClasses
+            : colorClassesByTone[tone][baseToneByVariant[variant]];
     const isTagVariant = isBlogTag || variant.startsWith("tag-");
     const resolvedStyle = getBlogTagInlineStyle(
         isBlogTag,

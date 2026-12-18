@@ -46,6 +46,7 @@ function BlogPage(): React.ReactElement {
     return (
         <PageContainer>
             <PageHeader
+                eyebrow="Engineering Notes"
                 title="Blog"
                 description="Practical notes from projects I've built, decisions I've had to make, and lessons learned along the way. I write about engineering fundamentals, modern front-end work, and new tools I'm exploring with a hands-on mindset."
                 showDivider

@@ -30,13 +30,7 @@ export function BlogPostCard({ post, headingAs }: BlogPostCardProps) {
                 tags.length > 0 ? (
                     <div className="flex flex-wrap gap-x-2 gap-y-2.5">
                         {tags.map((tag) => {
-                            const {
-                                text,
-                                color,
-                                bgColor,
-                                lightColor,
-                                lightBgColor,
-                            } = getBlogTagPresentation(tag);
+                            const { text } = getBlogTagPresentation(tag);
 
                             return (
                                 <Badge
@@ -44,10 +38,6 @@ export function BlogPostCard({ post, headingAs }: BlogPostCardProps) {
                                     text={text}
                                     size="sm"
                                     isBlogTag
-                                    tagColor={color}
-                                    tagBackgroundColor={bgColor}
-                                    tagLightColor={lightColor}
-                                    tagLightBackgroundColor={lightBgColor}
                                 />
                             );
                         })}

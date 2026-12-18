@@ -1,8 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import {
-    assertUniqueBlogTagColors,
-    BLOG_TAG_COLOR_MAP,
-} from "@/components/blog/blog-tags";
+import { BLOG_TAG_LABELS } from "@/components/blog/blog-tags";
+import { BLOG_TAGS } from "@/lib/schemas";
 import {
     getBlogListing,
     getBlogListingPath,
@@ -308,10 +306,10 @@ describe("getRelatedPosts", () => {
     });
 });
 
-describe("BLOG_TAG_COLOR_MAP", () => {
-    test("assigns a unique color to every registered blog tag", () => {
-        const result = () => assertUniqueBlogTagColors(BLOG_TAG_COLOR_MAP);
-
-        expect(result).not.toThrow();
+describe("BLOG_TAG_LABELS", () => {
+    test("defines a label for every registered blog tag", () => {
+        for (const tag of BLOG_TAGS) {
+            expect(Object.hasOwn(BLOG_TAG_LABELS, tag)).toBe(true);
+        }
     });
 });
