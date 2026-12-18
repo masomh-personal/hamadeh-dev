@@ -9,6 +9,7 @@ import {
     HiTerminal,
 } from "react-icons/hi";
 import { SiGithub } from "react-icons/si";
+import { ContentMetadata } from "@/components/ContentMetadata";
 import { ActionChip, Badge } from "@/components/ui";
 import { handleCardSpotlightMove } from "@/components/ui/component-utils";
 import type { ProjectEntry, ProjectStatus } from "@/lib/projects";
@@ -171,16 +172,10 @@ export function ProjectCard({
                             ))}
                         </ul>
 
-                        <div className="flex flex-wrap gap-1.5">
-                            {project.focusAreas.map((area) => (
-                                <span
-                                    key={area}
-                                    className="rounded-md border border-(--border) bg-(--surface-overlay) px-2 py-0.5 font-mono text-[0.7rem] font-medium text-content-muted"
-                                >
-                                    {area}
-                                </span>
-                            ))}
-                        </div>
+                        <ContentMetadata
+                            label="Project features"
+                            items={project.focusAreas}
+                        />
                     </>
                 ) : null}
 

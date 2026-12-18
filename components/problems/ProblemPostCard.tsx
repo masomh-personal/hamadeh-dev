@@ -1,4 +1,5 @@
 import { HiCode } from "react-icons/hi";
+import { ContentMetadata } from "@/components/ContentMetadata";
 import { Badge } from "@/components/ui";
 import { PostCard } from "@/components/ui/PostCard";
 import type { ProblemSummary } from "@/lib/content/problems";
@@ -36,20 +37,12 @@ export function ProblemPostCard({ problem, headingAs }: ProblemPostCardProps) {
             }
             footer={
                 tags.length > 0 ? (
-                    <div className="flex flex-wrap gap-x-2 gap-y-2.5">
-                        {tags.map((tag) => {
-                            const { text } = getProblemTagPresentation(tag);
-
-                            return (
-                                <Badge
-                                    key={tag}
-                                    text={text}
-                                    size="sm"
-                                    isBlogTag
-                                />
-                            );
-                        })}
-                    </div>
+                    <ContentMetadata
+                        label="Topics"
+                        items={tags.map(
+                            (tag) => getProblemTagPresentation(tag).text
+                        )}
+                    />
                 ) : null
             }
         />

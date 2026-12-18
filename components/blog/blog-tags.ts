@@ -6,32 +6,31 @@ export interface BlogTagPresentation {
 
 /**
  * Exhaustive registry of blog tag labels typed against `BLOG_TAGS`.
- * All blog tags render with the unified neutral pill presentation.
  */
 export const BLOG_TAG_LABELS: Record<BlogTag, string> = {
-    engineering: "ENGINEERING",
-    nextjs: "NEXTJS",
-    markdown: "MARKDOWN",
-    tooling: "TOOLING",
-    collaboration: "COLLABORATION",
-    typescript: "TYPESCRIPT",
-    backend: "BACKEND",
-    async: "ASYNC",
+    engineering: "Engineering",
+    nextjs: "Next.js",
+    markdown: "Markdown",
+    tooling: "Tooling",
+    collaboration: "Collaboration",
+    typescript: "TypeScript",
+    backend: "Backend",
+    async: "Async",
     ai: "AI",
     api: "API",
-    bun: "BUN",
-    cost: "COST",
-    dependencies: "DEPENDENCIES",
-    react: "REACT",
-    security: "SECURITY",
+    bun: "Bun",
+    cost: "Cost",
+    dependencies: "Dependencies",
+    react: "React",
+    security: "Security",
     dsa: "DSA",
-    methodology: "METHODOLOGY",
-    fundamentals: "FUNDAMENTALS",
+    methodology: "Methodology",
+    fundamentals: "Fundamentals",
     solid: "SOLID",
-    "system-design": "SYSTEM-DESIGN",
-    career: "CAREER",
-    learning: "LEARNING",
-    leadership: "LEADERSHIP",
+    "system-design": "System Design",
+    career: "Career",
+    learning: "Learning",
+    leadership: "Leadership",
 };
 
 export function getBlogTagPresentation(tag: string): BlogTagPresentation {

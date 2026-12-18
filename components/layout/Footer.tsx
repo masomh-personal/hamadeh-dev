@@ -19,8 +19,6 @@ const GITHUB_REPO = "masomh-personal/hamadeh-dev";
 const LINKEDIN_URL = "https://www.linkedin.com/in/masomh/";
 const GITHUB_PROFILE_URL = "https://github.com/masomh-personal";
 
-const STACK_PILLS = ["TypeScript", "React", "Systems", "Bun"] as const;
-
 const linkBase =
     "nav-hover inline-flex items-center gap-2 text-sm font-semibold text-content-muted transition-colors duration-200 ease-out before:-inset-x-2 before:-inset-y-1 hover:text-heading focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60";
 
@@ -49,7 +47,7 @@ export function Footer(): React.ReactElement {
         <footer className="w-full border-t border-(--border) bg-surface-bar">
             <div className="mx-auto max-w-6xl px-6 py-8">
                 <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-                    {/* Brand & Stack Pills */}
+                    {/* Brand */}
                     <div className="space-y-3">
                         <Logo size="small" />
                         <p className="text-content-muted max-w-xs text-sm leading-relaxed">
@@ -57,16 +55,6 @@ export function Footer(): React.ReactElement {
                             open-source libraries, systems design, and coding
                             practice.
                         </p>
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                            {STACK_PILLS.map((pill) => (
-                                <span
-                                    key={pill}
-                                    className="rounded-md border border-(--border) bg-surface px-2 py-0.5 font-mono text-[0.7rem] font-semibold text-content-muted"
-                                >
-                                    {pill}
-                                </span>
-                            ))}
-                        </div>
                     </div>
 
                     {/* Column 1: Explore */}
