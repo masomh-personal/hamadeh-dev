@@ -87,6 +87,14 @@ test.describe("Projects hub and stellar library showcases", () => {
             })
         ).toHaveCount(0);
 
+        const main = page.getByRole("main");
+        await expect(
+            main.getByRole("link", { name: "Email me" })
+        ).toHaveAttribute("href", /^mailto:/);
+        await expect(
+            main.getByRole("link", { name: "Find me on GitHub" })
+        ).toHaveAttribute("href", "https://github.com/masomh-personal");
+
         await assertNoHorizontalOverflow(page);
 
         await page
