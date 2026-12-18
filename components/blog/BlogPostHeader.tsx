@@ -25,7 +25,7 @@ export function BlogPostHeader({
             <div className="text-content-muted font-mono mb-3 flex flex-wrap items-center gap-x-1.5 gap-y-2 text-xs uppercase tracking-wide">
                 <HiDocumentText
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-primary"
+                    className="h-4 w-4 shrink-0 text-violet"
                 />
                 <span>{formatReadingTime(readingTimeMinutes)}</span>
                 <BackButton

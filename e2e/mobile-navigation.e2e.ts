@@ -53,6 +53,19 @@ test.describe("Mobile navigation and responsive layout", () => {
         await expect(menuPanel).toBeHidden();
     });
 
+    test("wraps long inline code on narrow practice pages", async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width: 320, height: 800 });
+        for (const slug of ["binary-search-tree", "binary-heap"]) {
+            await page.goto(`/practice/${slug}`);
+            await page.evaluate(() =>
+                document.fonts.ready.then(() => undefined)
+            );
+            await assertNoHorizontalOverflow(page);
+        }
+    });
+
     test("renders horizontal filter pill rows without page-level horizontal overflow", async ({
         page,
     }) => {

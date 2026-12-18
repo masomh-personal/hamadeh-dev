@@ -86,7 +86,7 @@ export function ProjectCard({
             data-accent={!isUpcoming ? project.accent : undefined}
             onPointerMove={!isUpcoming ? handleCardSpotlightMove : undefined}
             className={cn(
-                "surface-card radius-card flex h-full flex-col p-5 sm:p-6",
+                "surface-card radius-card @container flex h-full flex-col p-5 sm:p-6",
                 !isUpcoming && "card-chrome card-top-rim card-hover",
                 isUpcoming && "border-dashed opacity-95"
             )}
@@ -165,7 +165,7 @@ export function ProjectCard({
                                 >
                                     <span
                                         aria-hidden="true"
-                                        className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
+                                        className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--card-accent)"
                                     />
                                     <span>{highlight}</span>
                                 </li>
@@ -225,9 +225,18 @@ export function ProjectCard({
             </div>
 
             {project.href || project.docsUrl || project.repoUrl ? (
-                <div className="relative z-10 mt-5 flex flex-wrap items-center gap-2.5 border-t border-(--border) pt-4">
+                <div
+                    className={cn(
+                        "relative z-10 mt-5 grid grid-cols-2 items-center gap-2.5 border-t border-(--border) pt-4 [&>a]:justify-center",
+                        compact ? "@min-[26rem]:flex" : "@min-[34rem]:flex"
+                    )}
+                >
                     {project.href ? (
-                        <ActionChip href={project.href} accent={project.accent}>
+                        <ActionChip
+                            href={project.href}
+                            accent={project.accent}
+                            className="col-span-2"
+                        >
                             Interactive Showcase
                         </ActionChip>
                     ) : null}
@@ -235,6 +244,7 @@ export function ProjectCard({
                         <ActionChip
                             href={project.caseStudyHref}
                             accent="secondary"
+                            className="col-span-2"
                         >
                             Case Study
                         </ActionChip>

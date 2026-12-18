@@ -974,6 +974,7 @@
 
 /* Quiet inline code pill: neutral surface tint + warm-amber text + crisp hairline */
 .prose code:not(pre code) {
+    overflow-wrap: anywhere;
     border: 1px solid var(--border);
     background: var(--surface-overlay);
     color: var(--color-tertiary);

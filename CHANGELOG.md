@@ -2,6 +2,26 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.13.0 - 2026-12-18
+
+### Added
+
+- Read engineering case studies for stellar-ds, stellar-time, and hamadeh.dev.
+- Find collaboration opportunities on Projects and a link to the site case study in the footer.
+
+### Changed
+
+- Feature selected writing and compact project cards on the homepage while keeping the blog chronological.
+- Expand the About page with leadership experience and a clearer career timeline.
+- Distinguish inline topics from interactive controls and align section colors across navigation, cards, and articles.
+- Refine button typography, showcase navigation, link hover states, and modal backdrops.
+
+### Fixed
+
+- Open the mobile navigation menu on missing pages.
+- Wrap long inline code on narrow screens without changing code blocks.
+- Keep project actions aligned and group Docs and GitHub together on small cards.
+
 ## 4.12.0 - 2026-12-18
 
 ### Added

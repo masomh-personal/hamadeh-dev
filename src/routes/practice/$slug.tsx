@@ -108,7 +108,7 @@ function PracticeDetailPage(): React.ReactElement {
                             <span className="text-content-muted inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide">
                                 <HiCode
                                     aria-hidden="true"
-                                    className="h-4 w-4 shrink-0 text-primary"
+                                    className="h-4 w-4 shrink-0 text-secondary"
                                 />
                                 <span>
                                     {formatReadingTime(

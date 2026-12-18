@@ -143,6 +143,24 @@ test.describe("Static pages and machine-readable routes", () => {
 
 baseTest.describe("Not Found (404) handling", () => {
     baseTest(
+        "mobile menu works on missing pages without an active section",
+        async ({ page, isMobile }) => {
+            baseTest.skip(!isMobile, "Mobile-only navigation");
+            const response = await page.goto("/missing-mobile-page");
+            expect(response?.status()).toBe(404);
+            await page
+                .getByRole("button", { name: "Open navigation menu" })
+                .click();
+            const menu = page.locator("#mobile-navigation");
+            await expect(menu).toBeVisible();
+            await expect(menu.locator('[aria-current="page"]')).toHaveCount(0);
+            await menu.getByRole("link", { name: "Blog" }).click();
+            await expect(page).toHaveURL(/\/blog$/);
+            await expect(menu).toBeHidden();
+        }
+    );
+
+    baseTest(
         "renders custom 404 page for unknown routes and navigates back home",
         async ({ page }) => {
             const pageErrors: string[] = [];

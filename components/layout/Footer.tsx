@@ -2,10 +2,10 @@ import { Link as RouterLink } from "@tanstack/react-router";
 import { FaLinkedin } from "react-icons/fa";
 import {
     HiArrowRight,
+    HiBookOpen,
     HiCode,
     HiCollection,
     HiCube,
-    HiDocumentText,
     HiHome,
     HiMail,
     HiRss,
@@ -113,7 +113,7 @@ export function Footer(): React.ReactElement {
                         <ul className="mt-3 space-y-2">
                             <li>
                                 <RouterLink to="/blog" className={linkBase}>
-                                    <HiDocumentText
+                                    <HiBookOpen
                                         aria-hidden="true"
                                         className={iconClass}
                                     />
@@ -126,7 +126,7 @@ export function Footer(): React.ReactElement {
                                         aria-hidden="true"
                                         className={iconClass}
                                     />
-                                    <span>Coding Practice</span>
+                                    <span>Practice</span>
                                 </RouterLink>
                             </li>
                             <li>
