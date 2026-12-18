@@ -282,27 +282,24 @@ function HomePage(): React.ReactElement {
                     className="surface-card card-chrome card-top-rim radius-card p-5 sm:p-6"
                     data-accent={sections.about.accent}
                 >
-                    <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-                        <div className="max-w-2xl">
-                            <SectionHeading section="about" title="About" />
-                            <p className="text-content mt-2.5 text-sm leading-relaxed sm:text-base">
-                                I&apos;m a Senior Software Engineer at Stord
-                                focused on full-stack TypeScript systems, clean
-                                API contracts, and shipping software that holds
-                                up over time. My background spans a B.S. in
-                                Computer Science, an M.S. in Information
-                                Systems, and an in-progress M.S. in Software
-                                Engineering.
-                            </p>
-                        </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                        <SectionHeading section="about" title="About" />
                         <ActionChip
                             href="/about"
                             accent={sections.about.accent}
-                            className="w-fit shrink-0"
                         >
                             More about me
                         </ActionChip>
                     </div>
+                    <p className="text-content mt-2.5 text-sm leading-relaxed sm:text-base">
+                        I’m Masom, a Senior Software Engineer at Stord based in
+                        Atlanta. I love building software, leading teams and
+                        figuring out which problems are actually worth solving.
+                        Outside of work, I build open-source TypeScript
+                        libraries, write about engineering and pursue my M.S. in
+                        Software Engineering. My mom always told me to never
+                        stop learning. I’ve taken that pretty seriously.
+                    </p>
                 </div>
             </PageSection>
         </PageContainer>
