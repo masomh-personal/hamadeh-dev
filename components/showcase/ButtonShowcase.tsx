@@ -281,7 +281,9 @@ export function ButtonShowcase() {
                         </Button>
                         <Button asChild variant="secondary">
                             <RouterLink to="/about">
-                                Open About
+                                <span className="relative top-px">
+                                    Open About
+                                </span>
                                 <HiArrowRight />
                             </RouterLink>
                         </Button>

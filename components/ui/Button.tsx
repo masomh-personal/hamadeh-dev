@@ -81,7 +81,7 @@ export interface ThoughtfulButtonProps extends Omit<
     onClick?: (event: ButtonClickEvent) => void;
 }
 
-const baseClasses = `relative rounded-md font-baloo font-semibold uppercase tracking-[0.055em] transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out inline-flex items-center justify-center
+const baseClasses = `relative rounded-md font-baloo font-bold uppercase tracking-[0.055em] transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out inline-flex items-center justify-center
 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none
 [&_svg]:block [&_svg]:shrink-0
 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:active:scale-100
@@ -126,6 +126,9 @@ function getButtonClasses({
     );
 }
 
+// Optically center Baloo 2 capitals without shifting icons or changing padding.
+const labelClasses = "relative top-px";
+
 function getButtonContent({
     isLoading,
     loadingIcon,
@@ -158,7 +161,9 @@ function getButtonContent({
         return (
             <>
                 {loadingIconNode}
-                <span>{loadingText ?? "Loading..."}</span>
+                <span className={labelClasses}>
+                    {loadingText ?? "Loading..."}
+                </span>
             </>
         );
     }
@@ -171,7 +176,9 @@ function getButtonContent({
     return (
         <>
             {iconPosition === "left" && iconNode}
-            {children}
+            {children != null && (
+                <span className={labelClasses}>{children}</span>
+            )}
             {iconPosition === "right" && iconNode}
         </>
     );

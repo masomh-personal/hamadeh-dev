@@ -218,12 +218,12 @@ const TYPE_SPECIMENS = [
         sample: "Clear system design, honest technical tradeoffs, and code that holds up.",
     },
     {
-        role: "Brand Wordmark & CTAs",
-        fontName: "Baloo 2 (weight 600)",
+        role: "Buttons",
+        fontName: "Baloo 2 (weight 700)",
         token: "--font-baloo",
         className:
-            "font-baloo text-lg font-semibold uppercase tracking-[0.055em] text-primary",
-        sample: "hamadeh.dev · architecture · typescript",
+            "font-baloo text-lg font-bold uppercase tracking-[0.055em] text-primary",
+        sample: "Explore Projects · About Me",
     },
     {
         role: "Code, Eyebrows & Tags",
