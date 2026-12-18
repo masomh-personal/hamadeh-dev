@@ -28,6 +28,7 @@ dist/
 # Generated static assets and route tree
 src/routeTree.gen.ts
 src/generated/
+public/command-index.json
 public/opengraph-image.png
 public/og/
 public/sitemap.xml

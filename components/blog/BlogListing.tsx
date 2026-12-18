@@ -32,15 +32,10 @@ export function BlogListing({
     const suggestionIndex = useMemo(() => buildSuggestionIndex(posts), [posts]);
 
     const tagOptions: FilterOption[] = tagCounts.map(({ tag, count }) => {
-        const { text, color, bgColor, lightColor, lightBgColor } =
-            getBlogTagPresentation(tag);
+        const { text } = getBlogTagPresentation(tag);
         return {
             value: tag,
             label: text,
-            color,
-            bgColor,
-            lightColor,
-            lightBgColor,
             count,
         };
     });
@@ -56,6 +51,7 @@ export function BlogListing({
             searchLabel="Search all blog posts"
             searchPlaceholder="Search all posts..."
             filterAriaLabel="Filter by topic"
+            filterAccent="violet"
             filterOptions={tagOptions}
             getListing={({ filter, q, page }, bodyIndex) => {
                 const res = getBlogListing(

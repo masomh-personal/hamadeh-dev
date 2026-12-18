@@ -3,6 +3,7 @@ import {
     HiBookOpen,
     HiCheck,
     HiClipboardCopy,
+    HiClock,
     HiCube,
     HiSparkles,
     HiTerminal,
@@ -10,7 +11,7 @@ import {
 import { SiGithub } from "react-icons/si";
 import { ActionChip, Badge } from "@/components/ui";
 import { handleCardSpotlightMove } from "@/components/ui/component-utils";
-import type { ProjectEntry } from "@/lib/projects";
+import type { ProjectEntry, ProjectStatus } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
 interface ProjectCardProps {
@@ -22,15 +23,14 @@ interface ProjectCardProps {
 const STATUS_BADGE_VARIANT = {
     active: "secondary",
     alpha: "primary",
-    "in-progress": "violet",
+    "in-progress": "brand",
 } as const;
 
-const ACCENT_BULLET_CLASSES = {
-    primary: "bg-primary/75",
-    secondary: "bg-secondary/75",
-    violet: "bg-violet/75",
-    tertiary: "bg-tertiary/75",
-} as const;
+const PROJECT_STATUS_SHORT: Record<ProjectStatus, string> = {
+    active: "Active",
+    alpha: "Alpha",
+    "in-progress": "In progress",
+};
 
 const ACCENT_ICON_CLASSES = {
     primary: "border-primary/30 bg-primary/12 text-primary",
@@ -46,6 +46,8 @@ export function ProjectCard({
 }: ProjectCardProps): React.ReactElement {
     const Heading = headingAs;
     const isUpcoming = project.status === "in-progress";
+    const statusLabel =
+        project.statusLabel ?? PROJECT_STATUS_SHORT[project.status];
     const [copied, setCopied] = useState(false);
     const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
         undefined
@@ -80,11 +82,11 @@ export function ProjectCard({
 
     return (
         <article
-            data-accent={project.accent}
-            onPointerMove={handleCardSpotlightMove}
+            data-accent={!isUpcoming ? project.accent : undefined}
+            onPointerMove={!isUpcoming ? handleCardSpotlightMove : undefined}
             className={cn(
-                "surface-card radius-card card-chrome accent-bar-static flex h-full flex-col p-5 pl-6 sm:p-6 sm:pl-7",
-                !isUpcoming && "card-hover",
+                "surface-card radius-card flex h-full flex-col p-5 sm:p-6",
+                !isUpcoming && "card-chrome card-top-rim card-hover",
                 isUpcoming && "border-dashed opacity-95"
             )}
         >
@@ -94,13 +96,17 @@ export function ProjectCard({
                         aria-hidden="true"
                         className={cn(
                             "mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border",
-                            ACCENT_ICON_CLASSES[project.accent]
+                            isUpcoming
+                                ? "border-(--border) bg-(--surface-overlay) text-content-muted"
+                                : ACCENT_ICON_CLASSES[project.accent]
                         )}
                     >
                         {isUpcoming ? (
                             <HiSparkles className="h-4 w-4" />
+                        ) : project.slug === "stellar-time" ? (
+                            <HiClock className="h-5 w-5" />
                         ) : (
-                            <HiCube className="h-4 w-4" />
+                            <HiCube className="h-5 w-5" />
                         )}
                     </span>
                     <div className="min-w-0">
@@ -108,15 +114,11 @@ export function ProjectCard({
                             <Heading className="font-heading text-xl font-bold text-heading sm:text-2xl">
                                 {project.name}
                             </Heading>
-                            {project.statusLabel ? (
-                                <Badge
-                                    text={project.statusLabel}
-                                    variant={
-                                        STATUS_BADGE_VARIANT[project.status]
-                                    }
-                                    size="sm"
-                                />
-                            ) : null}
+                            <Badge
+                                text={statusLabel}
+                                variant={STATUS_BADGE_VARIANT[project.status]}
+                                size="sm"
+                            />
                         </div>
                         <p className="text-content-muted mt-1 text-sm leading-relaxed">
                             {project.tagline}
@@ -132,6 +134,19 @@ export function ProjectCard({
                     {project.summary}
                 </p>
 
+                {project.stats ? (
+                    <ul className="grid grid-cols-3 divide-x divide-(--border) rounded-lg border border-(--border) bg-surface-elevated font-mono text-[0.6875rem] leading-snug text-content-muted sm:text-xs">
+                        {project.stats.map((stat) => (
+                            <li
+                                key={stat}
+                                className="grid place-items-center px-1 py-2.5 text-center text-balance"
+                            >
+                                {stat}
+                            </li>
+                        ))}
+                    </ul>
+                ) : null}
+
                 {!compact ? (
                     <ul className="text-content space-y-2 text-sm">
                         {project.highlights.map((highlight) => (
@@ -141,10 +156,7 @@ export function ProjectCard({
                             >
                                 <span
                                     aria-hidden="true"
-                                    className={cn(
-                                        "mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full",
-                                        ACCENT_BULLET_CLASSES[project.accent]
-                                    )}
+                                    className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
                                 />
                                 <span>{highlight}</span>
                             </li>
@@ -156,7 +168,7 @@ export function ProjectCard({
                     {project.focusAreas.map((area) => (
                         <span
                             key={area}
-                            className="rounded-md border border-(--border) bg-surface-bar px-2 py-0.5 font-mono text-[0.7rem] font-medium text-content-muted"
+                            className="rounded-md border border-(--border) bg-(--surface-overlay) px-2 py-0.5 font-mono text-[0.7rem] font-medium text-content-muted"
                         >
                             {area}
                         </span>
@@ -164,14 +176,14 @@ export function ProjectCard({
                 </div>
 
                 {project.installCommand ? (
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-(--border) bg-surface-bar px-3 py-2 font-mono text-xs text-heading">
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-2 rounded-lg border border-(--border) bg-surface-bar px-3 py-2 font-mono text-xs text-heading">
                         <span className="inline-flex min-w-0 items-center gap-2 overflow-x-auto">
                             <HiTerminal
                                 aria-hidden="true"
-                                className="h-3.5 w-3.5 shrink-0 text-primary"
+                                className="h-3.5 w-3.5 shrink-0 text-content-muted"
                             />
                             <code className="whitespace-nowrap">
-                                {project.installCommand}
+                                $ {project.installCommand}
                             </code>
                         </span>
                         <button
@@ -182,7 +194,7 @@ export function ProjectCard({
                                     ? `Copied ${project.installCommand}`
                                     : `Copy install command for ${project.name}`
                             }
-                            className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded border border-(--border) bg-surface px-2 py-1 text-[0.6875rem] font-semibold text-content-muted transition-colors hover:border-primary/45 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
+                            className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded border border-(--border) bg-surface px-2 py-1 text-[0.6875rem] font-semibold text-content-muted transition-colors hover:border-(--border-strong) hover:text-heading focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
                         >
                             {copied ? (
                                 <>
@@ -211,14 +223,14 @@ export function ProjectCard({
             {project.href || project.docsUrl || project.repoUrl ? (
                 <div className="relative z-10 mt-5 flex flex-wrap items-center gap-2.5 border-t border-(--border) pt-4">
                     {project.href ? (
-                        <ActionChip href={project.href} accent={project.accent}>
+                        <ActionChip href={project.href} accent="primary">
                             Interactive Showcase
                         </ActionChip>
                     ) : null}
                     {project.docsUrl ? (
                         <ActionChip
                             href={project.docsUrl}
-                            accent="secondary"
+                            accent="neutral"
                             external
                         >
                             <span className="inline-flex items-center gap-1.5">
@@ -233,7 +245,7 @@ export function ProjectCard({
                     {project.repoUrl ? (
                         <ActionChip
                             href={project.repoUrl}
-                            accent="violet"
+                            accent="neutral"
                             external
                         >
                             <span className="inline-flex items-center gap-1.5">

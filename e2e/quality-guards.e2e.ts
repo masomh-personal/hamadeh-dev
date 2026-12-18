@@ -156,6 +156,8 @@ test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
 
                 return {
                     h1Count,
+                    headingFont: getComputedStyle(document.querySelector("h1")!)
+                        .fontFamily,
                     bodyFontSize,
                     cardExcerpts,
                     proseParagraphFonts,
@@ -166,10 +168,11 @@ test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
             }, hasProse);
 
             expect(metrics.h1Count, `Expected 1 <h1> on ${path}`).toBe(1);
+            expect(metrics.headingFont).toContain("Nunito Variable");
 
             for (const font of metrics.cardExcerpts) {
                 expect(font).toContain("Baloo 2");
-                expect(font).not.toContain("DM Sans");
+                expect(font).not.toContain("Nunito");
             }
 
             if (hasProse) {

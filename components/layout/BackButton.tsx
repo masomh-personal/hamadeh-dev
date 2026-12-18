@@ -13,9 +13,9 @@ interface BackButtonProps {
 
 const ACCENT_CLASSES: Record<BackButtonAccent, string> = {
     primary:
-        "border-primary/45 text-primary hover:border-primary/80 hover:bg-surface-elevated hover:text-primary-hover focus-visible:ring-primary/70",
+        "border-(--border) text-content-muted hover:border-(--border-strong) hover:bg-surface-elevated hover:text-heading focus-visible:ring-primary/70",
     secondary:
-        "border-secondary/45 text-secondary hover:border-secondary/80 hover:bg-surface-elevated hover:text-secondary-hover focus-visible:ring-secondary/70",
+        "border-(--border) text-content-muted hover:border-(--border-strong) hover:bg-surface-elevated hover:text-heading focus-visible:ring-primary/70",
 };
 
 /**

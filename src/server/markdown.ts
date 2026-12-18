@@ -57,6 +57,11 @@ const SHIKI_CONTRAST_OVERRIDES: Record<string, string> = {
     "#999999": "#5b6170",
     "#b5695977": "#9c4a3a",
     "#a65e2b77": "#85481a",
+    "#2e8f82": "#1d6f64",
+    "#59873a": "#426d27",
+    "#998418": "#78650a",
+    "#b07d48": "#875923",
+    "#b56959": "#964637",
 };
 
 const HEADING_TAGS = new Set(["h2", "h3", "h4"]);

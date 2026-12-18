@@ -186,13 +186,13 @@ const IDEOLOGY_PILLARS = [
         title: "Atmospheric Dot-Grid Canvas",
         accent: "secondary",
         icon: <HiSparkles />,
-        body: "A fixed body::before layer pairs a 4-accent radial wash with a 24px architectural dot-grid and subtle Sky/Emerald intersection nodes calibrated independently for dark and light modes.",
+        body: "A masked 22px dot grid and a single Sky light fade below the homepage hero. Reading pages keep a plain canvas.",
     },
     {
-        title: "4-Accent Restraint & 3px Bars",
+        title: "Section colors",
         accent: "violet",
         icon: <HiEye />,
-        body: "Keep major section headings neutral and let crisp 3px left accent bars, icons, and ActionChips carry semantic color without repeating blue across 4-item groups.",
+        body: "Icons and actions identify each section: Sky for Projects, Violet for Blog, Emerald for Practice and Amber for About. Topic tags stay neutral.",
     },
     {
         title: "Clickable-Only Lift & Reduced Motion",
@@ -205,9 +205,9 @@ const IDEOLOGY_PILLARS = [
 const TYPE_SPECIMENS = [
     {
         role: "Headings & Card Titles",
-        fontName: "DM Sans Variable + Baloo 2 Digits",
+        fontName: "Nunito Variable (700 / 800 / 900)",
         token: "--font-heading",
-        className: "font-heading text-2xl font-bold text-heading",
+        className: "font-heading text-2xl font-extrabold text-heading",
         sample: "Thoughtful software, built in 2026.",
     },
     {

@@ -26,22 +26,22 @@ const ACCENT_STYLES: Record<
     }
 > = {
     primary: {
-        eyebrow: "text-primary",
+        eyebrow: "text-content-muted",
         activeLink: "text-primary font-semibold",
         activeOrb:
-            "scale-100 bg-primary opacity-100 shadow-[0_0_0_3px_var(--background),0_0_10px_color-mix(in_srgb,var(--color-primary)_85%,transparent)]",
+            "scale-100 bg-primary opacity-100 shadow-[0_0_0_3px_var(--background)]",
         focusRing: "focus-visible:ring-primary/60",
-        badge: "border-primary/25 bg-primary/10 text-primary",
+        badge: "border-(--border) bg-(--surface-overlay) text-content-muted",
         spotlightClass: "heading-spotlight",
     },
     secondary: {
-        eyebrow: "text-secondary",
-        activeLink: "text-secondary font-semibold",
+        eyebrow: "text-content-muted",
+        activeLink: "text-primary font-semibold",
         activeOrb:
-            "scale-100 bg-secondary opacity-100 shadow-[0_0_0_3px_var(--background),0_0_10px_color-mix(in_srgb,var(--color-secondary)_85%,transparent)]",
-        focusRing: "focus-visible:ring-secondary/60",
-        badge: "border-secondary/25 bg-secondary/10 text-secondary",
-        spotlightClass: "heading-spotlight-secondary",
+            "scale-100 bg-primary opacity-100 shadow-[0_0_0_3px_var(--background)]",
+        focusRing: "focus-visible:ring-primary/60",
+        badge: "border-(--border) bg-(--surface-overlay) text-content-muted",
+        spotlightClass: "heading-spotlight",
     },
 };
 

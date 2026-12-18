@@ -16,6 +16,8 @@ export interface ProjectEntry {
     repoUrl?: string;
     npmPackage?: string;
     installCommand?: string;
+    /** Three short monospace facts for the project card stat strip. */
+    stats?: readonly [string, string, string];
     focusAreas: readonly string[];
     highlights: readonly string[];
 }
@@ -26,7 +28,7 @@ export const PROJECTS: readonly ProjectEntry[] = [
         name: "stellar-ds",
         tagline: "Zero-dependency, pure-ESM, TypeScript-native data structures",
         summary:
-            "A focused collection of 27 classic and systems-grade data structures built from scratch with modern TypeScript, strict contracts, and 29 tree-shakeable subpath exports. Published v2.0 with SLSA v1 provenance to bring clean syntax, predictable Big-O behavior, and zero runtime bloat to Node.js, Bun, Deno, and browser apps.",
+            "A focused collection of 27 classic and systems-grade data structures built from scratch with modern TypeScript, strict contracts, and 29 tree-shakeable subpath exports. Published with SLSA v1 provenance, the library brings predictable Big-O behavior and zero runtime dependencies to Node.js, Bun, Deno, and browser apps.",
         status: "active",
         accent: "primary",
         href: "/projects/stellar-ds",
@@ -34,6 +36,7 @@ export const PROJECTS: readonly ProjectEntry[] = [
         repoUrl: "https://github.com/masomh-personal/stellar-ds",
         npmPackage: "stellar-ds",
         installCommand: "bun add stellar-ds",
+        stats: ["27 structures", "0 runtime deps", "SLSA v1"],
         focusAreas: [
             "TypeScript-Native",
             "Zero Dependencies",
@@ -61,6 +64,7 @@ export const PROJECTS: readonly ProjectEntry[] = [
         repoUrl: "https://github.com/masomh-personal/stellar-time",
         npmPackage: "stellar-time",
         installCommand: "bun add stellar-time",
+        stats: ["12 ESM modules", "Stage 4 Temporal", "0 wrappers"],
         focusAreas: [
             "TC39 Temporal",
             "Zero Wrapper Classes",

@@ -145,7 +145,7 @@ function StellarTimeProjectPage(): React.ReactElement {
             <PageSection>
                 <div ref={playgroundRef} className="scroll-mt-24 space-y-4">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h2 className="font-bold text-heading">
+                        <h2 className="font-extrabold text-heading">
                             Live Temporal Playground
                         </h2>
                         <span className="font-mono text-xs text-content-muted">

@@ -11,32 +11,23 @@ import { absoluteUrl, AUTHOR_NAME, buildPageHead, SITE_NAME } from "@/lib/site";
 const ENGINEERING_PILLARS = [
     {
         title: "Performance & Big-O Clarity",
-        accent: "primary" as const,
         icon: HiLightningBolt,
         description:
             "Data structures and utilities with honest complexity guarantees, lean memory layouts, and zero hidden allocations.",
     },
     {
         title: "Modern TypeScript & ESM",
-        accent: "secondary" as const,
         icon: HiCode,
         description:
             "Pure ESM packages, strict type contracts, tree-shakeable subpath exports, and ergonomic APIs that feel natural to write.",
     },
     {
         title: "Zero-Dependency Craft",
-        accent: "violet" as const,
         icon: HiChip,
         description:
             "Focused, well-tested foundations with no transitive bloat, built to inspect, understand, and ship cleanly to npm.",
     },
 ] as const;
-
-const PILLAR_TITLE_CLASSES = {
-    primary: "text-primary",
-    secondary: "text-secondary",
-    violet: "text-violet",
-} as const;
 
 export const Route = createFileRoute("/projects/")({
     head: () =>
@@ -78,34 +69,32 @@ function ProjectsPage(): React.ReactElement {
             <JsonLd data={jsonLd} />
 
             <PageHeader
+                section="projects"
+                eyebrow="Open Source"
                 title="Projects"
                 description="Open-source libraries and tools I build in the open. Each project focuses on CS fundamentals, clean modern TypeScript syntax, predictable performance, and zero-dependency reliability, with live interactive showcases so you can feel how they behave before installing."
                 showDivider
             />
 
             <PageSection>
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div className="grid grid-cols-1 gap-6 border-b border-(--border) pb-8 md:grid-cols-3">
                     {ENGINEERING_PILLARS.map((pillar) => {
                         const Icon = pillar.icon;
                         return (
-                            <article
-                                key={pillar.title}
-                                data-accent={pillar.accent}
-                                className="surface-card radius-card card-chrome accent-bar-static p-5 pl-6"
-                            >
-                                <h2
-                                    className={`inline-flex items-center gap-2 text-base font-bold ${PILLAR_TITLE_CLASSES[pillar.accent]}`}
-                                >
-                                    <Icon
+                            <div key={pillar.title}>
+                                <h2 className="inline-flex items-center gap-2.5 text-sm font-semibold text-heading">
+                                    <span
                                         aria-hidden="true"
-                                        className="h-4 w-4 shrink-0"
-                                    />
+                                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-(--border) bg-(--surface-overlay) text-primary shadow-[inset_0_1px_0_var(--specular-top)]"
+                                    >
+                                        <Icon className="h-4 w-4" />
+                                    </span>
                                     <span>{pillar.title}</span>
                                 </h2>
-                                <p className="text-content mt-2 text-sm leading-relaxed">
+                                <p className="text-content-muted mt-1.5 text-sm leading-relaxed">
                                     {pillar.description}
                                 </p>
-                            </article>
+                            </div>
                         );
                     })}
                 </div>
@@ -113,7 +102,9 @@ function ProjectsPage(): React.ReactElement {
 
             <PageSection>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="font-bold text-heading">Active Projects</h2>
+                    <h2 className="font-extrabold text-heading">
+                        Active Projects
+                    </h2>
                     <span className="font-mono text-xs text-content-muted">
                         {activeProjects.length}{" "}
                         {activeProjects.length === 1 ? "library" : "libraries"}
@@ -133,7 +124,7 @@ function ProjectsPage(): React.ReactElement {
             {upcomingProjects.length > 0 ? (
                 <PageSection>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h2 className="font-bold text-heading">
+                        <h2 className="font-extrabold text-heading">
                             Up Next / In Progress
                         </h2>
                         <span className="font-mono text-xs text-content-muted">

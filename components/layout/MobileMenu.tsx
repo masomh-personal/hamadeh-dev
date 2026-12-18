@@ -7,13 +7,16 @@ import {
 } from "react";
 import { HiMenu, HiX } from "react-icons/hi";
 import { Link } from "@/components/ui/Link";
+import { cn } from "@/lib/utils";
 import { isNavRouteActive, useActivePathname } from "./NavLink";
+import type { SectionAccent } from "./NavLink";
 
 export interface MobileNavItem {
     name: string;
     href: string;
     icon: ReactNode;
     external?: boolean;
+    accent?: SectionAccent;
 }
 
 interface MobileMenuProps {
@@ -75,11 +78,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
     }, [isOpen]);
 
     return (
-        <div
-            ref={containerRef}
-            onBlur={handleContainerBlur}
-            className="md:hidden"
-        >
+        <div ref={containerRef} onBlur={handleContainerBlur}>
             <div className="flex items-center gap-2">
                 <button
                     ref={menuButtonRef}
@@ -110,13 +109,15 @@ export function MobileMenu({ items }: MobileMenuProps) {
                 <div
                     ref={menuPanelRef}
                     id="mobile-navigation"
-                    className="animate-menu-in absolute inset-x-0 top-16 border-b border-(--border) bg-surface-bar px-6 py-4 shadow-elevated"
+                    className="animate-menu-in absolute inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-(--border) bg-surface-bar px-6 py-4 shadow-elevated"
                 >
                     <div className="mx-auto flex max-w-6xl flex-col gap-1.5">
                         {items.map((item) => {
                             const isActive =
                                 !item.external &&
                                 isNavRouteActive(pathname, item.href);
+                            const usesSectionTone =
+                                !item.external && item.accent !== undefined;
 
                             return (
                                 <Link
@@ -129,11 +130,21 @@ export function MobileMenu({ items }: MobileMenuProps) {
                                     onClick={() => setOpenForPathname(null)}
                                     icon={item.icon}
                                     iconPosition="left"
-                                    className={`mx-0 w-full rounded-md border px-3 py-2 text-sm no-underline hover:no-underline transition-[color,background-color,border-color] duration-150 ${
-                                        isActive
-                                            ? "border-primary/28 bg-primary/10 text-primary"
-                                            : "border-transparent text-content-muted hover:border-(--border) hover:bg-(--surface-overlay) hover:text-heading"
-                                    }`}
+                                    data-accent={
+                                        usesSectionTone
+                                            ? item.accent
+                                            : undefined
+                                    }
+                                    className={cn(
+                                        "mx-0 w-full rounded-md border px-3 py-2 text-sm no-underline hover:no-underline transition-[color,background-color,border-color] duration-150",
+                                        usesSectionTone &&
+                                            "section-tone text-xs font-extrabold uppercase tracking-wider",
+                                        isActive && usesSectionTone
+                                            ? "border-(--section-color)/28 bg-(--section-color)/10 text-(--section-color)"
+                                            : isActive
+                                              ? "border-primary/28 bg-primary/10 text-primary"
+                                              : "border-transparent text-content-muted hover:border-(--border) hover:bg-(--surface-overlay) hover:text-heading"
+                                    )}
                                     aria-current={isActive ? "page" : undefined}
                                 >
                                     {item.name}

@@ -2,6 +2,25 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.12.0 - 2026-12-18
+
+### Added
+
+- Search pages, projects, posts, and practice entries from the command palette with Cmd/Ctrl+K or the header search button.
+- Preview project stats and copy install commands directly from the homepage.
+
+### Changed
+
+- Put featured projects first on the homepage, followed by recent writing, coding practice, and a short profile.
+- Pair Nunito headings with Baloo 2 body text and give each navigation section its own icon and accent color.
+- Keep topic tags neutral and highlight active filters in the section color.
+- Refresh the About timeline, education, technical strengths, and contact cards.
+
+### Fixed
+
+- Keep navigation accessible on narrow screens and disable card lift and pointer spotlights when reduced motion is enabled.
+- Improve syntax highlighting contrast in light mode and correct the blue coefficient in WCAG contrast tests.
+
 ## 4.11.4 - 2026-12-14
 
 ### Changed

@@ -220,8 +220,7 @@ export function BadgeShowcase() {
                         </p>
                         <p className="text-content flex flex-wrap items-center gap-2">
                             {blogTagExamples.map((tag) => {
-                                const { text, color, bgColor } =
-                                    getBlogTagPresentation(tag);
+                                const { text } = getBlogTagPresentation(tag);
 
                                 return (
                                     <Badge
@@ -229,8 +228,6 @@ export function BadgeShowcase() {
                                         size="sm"
                                         text={text}
                                         isBlogTag
-                                        tagColor={color}
-                                        tagBackgroundColor={bgColor}
                                     />
                                 );
                             })}

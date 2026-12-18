@@ -2,6 +2,7 @@ import { Link as RouterLink } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 import { FaTag } from "react-icons/fa6";
 import { cn } from "@/lib/utils";
+import type { CardAccent } from "./Card";
 import { parseInternalHref } from "./component-utils";
 
 type FilterTagStyle = CSSProperties & {
@@ -16,10 +17,10 @@ export interface FilterOption {
     value: string;
     /** Display label (e.g. uppercased, formatted). */
     label: string;
-    /** Foreground hex color for the marker, border, and active text (dark theme). */
-    color: string;
-    /** Background hex color (semi-transparent) used when active (dark theme). */
-    bgColor: string;
+    /** Optional semantic foreground hex color for marker and active text (dark theme). */
+    color?: string;
+    /** Optional semantic active background hex color (dark theme). */
+    bgColor?: string;
     /** Optional high-contrast foreground hex color for light theme. */
     lightColor?: string;
     /** Optional light-theme active background hex color. */
@@ -46,17 +47,27 @@ interface FilterListProps {
     orientation?: "responsive" | "row";
     /** Leading mark on each option: a tag icon or a plain dot. */
     marker?: "tag" | "dot";
+    /** Section identity for neutral topic filters (matches listing route accent). */
+    accent?: CardAccent;
     className?: string;
 }
 
+const neutralActiveByAccent: Record<CardAccent, string> = {
+    primary: "border-primary/45 bg-primary-solid text-white",
+    secondary: "border-secondary/45 bg-secondary-solid text-white",
+    violet: "border-violet/45 bg-violet-solid text-white",
+    tertiary: "border-tertiary/45 bg-tertiary-solid text-white",
+};
+
 const itemBase =
-    "group inline-flex shrink-0 snap-start items-center gap-2 rounded-full border px-3 py-2 font-baloo text-xs font-semibold uppercase leading-none tracking-[0.03em] whitespace-nowrap transition-[color,background-color,border-color] duration-150 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
+    "group inline-flex shrink-0 snap-start items-center gap-2 rounded-full border px-3 py-2 font-baloo text-xs font-semibold uppercase leading-none tracking-[0.03em] whitespace-nowrap transition-[color,background-color,border-color] duration-150 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--section-color)_60%,transparent)] focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
 const itemIdle =
-    "border-(--border) text-content-muted hover:border-(--border-strong) hover:bg-(--surface-overlay) hover:text-heading";
+    "border-(--border) bg-(--surface-overlay) text-content-muted hover:border-(--border-strong) hover:bg-(--surface-overlay-hover) hover:text-heading";
 
 /**
  * Single-select filter made of real links, so the selection lives in the URL.
- * Callers resolve label and color first.
+ * Neutral topic options highlight with the listing section accent when active;
+ * semantic options (such as difficulty) can supply custom dark/light hexes.
  */
 export function FilterList({
     options,
@@ -66,8 +77,10 @@ export function FilterList({
     ariaLabel,
     orientation = "responsive",
     marker = "tag",
+    accent = "primary",
     className,
 }: FilterListProps): React.ReactElement | null {
+    const itemNeutralActive = neutralActiveByAccent[accent];
     if (options.length === 0) {
         return null;
     }
@@ -77,12 +90,18 @@ export function FilterList({
     const itemLayout = isStacked
         ? "lg:flex lg:w-full lg:justify-between lg:rounded-md lg:whitespace-normal lg:text-left lg:leading-snug"
         : undefined;
-    const idleLayout = isStacked ? "lg:border-transparent" : undefined;
+    const idleLayout = isStacked
+        ? "lg:border-transparent lg:bg-transparent"
+        : undefined;
 
     const allHref = parseInternalHref(getHref(null));
 
     return (
-        <nav aria-label={ariaLabel} className={className}>
+        <nav
+            aria-label={ariaLabel}
+            className={cn("section-tone", className)}
+            data-accent={accent}
+        >
             <ul
                 className={cn(
                     "flex gap-2",
@@ -103,7 +122,7 @@ export function FilterList({
                             itemBase,
                             itemLayout,
                             isAllActive
-                                ? "border-primary/45 bg-primary-solid text-white"
+                                ? itemNeutralActive
                                 : cn(itemIdle, idleLayout)
                         )}
                     >
@@ -134,16 +153,20 @@ export function FilterList({
                     }) => {
                         const isActive = value === activeValue;
                         const optionHref = parseInternalHref(getHref(value));
-                        const tagVars: FilterTagStyle = {
-                            "--tag-color-dark": color,
-                            "--tag-bg-dark": bgColor,
-                            ...(lightColor !== undefined && {
-                                "--tag-color-light": lightColor,
-                            }),
-                            ...(lightBgColor !== undefined && {
-                                "--tag-bg-light": lightBgColor,
-                            }),
-                        };
+                        const hasCustomColor = Boolean(color && bgColor);
+                        const tagVars: FilterTagStyle | undefined =
+                            hasCustomColor && color && bgColor
+                                ? {
+                                      "--tag-color-dark": color,
+                                      "--tag-bg-dark": bgColor,
+                                      ...(lightColor !== undefined && {
+                                          "--tag-color-light": lightColor,
+                                      }),
+                                      ...(lightBgColor !== undefined && {
+                                          "--tag-bg-light": lightBgColor,
+                                      }),
+                                  }
+                                : undefined;
 
                         return (
                             <li key={value} className="contents">
@@ -158,7 +181,9 @@ export function FilterList({
                                         itemBase,
                                         itemLayout,
                                         isActive
-                                            ? "badge-custom-tag"
+                                            ? hasCustomColor
+                                                ? "badge-custom-tag"
+                                                : itemNeutralActive
                                             : cn(itemIdle, idleLayout)
                                     )}
                                     style={tagVars}
@@ -167,12 +192,22 @@ export function FilterList({
                                         {marker === "tag" ? (
                                             <FaTag
                                                 aria-hidden="true"
-                                                className="filter-marker-color h-2.75 w-2.75 shrink-0"
+                                                className={cn(
+                                                    "h-2.75 w-2.75 shrink-0",
+                                                    hasCustomColor
+                                                        ? "filter-marker-color"
+                                                        : "opacity-75"
+                                                )}
                                             />
                                         ) : (
                                             <span
                                                 aria-hidden="true"
-                                                className="filter-marker-dot size-2 shrink-0 rounded-full"
+                                                className={cn(
+                                                    "size-2 shrink-0 rounded-full",
+                                                    hasCustomColor
+                                                        ? "filter-marker-dot"
+                                                        : "bg-current opacity-70"
+                                                )}
                                             />
                                         )}
                                         {label}

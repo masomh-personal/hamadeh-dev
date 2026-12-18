@@ -5,7 +5,6 @@ import {
     HiCollection,
     HiCube,
     HiDocumentText,
-    HiHeart,
     HiHome,
     HiMail,
     HiRss,
@@ -22,7 +21,9 @@ const GITHUB_PROFILE_URL = "https://github.com/masomh-personal";
 const STACK_PILLS = ["TypeScript", "React", "Systems", "Bun"] as const;
 
 const linkBase =
-    "inline-flex items-center gap-2 text-sm text-content-muted transition-colors duration-150 focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60";
+    "inline-flex items-center gap-2 text-sm text-content-muted transition-colors duration-150 hover:text-heading focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60";
+
+const iconClass = "h-3.5 w-3.5 shrink-0 text-content-muted";
 
 export function Footer(): React.ReactElement {
     const version = import.meta.env.VITE_APP_VERSION ?? "?.?.?";
@@ -51,8 +52,9 @@ export function Footer(): React.ReactElement {
                     <div className="space-y-3">
                         <Logo size="small" />
                         <p className="text-content-muted max-w-xs text-sm leading-relaxed">
-                            Personal engineering notebook covering software
-                            design, systems tradeoffs, and coding practice.
+                            Personal engineering portfolio and notebook covering
+                            open-source libraries, systems design, and coding
+                            practice.
                         </p>
                         <div className="flex flex-wrap gap-1.5 pt-1">
                             {STACK_PILLS.map((pill) => (
@@ -66,44 +68,35 @@ export function Footer(): React.ReactElement {
                         </div>
                     </div>
 
-                    {/* Column 1: Explore (Sky) */}
+                    {/* Column 1: Explore */}
                     <div>
-                        <p className="font-mono text-[0.72rem] font-bold uppercase tracking-[0.1em] text-primary">
+                        <p className="font-mono text-[0.72rem] font-bold uppercase tracking-[0.1em] text-heading">
                             Explore
                         </p>
                         <ul className="mt-3 space-y-2">
                             <li>
-                                <RouterLink
-                                    to="/"
-                                    className={`${linkBase} hover:text-primary`}
-                                >
+                                <RouterLink to="/" className={linkBase}>
                                     <HiHome
                                         aria-hidden="true"
-                                        className="h-3.5 w-3.5 shrink-0 text-primary/80"
+                                        className={iconClass}
                                     />
                                     <span>Home</span>
                                 </RouterLink>
                             </li>
                             <li>
-                                <RouterLink
-                                    to="/projects"
-                                    className={`${linkBase} hover:text-primary`}
-                                >
+                                <RouterLink to="/projects" className={linkBase}>
                                     <HiCube
                                         aria-hidden="true"
-                                        className="h-3.5 w-3.5 shrink-0 text-primary/80"
+                                        className={iconClass}
                                     />
                                     <span>Projects</span>
                                 </RouterLink>
                             </li>
                             <li>
-                                <RouterLink
-                                    to="/about"
-                                    className={`${linkBase} hover:text-primary`}
-                                >
+                                <RouterLink to="/about" className={linkBase}>
                                     <HiUser
                                         aria-hidden="true"
-                                        className="h-3.5 w-3.5 shrink-0 text-primary/80"
+                                        className={iconClass}
                                     />
                                     <span>About</span>
                                 </RouterLink>
@@ -111,11 +104,11 @@ export function Footer(): React.ReactElement {
                             <li>
                                 <RouterLink
                                     to="/components"
-                                    className={`${linkBase} hover:text-primary`}
+                                    className={linkBase}
                                 >
                                     <HiCollection
                                         aria-hidden="true"
-                                        className="h-3.5 w-3.5 shrink-0 text-primary/80"
+                                        className={iconClass}
                                     />
                                     <span>Components</span>
                                 </RouterLink>
@@ -123,44 +116,35 @@ export function Footer(): React.ReactElement {
                         </ul>
                     </div>
 
-                    {/* Column 2: Writing & Practice (Emerald) */}
+                    {/* Column 2: Notebook */}
                     <div>
-                        <p className="font-mono text-[0.72rem] font-bold uppercase tracking-[0.1em] text-secondary">
+                        <p className="font-mono text-[0.72rem] font-bold uppercase tracking-[0.1em] text-heading">
                             Notebook
                         </p>
                         <ul className="mt-3 space-y-2">
                             <li>
-                                <RouterLink
-                                    to="/blog"
-                                    className={`${linkBase} hover:text-secondary`}
-                                >
+                                <RouterLink to="/blog" className={linkBase}>
                                     <HiDocumentText
                                         aria-hidden="true"
-                                        className="h-3.5 w-3.5 shrink-0 text-secondary/80"
+                                        className={iconClass}
                                     />
                                     <span>Blog</span>
                                 </RouterLink>
                             </li>
                             <li>
-                                <RouterLink
-                                    to="/practice"
-                                    className={`${linkBase} hover:text-secondary`}
-                                >
+                                <RouterLink to="/practice" className={linkBase}>
                                     <HiCode
                                         aria-hidden="true"
-                                        className="h-3.5 w-3.5 shrink-0 text-secondary/80"
+                                        className={iconClass}
                                     />
                                     <span>Coding Practice</span>
                                 </RouterLink>
                             </li>
                             <li>
-                                <a
-                                    href="/blog/rss.xml"
-                                    className={`${linkBase} hover:text-secondary`}
-                                >
+                                <a href="/blog/rss.xml" className={linkBase}>
                                     <HiRss
                                         aria-hidden="true"
-                                        className="h-3.5 w-3.5 shrink-0 text-secondary/80"
+                                        className={iconClass}
                                     />
                                     <span>RSS Feed</span>
                                 </a>
@@ -168,9 +152,9 @@ export function Footer(): React.ReactElement {
                         </ul>
                     </div>
 
-                    {/* Column 3: Connect (Violet) */}
+                    {/* Column 3: Connect */}
                     <div>
-                        <p className="font-mono text-[0.72rem] font-bold uppercase tracking-[0.1em] text-violet">
+                        <p className="font-mono text-[0.72rem] font-bold uppercase tracking-[0.1em] text-heading">
                             Connect
                         </p>
                         <ul className="mt-3 space-y-2">
@@ -179,11 +163,11 @@ export function Footer(): React.ReactElement {
                                     href={GITHUB_PROFILE_URL}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className={`${linkBase} hover:text-violet`}
+                                    className={linkBase}
                                 >
                                     <SiGithub
                                         aria-hidden="true"
-                                        className="h-3.5 w-3.5 shrink-0 text-violet/80"
+                                        className={iconClass}
                                     />
                                     <span>GitHub</span>
                                 </a>
@@ -193,11 +177,11 @@ export function Footer(): React.ReactElement {
                                     href={LINKEDIN_URL}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className={`${linkBase} hover:text-violet`}
+                                    className={linkBase}
                                 >
                                     <FaLinkedin
                                         aria-hidden="true"
-                                        className="h-3.5 w-3.5 shrink-0 text-violet/80"
+                                        className={iconClass}
                                     />
                                     <span>LinkedIn</span>
                                 </a>
@@ -205,11 +189,11 @@ export function Footer(): React.ReactElement {
                             <li>
                                 <a
                                     href={`mailto:${AUTHOR_EMAIL}`}
-                                    className={`${linkBase} hover:text-violet`}
+                                    className={linkBase}
                                 >
                                     <HiMail
                                         aria-hidden="true"
-                                        className="h-3.5 w-3.5 shrink-0 text-violet/80"
+                                        className={iconClass}
                                     />
                                     <span>Email</span>
                                 </a>
@@ -219,65 +203,31 @@ export function Footer(): React.ReactElement {
                 </div>
 
                 {/* Hairline Bottom Bar */}
-                <div className="mt-7 flex flex-col items-center gap-2.5 border-t border-(--border) pt-6 text-center">
-                    {/* Split GitHub repository & build badge */}
+                <div className="mt-7 flex flex-col items-center justify-between gap-3 border-t border-(--border) pt-6 text-center sm:flex-row sm:text-left">
+                    <p className="text-content-muted text-xs leading-tight">
+                        © <strong>hamadeh.dev</strong> · Built in Atlanta
+                    </p>
+
                     <a
                         href={branchUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         title={title || "View GitHub repository"}
-                        className="group inline-flex max-w-full items-stretch overflow-hidden rounded-lg border border-primary/40 bg-surface text-[0.75rem] shadow-(--shadow-card) transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-px hover:border-primary/75 active:translate-y-0 active:scale-[0.99] motion-reduce:transform-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
+                        className="inline-flex max-w-full items-center gap-2 rounded-md border border-(--border) bg-surface px-2.5 py-1 font-mono text-[0.7rem] text-content-muted transition-colors duration-150 hover:border-(--border-strong) hover:text-heading focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
                     >
                         <span className="sr-only">
                             View GitHub repository:{" "}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 border-r border-(--border) bg-surface-elevated px-2.5 py-1.5 font-heading font-bold tracking-tight text-heading transition-colors group-hover:text-primary">
-                            <SiGithub
-                                className="size-3.5 shrink-0"
-                                aria-hidden="true"
-                            />
-                            <span>GitHub</span>
-                        </span>
-                        <span className="inline-flex flex-wrap items-center gap-1.5 bg-surface px-3 py-1.5 font-mono text-[0.7rem] font-medium text-content tabular-nums">
-                            <span className="font-semibold text-secondary">
-                                v{version}
-                            </span>
-                            <span
-                                className="text-content-muted"
-                                aria-hidden="true"
-                            >
-                                /
-                            </span>
-                            <span className="font-medium text-heading">
-                                {gitBranch || "---"}
-                            </span>
-                            <span
-                                className="text-content-muted"
-                                aria-hidden="true"
-                            >
-                                @
-                            </span>
-                            <span className="font-semibold text-tertiary">
-                                {shaShort ?? "-------"}
-                            </span>
+                        <SiGithub
+                            className="size-3.5 shrink-0"
+                            aria-hidden="true"
+                        />
+                        <span className="tabular-nums">
+                            v{version}
+                            {gitBranch ? ` / ${gitBranch}` : ""}
+                            {shaShort ? ` @ ${shaShort}` : ""}
                         </span>
                     </a>
-
-                    <p className="text-content-muted flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-xs leading-tight">
-                        <span>
-                            © <strong>hamadeh.dev</strong>. All rights reserved.
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="inline-flex items-center gap-1 leading-none">
-                            <span>Built with</span>
-                            <HiHeart
-                                aria-hidden="true"
-                                className="size-3 shrink-0 -translate-y-[0.5px] text-danger drop-shadow-[0_0_6px_color-mix(in_srgb,var(--color-danger)_40%,transparent)]"
-                            />
-                            <span className="sr-only">love</span>
-                            <span>in Atlanta</span>
-                        </span>
-                    </p>
                 </div>
             </div>
         </footer>

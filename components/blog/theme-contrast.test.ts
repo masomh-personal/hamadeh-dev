@@ -1,16 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import { getDifficultyPresentation } from "@/components/problems/difficulty-filter";
 import {
-    assertUniqueProblemTagColors,
     getProblemTagPresentation,
-    PROBLEM_TAG_MAP,
+    PROBLEM_TAG_LABELS,
 } from "@/components/problems/problem-tags";
 import { BLOG_TAGS, PROBLEM_TAGS } from "@/lib/schemas";
-import {
-    assertUniqueBlogTagColors,
-    BLOG_TAG_COLOR_MAP,
-    getBlogTagPresentation,
-} from "./blog-tags";
+import { BLOG_TAG_LABELS, getBlogTagPresentation } from "./blog-tags";
 
 function parseHexRgb(hex: string): [number, number, number] {
     const clean = hex.replace("#", "");
@@ -23,7 +18,7 @@ function parseHexRgb(hex: string): [number, number, number] {
 function relativeLuminance(hex: string): number {
     const [r, g, b] = parseHexRgb(hex).map((channel) => {
         const srgb = channel / 255;
-        return srgb <= 0.03928
+        return srgb <= 0.04045
             ? srgb / 12.92
             : Math.pow((srgb + 0.055) / 1.055, 2.4);
     }) as [number, number, number];
@@ -60,13 +55,15 @@ const DARK_THEME = {
     heading: "#f4f4f5",
     foreground: "#e4e4e7",
     muted: "#a6a8b3",
+    surfaceOverlayHex8: "#ffffff0d",
     primary: "#8ecae6",
     secondary: "#95d5b2",
     violet: "#c4b5fd",
+    rose: "#f5aecb",
     tertiary: "#ecc98e",
+    danger: "#f29ca3",
     primarySolid: "#2e6a8e",
     secondarySolid: "#286e52",
-    violetSolid: "#6d48b6",
     tertiarySolid: "#9a5b13",
     dangerSolid: "#9e3540",
 } as const;
@@ -77,58 +74,72 @@ const LIGHT_THEME = {
     heading: "#14171f",
     foreground: "#272c38",
     muted: "#525969",
+    surfaceOverlayHex8: "#0f172a0a",
     primary: "#2e6a8e",
     secondary: "#286e52",
     violet: "#6d48b6",
+    rose: "#98365f",
     tertiary: "#824c0f",
     danger: "#9e3540",
 } as const;
 
-describe("Dual-Theme WCAG contrast & tag palette", () => {
-    test("covers every registered blog tag with unique dark and light colors", () => {
-        expect(() =>
-            assertUniqueBlogTagColors(BLOG_TAG_COLOR_MAP)
-        ).not.toThrow();
+describe("Dual-Theme WCAG contrast & neutral tag palette", () => {
+    test("black and white have the WCAG maximum contrast of 21:1", () => {
+        const ratio = contrastRatio("#000000", "#ffffff");
+        expect(ratio).toBeCloseTo(21);
+    });
+
+    test("covers every registered blog tag with a normalized label", () => {
         for (const tag of BLOG_TAGS) {
-            expect(Object.hasOwn(BLOG_TAG_COLOR_MAP, tag)).toBe(true);
+            expect(Object.hasOwn(BLOG_TAG_LABELS, tag)).toBe(true);
+            const { text } = getBlogTagPresentation(tag);
+            expect(text.length).toBeGreaterThan(0);
         }
     });
 
-    test("all 23 blog tags pass WCAG AA (>= 4.5:1) in dark and light modes", () => {
-        for (const tag of BLOG_TAGS) {
-            const { color, bgColor, lightColor, lightBgColor } =
-                getBlogTagPresentation(tag);
-
-            const darkOnCard = compositeHex8OverBackground(
-                bgColor,
-                DARK_THEME.surface
-            );
-            const darkOnCanvas = compositeHex8OverBackground(
-                bgColor,
-                DARK_THEME.canvas
-            );
-            expect(contrastRatio(color, darkOnCard)).toBeGreaterThanOrEqual(
-                4.5
-            );
-            expect(contrastRatio(color, darkOnCanvas)).toBeGreaterThanOrEqual(
-                4.5
-            );
-
-            const lightOnCard = compositeHex8OverBackground(
-                lightBgColor,
-                LIGHT_THEME.surface
-            );
-            const lightOnCanvas = compositeHex8OverBackground(
-                lightBgColor,
-                LIGHT_THEME.canvas
-            );
-            expect(
-                contrastRatio(lightColor, lightOnCard)
-            ).toBeGreaterThanOrEqual(4.5);
-            expect(
-                contrastRatio(lightColor, lightOnCanvas)
-            ).toBeGreaterThanOrEqual(4.5);
+    test("covers every registered problem tag with a formatted label", () => {
+        for (const tag of PROBLEM_TAGS) {
+            expect(Object.hasOwn(PROBLEM_TAG_LABELS, tag)).toBe(true);
+            const { text } = getProblemTagPresentation(tag);
+            expect(text.length).toBeGreaterThan(0);
         }
+    });
+
+    test("unified neutral tag pills pass WCAG AA (>= 4.5:1) in dark and light modes", () => {
+        const darkPillOnCard = compositeHex8OverBackground(
+            DARK_THEME.surfaceOverlayHex8,
+            DARK_THEME.surface
+        );
+        const darkPillOnCanvas = compositeHex8OverBackground(
+            DARK_THEME.surfaceOverlayHex8,
+            DARK_THEME.canvas
+        );
+
+        expect(
+            contrastRatio(DARK_THEME.muted, darkPillOnCard)
+        ).toBeGreaterThanOrEqual(4.5);
+        expect(
+            contrastRatio(DARK_THEME.muted, darkPillOnCanvas)
+        ).toBeGreaterThanOrEqual(4.5);
+        expect(
+            contrastRatio("#ffffff", DARK_THEME.primarySolid)
+        ).toBeGreaterThanOrEqual(4.5);
+
+        const lightPillOnCard = compositeHex8OverBackground(
+            LIGHT_THEME.surfaceOverlayHex8,
+            LIGHT_THEME.surface
+        );
+        const lightPillOnCanvas = compositeHex8OverBackground(
+            LIGHT_THEME.surfaceOverlayHex8,
+            LIGHT_THEME.canvas
+        );
+
+        expect(
+            contrastRatio(LIGHT_THEME.muted, lightPillOnCard)
+        ).toBeGreaterThanOrEqual(4.5);
+        expect(
+            contrastRatio(LIGHT_THEME.muted, lightPillOnCanvas)
+        ).toBeGreaterThanOrEqual(4.5);
     });
 
     test("all problem difficulties pass WCAG AA (>= 4.5:1) in dark and light modes", () => {
@@ -152,48 +163,18 @@ describe("Dual-Theme WCAG contrast & tag palette", () => {
         }
     });
 
-    test("covers every registered problem tag with unique WCAG AA+ dark and light colors", () => {
-        expect(() =>
-            assertUniqueProblemTagColors(PROBLEM_TAG_MAP)
-        ).not.toThrow();
-        for (const tag of PROBLEM_TAGS) {
-            expect(Object.hasOwn(PROBLEM_TAG_MAP, tag)).toBe(true);
-            const { color, bgColor, lightColor, lightBgColor } =
-                getProblemTagPresentation(tag);
-
-            const darkOnCard = compositeHex8OverBackground(
-                bgColor,
-                DARK_THEME.surface
-            );
-            const darkOnCanvas = compositeHex8OverBackground(
-                bgColor,
-                DARK_THEME.canvas
-            );
-            expect(contrastRatio(color, darkOnCard)).toBeGreaterThanOrEqual(
-                4.5
-            );
-            expect(contrastRatio(color, darkOnCanvas)).toBeGreaterThanOrEqual(
-                4.5
-            );
-
-            const lightOnCard = compositeHex8OverBackground(
-                lightBgColor,
-                LIGHT_THEME.surface
-            );
-            const lightOnCanvas = compositeHex8OverBackground(
-                lightBgColor,
-                LIGHT_THEME.canvas
-            );
-            expect(
-                contrastRatio(lightColor, lightOnCard)
-            ).toBeGreaterThanOrEqual(4.5);
-            expect(
-                contrastRatio(lightColor, lightOnCanvas)
-            ).toBeGreaterThanOrEqual(4.5);
+    test("Violet and Rose accents pass AA on both themes' canvases and cards", () => {
+        for (const theme of [DARK_THEME, LIGHT_THEME]) {
+            for (const background of [theme.canvas, theme.surface]) {
+                for (const accent of [theme.violet, theme.rose]) {
+                    const ratio = contrastRatio(accent, background);
+                    expect(ratio).toBeGreaterThanOrEqual(4.5);
+                }
+            }
         }
     });
 
-    test("dark and light surfaces, text tokens, 4-accent palette, and solid CTAs pass WCAG AA", () => {
+    test("dark and light surfaces, text tokens, dual-accent palette, and solid CTAs pass WCAG AA", () => {
         for (const bg of [DARK_THEME.canvas, DARK_THEME.surface]) {
             expect(
                 contrastRatio(DARK_THEME.heading, bg)
@@ -210,12 +191,12 @@ describe("Dual-Theme WCAG contrast & tag palette", () => {
             expect(
                 contrastRatio(DARK_THEME.secondary, bg)
             ).toBeGreaterThanOrEqual(4.5);
-            expect(contrastRatio(DARK_THEME.violet, bg)).toBeGreaterThanOrEqual(
-                4.5
-            );
             expect(
                 contrastRatio(DARK_THEME.tertiary, bg)
             ).toBeGreaterThanOrEqual(4.5);
+            expect(contrastRatio(DARK_THEME.danger, bg)).toBeGreaterThanOrEqual(
+                4.5
+            );
         }
 
         for (const bg of [LIGHT_THEME.canvas, LIGHT_THEME.surface]) {
@@ -235,9 +216,6 @@ describe("Dual-Theme WCAG contrast & tag palette", () => {
                 contrastRatio(LIGHT_THEME.secondary, bg)
             ).toBeGreaterThanOrEqual(4.5);
             expect(
-                contrastRatio(LIGHT_THEME.violet, bg)
-            ).toBeGreaterThanOrEqual(4.5);
-            expect(
                 contrastRatio(LIGHT_THEME.tertiary, bg)
             ).toBeGreaterThanOrEqual(4.5);
             expect(
@@ -248,7 +226,6 @@ describe("Dual-Theme WCAG contrast & tag palette", () => {
         for (const solidFill of [
             DARK_THEME.primarySolid,
             DARK_THEME.secondarySolid,
-            DARK_THEME.violetSolid,
             DARK_THEME.tertiarySolid,
             DARK_THEME.dangerSolid,
         ]) {

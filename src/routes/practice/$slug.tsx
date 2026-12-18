@@ -84,7 +84,6 @@ function PracticeDetailPage(): React.ReactElement {
             <BackButton
                 href="/practice"
                 label="Back to Coding Practice"
-                accent="secondary"
                 className="w-full justify-center"
             />
             <div className="hairline-divider mt-4" />
@@ -93,7 +92,7 @@ function PracticeDetailPage(): React.ReactElement {
 
     return (
         <PageContainer className={hasSidebar ? "max-w-[78rem]" : undefined}>
-            <ReadingProgressBar variant="secondary" />
+            <ReadingProgressBar />
             <JsonLd data={jsonLd} />
             <div
                 className={
@@ -102,16 +101,13 @@ function PracticeDetailPage(): React.ReactElement {
                         : undefined
                 }
             >
-                <article
-                    data-accent="secondary"
-                    className="surface-card radius-card card-chrome accent-bar-static min-w-0 p-6 pl-7 md:p-10 md:pl-11"
-                >
+                <article className="surface-card radius-card min-w-0 p-6 md:p-10">
                     <header>
                         <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
                             <span className="text-content-muted inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide">
                                 <HiCode
                                     aria-hidden="true"
-                                    className="h-4 w-4 shrink-0 text-secondary"
+                                    className="h-4 w-4 shrink-0 text-primary"
                                 />
                                 <span>
                                     {formatReadingTime(
@@ -122,7 +118,6 @@ function PracticeDetailPage(): React.ReactElement {
                             <BackButton
                                 href="/practice"
                                 label="Back to Coding Practice"
-                                accent="secondary"
                                 className={cn(
                                     "mt-3 basis-full justify-center px-4 sm:mt-0 sm:ml-auto sm:basis-auto sm:justify-start sm:px-3",
                                     hasSidebar && "lg:hidden"
@@ -134,7 +129,7 @@ function PracticeDetailPage(): React.ReactElement {
                             <div className="grid grid-cols-1 gap-6 md:grid-cols-[3fr_1fr]">
                                 <div>
                                     <div className="inline-flex flex-wrap items-center gap-3">
-                                        <h1 className="font-heading inline-block text-xl font-bold tracking-tight text-heading md:text-2xl">
+                                        <h1 className="font-heading inline-block text-xl font-extrabold tracking-tight text-heading md:text-2xl">
                                             {problem.title}
                                         </h1>
                                         <Badge
@@ -146,13 +141,7 @@ function PracticeDetailPage(): React.ReactElement {
                                     {tags.length > 0 ? (
                                         <div className="mt-3 flex flex-wrap gap-2">
                                             {tags.map((tag) => {
-                                                const {
-                                                    text,
-                                                    color,
-                                                    bgColor,
-                                                    lightColor,
-                                                    lightBgColor,
-                                                } =
+                                                const { text } =
                                                     getProblemTagPresentation(
                                                         tag
                                                     );
@@ -162,16 +151,6 @@ function PracticeDetailPage(): React.ReactElement {
                                                         text={text}
                                                         size="sm"
                                                         isBlogTag
-                                                        tagColor={color}
-                                                        tagBackgroundColor={
-                                                            bgColor
-                                                        }
-                                                        tagLightColor={
-                                                            lightColor
-                                                        }
-                                                        tagLightBackgroundColor={
-                                                            lightBgColor
-                                                        }
                                                     />
                                                 );
                                             })}
@@ -202,7 +181,7 @@ function PracticeDetailPage(): React.ReactElement {
                                         <p className="text-content-muted flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-wider">
                                             <span
                                                 aria-hidden="true"
-                                                className="h-1.5 w-1.5 rounded-full bg-secondary"
+                                                className="h-1.5 w-1.5 rounded-full bg-(--border-strong)"
                                             />
                                             Space Complexity
                                         </p>
@@ -215,10 +194,7 @@ function PracticeDetailPage(): React.ReactElement {
                         </div>
                     </header>
 
-                    <MobileTableOfContents
-                        headings={headings}
-                        accent="secondary"
-                    />
+                    <MobileTableOfContents headings={headings} />
 
                     {remainingHtml.length > 0 ? (
                         <div className="problem-post-content">
@@ -230,9 +206,8 @@ function PracticeDetailPage(): React.ReactElement {
                 {hasSidebar ? (
                     <TableOfContents
                         headings={headings}
-                        accent="secondary"
                         header={sidebarHeader}
-                        footer={<SidebarProjectPromo accent="secondary" />}
+                        footer={<SidebarProjectPromo />}
                     />
                 ) : null}
             </div>

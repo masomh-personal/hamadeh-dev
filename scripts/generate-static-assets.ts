@@ -28,13 +28,17 @@ import {
     getTagCounts,
 } from "@/lib/blog-listing";
 import { stripMarkdownForSearch } from "@/lib/blog-search";
+import {
+    type CommandIndexPayload,
+    DEFAULT_COMMAND_PAGES,
+} from "@/lib/command-palette";
 import { toBlogPostSummary } from "@/lib/content/blog";
 import { toProblemSummary } from "@/lib/content/problems";
 import { getAllBlogPosts, getAllProblems } from "@/lib/mdx";
 import { renderOgImagePng } from "@/lib/og";
 import { getProblemTagCounts } from "@/lib/problem-listing";
 import { splitProblemSections } from "@/lib/problem-markdown";
-import { getProjectRoutes } from "@/lib/projects";
+import { getProjectRoutes, PROJECTS } from "@/lib/projects";
 import { selectMostRecent } from "@/lib/recent-content";
 import { STELLAR_DS_DEMOS, STELLAR_STRUCTURES } from "@/lib/stellar-ds-catalog";
 import {
@@ -241,9 +245,40 @@ async function generateStaticAssets(): Promise<void> {
 
     const showcasePosts = selectMostRecent(posts, 3);
     const showcaseProblems = selectMostRecent(problems, 3);
+    const commandIndex: CommandIndexPayload = {
+        pages: DEFAULT_COMMAND_PAGES,
+        projects: PROJECTS.filter((project) => project.href).map((project) => ({
+            slug: project.slug,
+            title: project.name,
+            subtitle: project.tagline,
+            href: project.href ?? "/projects",
+            keywords: [
+                project.slug,
+                ...project.focusAreas.map((area) => area.toLowerCase()),
+            ],
+        })),
+        posts: posts.map((post) => ({
+            slug: post.slug,
+            title: post.title,
+            excerpt: post.excerpt,
+            tags: post.tags ?? [],
+        })),
+        problems: problems.map((problem) => ({
+            slug: problem.slug,
+            title: problem.title,
+            excerpt: problem.excerpt,
+            tags: problem.tags ?? [],
+            difficulty: problem.difficulty,
+        })),
+    };
 
     await Promise.all([
         writeFileEnsured(PUBLIC_DIR, "blog/rss.xml", buildRssXml(posts)),
+        writeFileEnsured(
+            PUBLIC_DIR,
+            "command-index.json",
+            JSON.stringify(commandIndex)
+        ),
         writeFileEnsured(
             PUBLIC_DIR,
             "blog/search-index.json",

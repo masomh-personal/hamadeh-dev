@@ -8,7 +8,6 @@ import {
     HiCube,
 } from "react-icons/hi";
 import { ActionChip } from "@/components/ui";
-import { handleCardSpotlightMove } from "@/components/ui/component-utils";
 import { getProjectBySlug } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
@@ -49,33 +48,14 @@ const PROMO_META: Record<
 
 const PROMO_SLUGS: readonly PromoSlug[] = ["stellar-ds", "stellar-time"];
 
-const ACCENT_STYLES = {
-    primary: {
-        eyebrow: "text-primary",
-        dot: "bg-primary",
-        iconBox: "border-primary/30 bg-primary/12 text-primary",
-        activeTab: "border-primary/45 bg-primary/14 text-primary",
-        hoverText: "hover:text-primary",
-        copyHover: "hover:border-primary/45 hover:text-primary",
-    },
-    secondary: {
-        eyebrow: "text-secondary",
-        dot: "bg-secondary",
-        iconBox: "border-secondary/30 bg-secondary/12 text-secondary",
-        activeTab: "border-secondary/45 bg-secondary/14 text-secondary",
-        hoverText: "hover:text-secondary",
-        copyHover: "hover:border-secondary/45 hover:text-secondary",
-    },
-} as const;
-
 /**
  * Compact dual-library editorial CTA rendered beneath the "On This Page"
  * sidebar on blog posts and coding practice entries to surface both
  * `stellar-ds` and `stellar-time` in a single 230px-friendly tabbed card.
  */
-export function SidebarProjectPromo({
-    accent = "primary",
-}: SidebarProjectPromoProps): React.ReactElement | null {
+export function SidebarProjectPromo(
+    _props: SidebarProjectPromoProps
+): React.ReactElement | null {
     const [activeSlug, setActiveSlug] = useState<PromoSlug>("stellar-ds");
     const [copied, setCopied] = useState(false);
     const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
@@ -97,7 +77,6 @@ export function SidebarProjectPromo({
 
     const meta = PROMO_META[activeSlug];
     const Icon = meta.icon;
-    const styles = ACCENT_STYLES[accent];
     const installCmd = project.installCommand ?? meta.defaultInstall;
 
     const handleSelectSlug = (slug: PromoSlug): void => {
@@ -124,19 +103,12 @@ export function SidebarProjectPromo({
     return (
         <aside
             aria-label="Featured open-source libraries"
-            data-accent={accent}
-            onPointerMove={handleCardSpotlightMove}
-            className="surface-card card-chrome accent-bar-static mt-5 rounded-xl p-4 pl-5"
+            className="surface-card mt-5 rounded-xl p-4"
         >
-            <p
-                className={cn(
-                    "inline-flex items-center gap-1.5 font-mono text-[0.65rem] font-bold uppercase tracking-widest",
-                    styles.eyebrow
-                )}
-            >
+            <p className="inline-flex items-center gap-1.5 font-mono text-[0.65rem] font-bold uppercase tracking-widest text-content-muted">
                 <span
                     aria-hidden="true"
-                    className={cn("h-1.5 w-1.5 rounded-full", styles.dot)}
+                    className="h-1.5 w-1.5 rounded-full bg-primary"
                 />
                 <span>Open Source</span>
             </p>
@@ -158,7 +130,7 @@ export function SidebarProjectPromo({
                             className={cn(
                                 "cursor-pointer truncate rounded px-1.5 py-1 font-mono text-[0.625rem] font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60",
                                 isActive
-                                    ? cn("border", styles.activeTab)
+                                    ? "border border-primary/45 bg-primary/14 text-primary"
                                     : "border border-transparent text-content-muted hover:text-heading"
                             )}
                         >
@@ -171,10 +143,7 @@ export function SidebarProjectPromo({
             <div className="mt-3 flex items-center gap-2">
                 <span
                     aria-hidden="true"
-                    className={cn(
-                        "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border",
-                        styles.iconBox
-                    )}
+                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-(--border) bg-(--surface-overlay) text-primary"
                 >
                     <Icon className="h-3.5 w-3.5" />
                 </span>
@@ -202,10 +171,7 @@ export function SidebarProjectPromo({
                             ? "Copied install command"
                             : `Copy ${project.name} install command`
                     }
-                    className={cn(
-                        "inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded border border-transparent text-content-muted transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60",
-                        styles.copyHover
-                    )}
+                    className="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded border border-transparent text-content-muted transition-colors hover:border-(--border-strong) hover:text-heading focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
                 >
                     {copied ? (
                         <HiCheck
@@ -224,7 +190,7 @@ export function SidebarProjectPromo({
             <div className="mt-3 flex flex-col gap-2">
                 <ActionChip
                     href={project.href ?? meta.defaultHref}
-                    accent={accent}
+                    accent="primary"
                     className="w-full justify-center text-[0.7rem]"
                 >
                     Try Live Lab
@@ -234,10 +200,7 @@ export function SidebarProjectPromo({
                         href={project.docsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={cn(
-                            "inline-flex items-center justify-center gap-1.5 whitespace-nowrap py-1 font-mono text-[0.6875rem] text-content-muted no-underline transition-colors hover:no-underline focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60",
-                            styles.hoverText
-                        )}
+                        className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap py-1 font-mono text-[0.6875rem] text-content-muted no-underline transition-colors hover:text-primary hover:no-underline focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
                     >
                         <HiBookOpen
                             aria-hidden="true"

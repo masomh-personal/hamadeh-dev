@@ -19,7 +19,7 @@ test.describe("Static pages and machine-readable routes", () => {
         await expect(
             page.getByRole("heading", {
                 level: 2,
-                name: "Experience Highlights",
+                name: "Experience",
             })
         ).toBeVisible();
         await expect(
@@ -72,6 +72,22 @@ test.describe("Static pages and machine-readable routes", () => {
                 expect((text as string).length).toBeGreaterThan(0);
             }
         }
+
+        const commandIndexResponse = await request.get("/command-index.json");
+        expect(commandIndexResponse.status()).toBe(200);
+        expect(commandIndexResponse.headers()["content-type"]).toContain(
+            "application/json"
+        );
+        const commandPayload = (await commandIndexResponse.json()) as {
+            pages?: unknown[];
+            projects?: unknown[];
+            posts?: unknown[];
+            problems?: unknown[];
+        };
+        expect(commandPayload.pages?.length).toBeGreaterThan(0);
+        expect(commandPayload.projects?.length).toBeGreaterThan(0);
+        expect(commandPayload.posts?.length).toBeGreaterThan(0);
+        expect(commandPayload.problems?.length).toBeGreaterThan(0);
     });
 
     test("serves valid /robots.txt, /sitemap.xml, OpenGraph images, and security headers", async ({

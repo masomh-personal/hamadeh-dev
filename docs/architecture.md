@@ -424,7 +424,7 @@ describe("Feature Name", () => {
 
 ### Font Optimization
 
-- Self-host `@fontsource-variable/dm-sans`, `@fontsource/baloo-2`, and local `Hasklig` woff2 files with `font-display: swap`
+- Self-host `@fontsource-variable/nunito`, `@fontsource/baloo-2`, and local `Hasklig` woff2 files with `font-display: swap`
 - Zero external font CDN requests (all fonts served from `'self'`)
 
 ### Static Generation

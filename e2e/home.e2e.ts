@@ -1,13 +1,13 @@
 import { assertNoHorizontalOverflow, expect, test } from "./fixtures";
 
 test.describe("Homepage", () => {
-    test("renders hero, recent writing, recent problems, and has no horizontal overflow", async ({
+    test("renders hero, featured projects, recent writing, recent practice, and has no horizontal overflow", async ({
         page,
     }) => {
         await page.goto("/");
 
         await expect(
-            page.getByRole("heading", { level: 1, name: /Hi! I'm Masom/i })
+            page.getByRole("heading", { level: 1, name: /Hi, I'm Masom/i })
         ).toBeVisible();
         await expect(
             page.getByRole("heading", { level: 2, name: "Featured Projects" })
@@ -36,37 +36,74 @@ test.describe("Homepage", () => {
             })
         ).toBeVisible();
 
-        const blogCards = page.locator('a[href^="/blog/"]');
-        const practiceCards = page.locator('a[href^="/practice/"]');
-        expect(await blogCards.count()).toBeGreaterThan(0);
-        expect(await practiceCards.count()).toBeGreaterThan(0);
+        const blogLinks = page.locator('a[href^="/blog/"]');
+        const practiceLinks = page.locator('a[href^="/practice/"]');
+        expect(await blogLinks.count()).toBeGreaterThan(0);
+        expect(await practiceLinks.count()).toBeGreaterThan(0);
 
         await assertNoHorizontalOverflow(page);
     });
 
-    test("primary CTA links navigate cleanly to blog, practice, and about", async ({
+    test("fits the narrowest phone and desktop navigation widths", async ({
+        page,
+        isMobile,
+    }) => {
+        await page.setViewportSize({
+            width: isMobile ? 320 : 896,
+            height: 800,
+        });
+        await page.goto("/");
+        await page.evaluate(() => document.fonts.ready);
+        await assertNoHorizontalOverflow(page);
+    });
+
+    test("featured projects copy the bare install command by keyboard", async ({
+        page,
+        context,
+    }) => {
+        await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+        await page.goto("/");
+        for (const name of ["stellar-ds", "stellar-time"]) {
+            const copy = page.getByRole("button", {
+                name: `Copy install command for ${name}`,
+            });
+            await expect(
+                page.getByText(`$ bun add ${name}`, { exact: true })
+            ).toBeVisible();
+            await copy.press("Enter");
+            await expect(
+                page.getByRole("button", { name: `Copied bun add ${name}` })
+            ).toBeVisible();
+            const command = await page.evaluate(() =>
+                navigator.clipboard.readText()
+            );
+            expect(command).toBe(`bun add ${name}`);
+        }
+    });
+
+    test("primary CTA links navigate cleanly to projects and about", async ({
         page,
     }) => {
         await page.goto("/");
 
-        await page.getByRole("link", { name: "Read the blog" }).click();
-        await expect(page).toHaveURL(/\/blog$/);
+        await page.getByRole("link", { name: "Explore Projects" }).click();
+        await expect(page).toHaveURL(/\/projects$/);
         await expect(
-            page.getByRole("heading", { level: 1, name: "Blog" })
+            page.getByRole("heading", { level: 1, name: "Projects" })
         ).toBeVisible();
 
         await page.goto("/");
         await page
             .locator("main")
-            .getByRole("link", { name: "Coding Practice" })
+            .getByRole("link", { name: "About Me", exact: true })
             .click();
-        await expect(page).toHaveURL(/\/practice$/);
+        await expect(page).toHaveURL(/\/about$/);
         await expect(
-            page.getByRole("heading", { level: 1, name: "Coding Practice" })
+            page.getByRole("heading", { level: 1, name: "About Me" })
         ).toBeVisible();
 
         await page.goto("/");
-        await page.getByRole("link", { name: "Learn more about me" }).click();
+        await page.getByRole("link", { name: "More about me" }).click();
         await expect(page).toHaveURL(/\/about$/);
         await expect(
             page.getByRole("heading", { level: 1, name: "About Me" })
@@ -84,9 +121,9 @@ test.describe("Homepage", () => {
             ["/projects", "Projects"],
             ["/projects/stellar-ds", "Projects"],
             ["/projects/stellar-time", "Projects"],
-            ["/blog", "Blog"],
-            ["/practice", "Coding Practice"],
             ["/components", "Components"],
+            ["/blog", "Blog"],
+            ["/practice", "Practice"],
             ["/about", "About"],
         ] as const) {
             await page.goto(route);

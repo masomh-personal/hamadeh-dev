@@ -26,6 +26,23 @@ test.describe("Reduced motion accessibility", () => {
         await assertNoHorizontalOverflow(page);
     });
 
+    test("project cards stay still without a pointer spotlight", async ({
+        page,
+        isMobile,
+    }) => {
+        test.skip(isMobile, "Fine-pointer hover only");
+        await page.goto("/");
+        const card = page
+            .getByRole("article")
+            .filter({ has: page.getByRole("heading", { name: "stellar-ds" }) });
+        await card.hover();
+        await expect(card).toHaveCSS("transform", "none");
+        const spotlight = await card.evaluate(
+            (element) => getComputedStyle(element, "::before").content
+        );
+        expect(spotlight).toBe("none");
+    });
+
     test("renders core routes cleanly under reduced motion", async ({
         page,
     }) => {

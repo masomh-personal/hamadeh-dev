@@ -35,15 +35,10 @@ export function ProblemListing({
     );
 
     const tagOptions: FilterOption[] = tagCounts.map(({ tag, count }) => {
-        const { text, color, bgColor, lightColor, lightBgColor } =
-            getProblemTagPresentation(tag);
+        const { text } = getProblemTagPresentation(tag);
         return {
             value: tag,
             label: text,
-            color,
-            bgColor,
-            lightColor,
-            lightBgColor,
             count,
         };
     });
@@ -60,6 +55,7 @@ export function ProblemListing({
             searchPlaceholder="Search all practice..."
             filterAriaLabel="Filter by topic"
             filterMarker="tag"
+            filterAccent="secondary"
             filterOptions={tagOptions}
             getListing={({ filter, q, page }, bodyIndex) => {
                 const res = getProblemListing(

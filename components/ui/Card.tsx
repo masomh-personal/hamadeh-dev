@@ -4,7 +4,7 @@ import { ActionChip } from "./ActionChip";
 import { Button, type ThoughtfulButtonProps } from "./Button";
 
 const baseClasses =
-    "surface-card radius-card card-chrome accent-bar-static flex h-full min-w-0 flex-col p-4 pl-5 text-content sm:p-5 sm:pl-6";
+    "surface-card radius-card card-chrome flex h-full min-w-0 flex-col p-4 text-content sm:p-5";
 type CardActionBase = Omit<
     ThoughtfulButtonProps,
     "children" | "variant" | "enforceMinWidth" | "asChild"

@@ -16,7 +16,6 @@ import {
 } from "@/components/markdown/TableOfContents";
 import { SidebarProjectPromo } from "@/components/projects/SidebarProjectPromo";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { handleCardSpotlightMove } from "@/components/ui/component-utils";
 import { absoluteUrl, AUTHOR_NAME, buildPageHead } from "@/lib/site";
 import { hasBlogSlug, loadBlogDetailData } from "@/src/data/content";
 
@@ -164,10 +163,7 @@ function BlogPostPage(): React.ReactElement {
                 }
             >
                 <div className="min-w-0">
-                    <article
-                        data-accent="primary"
-                        className="surface-card radius-card card-chrome accent-bar-static p-6 pl-7 md:p-10 md:pl-11"
-                    >
+                    <article className="surface-card radius-card p-6 md:p-10">
                         <BlogPostHeader
                             post={post}
                             hideBackButtonOnDesktop={hasSidebar}
@@ -221,9 +217,7 @@ function BlogPostPage(): React.ReactElement {
                                         params={{
                                             slug: seriesNav.previous.slug,
                                         }}
-                                        data-accent="primary"
-                                        onPointerMove={handleCardSpotlightMove}
-                                        className="surface-card card-chrome card-hover accent-bar-hover group flex flex-col rounded-lg p-3.5"
+                                        className="surface-card card-hover group flex flex-col rounded-lg p-3.5"
                                     >
                                         <span className="text-content-muted inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide">
                                             <HiArrowLeft
@@ -239,9 +233,7 @@ function BlogPostPage(): React.ReactElement {
                                     <RouterLink
                                         to="/blog/$slug"
                                         params={{ slug: seriesNav.next.slug }}
-                                        data-accent="primary"
-                                        onPointerMove={handleCardSpotlightMove}
-                                        className="surface-card card-chrome card-hover group flex flex-col rounded-lg p-3.5 text-right"
+                                        className="surface-card card-hover group flex flex-col rounded-lg p-3.5 text-right"
                                     >
                                         <span className="text-content-muted inline-flex items-center justify-end gap-1.5 font-mono text-xs uppercase tracking-wide">
                                             Next
@@ -260,9 +252,7 @@ function BlogPostPage(): React.ReactElement {
                                     <RouterLink
                                         to="/blog/$slug"
                                         params={{ slug: seriesNav.next.slug }}
-                                        data-accent="primary"
-                                        onPointerMove={handleCardSpotlightMove}
-                                        className="surface-card card-chrome card-hover group flex items-center justify-between gap-4 rounded-lg p-4"
+                                        className="surface-card card-hover group flex items-center justify-between gap-4 rounded-lg p-4"
                                     >
                                         <div className="min-w-0">
                                             <span className="text-content-muted font-mono text-xs uppercase tracking-wide">
@@ -286,9 +276,7 @@ function BlogPostPage(): React.ReactElement {
                                         params={{
                                             slug: seriesNav.previous.slug,
                                         }}
-                                        data-accent="primary"
-                                        onPointerMove={handleCardSpotlightMove}
-                                        className="surface-card card-chrome card-hover group flex items-center justify-between gap-4 rounded-lg p-4"
+                                        className="surface-card card-hover group flex items-center justify-between gap-4 rounded-lg p-4"
                                     >
                                         <HiArrowLeft
                                             aria-hidden="true"
@@ -327,7 +315,9 @@ function BlogPostPage(): React.ReactElement {
 
             {relatedPosts.length > 0 ? (
                 <section aria-label="Related posts" className="mt-8">
-                    <h2 className="font-bold text-heading">Related Posts</h2>
+                    <h2 className="font-extrabold text-heading">
+                        Related Posts
+                    </h2>
                     <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
                         {relatedPosts.map((related) => (
                             <BlogPostCard

@@ -38,7 +38,7 @@ export function BlogPostHeader({
                 />
             </div>
 
-            <Heading className="font-heading text-xl font-bold tracking-tight text-heading md:text-2xl lg:text-3xl">
+            <Heading className="font-heading text-xl font-extrabold tracking-tight text-heading md:text-2xl lg:text-3xl">
                 {title}
             </Heading>
 
@@ -49,25 +49,10 @@ export function BlogPostHeader({
             {tags.length > 0 ? (
                 <div className="mt-4 flex flex-wrap gap-2">
                     {tags.map((tag) => {
-                        const {
-                            text,
-                            color,
-                            bgColor,
-                            lightColor,
-                            lightBgColor,
-                        } = getBlogTagPresentation(tag);
+                        const { text } = getBlogTagPresentation(tag);
 
                         return (
-                            <Badge
-                                key={tag}
-                                text={text}
-                                size="sm"
-                                isBlogTag
-                                tagColor={color}
-                                tagBackgroundColor={bgColor}
-                                tagLightColor={lightColor}
-                                tagLightBackgroundColor={lightBgColor}
-                            />
+                            <Badge key={tag} text={text} size="sm" isBlogTag />
                         );
                     })}
                 </div>

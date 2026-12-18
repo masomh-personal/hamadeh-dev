@@ -34,12 +34,10 @@ const showcaseTagOptions: FilterOption[] = [
     ["typescript", 6],
     ["solid", 5],
 ].map(([tag, count]) => {
-    const { text, color, bgColor } = getBlogTagPresentation(String(tag));
+    const { text } = getBlogTagPresentation(String(tag));
     return {
         value: String(tag),
         label: text,
-        color,
-        bgColor,
         count: Number(count),
     };
 });
@@ -82,6 +80,7 @@ export function BlogShowcase() {
                             </p>
                             <FilterList
                                 ariaLabel="Showcase topic filter"
+                                accent="violet"
                                 options={showcaseTagOptions}
                                 activeValue="dsa"
                                 totalCount={30}

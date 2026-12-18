@@ -5,6 +5,7 @@ import {
     type FilterOption,
     PaginationNav,
 } from "@/components/ui";
+import type { CardAccent } from "@/components/ui/Card";
 import type { BlogBodyIndex } from "@/lib/blog-search";
 import type { SearchSuggestionOption } from "@/lib/search-suggestions";
 import { cn } from "@/lib/utils";
@@ -39,6 +40,8 @@ interface ContentListingProps<TItem extends { slug: string }> {
     searchPlaceholder: string;
     filterAriaLabel: string;
     filterMarker?: "tag" | "dot";
+    /** Section accent for neutral topic filters in the sidebar. */
+    filterAccent?: CardAccent;
     filterOptions: FilterOption[];
     /** Resolves filtered + paginated listing data. */
     getListing: (
@@ -82,6 +85,7 @@ export function ContentListing<TItem extends { slug: string }>({
     searchPlaceholder,
     filterAriaLabel,
     filterMarker = "tag",
+    filterAccent = "primary",
     filterOptions,
     getListing,
     getHeading,
@@ -158,6 +162,7 @@ export function ContentListing<TItem extends { slug: string }>({
                 <FilterList
                     ariaLabel={filterAriaLabel}
                     marker={filterMarker}
+                    accent={filterAccent}
                     options={filterOptions}
                     activeValue={listing.activeFilter}
                     totalCount={totalItemsCount}
