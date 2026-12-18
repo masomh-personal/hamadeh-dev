@@ -2,7 +2,7 @@
 
 ## Overview
 
-hamadeh.dev uses a consistent layout system with a fixed max-width content container and edge-to-edge backgrounds.
+hamadeh.dev uses a consistent layout system with a fixed max-width content container, portfolio-first navigation shell, and edge-to-edge header/footer chrome.
 
 ## Layout Structure
 
@@ -10,7 +10,7 @@ hamadeh.dev uses a consistent layout system with a fixed max-width content conta
 ┌─────────────────────────────────────────┐
 │ Header (full-width background)          │
 │  ┌─────────────────────────────────┐   │
-│  │ Content (max-w-6xl, centered)   │   │
+│  │ Logo | 4 Links | Search ⌘K | UI │   │
 │  └─────────────────────────────────┘   │
 ├─────────────────────────────────────────┤
 │ Main (full-width background)            │
@@ -29,112 +29,46 @@ hamadeh.dev uses a consistent layout system with a fixed max-width content conta
 
 ### Standard Max Width
 
-- **Desktop**: `max-w-6xl` (1152px)
+- **Desktop**: `max-w-6xl` (1152px); article pages with a sticky TOC sidebar widen to `max-w-[78rem]`
 - **Padding**: `px-6` (24px horizontal padding)
 - **Centering**: `mx-auto` (auto horizontal margins)
 
-### Usage Pattern
-
-All page content should follow this pattern:
-
-```tsx
-export default function MyPage() {
-    return (
-        <div className="mx-auto max-w-6xl px-6 py-16">
-            {/* Your page content here */}
-        </div>
-    );
-}
-```
-
 ## Layout Components
 
-### Header
+### Header (`components/layout/Header.tsx`)
 
 - **Layout**: Sticky, full-width, with theme border and background
 - **Classes**: `sticky top-0 z-50 w-full border-b border-(--border) bg-surface-bar shadow-(--shadow-chrome)`
-- **Content**: Constrained to `max-w-6xl px-6`
-- **Height**: Fixed at `h-16` (64px)
+- **Content**: Constrained to `max-w-6xl px-6`, fixed height `h-16` (64px)
+- **Primary links**: 4 clean text links on desktop (**Projects**, **Blog**, **Practice**, **About**); logo links home and **Components** (`noindex`) lives in the footer
+- **Utility cluster**: `Search ⌘K` command palette trigger, GitHub + LinkedIn icons, and `ThemeToggle`
 
-### Footer
+### Command Palette (`components/layout/CommandPalette.tsx`)
 
-- **Layout**: Full-width with theme border and background
-- **Classes**: `w-full border-t border-(--border) bg-(--background)`
-- **Content**: Constrained to `max-w-6xl px-6`
-- **Padding**: `py-6` (24px vertical)
+- Mounted at the root level in `src/routes/__root.tsx` so modal stacking sits cleanly above the sticky header
+- Triggered globally via `Cmd/Ctrl+K` or the Header search button
+- Lazy-fetches `/command-index.json` once on hover/focus/open and indexes via `stellar-ds/radix-tree` (`lib/command-palette.ts`)
+
+### Footer (`components/layout/Footer.tsx`)
+
+- **Layout**: Full-width monochrome 3-column directory (**Explore**, **Notebook**, **Connect**) plus a quiet single-tone repository/build link
+- **Classes**: `w-full border-t border-(--border) bg-surface-bar`
+- **Content**: Constrained to `max-w-6xl px-6 py-8`
 
 ### Main Content
 
-- **Container**: Applied at page level, not in layout
-- **Pattern**: `mx-auto max-w-6xl px-6 py-16`
-- **Vertical Padding**: `py-16` for standard pages, adjust as needed
+- **Container**: Applied at page level via `PageContainer` and `PageSection`
+- **Editorial rhythm**: Prefer hairline-separated typographic sections and row lists over nested bordered cards
 
 ## Responsive Behavior
 
-### Mobile (< 640px)
-
-- Content uses full width minus `px-6` padding
-- Stack elements vertically
-- Reduce font sizes and spacing
-
-### Tablet (640px - 1024px)
-
-- Content still constrained to `max-w-6xl`
-- Adjust grid layouts (e.g., 2 columns instead of 3)
-
-### Desktop (> 1024px)
-
-- Full layout with `max-w-6xl` centered
-- Multi-column layouts
-- Optimal line lengths for readability
-
-## Best Practices
-
-1. **Always use the content container pattern** for pages
-2. **Don't add extra padding** to header/footer—they already have `px-6`
-3. **Keep backgrounds edge-to-edge** for visual consistency
-4. **Use consistent vertical spacing** (`py-16` for pages, `py-6` for footer)
-5. **Test responsive behavior** at all breakpoints
-
-## Examples
-
-### Standard Page
-
-```tsx
-export default function AboutPage() {
-    return (
-        <div className="mx-auto max-w-6xl px-6 py-16">
-            <h1>About Me</h1>
-            <p>Content goes here...</p>
-        </div>
-    );
-}
-```
-
-### Full-Width Section with Constrained Content
-
-```tsx
-export default function HomePage() {
-    return (
-        <>
-            {/* Hero section with background */}
-            <section className="bg-slate-900">
-                <div className="mx-auto max-w-6xl px-6 py-20">
-                    <h1>Welcome</h1>
-                </div>
-            </section>
-
-            {/* Regular content */}
-            <div className="mx-auto max-w-6xl px-6 py-16">
-                <p>More content...</p>
-            </div>
-        </>
-    );
-}
-```
+- **Mobile (`< 640px`):** Single-column layout, compact search icon button + `ThemeToggle` + `MobileMenu`
+- **Tablet (`640px – 1024px`):** 2-column grids where appropriate
+- **Desktop (`> 1024px`):** Full `max-w-6xl` layout with sticky sidebar rails on listing and detail routes
 
 ## Related Files
 
-- `src/routes/__root.tsx` - Root document shell with Header/Footer and zero-FOUC theme script
-- `components/layout/Header.tsx` - Header component (layout styles colocated)
-- `components/layout/Footer.tsx` - Footer component (layout styles colocated)
+- `src/routes/__root.tsx` - Root document shell with Header, Footer, CommandPalette, and zero-FOUC theme script
+- `components/layout/Header.tsx` - Streamlined navigation shell
+- `components/layout/CommandPalette.tsx` - Accessible `Cmd/Ctrl+K` command palette modal
+- `components/layout/Footer.tsx` - Monochrome directory footer
