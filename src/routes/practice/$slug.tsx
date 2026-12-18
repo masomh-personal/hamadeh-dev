@@ -3,6 +3,7 @@ import { HiCode } from "react-icons/hi";
 import { BackButton } from "@/components/layout/BackButton";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { ReadingProgressBar } from "@/components/layout/ReadingProgressBar";
+import { ContentMetadata } from "@/components/ContentMetadata";
 import { RichMarkdownContent } from "@/components/markdown/RichMarkdownContent";
 import {
     MobileTableOfContents,
@@ -107,7 +108,7 @@ function PracticeDetailPage(): React.ReactElement {
                             <span className="text-content-muted inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide">
                                 <HiCode
                                     aria-hidden="true"
-                                    className="h-4 w-4 shrink-0 text-primary"
+                                    className="h-4 w-4 shrink-0 text-secondary"
                                 />
                                 <span>
                                     {formatReadingTime(
@@ -138,24 +139,15 @@ function PracticeDetailPage(): React.ReactElement {
                                             size="sm"
                                         />
                                     </div>
-                                    {tags.length > 0 ? (
-                                        <div className="mt-3 flex flex-wrap gap-2">
-                                            {tags.map((tag) => {
-                                                const { text } =
-                                                    getProblemTagPresentation(
-                                                        tag
-                                                    );
-                                                return (
-                                                    <Badge
-                                                        key={tag}
-                                                        text={text}
-                                                        size="sm"
-                                                        isBlogTag
-                                                    />
-                                                );
-                                            })}
-                                        </div>
-                                    ) : null}
+                                    <ContentMetadata
+                                        className="mt-3 [--card-accent:var(--color-secondary)]"
+                                        label="Topics"
+                                        items={tags.map(
+                                            (tag) =>
+                                                getProblemTagPresentation(tag)
+                                                    .text
+                                        )}
+                                    />
                                     {problemHtml.length > 0 ? (
                                         <div className="problem-post-intro mt-3">
                                             <RichMarkdownContent

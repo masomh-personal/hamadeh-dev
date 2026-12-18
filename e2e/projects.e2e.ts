@@ -1,6 +1,68 @@
 import { assertNoHorizontalOverflow, expect, test } from "./fixtures";
 
 test.describe("Projects hub and stellar library showcases", () => {
+    test("finds the site case study and searches for Temporal from it", async ({
+        page,
+    }) => {
+        await page.goto("/projects");
+        await page.getByRole("link", { name: "Read the case study" }).click();
+        await expect(page).toHaveURL(/\/projects\/hamadeh-dev\/case-study$/);
+        await expect(
+            page.getByRole("heading", {
+                level: 1,
+                name: "How I built hamadeh.dev",
+            })
+        ).toBeVisible();
+        await assertNoHorizontalOverflow(page);
+        await page.getByRole("button", { name: "Search site" }).click();
+        await page
+            .getByRole("combobox", { name: "Search site" })
+            .fill("temporal");
+        await expect(
+            page.getByRole("option", { name: /stellar-time/i }).first()
+        ).toBeVisible();
+    });
+
+    test("opens the stellar-ds case study and links to the cache demo", async ({
+        page,
+    }) => {
+        await page.goto("/projects");
+        await page
+            .getByRole("article")
+            .filter({ has: page.getByRole("heading", { name: "stellar-ds" }) })
+            .getByRole("link", { name: "Case Study" })
+            .click();
+        await expect(page).toHaveURL(/\/projects\/stellar-ds\/case-study$/);
+        await expect(
+            page.getByRole("heading", { name: "Why I built stellar-ds" })
+        ).toBeVisible();
+        await assertNoHorizontalOverflow(page);
+        await page.getByRole("link", { name: "Try the cache demo" }).click();
+        await expect(page).toHaveURL(/\/projects\/stellar-ds$/);
+        await expect(page.getByRole("tabpanel")).toContainText("LRUCache");
+    });
+
+    test("opens the stellar-time case study and reproduces the repeated hour", async ({
+        page,
+    }) => {
+        await page.goto("/projects");
+        await page
+            .getByRole("article")
+            .filter({
+                has: page.getByRole("heading", { name: "stellar-time" }),
+            })
+            .getByRole("link", { name: "Case Study" })
+            .click();
+        await expect(page).toHaveURL(/\/projects\/stellar-time\/case-study$/);
+        await expect(
+            page.getByRole("heading", { name: "Why I built stellar-time" })
+        ).toBeVisible();
+        await assertNoHorizontalOverflow(page);
+        await page.getByRole("link", { name: "Try the DST demo" }).click();
+        await page.getByRole("button", { name: "Fall-Back Fold" }).click();
+        await expect(page.getByRole("tabpanel")).toContainText("ambiguous");
+    });
+
     test("renders /projects hub with both stellar-ds and stellar-time active cards", async ({
         page,
     }) => {
@@ -24,6 +86,14 @@ test.describe("Projects hub and stellar library showcases", () => {
                 name: "Up Next / In Progress",
             })
         ).toHaveCount(0);
+
+        const main = page.getByRole("main");
+        await expect(
+            main.getByRole("link", { name: "Email me" })
+        ).toHaveAttribute("href", /^mailto:/);
+        await expect(
+            main.getByRole("link", { name: "Find me on GitHub" })
+        ).toHaveAttribute("href", "https://github.com/masomh-personal");
 
         await assertNoHorizontalOverflow(page);
 

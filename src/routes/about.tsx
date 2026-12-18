@@ -16,7 +16,7 @@ import { PageContainer } from "@/components/layout/PageContainer";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageSection } from "@/components/layout/PageSection";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Link } from "@/components/ui";
+import { ActionChip, Link } from "@/components/ui";
 import { handleCardSpotlightMove } from "@/components/ui/component-utils";
 import { formatTenureRange, type YearMonth } from "@/lib/experience-duration";
 import {
@@ -29,8 +29,10 @@ import {
 const LINKEDIN_URL = "https://www.linkedin.com/in/masomh/";
 const GITHUB_URL = "https://github.com/masomh-personal";
 
+const TIMELINE_NODE_CURRENT =
+    "size-3.5 rounded-full bg-tertiary ring-4 ring-tertiary/20 shadow-[0_0_18px_4px] shadow-tertiary/50";
 const TIMELINE_NODE_PAST =
-    "absolute -left-[31px] top-1.5 h-2.5 w-2.5 rounded-full border border-tertiary/40 bg-surface-elevated";
+    "size-2.5 rounded-full border-2 border-tertiary/55 bg-surface-elevated";
 const TIMELINE_DATE_TEXT =
     "shrink-0 font-mono text-xs text-content-muted tabular-nums";
 
@@ -59,6 +61,20 @@ function SectionHeading({
     );
 }
 
+function AboutListItem({ children }: React.PropsWithChildren) {
+    return (
+        <li className="flex items-start gap-2.5">
+            <span
+                aria-hidden="true"
+                className="grid h-[1lh] w-9 shrink-0 place-items-center"
+            >
+                <span className="size-1.5 rounded-full bg-tertiary" />
+            </span>
+            <span>{children}</span>
+        </li>
+    );
+}
+
 function getBuildMonthKey(): string {
     const year = import.meta.env.VITE_BUILD_YEAR ?? "2026";
     const month = import.meta.env.VITE_BUILD_MONTH ?? "12";
@@ -84,6 +100,7 @@ interface ExperienceItem {
     end: YearMonth | "present";
     isCurrent?: boolean;
     summary: string;
+    details?: readonly string[];
 }
 
 const EXPERIENCE_ITEMS: readonly ExperienceItem[] = [
@@ -93,14 +110,17 @@ const EXPERIENCE_ITEMS: readonly ExperienceItem[] = [
         end: "present",
         isCurrent: true,
         summary:
-            "On the Commerce team, building full-stack applications with TypeScript, React, and Tailwind CSS that power shipping, fulfillment, and upselling workflows across the Stord product ecosystem.",
+            "I build full-stack applications and help guide technical decisions. I’ve pushed for more consistent ways to handle money in software and explored internationalization at my first hackathon. Both are good reminders that a small detail in the code can make a big difference to the person using it.",
     },
     {
         role: "Senior Software Engineer, Converse (Nike)",
         start: { year: 2025, month: 5 },
         end: { year: 2026, month: 2 },
         summary:
-            "Transitioned into a technical lead role for a team of 4 engineers, supporting sprint planning, backlog refinement, and code reviews while staying hands-on. Contributed to the DDS component library (30+ components in Storybook), translated functional specs into technical specifications and API contracts, and built customer-facing commerce features with React, TypeScript, and Salesforce Commerce Cloud (PWA Kit). Authored content schemas in Amplience CMS, integrated RESTful APIs for commerce workflows, and supported CI/CD with GitHub Actions and Jenkins.",
+            "By the end of my time at Converse, I was the technical lead for a team of four engineers. I set our technical direction and planned sprints around dependencies. We worked backward from our quarterly commitments to figure out what had to happen first and leave room for surprises.",
+        details: [
+            "I chose the frameworks for DDS, our component library, and helped build it out to more than 30 components in Storybook. I stayed hands-on with code reviews and customer-facing features in React, TypeScript and Salesforce Commerce Cloud.",
+        ],
     },
     {
         role: "Freelance Software Engineer, MHDesigns",
@@ -114,7 +134,7 @@ const EXPERIENCE_ITEMS: readonly ExperienceItem[] = [
         start: { year: 2020, month: 10 },
         end: { year: 2022, month: 2 },
         summary:
-            "Retained through Uber's acquisition of Routematch and supported integration efforts across teams serving transit agencies. Contributed to the migration of 3 legacy monoliths to service-oriented architecture using Node.js and JavaScript. Built RESTful APIs and internal tools for transit routing and scheduling, maintained Angular and Vue applications, increased unit and API test coverage by 15% with Mocha, Chai, and Postman, and participated in on-call response for 24/7 transit operations.",
+            "After Uber acquired Routematch, I helped move our transit software into Uber and split three legacy monoliths into services using Node.js and JavaScript. I built routing and scheduling APIs and internal tools, increased unit and API test coverage by 15%, and took on-call shifts for the transit agencies that relied on those systems around the clock.",
     },
     {
         role: "Software Engineer, Routematch (Acquired by Uber)",
@@ -216,52 +236,62 @@ function AboutPage(): React.ReactElement {
                     </div>
                 }
                 title="About Me"
-                description="I'm a full-stack software engineer based in Atlanta. I build production software for a living, write about engineering decisions and system design, and use this site to practice the craft in public. I care about maintainable systems, clear technical communication, and shipping things that hold up over time."
+                description="I’m Masom, a senior full-stack software engineer based in Atlanta. I love writing code, leading teams and figuring out which problems are worth solving. My favorite part of the job is when all three happen in the same room."
                 descriptionClassName="max-w-4xl"
+                actions={
+                    <ActionChip
+                        href={`mailto:${AUTHOR_EMAIL}`}
+                        accent="tertiary"
+                    >
+                        Email me
+                    </ActionChip>
+                }
                 showDivider
             />
 
-            {/* Snapshot & Current Focus — Open 2-column typographic layout */}
+            {/* Snapshot & leadership */}
             <PageSection className="animate-reveal grid grid-cols-1 gap-8 md:grid-cols-2">
                 <div>
                     <h2 className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-tertiary">
                         Professional Snapshot
                     </h2>
                     <p className="text-content mt-3 leading-relaxed">
-                        I specialize in full-stack web applications, RESTful API
-                        design, and modern frontend systems using TypeScript,
-                        React, Node.js, and Tailwind CSS, with Bun in my
-                        workflow for runtime and tooling. I currently work as a
-                        Senior Software Engineer at Stord on the Commerce team,
-                        building applications that power shipping, fulfillment,
-                        and commerce workflows.
-                    </p>
-                </div>
-
-                <div>
-                    <h2 className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-tertiary">
-                        Current Focus
-                    </h2>
-                    <p className="text-content mt-3 leading-relaxed">
-                        Building maintainable full-stack systems at Stord while
-                        writing about software engineering, system design, and
-                        open-source TypeScript libraries like{" "}
+                        I’m a Senior Software Engineer at Stord. I’ve built
+                        software for health insurance enrollment, transit
+                        planning and online shopping. I’m also pursuing an M.S.
+                        in Software Engineering, writing about the decisions
+                        behind my code and building two open-source TypeScript
+                        libraries,{" "}
                         <Link
                             href="/projects/stellar-ds"
-                            className="font-mono text-sm font-semibold"
+                            showIcon={false}
+                            className="inline font-body text-[length:inherit] leading-[inherit] font-semibold whitespace-nowrap"
                         >
                             stellar-ds
                         </Link>{" "}
                         and{" "}
                         <Link
                             href="/projects/stellar-time"
-                            className="font-mono text-sm font-semibold"
+                            showIcon={false}
+                            className="inline font-body text-[length:inherit] leading-[inherit] font-semibold whitespace-nowrap"
                         >
                             stellar-time
                         </Link>
-                        . I&apos;m also working toward my M.S. in Software
-                        Engineering and use this site to document what I build
-                        and learn as I go.
+                        .
+                    </p>
+                </div>
+
+                <div>
+                    <h2 className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-tertiary">
+                        How I Lead
+                    </h2>
+                    <p className="text-content mt-3 leading-relaxed">
+                        My mom always told me, “ABL. Always be learning.” That
+                        includes learning from the people I mentor. I want to
+                        sit at the same table as my team, understand what’s
+                        getting in their way and help clear it. I expect all of
+                        us, myself included, to speak up early when something’s
+                        off and follow through on what we promise.
                     </p>
                 </div>
             </PageSection>
@@ -272,20 +302,36 @@ function AboutPage(): React.ReactElement {
                 style={{ animationDelay: "50ms" }}
             >
                 <SectionHeading icon={HiBriefcase}>Experience</SectionHeading>
-                <div className="relative mt-6 ml-2 space-y-8 border-l border-tertiary/30 pl-6">
+                <div className="mt-6">
                     {EXPERIENCE_ITEMS.map((item) => (
-                        <article key={item.role} className="relative">
-                            <span
+                        <article
+                            key={item.role}
+                            className="group relative pb-8 pl-[2.875rem] last:pb-0"
+                        >
+                            <div
                                 aria-hidden="true"
-                                className={
-                                    item.isCurrent
-                                        ? "absolute -left-[32px] top-1.5 size-3 rounded-full bg-tertiary ring-4 ring-tertiary/25"
-                                        : TIMELINE_NODE_PAST
-                                }
-                            />
-                            <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                                className="absolute inset-y-0 left-0 flex w-9 justify-center"
+                            >
+                                <span
+                                    className={
+                                        item.isCurrent
+                                            ? "absolute top-3 -bottom-3 w-0.5 bg-linear-to-b from-tertiary/75 to-tertiary/25"
+                                            : "absolute top-3 -bottom-3 w-0.5 bg-tertiary/25 group-last:hidden"
+                                    }
+                                />
+                                <span className="relative grid h-6 place-items-center">
+                                    <span
+                                        className={
+                                            item.isCurrent
+                                                ? TIMELINE_NODE_CURRENT
+                                                : TIMELINE_NODE_PAST
+                                        }
+                                    />
+                                </span>
+                            </div>
+                            <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-4">
                                 <div className="flex flex-wrap items-center gap-2">
-                                    <h3 className="font-bold text-heading">
+                                    <h3 className="font-bold leading-6 text-heading">
                                         {item.role}
                                     </h3>
                                     {item.isCurrent ? (
@@ -309,6 +355,14 @@ function AboutPage(): React.ReactElement {
                             <p className="text-content mt-2 leading-relaxed">
                                 {item.summary}
                             </p>
+                            {item.details?.map((detail) => (
+                                <p
+                                    key={detail}
+                                    className="text-content mt-2 leading-relaxed"
+                                >
+                                    {detail}
+                                </p>
+                            ))}
                         </article>
                     ))}
                 </div>
@@ -321,41 +375,21 @@ function AboutPage(): React.ReactElement {
                         Education
                     </SectionHeading>
                     <ul className="text-content mt-4 space-y-3">
-                        <li className="flex items-start gap-2.5">
-                            <span
-                                aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-tertiary"
-                            />
-                            <span>
-                                <strong>M.S. Software Engineering</strong> (in
-                                progress, expected December 2028), Kennesaw
-                                State University
-                            </span>
-                        </li>
-                        <li className="flex items-start gap-2.5">
-                            <span
-                                aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-tertiary"
-                            />
-                            <span>
-                                <strong>
-                                    M.S. Management Information Systems
-                                </strong>
-                                , Kennesaw State University (May 2024, GPA 4.0),
-                                including Graduate Certificate in Information
-                                Security and Assurance
-                            </span>
-                        </li>
-                        <li className="flex items-start gap-2.5">
-                            <span
-                                aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-tertiary"
-                            />
-                            <span>
-                                <strong>B.S. Computer Science</strong>, Kennesaw
-                                State University (May 2010)
-                            </span>
-                        </li>
+                        <AboutListItem>
+                            <strong>M.S. Software Engineering</strong> (in
+                            progress, expected December 2028), Kennesaw State
+                            University
+                        </AboutListItem>
+                        <AboutListItem>
+                            <strong>M.S. Management Information Systems</strong>
+                            , Kennesaw State University (May 2024, GPA 4.0),
+                            including Graduate Certificate in Information
+                            Security and Assurance
+                        </AboutListItem>
+                        <AboutListItem>
+                            <strong>B.S. Computer Science</strong>, Kennesaw
+                            State University (May 2010)
+                        </AboutListItem>
                     </ul>
                 </div>
 
@@ -364,59 +398,28 @@ function AboutPage(): React.ReactElement {
                         Technical Strengths
                     </SectionHeading>
                     <ul className="text-content mt-4 space-y-3">
-                        <li className="flex items-start gap-2.5">
-                            <span
-                                aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
-                            />
-                            <span>
-                                <strong>Languages:</strong> TypeScript,
-                                JavaScript, SQL, Python, Lua
-                            </span>
-                        </li>
-                        <li className="flex items-start gap-2.5">
-                            <span
-                                aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
-                            />
-                            <span>
-                                <strong>Runtimes &amp; Frameworks:</strong>{" "}
-                                Node.js, Bun, React, Next.js, Express, Vue
-                            </span>
-                        </li>
-                        <li className="flex items-start gap-2.5">
-                            <span
-                                aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
-                            />
-                            <span>
-                                <strong>Systems:</strong> REST API design,
-                                PostgreSQL, Supabase, Appwrite, Docker, GitHub
-                                Actions, Jenkins
-                            </span>
-                        </li>
-                        <li className="flex items-start gap-2.5">
-                            <span
-                                aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
-                            />
-                            <span>
-                                <strong>Testing:</strong> Vitest, bun:test,
-                                Jest, Mocha, Chai
-                            </span>
-                        </li>
-                        <li className="flex items-start gap-2.5">
-                            <span
-                                aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
-                            />
-                            <span>
-                                <strong>Workflow:</strong> spec-driven
-                                development, AI-assisted engineering (Cursor,
-                                Copilot, Claude) as copilot, Jira, Confluence,
-                                Agile/Scrum
-                            </span>
-                        </li>
+                        <AboutListItem>
+                            <strong>Languages:</strong> TypeScript, JavaScript,
+                            SQL, Python, Lua
+                        </AboutListItem>
+                        <AboutListItem>
+                            <strong>Runtimes &amp; Frameworks:</strong> Node.js,
+                            Bun, React, Next.js, Express, Vue
+                        </AboutListItem>
+                        <AboutListItem>
+                            <strong>Systems:</strong> REST API design,
+                            PostgreSQL, Supabase, Appwrite, Docker, GitHub
+                            Actions, Jenkins
+                        </AboutListItem>
+                        <AboutListItem>
+                            <strong>Testing:</strong> Vitest, bun:test, Jest,
+                            Mocha, Chai
+                        </AboutListItem>
+                        <AboutListItem>
+                            <strong>Workflow:</strong> spec-driven development,
+                            AI-assisted engineering (Cursor, Copilot, Claude) as
+                            copilot, Jira, Confluence, Agile/Scrum
+                        </AboutListItem>
                     </ul>
                 </div>
             </PageSection>

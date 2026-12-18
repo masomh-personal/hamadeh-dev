@@ -1,7 +1,7 @@
 import { assertNoHorizontalOverflow, expect, test } from "./fixtures";
 
 test.describe("Homepage", () => {
-    test("renders hero, featured projects, recent writing, recent practice, and has no horizontal overflow", async ({
+    test("renders hero, featured projects, featured writing, recent practice, and has no horizontal overflow", async ({
         page,
     }) => {
         await page.goto("/");
@@ -27,7 +27,7 @@ test.describe("Homepage", () => {
             })
         ).toBeVisible();
         await expect(
-            page.getByRole("heading", { level: 2, name: "Recent Writing" })
+            page.getByRole("heading", { level: 2, name: "Featured Writing" })
         ).toBeVisible();
         await expect(
             page.getByRole("heading", {
@@ -36,9 +36,17 @@ test.describe("Homepage", () => {
             })
         ).toBeVisible();
 
-        const blogLinks = page.locator('a[href^="/blog/"]');
+        const blogLinks = page.locator('main a[href^="/blog/"]');
         const practiceLinks = page.locator('a[href^="/practice/"]');
-        expect(await blogLinks.count()).toBeGreaterThan(0);
+        await expect(blogLinks).toHaveCount(3);
+        const featuredPaths = await blogLinks.evaluateAll((links) =>
+            links.map((link) => link.getAttribute("href"))
+        );
+        expect(featuredPaths).toEqual([
+            "/blog/system-architecture-in-the-age-of-ai",
+            "/blog/parse-dont-validate-illegal-states",
+            "/blog/engineers-are-problem-solvers-not-just-coders",
+        ]);
         expect(await practiceLinks.count()).toBeGreaterThan(0);
 
         await assertNoHorizontalOverflow(page);
@@ -55,6 +63,21 @@ test.describe("Homepage", () => {
         await page.goto("/");
         await page.evaluate(() => document.fonts.ready);
         await assertNoHorizontalOverflow(page);
+    });
+
+    test("opens the site case study from the footer", async ({ page }) => {
+        await page.goto("/");
+        await page
+            .getByRole("contentinfo")
+            .getByRole("link", { name: "How this site is built" })
+            .click();
+        await expect(page).toHaveURL(/\/projects\/hamadeh-dev\/case-study$/);
+        await expect(
+            page.getByRole("heading", {
+                level: 1,
+                name: "How I built hamadeh.dev",
+            })
+        ).toBeVisible();
     });
 
     test("featured projects copy the bare install command by keyboard", async ({

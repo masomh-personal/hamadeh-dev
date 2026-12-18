@@ -33,7 +33,7 @@ This document is the single source of truth for styling decisions in **hamadeh.d
 | Surface  | `surface-card`       | Solid opaque card shell with hairline border and top specular bevel                                  |
 | Surface  | `card-top-rim`       | 1px accent gradient for project, contact, and About cards                                            |
 | Hover    | `card-hover`         | Accent border, 2px lift, elevated shadow and fine-pointer spotlight                                  |
-| Action   | `ActionChip`         | Primary or neutral `Hasklig` mono chip with `2px` right-sliding arrow on hover                       |
+| Action   | `ActionChip`         | Baloo 2 semibold (`14px`, `0.015em` tracking) with a `2px` right-sliding arrow on hover              |
 | Aside    | `Callout`            | Solid accent-tinted callout (`10%` dark / `7%` light), `30%` border, `3px` bar, uppercase mono title |
 
 ---
@@ -44,12 +44,13 @@ Nunito uses 900 for the homepage display, 800 for main page and section headings
 
 Loaded locally via `@fontsource` / `@fontsource-variable` and `src/styles/fonts/`:
 
-| Role                       | Font                                 | Token                             |
-| -------------------------- | ------------------------------------ | --------------------------------- |
-| **Headings & Card Titles** | Nunito Variable                      | `--font-heading` (`font-heading`) |
-| **Body & Prose**           | Baloo 2 (`500`, `size-adjust: 105%`) | `--font-body` (`font-body`)       |
-| **Brand Wordmark & CTAs**  | Baloo 2 (`600` uppercase buttons)    | `--font-baloo` (`font-baloo`)     |
-| **Code, Eyebrows & Chips** | Hasklig                              | `--font-mono` (`font-mono`)       |
+| Role                              | Font                                               | Token                             |
+| --------------------------------- | -------------------------------------------------- | --------------------------------- |
+| **Headings & Card Titles**        | Nunito Variable                                    | `--font-heading` (`font-heading`) |
+| **Body & Prose**                  | Baloo 2 (`500`, `size-adjust: 105%`)               | `--font-body` (`font-body`)       |
+| **Buttons**                       | Baloo 2 (`700`, uppercase, labels offset 1px down) | `--font-baloo` (`font-baloo`)     |
+| **Brand wordmark & action chips** | Baloo 2 (`600`)                                    | `--font-baloo` (`font-baloo`)     |
+| **Code, Eyebrows & Tags**         | Hasklig                                            | `--font-mono` (`font-mono`)       |
 
 > **Guardrail:** `e2e/quality-guards.e2e.ts` checks Nunito page titles, Baloo 2 card excerpts and body-sized prose (`0.9375rem`).
 

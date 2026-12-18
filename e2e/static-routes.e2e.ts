@@ -11,6 +11,12 @@ test.describe("Static pages and machine-readable routes", () => {
             page.getByRole("heading", { level: 1, name: "About Me" })
         ).toBeVisible();
         await expect(
+            page.getByRole("link", { name: "Email me", exact: true })
+        ).toHaveAttribute("href", "mailto:masom@hamadeh.dev");
+        await expect(
+            page.getByRole("heading", { level: 2, name: "How I Lead" })
+        ).toBeVisible();
+        await expect(
             page.getByRole("heading", {
                 level: 2,
                 name: "Professional Snapshot",
@@ -136,6 +142,24 @@ test.describe("Static pages and machine-readable routes", () => {
 });
 
 baseTest.describe("Not Found (404) handling", () => {
+    baseTest(
+        "mobile menu works on missing pages without an active section",
+        async ({ page, isMobile }) => {
+            baseTest.skip(!isMobile, "Mobile-only navigation");
+            const response = await page.goto("/missing-mobile-page");
+            expect(response?.status()).toBe(404);
+            await page
+                .getByRole("button", { name: "Open navigation menu" })
+                .click();
+            const menu = page.locator("#mobile-navigation");
+            await expect(menu).toBeVisible();
+            await expect(menu.locator('[aria-current="page"]')).toHaveCount(0);
+            await menu.getByRole("link", { name: "Blog" }).click();
+            await expect(page).toHaveURL(/\/blog$/);
+            await expect(menu).toBeHidden();
+        }
+    );
+
     baseTest(
         "renders custom 404 page for unknown routes and navigates back home",
         async ({ page }) => {

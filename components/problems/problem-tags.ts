@@ -7,7 +7,6 @@ export interface ProblemTagPresentation {
 /**
  * Exhaustive topic tag label map for Coding Practice UI.
  * Typed against `PROBLEM_TAGS` in `lib/schemas.ts`.
- * All problem topic tags render with the unified neutral pill presentation.
  */
 export const PROBLEM_TAG_LABELS: Record<ProblemTag, string> = {
     dsa: "DSA",

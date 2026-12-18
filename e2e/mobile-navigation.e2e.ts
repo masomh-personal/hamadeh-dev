@@ -33,7 +33,7 @@ test.describe("Mobile navigation and responsive layout", () => {
         await expect(menuPanel).toBeVisible();
         await expect(menuPanel.locator("a[href]").first()).toBeFocused();
         await page
-            .getByRole("heading", { level: 2, name: "Recent Writing" })
+            .getByRole("heading", { level: 2, name: "Featured Writing" })
             .tap();
         await expect(menuPanel).toBeHidden();
 
@@ -51,6 +51,19 @@ test.describe("Mobile navigation and responsive layout", () => {
         await page.goForward();
         await expect(page).toHaveURL(/\/blog$/);
         await expect(menuPanel).toBeHidden();
+    });
+
+    test("wraps long inline code on narrow practice pages", async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width: 320, height: 800 });
+        for (const slug of ["binary-search-tree", "binary-heap"]) {
+            await page.goto(`/practice/${slug}`);
+            await page.evaluate(() =>
+                document.fonts.ready.then(() => undefined)
+            );
+            await assertNoHorizontalOverflow(page);
+        }
     });
 
     test("renders horizontal filter pill rows without page-level horizontal overflow", async ({

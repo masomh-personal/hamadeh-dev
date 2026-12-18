@@ -9,6 +9,7 @@ import {
     HiTerminal,
 } from "react-icons/hi";
 import { SiGithub } from "react-icons/si";
+import { ContentMetadata } from "@/components/ContentMetadata";
 import { ActionChip, Badge } from "@/components/ui";
 import { handleCardSpotlightMove } from "@/components/ui/component-utils";
 import type { ProjectEntry, ProjectStatus } from "@/lib/projects";
@@ -85,7 +86,7 @@ export function ProjectCard({
             data-accent={!isUpcoming ? project.accent : undefined}
             onPointerMove={!isUpcoming ? handleCardSpotlightMove : undefined}
             className={cn(
-                "surface-card radius-card flex h-full flex-col p-5 sm:p-6",
+                "surface-card radius-card @container flex h-full flex-col p-5 sm:p-6",
                 !isUpcoming && "card-chrome card-top-rim card-hover",
                 isUpcoming && "border-dashed opacity-95"
             )}
@@ -121,7 +122,7 @@ export function ProjectCard({
                             />
                         </div>
                         <p className="text-content-muted mt-1 text-sm leading-relaxed">
-                            {project.tagline}
+                            {compact ? project.compactSummary : project.tagline}
                         </p>
                     </div>
                 </div>
@@ -130,50 +131,53 @@ export function ProjectCard({
             <div className="hairline-divider relative z-10 my-4" />
 
             <div className="relative z-10 flex flex-1 flex-col gap-4">
-                <p className="text-content text-sm leading-relaxed sm:text-base">
-                    {project.summary}
-                </p>
+                {!compact ? (
+                    <p className="text-content text-sm leading-relaxed sm:text-base">
+                        {project.summary}
+                    </p>
+                ) : null}
 
                 {project.stats ? (
-                    <ul className="grid grid-cols-3 divide-x divide-(--border) rounded-lg border border-(--border) bg-surface-elevated font-mono text-[0.6875rem] leading-snug text-content-muted sm:text-xs">
-                        {project.stats.map((stat) => (
-                            <li
-                                key={stat}
-                                className="grid place-items-center px-1 py-2.5 text-center text-balance"
+                    <dl className="grid grid-cols-[1fr_1.15fr_1fr] divide-x divide-(--border) py-1 text-center sm:grid-cols-3">
+                        {project.stats.map(({ label, value }) => (
+                            <div
+                                key={label}
+                                className="flex flex-col gap-1 px-1"
                             >
-                                {stat}
-                            </li>
+                                <dt className="text-xs leading-snug text-balance text-content-muted sm:text-sm">
+                                    {label}
+                                </dt>
+                                <dd className="order-first font-heading text-lg font-extrabold text-(--card-accent) tabular-nums sm:text-xl">
+                                    {value}
+                                </dd>
+                            </div>
                         ))}
-                    </ul>
+                    </dl>
                 ) : null}
 
                 {!compact ? (
-                    <ul className="text-content space-y-2 text-sm">
-                        {project.highlights.map((highlight) => (
-                            <li
-                                key={highlight}
-                                className="flex items-start gap-2.5"
-                            >
-                                <span
-                                    aria-hidden="true"
-                                    className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
-                                />
-                                <span>{highlight}</span>
-                            </li>
-                        ))}
-                    </ul>
-                ) : null}
+                    <>
+                        <ul className="text-content space-y-2 text-sm">
+                            {project.highlights.map((highlight) => (
+                                <li
+                                    key={highlight}
+                                    className="flex items-start gap-2.5"
+                                >
+                                    <span
+                                        aria-hidden="true"
+                                        className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--card-accent)"
+                                    />
+                                    <span>{highlight}</span>
+                                </li>
+                            ))}
+                        </ul>
 
-                <div className="flex flex-wrap gap-1.5">
-                    {project.focusAreas.map((area) => (
-                        <span
-                            key={area}
-                            className="rounded-md border border-(--border) bg-(--surface-overlay) px-2 py-0.5 font-mono text-[0.7rem] font-medium text-content-muted"
-                        >
-                            {area}
-                        </span>
-                    ))}
-                </div>
+                        <ContentMetadata
+                            label="Project features"
+                            items={project.focusAreas}
+                        />
+                    </>
+                ) : null}
 
                 {project.installCommand ? (
                     <div className="mt-auto flex flex-wrap items-center justify-between gap-2 rounded-lg border border-(--border) bg-surface-bar px-3 py-2 font-mono text-xs text-heading">
@@ -221,10 +225,28 @@ export function ProjectCard({
             </div>
 
             {project.href || project.docsUrl || project.repoUrl ? (
-                <div className="relative z-10 mt-5 flex flex-wrap items-center gap-2.5 border-t border-(--border) pt-4">
+                <div
+                    className={cn(
+                        "relative z-10 mt-5 grid grid-cols-2 items-center gap-2.5 border-t border-(--border) pt-4 [&>a]:justify-center",
+                        compact ? "@min-[26rem]:flex" : "@min-[34rem]:flex"
+                    )}
+                >
                     {project.href ? (
-                        <ActionChip href={project.href} accent="primary">
+                        <ActionChip
+                            href={project.href}
+                            accent={project.accent}
+                            className="col-span-2"
+                        >
                             Interactive Showcase
+                        </ActionChip>
+                    ) : null}
+                    {!compact && project.caseStudyHref ? (
+                        <ActionChip
+                            href={project.caseStudyHref}
+                            accent="secondary"
+                            className="col-span-2"
+                        >
+                            Case Study
                         </ActionChip>
                     ) : null}
                     {project.docsUrl ? (
@@ -233,7 +255,7 @@ export function ProjectCard({
                             accent="neutral"
                             external
                         >
-                            <span className="inline-flex items-center gap-1.5">
+                            <span className="flex items-center gap-1.5">
                                 <HiBookOpen
                                     aria-hidden="true"
                                     className="h-3.5 w-3.5"
@@ -248,7 +270,7 @@ export function ProjectCard({
                             accent="neutral"
                             external
                         >
-                            <span className="inline-flex items-center gap-1.5">
+                            <span className="flex items-center gap-1.5">
                                 <SiGithub
                                     aria-hidden="true"
                                     className="h-3.5 w-3.5"

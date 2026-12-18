@@ -1,5 +1,5 @@
 import { createFileRoute, Link as RouterLink } from "@tanstack/react-router";
-import { HiChevronRight, HiCube, HiUser } from "react-icons/hi";
+import { HiChevronRight, HiCube, HiStar, HiUser } from "react-icons/hi";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageSection } from "@/components/layout/PageSection";
 import { sections, type SiteSection } from "@/components/layout/sections";
@@ -37,7 +37,8 @@ function SectionHeading({
     title: string;
     action?: string;
 }): React.ReactElement {
-    const { icon: Icon, accent } = sections[section];
+    const { icon, accent } = sections[section];
+    const Icon = section === "projects" ? HiStar : icon;
     return (
         <div
             className="section-tone flex flex-wrap items-center gap-3"
@@ -134,6 +135,7 @@ function HomePage(): React.ReactElement {
                             href="/about"
                             size="md"
                             variant="outline"
+                            className="border-tertiary/35 bg-tertiary/10 text-tertiary hover:border-tertiary/70 hover:bg-tertiary/16 hover:text-tertiary focus-visible:ring-tertiary/70"
                             icon={<HiUser />}
                         >
                             About Me
@@ -180,7 +182,7 @@ function HomePage(): React.ReactElement {
                 </PageSection>
             ) : null}
 
-            {/* Recent Writing — Editorial Row List */}
+            {/* Featured Writing */}
             {showcasePosts.length > 0 ? (
                 <PageSection
                     className="section-tone"
@@ -188,7 +190,7 @@ function HomePage(): React.ReactElement {
                 >
                     <SectionHeading
                         section="blog"
-                        title="Recent Writing"
+                        title="Featured Writing"
                         action={`View all ${totalPosts} posts`}
                     />
                     <ul className="mt-4 divide-y divide-(--border) border-y border-(--border)">
@@ -281,27 +283,24 @@ function HomePage(): React.ReactElement {
                     className="surface-card card-chrome card-top-rim radius-card p-5 sm:p-6"
                     data-accent={sections.about.accent}
                 >
-                    <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-                        <div className="max-w-2xl">
-                            <SectionHeading section="about" title="About" />
-                            <p className="text-content mt-2.5 text-sm leading-relaxed sm:text-base">
-                                I&apos;m a Senior Software Engineer at Stord
-                                focused on full-stack TypeScript systems, clean
-                                API contracts, and shipping software that holds
-                                up over time. My background spans a B.S. in
-                                Computer Science, an M.S. in Information
-                                Systems, and an in-progress M.S. in Software
-                                Engineering.
-                            </p>
-                        </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                        <SectionHeading section="about" title="About" />
                         <ActionChip
                             href="/about"
                             accent={sections.about.accent}
-                            className="w-fit shrink-0"
                         >
                             More about me
                         </ActionChip>
                     </div>
+                    <p className="text-content mt-2.5 text-sm leading-relaxed sm:text-base">
+                        I’m Masom, a Senior Software Engineer at Stord based in
+                        Atlanta. I love building software, leading teams and
+                        figuring out which problems are actually worth solving.
+                        Outside of work, I build open-source TypeScript
+                        libraries, write about engineering and pursue my M.S. in
+                        Software Engineering. My mom always told me to never
+                        stop learning. I’ve taken that pretty seriously.
+                    </p>
                 </div>
             </PageSection>
         </PageContainer>

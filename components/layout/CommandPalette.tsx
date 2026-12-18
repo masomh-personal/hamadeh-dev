@@ -327,20 +327,21 @@ export function CommandPalette({
     }
 
     return (
-        <div className="animate-panel-in fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]">
+        <div className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]">
+            {/* Fading the parent would isolate the backdrop from the page. */}
             <button
                 type="button"
                 tabIndex={-1}
                 aria-hidden="true"
                 onClick={closePalette}
-                className="fixed inset-0 bg-black/55 backdrop-blur-[2px]"
+                className="animate-panel-in fixed inset-0 bg-black/55 backdrop-blur-sm"
             />
             <dialog
                 ref={dialogRef}
                 open
                 aria-modal="true"
                 aria-label="Command palette"
-                className="surface-card radius-card relative z-10 m-0 flex max-h-[72vh] w-full max-w-xl flex-col overflow-hidden p-0 text-content shadow-elevated"
+                className="animate-panel-in surface-card modal-glow radius-card relative z-10 m-0 flex max-h-[72vh] w-full max-w-xl flex-col overflow-hidden p-0 text-content"
             >
                 {/* Search Input Row */}
                 <div className="flex items-center gap-3 border-b border-(--border) px-4 py-3">

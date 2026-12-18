@@ -1,3 +1,4 @@
+import { useLocation } from "@tanstack/react-router";
 import {
     type FocusEvent,
     type ReactNode,
@@ -24,12 +25,10 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ items }: MobileMenuProps) {
-    const pathname = useActivePathname();
+    const pathname = useLocation({ select: (location) => location.pathname });
+    const activePathname = useActivePathname();
     const [openForPathname, setOpenForPathname] = useState<string | null>(null);
-    const isOpen =
-        openForPathname !== null &&
-        pathname !== null &&
-        openForPathname === pathname;
+    const isOpen = openForPathname === pathname;
     const containerRef = useRef<HTMLDivElement>(null);
     const menuButtonRef = useRef<HTMLButtonElement>(null);
     const menuPanelRef = useRef<HTMLDivElement>(null);
@@ -115,7 +114,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
                         {items.map((item) => {
                             const isActive =
                                 !item.external &&
-                                isNavRouteActive(pathname, item.href);
+                                isNavRouteActive(activePathname, item.href);
                             const usesSectionTone =
                                 !item.external && item.accent !== undefined;
 

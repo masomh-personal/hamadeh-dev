@@ -1,6 +1,6 @@
 import { HiDocumentText } from "react-icons/hi";
+import { ContentMetadata } from "@/components/ContentMetadata";
 import { BackButton } from "@/components/layout/BackButton";
-import { Badge } from "@/components/ui";
 import type { BlogPostSummary } from "@/lib/content/blog";
 import { formatReadingTime } from "@/lib/reading-time";
 import { cn } from "@/lib/utils";
@@ -25,7 +25,7 @@ export function BlogPostHeader({
             <div className="text-content-muted font-mono mb-3 flex flex-wrap items-center gap-x-1.5 gap-y-2 text-xs uppercase tracking-wide">
                 <HiDocumentText
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-primary"
+                    className="h-4 w-4 shrink-0 text-violet"
                 />
                 <span>{formatReadingTime(readingTimeMinutes)}</span>
                 <BackButton
@@ -46,17 +46,11 @@ export function BlogPostHeader({
                 {excerpt}
             </p>
 
-            {tags.length > 0 ? (
-                <div className="mt-4 flex flex-wrap gap-2">
-                    {tags.map((tag) => {
-                        const { text } = getBlogTagPresentation(tag);
-
-                        return (
-                            <Badge key={tag} text={text} size="sm" isBlogTag />
-                        );
-                    })}
-                </div>
-            ) : null}
+            <ContentMetadata
+                className="mt-4 [--card-accent:var(--color-violet)]"
+                label="Topics"
+                items={tags.map((tag) => getBlogTagPresentation(tag).text)}
+            />
 
             <hr className="hairline-divider mt-6" />
         </header>

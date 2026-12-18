@@ -1,5 +1,5 @@
 import { HiDocumentText } from "react-icons/hi";
-import { Badge } from "@/components/ui";
+import { ContentMetadata } from "@/components/ContentMetadata";
 import { PostCard } from "@/components/ui/PostCard";
 import type { BlogPostSummary } from "@/lib/content/blog";
 import { getBlogTagPresentation } from "./blog-tags";
@@ -28,20 +28,12 @@ export function BlogPostCard({ post, headingAs }: BlogPostCardProps) {
             headingAs={headingAs}
             footer={
                 tags.length > 0 ? (
-                    <div className="flex flex-wrap gap-x-2 gap-y-2.5">
-                        {tags.map((tag) => {
-                            const { text } = getBlogTagPresentation(tag);
-
-                            return (
-                                <Badge
-                                    key={tag}
-                                    text={text}
-                                    size="sm"
-                                    isBlogTag
-                                />
-                            );
-                        })}
-                    </div>
+                    <ContentMetadata
+                        label="Topics"
+                        items={tags.map(
+                            (tag) => getBlogTagPresentation(tag).text
+                        )}
+                    />
                 ) : null
             }
         />

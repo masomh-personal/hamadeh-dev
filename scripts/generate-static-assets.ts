@@ -54,6 +54,12 @@ import {
 const PUBLIC_DIR = join(process.cwd(), "public");
 const GENERATED_DIR = join(process.cwd(), "src", "generated");
 
+const FEATURED_POST_SLUGS = [
+    "system-architecture-in-the-age-of-ai",
+    "parse-dont-validate-illegal-states",
+    "engineers-are-problem-solvers-not-just-coders",
+] as const;
+
 const XML_ILLEGAL_CONTROL_CHARS =
     // eslint-disable-next-line no-control-regex
     /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g;
@@ -243,7 +249,15 @@ async function generateStaticAssets(): Promise<void> {
         ])
     );
 
-    const showcasePosts = selectMostRecent(posts, 3);
+    const showcasePosts = FEATURED_POST_SLUGS.map((slug) => {
+        const post = posts.find((entry) => entry.slug === slug);
+        if (!post) {
+            throw new Error(
+                `Featured Writing: no published post found for "${slug}"`
+            );
+        }
+        return post;
+    });
     const showcaseProblems = selectMostRecent(problems, 3);
     const commandIndex: CommandIndexPayload = {
         pages: DEFAULT_COMMAND_PAGES,
