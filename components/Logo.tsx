@@ -28,8 +28,8 @@ export function Logo({
             icon: "h-5 w-5",
         },
         default: {
-            container: "text-xl",
-            icon: "h-7 w-7",
+            container: "text-base sm:text-xl",
+            icon: "size-5 sm:size-7",
         },
         large: {
             container: "text-3xl",

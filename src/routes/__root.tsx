@@ -7,8 +7,9 @@ import {
     useRouter,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { HiArrowLeft, HiHome } from "react-icons/hi";
+import { CommandPalette } from "@/components/layout/CommandPalette";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -128,6 +129,8 @@ function RootErrorComponent({
 function RootDocument({
     children,
 }: Readonly<{ children: ReactNode }>): React.ReactElement {
+    const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+
     return (
         <html lang="en" suppressHydrationWarning>
             <head>
@@ -144,7 +147,11 @@ function RootDocument({
                     >
                         Skip to main content
                     </a>
-                    <Header />
+                    <Header
+                        onOpenCommandPalette={() =>
+                            setIsCommandPaletteOpen(true)
+                        }
+                    />
                     <main
                         id="main-content"
                         tabIndex={-1}
@@ -154,6 +161,10 @@ function RootDocument({
                     </main>
                     <Footer />
                 </div>
+                <CommandPalette
+                    isOpen={isCommandPaletteOpen}
+                    onOpenChange={setIsCommandPaletteOpen}
+                />
                 <Scripts />
             </body>
         </html>

@@ -17,7 +17,7 @@ export function isNavRouteActive(
 
 interface NavLinkProps {
     href: string;
-    icon: ReactNode;
+    icon?: ReactNode;
     children: ReactNode;
 }
 
@@ -44,9 +44,10 @@ export function NavLink({ href, icon, children }: NavLinkProps) {
             href={href}
             icon={icon}
             iconPosition="left"
-            className={`relative mx-0 inline-flex h-full items-center px-1.5 text-sm no-underline hover:no-underline transition-colors duration-150 ${
+            showIcon={Boolean(icon)}
+            className={`relative mx-0 inline-flex h-full items-center px-1.5 text-sm font-medium no-underline hover:no-underline transition-colors duration-150 ${
                 isActive
-                    ? "text-primary after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-t-full after:bg-primary after:shadow-[0_0_10px_color-mix(in_srgb,var(--color-primary)_50%,transparent)]"
+                    ? "text-heading after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-t-full after:bg-primary"
                     : "text-content-muted hover:text-heading"
             }`}
             aria-current={isActive ? "page" : undefined}
