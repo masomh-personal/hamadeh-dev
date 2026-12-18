@@ -250,7 +250,7 @@ export function ProjectCard({
                             accent="neutral"
                             external
                         >
-                            <span className="inline-flex items-center gap-1.5">
+                            <span className="flex items-center gap-1.5">
                                 <HiBookOpen
                                     aria-hidden="true"
                                     className="h-3.5 w-3.5"
@@ -265,7 +265,7 @@ export function ProjectCard({
                             accent="neutral"
                             external
                         >
-                            <span className="inline-flex items-center gap-1.5">
+                            <span className="flex items-center gap-1.5">
                                 <SiGithub
                                     aria-hidden="true"
                                     className="h-3.5 w-3.5"
