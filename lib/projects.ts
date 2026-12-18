@@ -11,6 +11,7 @@ export interface ProjectEntry {
     slug: string;
     name: string;
     tagline: string;
+    compactSummary: string;
     summary: string;
     status: ProjectStatus;
     statusLabel?: string;
@@ -32,6 +33,8 @@ export const PROJECTS: readonly ProjectEntry[] = [
         slug: "stellar-ds",
         name: "stellar-ds",
         tagline: "Zero-dependency, pure-ESM, TypeScript-native data structures",
+        compactSummary:
+            "TypeScript data structures for caching, prefix search and graph traversal. Import only what you need.",
         summary:
             "A focused collection of 27 classic and systems-grade data structures built from scratch with modern TypeScript, strict contracts, and 29 tree-shakeable subpath exports. Published with SLSA v1 provenance, the library brings predictable Big-O behavior and zero runtime dependencies to Node.js, Bun, Deno, and browser apps.",
         status: "active",
@@ -65,6 +68,8 @@ export const PROJECTS: readonly ProjectEntry[] = [
         name: "stellar-time",
         tagline:
             "Zero-dependency, pure-ESM Temporal date, time, and scheduling",
+        compactSummary:
+            "Scheduling tools built on Temporal for time zones, business hours and recurring events.",
         summary:
             "12 tree-shakeable ESM subpath exports built directly on TC39 Stage 4 Temporal with zero wrapper classes. Covers token formatting, strict RFC 3339/9557 and ISO week-date parsing, CLDR locale calendar grids, DST-safe timezone inspection, free-busy intervals, business-day SLAs, RFC 5545 recurrence rules, and Vixie cron schedules.",
         status: "active",

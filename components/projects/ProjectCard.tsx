@@ -121,7 +121,7 @@ export function ProjectCard({
                             />
                         </div>
                         <p className="text-content-muted mt-1 text-sm leading-relaxed">
-                            {project.tagline}
+                            {compact ? project.compactSummary : project.tagline}
                         </p>
                     </div>
                 </div>
@@ -130,9 +130,11 @@ export function ProjectCard({
             <div className="hairline-divider relative z-10 my-4" />
 
             <div className="relative z-10 flex flex-1 flex-col gap-4">
-                <p className="text-content text-sm leading-relaxed sm:text-base">
-                    {project.summary}
-                </p>
+                {!compact ? (
+                    <p className="text-content text-sm leading-relaxed sm:text-base">
+                        {project.summary}
+                    </p>
+                ) : null}
 
                 {project.stats ? (
                     <dl className="grid grid-cols-[1fr_1.15fr_1fr] divide-x divide-(--border) py-1 text-center sm:grid-cols-3">
@@ -153,32 +155,34 @@ export function ProjectCard({
                 ) : null}
 
                 {!compact ? (
-                    <ul className="text-content space-y-2 text-sm">
-                        {project.highlights.map((highlight) => (
-                            <li
-                                key={highlight}
-                                className="flex items-start gap-2.5"
-                            >
-                                <span
-                                    aria-hidden="true"
-                                    className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
-                                />
-                                <span>{highlight}</span>
-                            </li>
-                        ))}
-                    </ul>
-                ) : null}
+                    <>
+                        <ul className="text-content space-y-2 text-sm">
+                            {project.highlights.map((highlight) => (
+                                <li
+                                    key={highlight}
+                                    className="flex items-start gap-2.5"
+                                >
+                                    <span
+                                        aria-hidden="true"
+                                        className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
+                                    />
+                                    <span>{highlight}</span>
+                                </li>
+                            ))}
+                        </ul>
 
-                <div className="flex flex-wrap gap-1.5">
-                    {project.focusAreas.map((area) => (
-                        <span
-                            key={area}
-                            className="rounded-md border border-(--border) bg-(--surface-overlay) px-2 py-0.5 font-mono text-[0.7rem] font-medium text-content-muted"
-                        >
-                            {area}
-                        </span>
-                    ))}
-                </div>
+                        <div className="flex flex-wrap gap-1.5">
+                            {project.focusAreas.map((area) => (
+                                <span
+                                    key={area}
+                                    className="rounded-md border border-(--border) bg-(--surface-overlay) px-2 py-0.5 font-mono text-[0.7rem] font-medium text-content-muted"
+                                >
+                                    {area}
+                                </span>
+                            ))}
+                        </div>
+                    </>
+                ) : null}
 
                 {project.installCommand ? (
                     <div className="mt-auto flex flex-wrap items-center justify-between gap-2 rounded-lg border border-(--border) bg-surface-bar px-3 py-2 font-mono text-xs text-heading">

@@ -1,5 +1,5 @@
 import { createFileRoute, Link as RouterLink } from "@tanstack/react-router";
-import { HiChevronRight, HiCube, HiUser } from "react-icons/hi";
+import { HiChevronRight, HiCube, HiStar, HiUser } from "react-icons/hi";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageSection } from "@/components/layout/PageSection";
 import { sections, type SiteSection } from "@/components/layout/sections";
@@ -37,7 +37,8 @@ function SectionHeading({
     title: string;
     action?: string;
 }): React.ReactElement {
-    const { icon: Icon, accent } = sections[section];
+    const { icon, accent } = sections[section];
+    const Icon = section === "projects" ? HiStar : icon;
     return (
         <div
             className="section-tone flex flex-wrap items-center gap-3"
