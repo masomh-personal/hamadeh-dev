@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { getProjectRoutes } from "./lib/projects";
 
 function listContentSlugs(subdir: "blog" | "problems"): string[] {
     const dir = join(process.cwd(), "content", subdir);
@@ -87,11 +88,7 @@ export default defineConfig({
             },
             pages: [
                 { path: "/" },
-                { path: "/projects" },
-                { path: "/projects/stellar-ds" },
-                { path: "/projects/stellar-ds/case-study" },
-                { path: "/projects/stellar-time" },
-                { path: "/projects/stellar-time/case-study" },
+                ...getProjectRoutes().map((path) => ({ path })),
                 { path: "/about" },
                 { path: "/blog" },
                 { path: "/practice" },

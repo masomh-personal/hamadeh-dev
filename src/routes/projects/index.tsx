@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { PageSection } from "@/components/layout/PageSection";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ActionChip } from "@/components/ui";
 import { getActiveProjects, getUpcomingProjects } from "@/lib/projects";
 import { absoluteUrl, AUTHOR_NAME, buildPageHead, SITE_NAME } from "@/lib/site";
 
@@ -118,6 +119,27 @@ function ProjectsPage(): React.ReactElement {
                             headingAs="h3"
                         />
                     ))}
+                </div>
+            </PageSection>
+
+            <PageSection>
+                <div className="flex flex-col items-start gap-4 border-t border-(--border) pt-6 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="section-tone" data-accent="primary">
+                        <p className="section-kicker mb-2">Behind this site</p>
+                        <h2 className="font-extrabold text-heading">
+                            How I built hamadeh.dev
+                        </h2>
+                        <p className="mt-1 text-content-muted">
+                            Why I chose TanStack Start and how search works
+                            without a backend.
+                        </p>
+                    </div>
+                    <ActionChip
+                        href="/projects/hamadeh-dev/case-study"
+                        accent="secondary"
+                    >
+                        Read the case study
+                    </ActionChip>
                 </div>
             </PageSection>
 

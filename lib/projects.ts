@@ -113,5 +113,6 @@ export function getProjectRoutes(): string[] {
         ...PROJECTS.flatMap(({ href, caseStudyHref }) =>
             [href, caseStudyHref].filter((path) => path !== undefined)
         ),
+        "/projects/hamadeh-dev/case-study",
     ];
 }

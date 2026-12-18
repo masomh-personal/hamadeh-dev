@@ -29,6 +29,7 @@ describe("projects registry", () => {
                 "/projects/stellar-ds/case-study",
                 "/projects/stellar-time",
                 "/projects/stellar-time/case-study",
+                "/projects/hamadeh-dev/case-study",
             ];
             const result = getProjectRoutes();
 

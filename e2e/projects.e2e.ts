@@ -1,6 +1,28 @@
 import { assertNoHorizontalOverflow, expect, test } from "./fixtures";
 
 test.describe("Projects hub and stellar library showcases", () => {
+    test("finds the site case study and searches for Temporal from it", async ({
+        page,
+    }) => {
+        await page.goto("/projects");
+        await page.getByRole("link", { name: "Read the case study" }).click();
+        await expect(page).toHaveURL(/\/projects\/hamadeh-dev\/case-study$/);
+        await expect(
+            page.getByRole("heading", {
+                level: 1,
+                name: "How I built hamadeh.dev",
+            })
+        ).toBeVisible();
+        await assertNoHorizontalOverflow(page);
+        await page.getByRole("button", { name: "Search site" }).click();
+        await page
+            .getByRole("combobox", { name: "Search site" })
+            .fill("temporal");
+        await expect(
+            page.getByRole("option", { name: /stellar-time/i }).first()
+        ).toBeVisible();
+    });
+
     test("opens the stellar-ds case study and links to the cache demo", async ({
         page,
     }) => {
