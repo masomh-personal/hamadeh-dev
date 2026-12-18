@@ -181,7 +181,7 @@ function HomePage(): React.ReactElement {
                 </PageSection>
             ) : null}
 
-            {/* Recent Writing — Editorial Row List */}
+            {/* Featured Writing */}
             {showcasePosts.length > 0 ? (
                 <PageSection
                     className="section-tone"
@@ -189,7 +189,7 @@ function HomePage(): React.ReactElement {
                 >
                     <SectionHeading
                         section="blog"
-                        title="Recent Writing"
+                        title="Featured Writing"
                         action={`View all ${totalPosts} posts`}
                     />
                     <ul className="mt-4 divide-y divide-(--border) border-y border-(--border)">

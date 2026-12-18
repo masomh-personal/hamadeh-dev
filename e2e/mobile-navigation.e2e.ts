@@ -33,7 +33,7 @@ test.describe("Mobile navigation and responsive layout", () => {
         await expect(menuPanel).toBeVisible();
         await expect(menuPanel.locator("a[href]").first()).toBeFocused();
         await page
-            .getByRole("heading", { level: 2, name: "Recent Writing" })
+            .getByRole("heading", { level: 2, name: "Featured Writing" })
             .tap();
         await expect(menuPanel).toBeHidden();
 
