@@ -29,8 +29,10 @@ import {
 const LINKEDIN_URL = "https://www.linkedin.com/in/masomh/";
 const GITHUB_URL = "https://github.com/masomh-personal";
 
+const TIMELINE_NODE_CURRENT =
+    "size-3.5 rounded-full bg-tertiary ring-4 ring-tertiary/20 shadow-[0_0_18px_4px] shadow-tertiary/50";
 const TIMELINE_NODE_PAST =
-    "absolute -left-[31px] top-1.5 h-2.5 w-2.5 rounded-full border border-tertiary/40 bg-surface-elevated";
+    "size-2.5 rounded-full border-2 border-tertiary/55 bg-surface-elevated";
 const TIMELINE_DATE_TEXT =
     "shrink-0 font-mono text-xs text-content-muted tabular-nums";
 
@@ -56,6 +58,20 @@ function SectionHeading({
             </span>
             {children}
         </h2>
+    );
+}
+
+function AboutListItem({ children }: React.PropsWithChildren) {
+    return (
+        <li className="flex items-start gap-2.5">
+            <span
+                aria-hidden="true"
+                className="grid h-[1lh] w-9 shrink-0 place-items-center"
+            >
+                <span className="size-1.5 rounded-full bg-tertiary" />
+            </span>
+            <span>{children}</span>
+        </li>
     );
 }
 
@@ -286,20 +302,36 @@ function AboutPage(): React.ReactElement {
                 style={{ animationDelay: "50ms" }}
             >
                 <SectionHeading icon={HiBriefcase}>Experience</SectionHeading>
-                <div className="relative mt-6 ml-2 space-y-8 border-l border-tertiary/30 pl-6">
+                <div className="mt-6">
                     {EXPERIENCE_ITEMS.map((item) => (
-                        <article key={item.role} className="relative">
-                            <span
+                        <article
+                            key={item.role}
+                            className="group relative pb-8 pl-[2.875rem] last:pb-0"
+                        >
+                            <div
                                 aria-hidden="true"
-                                className={
-                                    item.isCurrent
-                                        ? "absolute -left-[32px] top-1.5 size-3 rounded-full bg-tertiary ring-4 ring-tertiary/25"
-                                        : TIMELINE_NODE_PAST
-                                }
-                            />
-                            <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                                className="absolute inset-y-0 left-0 flex w-9 justify-center"
+                            >
+                                <span
+                                    className={
+                                        item.isCurrent
+                                            ? "absolute top-3 -bottom-3 w-0.5 bg-linear-to-b from-tertiary/75 to-tertiary/25"
+                                            : "absolute top-3 -bottom-3 w-0.5 bg-tertiary/25 group-last:hidden"
+                                    }
+                                />
+                                <span className="relative grid h-6 place-items-center">
+                                    <span
+                                        className={
+                                            item.isCurrent
+                                                ? TIMELINE_NODE_CURRENT
+                                                : TIMELINE_NODE_PAST
+                                        }
+                                    />
+                                </span>
+                            </div>
+                            <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-4">
                                 <div className="flex flex-wrap items-center gap-2">
-                                    <h3 className="font-bold text-heading">
+                                    <h3 className="font-bold leading-6 text-heading">
                                         {item.role}
                                     </h3>
                                     {item.isCurrent ? (
@@ -343,41 +375,21 @@ function AboutPage(): React.ReactElement {
                         Education
                     </SectionHeading>
                     <ul className="text-content mt-4 space-y-3">
-                        <li className="flex items-start gap-2.5">
-                            <span
-                                aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-tertiary"
-                            />
-                            <span>
-                                <strong>M.S. Software Engineering</strong> (in
-                                progress, expected December 2028), Kennesaw
-                                State University
-                            </span>
-                        </li>
-                        <li className="flex items-start gap-2.5">
-                            <span
-                                aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-tertiary"
-                            />
-                            <span>
-                                <strong>
-                                    M.S. Management Information Systems
-                                </strong>
-                                , Kennesaw State University (May 2024, GPA 4.0),
-                                including Graduate Certificate in Information
-                                Security and Assurance
-                            </span>
-                        </li>
-                        <li className="flex items-start gap-2.5">
-                            <span
-                                aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-tertiary"
-                            />
-                            <span>
-                                <strong>B.S. Computer Science</strong>, Kennesaw
-                                State University (May 2010)
-                            </span>
-                        </li>
+                        <AboutListItem>
+                            <strong>M.S. Software Engineering</strong> (in
+                            progress, expected December 2028), Kennesaw State
+                            University
+                        </AboutListItem>
+                        <AboutListItem>
+                            <strong>M.S. Management Information Systems</strong>
+                            , Kennesaw State University (May 2024, GPA 4.0),
+                            including Graduate Certificate in Information
+                            Security and Assurance
+                        </AboutListItem>
+                        <AboutListItem>
+                            <strong>B.S. Computer Science</strong>, Kennesaw
+                            State University (May 2010)
+                        </AboutListItem>
                     </ul>
                 </div>
 
@@ -386,59 +398,28 @@ function AboutPage(): React.ReactElement {
                         Technical Strengths
                     </SectionHeading>
                     <ul className="text-content mt-4 space-y-3">
-                        <li className="flex items-start gap-2.5">
-                            <span
-                                aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
-                            />
-                            <span>
-                                <strong>Languages:</strong> TypeScript,
-                                JavaScript, SQL, Python, Lua
-                            </span>
-                        </li>
-                        <li className="flex items-start gap-2.5">
-                            <span
-                                aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
-                            />
-                            <span>
-                                <strong>Runtimes &amp; Frameworks:</strong>{" "}
-                                Node.js, Bun, React, Next.js, Express, Vue
-                            </span>
-                        </li>
-                        <li className="flex items-start gap-2.5">
-                            <span
-                                aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
-                            />
-                            <span>
-                                <strong>Systems:</strong> REST API design,
-                                PostgreSQL, Supabase, Appwrite, Docker, GitHub
-                                Actions, Jenkins
-                            </span>
-                        </li>
-                        <li className="flex items-start gap-2.5">
-                            <span
-                                aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
-                            />
-                            <span>
-                                <strong>Testing:</strong> Vitest, bun:test,
-                                Jest, Mocha, Chai
-                            </span>
-                        </li>
-                        <li className="flex items-start gap-2.5">
-                            <span
-                                aria-hidden="true"
-                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--border-strong)"
-                            />
-                            <span>
-                                <strong>Workflow:</strong> spec-driven
-                                development, AI-assisted engineering (Cursor,
-                                Copilot, Claude) as copilot, Jira, Confluence,
-                                Agile/Scrum
-                            </span>
-                        </li>
+                        <AboutListItem>
+                            <strong>Languages:</strong> TypeScript, JavaScript,
+                            SQL, Python, Lua
+                        </AboutListItem>
+                        <AboutListItem>
+                            <strong>Runtimes &amp; Frameworks:</strong> Node.js,
+                            Bun, React, Next.js, Express, Vue
+                        </AboutListItem>
+                        <AboutListItem>
+                            <strong>Systems:</strong> REST API design,
+                            PostgreSQL, Supabase, Appwrite, Docker, GitHub
+                            Actions, Jenkins
+                        </AboutListItem>
+                        <AboutListItem>
+                            <strong>Testing:</strong> Vitest, bun:test, Jest,
+                            Mocha, Chai
+                        </AboutListItem>
+                        <AboutListItem>
+                            <strong>Workflow:</strong> spec-driven development,
+                            AI-assisted engineering (Cursor, Copilot, Claude) as
+                            copilot, Jira, Confluence, Agile/Scrum
+                        </AboutListItem>
                     </ul>
                 </div>
             </PageSection>
