@@ -46,9 +46,8 @@ export function ProjectCard({
 }: ProjectCardProps): React.ReactElement {
     const Heading = headingAs;
     const isUpcoming = project.status === "in-progress";
-    const statusLabel = project.version
-        ? `${project.version} · ${PROJECT_STATUS_SHORT[project.status]}`
-        : project.statusLabel;
+    const statusLabel =
+        project.statusLabel ?? PROJECT_STATUS_SHORT[project.status];
     const [copied, setCopied] = useState(false);
     const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
         undefined
@@ -115,15 +114,11 @@ export function ProjectCard({
                             <Heading className="font-heading text-xl font-bold text-heading sm:text-2xl">
                                 {project.name}
                             </Heading>
-                            {statusLabel ? (
-                                <Badge
-                                    text={statusLabel}
-                                    variant={
-                                        STATUS_BADGE_VARIANT[project.status]
-                                    }
-                                    size="sm"
-                                />
-                            ) : null}
+                            <Badge
+                                text={statusLabel}
+                                variant={STATUS_BADGE_VARIANT[project.status]}
+                                size="sm"
+                            />
                         </div>
                         <p className="text-content-muted mt-1 text-sm leading-relaxed">
                             {project.tagline}
