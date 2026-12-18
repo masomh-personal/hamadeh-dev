@@ -2,6 +2,11 @@ import type { CardAccent } from "@/components/ui/Card";
 
 export type ProjectStatus = "active" | "alpha" | "in-progress";
 
+interface ProjectStat {
+    label: string;
+    value: string;
+}
+
 export interface ProjectEntry {
     slug: string;
     name: string;
@@ -12,12 +17,12 @@ export interface ProjectEntry {
     accent: CardAccent;
     /** Internal showcase route when the project has an interactive page. */
     href?: string;
+    caseStudyHref?: string;
     docsUrl?: string;
     repoUrl?: string;
     npmPackage?: string;
     installCommand?: string;
-    /** Three short monospace facts for the project card stat strip. */
-    stats?: readonly [string, string, string];
+    stats?: readonly [ProjectStat, ProjectStat, ProjectStat];
     focusAreas: readonly string[];
     highlights: readonly string[];
 }
@@ -32,11 +37,16 @@ export const PROJECTS: readonly ProjectEntry[] = [
         status: "active",
         accent: "primary",
         href: "/projects/stellar-ds",
+        caseStudyHref: "/projects/stellar-ds/case-study",
         docsUrl: "https://stellar-ds.hamadeh.dev",
         repoUrl: "https://github.com/masomh-personal/stellar-ds",
         npmPackage: "stellar-ds",
         installCommand: "bun add stellar-ds",
-        stats: ["27 structures", "0 runtime deps", "SLSA v1"],
+        stats: [
+            { label: "Data structures", value: "27" },
+            { label: "Runtime dependencies", value: "0" },
+            { label: "Build provenance", value: "SLSA v1" },
+        ],
         focusAreas: [
             "TypeScript-Native",
             "Zero Dependencies",
@@ -60,11 +70,16 @@ export const PROJECTS: readonly ProjectEntry[] = [
         status: "active",
         accent: "violet",
         href: "/projects/stellar-time",
+        caseStudyHref: "/projects/stellar-time/case-study",
         docsUrl: "https://stellar-time.hamadeh.dev",
         repoUrl: "https://github.com/masomh-personal/stellar-time",
         npmPackage: "stellar-time",
         installCommand: "bun add stellar-time",
-        stats: ["12 ESM modules", "Stage 4 Temporal", "0 wrappers"],
+        stats: [
+            { label: "ESM modules", value: "12" },
+            { label: "Wrapper classes", value: "0" },
+            { label: "Temporal proposal", value: "Stage 4" },
+        ],
         focusAreas: [
             "TC39 Temporal",
             "Zero Wrapper Classes",
@@ -95,6 +110,8 @@ export function getProjectBySlug(slug: string): ProjectEntry | undefined {
 export function getProjectRoutes(): string[] {
     return [
         "/projects",
-        ...PROJECTS.flatMap((project) => (project.href ? [project.href] : [])),
+        ...PROJECTS.flatMap(({ href, caseStudyHref }) =>
+            [href, caseStudyHref].filter((path) => path !== undefined)
+        ),
     ];
 }

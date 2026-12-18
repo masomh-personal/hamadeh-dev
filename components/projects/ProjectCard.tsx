@@ -135,16 +135,21 @@ export function ProjectCard({
                 </p>
 
                 {project.stats ? (
-                    <ul className="grid grid-cols-3 divide-x divide-(--border) rounded-lg border border-(--border) bg-surface-elevated font-mono text-[0.6875rem] leading-snug text-content-muted sm:text-xs">
-                        {project.stats.map((stat) => (
-                            <li
-                                key={stat}
-                                className="grid place-items-center px-1 py-2.5 text-center text-balance"
+                    <dl className="grid grid-cols-[1fr_1.15fr_1fr] divide-x divide-(--border) py-1 text-center sm:grid-cols-3">
+                        {project.stats.map(({ label, value }) => (
+                            <div
+                                key={label}
+                                className="flex flex-col gap-1 px-1"
                             >
-                                {stat}
-                            </li>
+                                <dt className="text-xs leading-snug text-balance text-content-muted sm:text-sm">
+                                    {label}
+                                </dt>
+                                <dd className="order-first font-heading text-lg font-extrabold text-(--card-accent) tabular-nums sm:text-xl">
+                                    {value}
+                                </dd>
+                            </div>
                         ))}
-                    </ul>
+                    </dl>
                 ) : null}
 
                 {!compact ? (
@@ -223,8 +228,16 @@ export function ProjectCard({
             {project.href || project.docsUrl || project.repoUrl ? (
                 <div className="relative z-10 mt-5 flex flex-wrap items-center gap-2.5 border-t border-(--border) pt-4">
                     {project.href ? (
-                        <ActionChip href={project.href} accent="primary">
+                        <ActionChip href={project.href} accent={project.accent}>
                             Interactive Showcase
+                        </ActionChip>
+                    ) : null}
+                    {!compact && project.caseStudyHref ? (
+                        <ActionChip
+                            href={project.caseStudyHref}
+                            accent="secondary"
+                        >
+                            Case Study
                         </ActionChip>
                     ) : null}
                     {project.docsUrl ? (

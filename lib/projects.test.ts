@@ -22,11 +22,13 @@ describe("projects registry", () => {
             expect(upcoming).toEqual([]);
         });
 
-        test("returns prerenderable project routes including hub and active showcases", () => {
+        test("includes the hub, showcases and case studies in project routes", () => {
             const expected = [
                 "/projects",
                 "/projects/stellar-ds",
+                "/projects/stellar-ds/case-study",
                 "/projects/stellar-time",
+                "/projects/stellar-time/case-study",
             ];
             const result = getProjectRoutes();
 
