@@ -2,6 +2,12 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.13.2 - 2026-12-23
+
+### Fixed
+
+- Prevent an intermittent hydration error on missing pages when route code loads slowly.
+
 ## 4.13.1 - 2026-12-23
 
 ### Changed

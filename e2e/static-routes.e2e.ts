@@ -161,6 +161,29 @@ baseTest.describe("Not Found (404) handling", () => {
     );
 
     baseTest(
+        "hydrates missing pages cleanly when route chunks arrive late",
+        async ({ page }) => {
+            const pageErrors: string[] = [];
+            page.on("pageerror", (error) => pageErrors.push(error.message));
+            // Everything except the entry bundle is slow, as on a real network.
+            await page.route(
+                /\/assets\/(?!index-)[^/]+\.js$/,
+                async (route) => {
+                    await new Promise((resolve) => setTimeout(resolve, 400));
+                    await route.continue();
+                }
+            );
+
+            await page.goto("/projects/nope", { waitUntil: "networkidle" });
+
+            await expect(
+                page.getByRole("heading", { level: 1, name: "404" })
+            ).toBeVisible();
+            expect(pageErrors).toEqual([]);
+        }
+    );
+
+    baseTest(
         "renders custom 404 page for unknown routes and navigates back home",
         async ({ page }) => {
             const pageErrors: string[] = [];
