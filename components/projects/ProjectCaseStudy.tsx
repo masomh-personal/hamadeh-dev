@@ -33,7 +33,7 @@ export function ProjectCaseStudy({
                 <div className="prose prose-invert prose-content max-w-none">
                     {children}
                 </div>
-                <div className="mt-8 flex flex-wrap gap-3 border-t border-(--border) pt-5">
+                <div className="mt-8 flex flex-wrap justify-center gap-3 border-t border-(--border) pt-5 md:justify-start">
                     {actions}
                 </div>
             </article>

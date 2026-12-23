@@ -52,7 +52,7 @@ export function IntervalTreeWorkbench(): React.ReactElement {
             ]}
         >
             <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center justify-center gap-3 md:justify-start">
                     <div className="flex items-center gap-2 font-mono text-xs text-content-muted">
                         <label htmlFor="interval-stab-hour">
                             atPoint({stabHour}:00)
@@ -70,7 +70,7 @@ export function IntervalTreeWorkbench(): React.ReactElement {
                         />
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="flex flex-wrap items-center justify-center gap-1.5 md:justify-start">
                         {(
                             [
                                 [10, 13],

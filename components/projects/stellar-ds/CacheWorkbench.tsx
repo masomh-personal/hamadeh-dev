@@ -172,7 +172,7 @@ export function CacheWorkbench(): React.ReactElement {
             ]}
         >
             <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center justify-center gap-2 md:justify-start">
                     <button
                         type="button"
                         onClick={runScanPollution}

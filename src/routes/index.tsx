@@ -32,10 +32,13 @@ function SectionHeading({
     section,
     title,
     action,
+    mobileAction = action,
 }: {
     section: Exclude<SiteSection, "components">;
-    title: string;
+    title: React.ReactNode;
     action?: string;
+    /** Shorter label that keeps the link beside the heading on narrow screens */
+    mobileAction?: string;
 }): React.ReactElement {
     const { icon, accent } = sections[section];
     const Icon = section === "projects" ? HiStar : icon;
@@ -57,7 +60,8 @@ function SectionHeading({
                         aria-hidden="true"
                     />
                     <ActionChip href={`/${section}`} accent={accent}>
-                        {action}
+                        <span className="sm:hidden">{mobileAction}</span>
+                        <span className="hidden sm:inline">{action}</span>
                     </ActionChip>
                 </>
             )}
@@ -192,6 +196,7 @@ function HomePage(): React.ReactElement {
                         section="blog"
                         title="Featured Writing"
                         action={`View all ${totalPosts} posts`}
+                        mobileAction="All posts"
                     />
                     <ul className="mt-4 divide-y divide-(--border) border-y border-(--border)">
                         {showcasePosts.map((post) => (
@@ -235,8 +240,16 @@ function HomePage(): React.ReactElement {
                 >
                     <SectionHeading
                         section="practice"
-                        title="Recent Coding Practice"
+                        title={
+                            <span>
+                                <span className="hidden sm:inline">
+                                    Recent{" "}
+                                </span>
+                                Coding Practice
+                            </span>
+                        }
                         action={`View all ${totalProblems} entries`}
+                        mobileAction="All entries"
                     />
                     <ul className="mt-4 divide-y divide-(--border) border-y border-(--border)">
                         {showcaseProblems.map((problem) => {
