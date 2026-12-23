@@ -2,6 +2,14 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.13.1 - 2026-12-23
+
+### Changed
+
+- Refresh runtime and development dependencies, including TypeScript 7.1.2, Vite 8.4.5, and Valibot 1.6.0, and move the Bun pin to 1.4.5.
+- Move Playwright and its CI container to 1.66.1 together.
+- Remove the `fflate` override now that Satori pins a patched version itself.
+
 ## 4.13.0 - 2026-12-18
 
 ### Added
