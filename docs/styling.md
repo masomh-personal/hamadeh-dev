@@ -52,6 +52,16 @@ Loaded locally via `@fontsource` / `@fontsource-variable` and `src/styles/fonts/
 | **Brand wordmark & action chips** | Baloo 2 (`600`)                                    | `--font-baloo` (`font-baloo`)     |
 | **Code, Eyebrows & Tags**         | Hasklig                                            | `--font-mono` (`font-mono`)       |
 
+`Baloo 2 Fallback` is Arial scaled to Baloo 2's average width and line metrics, so text does not reflow when the web font swaps in. Recalculate its overrides if the body font or its `size-adjust` changes. Baloo 2 is not preloaded: on a slow connection the preload delayed FCP and LCP by about 100ms with no useful layout shift gain.
+
+The Hasklig files are subsets (about 35 KB each, down from 80 KB) covering Latin-1, Greek, arrows, math operators, box drawing, and the symbols the site uses. Other characters fall back to the system monospace font. To add a range, restore the full files with `git show v4.13.2:src/styles/fonts/Hasklig-<weight>.woff2 > <in>` and rerun this for all four weights:
+
+```bash
+uvx --from "fonttools[woff]" pyftsubset <in> \
+  --unicodes="U+0020-007E,U+00A0-00FF,U+0370-03FF,U+2010-2027,U+2030-203A,U+20AC,U+2190-2193,U+21B5,U+2200-22FF,U+2318,U+2500-257F,U+25A0-25FF,U+2713,U+2717,U+2764" \
+  --layout-features='*' --flavor=woff2 --output-file=<out>
+```
+
 > **Guardrail:** `e2e/quality-guards.e2e.ts` checks Nunito page titles, Baloo 2 card excerpts and body-sized prose (`0.9375rem`).
 
 ---

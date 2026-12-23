@@ -425,6 +425,7 @@ describe("Feature Name", () => {
 ### Font Optimization
 
 - Self-host `@fontsource-variable/nunito`, `@fontsource/baloo-2`, and local `Hasklig` woff2 files with `font-display: swap`
+- Subset Hasklig and match the Baloo 2 fallback's metrics to avoid layout shift (see `docs/styling.md`)
 - Zero external font CDN requests (all fonts served from `'self'`)
 
 ### Static Generation

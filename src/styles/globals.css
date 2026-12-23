@@ -43,6 +43,28 @@
     size-adjust: 105%;
 }
 
+/* Arial scaled to Baloo 2's average width and line metrics, so text keeps its
+   line breaks when the web font swaps in. */
+@font-face {
+    font-family: "Baloo 2 Fallback";
+    src: local("Arial"), local("Liberation Sans");
+    font-weight: 400 500;
+    size-adjust: 102.46%;
+    ascent-override: 110.48%;
+    descent-override: 53.7%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: "Baloo 2 Fallback";
+    src: local("Arial Bold"), local("Liberation Sans Bold");
+    font-weight: 600 700;
+    size-adjust: 98.53%;
+    ascent-override: 114.88%;
+    descent-override: 55.84%;
+    line-gap-override: 0%;
+}
+
 @font-face {
     font-family: "Hasklig";
     src: url("./fonts/Hasklig-Regular.woff2") format("woff2");
@@ -81,8 +103,8 @@
 @theme {
     /* Font Family */
     --font-heading-gf: "Nunito Variable";
-    --font-body-gf: "Baloo 2";
-    --font-accent-gf: "Baloo 2";
+    --font-body-gf: "Baloo 2", "Baloo 2 Fallback";
+    --font-accent-gf: "Baloo 2", "Baloo 2 Fallback";
     --font-mono-hasklig: "Hasklig";
 
     --font-sans: var(--font-body-gf), ui-sans-serif, system-ui, sans-serif;

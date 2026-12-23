@@ -2,6 +2,16 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.13.3 - 2026-12-23
+
+### Changed
+
+- Cut font downloads by about 137 KB per page by subsetting Hasklig, with no change to typefaces or weights.
+
+### Fixed
+
+- Stop text from reflowing when the body font loads, most visibly on About and Two Sum.
+
 ## 4.13.2 - 2026-12-23
 
 ### Fixed
