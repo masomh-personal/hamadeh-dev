@@ -159,7 +159,7 @@ export function ProjectShowcaseHeader({
 
             <nav
                 aria-label={`${packageName} external links`}
-                className="flex flex-wrap items-center gap-2"
+                className="flex flex-wrap items-center justify-center gap-2 lg:justify-start"
             >
                 <a
                     href={docsUrl}

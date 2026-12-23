@@ -2,6 +2,13 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.13.4 - 2026-12-23
+
+### Changed
+
+- Center standalone buttons and demo controls on small screens across About, Projects, case studies, and library showcases.
+- Shorten homepage section labels on small screens so each link stays beside its heading.
+
 ## 4.13.3 - 2026-12-23
 
 ### Changed

@@ -87,7 +87,7 @@ export function PageHeader({
                 </p>
             )}
             {actions != null && (
-                <div className="mt-4 flex flex-wrap items-center gap-4 text-sm font-semibold">
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-sm font-semibold md:justify-start">
                     {actions}
                 </div>
             )}

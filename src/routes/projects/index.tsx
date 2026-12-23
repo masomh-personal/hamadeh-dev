@@ -145,6 +145,7 @@ function ProjectsPage(): React.ReactElement {
                 <ActionChip
                     href="/projects/hamadeh-dev/case-study"
                     accent="secondary"
+                    className="self-center lg:self-auto"
                 >
                     Read the case study
                 </ActionChip>
@@ -192,7 +193,7 @@ function ProjectsPage(): React.ReactElement {
                         </p>
                     </div>
                 </div>
-                <div className="flex shrink-0 flex-wrap gap-3">
+                <div className="flex shrink-0 flex-wrap justify-center gap-3 self-center lg:self-auto">
                     <ActionChip href={`mailto:${AUTHOR_EMAIL}`}>
                         Email me
                     </ActionChip>

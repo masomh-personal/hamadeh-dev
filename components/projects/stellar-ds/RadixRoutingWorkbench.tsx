@@ -63,7 +63,7 @@ export function RadixRoutingWorkbench(): React.ReactElement {
             ]}
         >
             <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center justify-center gap-2 md:justify-start">
                     {SAMPLE_PATHS.map((path) => (
                         <button
                             key={path}

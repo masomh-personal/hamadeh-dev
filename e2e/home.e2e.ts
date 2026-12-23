@@ -32,7 +32,7 @@ test.describe("Homepage", () => {
         await expect(
             page.getByRole("heading", {
                 level: 2,
-                name: "Recent Coding Practice",
+                name: /^(Recent )?Coding Practice$/,
             })
         ).toBeVisible();
 
