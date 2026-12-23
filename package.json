@@ -1,6 +1,6 @@
 {
     "name": "hamadeh-dev",
-    "version": "4.13.4",
+    "version": "4.13.5",
     "private": true,
     "type": "module",
     "scripts": {
@@ -82,5 +82,5 @@
     "engines": {
         "bun": ">=1.4.2 <2.0.0"
     },
-    "packageManager": "bun@1.4.5"
+    "packageManager": "bun@1.5.0"
 }
