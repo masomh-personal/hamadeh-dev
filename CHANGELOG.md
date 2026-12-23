@@ -2,6 +2,16 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.13.5 - 2026-12-23
+
+### Changed
+
+- Move the Bun pin used by CI to 1.5.0.
+
+### Fixed
+
+- Make the command palette shortcut test wait for hydration so it no longer fails intermittently.
+
 ## 4.13.4 - 2026-12-23
 
 ### Changed

@@ -37,9 +37,15 @@ test.describe("Command Palette (Cmd/Ctrl+K)", () => {
 
         await page.goto("/");
 
-        await page.keyboard.press("Control+k");
         const dialog = page.getByRole("dialog", { name: "Command palette" });
-        await expect(dialog).toBeVisible();
+        // The prerendered page is visible before hydration adds the shortcut
+        // listener, so an early key press is lost.
+        await expect(async () => {
+            if (!(await dialog.isVisible())) {
+                await page.keyboard.press("Control+k");
+            }
+            await expect(dialog).toBeVisible({ timeout: 500 });
+        }).toPass({ timeout: 5000 });
 
         const combobox = dialog.getByRole("combobox", { name: "Search site" });
         await combobox.fill("lru");
