@@ -25,52 +25,171 @@ test.describe("Blog listing and post pages", () => {
         ).toBeVisible();
     });
 
-    test("searches by title and body copy with debounce, searching indicator, URL sync, empty state, and clear", async ({
+    test("searches on commit by title and body copy, shows the empty state, and clears", async ({
         page,
     }) => {
         await page.goto("/blog");
-
-        const searchInput = page.getByRole("searchbox", {
+        const searchInput = page.getByRole("combobox", {
             name: "Search all blog posts",
         });
+        const results = page.getByRole("region", { name: "Blog posts" });
 
-        // Search by title / body keyword: verify searching indicator appears after debounce,
-        // then URL ?q= syncs and matching results render.
+        // Typing opens suggestions but leaves the URL and grid alone
         await searchInput.fill("circuit");
-
         await expect(
-            page.getByRole("status", { name: "Searching" })
+            page.getByRole("option", { name: /Search all posts for/ })
         ).toBeVisible();
-        await expect(
-            page.getByText("Searching posts...").first()
-        ).toBeVisible();
+        await expect(page).toHaveURL(/\/blog$/);
+        await expect(results.getByText(/All posts ·/i)).toBeVisible();
 
+        await searchInput.press("Enter");
         await expect(page).toHaveURL(/\?q=circuit/);
+        await expect(page.getByRole("listbox")).toBeHidden();
         await expect(
-            page.getByRole("status", { name: "Searching" })
-        ).toBeHidden();
-        await expect(
-            page.getByText(/All posts matching "circuit"/i)
+            results.getByText(/All posts matching "circuit"/i)
         ).toBeVisible();
-        await expect(page.locator('a[href^="/blog/"]').first()).toBeVisible();
 
-        // Body-copy search: query a phrase that appears in article body copy
+        // Back returns from a search
+        await page.goBack();
+        await expect(page).toHaveURL(/\/blog$/);
+        await expect(searchInput).toHaveValue("");
+
+        // Body-copy search
         await searchInput.fill("exponential backoff");
-        await expect(page).toHaveURL(/\?q=exponential/);
-        await expect(page.locator('a[href^="/blog/"]').first()).toBeVisible();
+        await searchInput.press("Enter");
+        await expect(
+            results.getByText(/All posts matching "exponential backoff"/i)
+        ).toBeVisible();
+        await expect(
+            results.locator(
+                'a[href="/blog/timeouts-rate-limits-and-circuit-breakers"]'
+            )
+        ).toBeVisible();
 
         // Empty state + Clear search button
         await searchInput.fill("zzzxxyynonexistentquery999");
-        await expect(page).toHaveURL(/\?q=zzzxxyynonexistentquery999/);
+        await searchInput.press("Enter");
         await expect(page.getByText(/No posts match/i)).toBeVisible();
-
-        await page
-            .getByRole("button", { name: "Clear search" })
-            .first()
-            .click();
+        await results.getByRole("button", { name: "Clear search" }).click();
         await expect(page).toHaveURL(/\/blog$/);
         await expect(searchInput).toHaveValue("");
-        await expect(page.getByText(/All posts ·/i)).toBeVisible();
+        await expect(results.getByText(/All posts ·/i)).toBeVisible();
+    });
+
+    test("suggestions open a post or apply a topic, by pointer and keyboard", async ({
+        page,
+    }) => {
+        await page.goto("/blog");
+        const searchInput = page.getByRole("combobox", {
+            name: "Search all blog posts",
+        });
+
+        await searchInput.fill("parse, don");
+        await page.getByRole("option", { name: /Parse, Don/ }).click();
+        await expect(page).toHaveURL(
+            /\/blog\/parse-dont-validate-illegal-states$/
+        );
+
+        await page.goto("/blog");
+        await searchInput.fill("typescript");
+        await expect(searchInput).not.toHaveAttribute("aria-activedescendant");
+        await searchInput.press("ArrowDown");
+        const topic = page.getByRole("option", { name: /TypeScript Topic/ });
+        await expect(topic).toHaveAttribute("aria-selected", "true");
+        await expect(searchInput).toHaveAttribute(
+            "aria-activedescendant",
+            (await topic.getAttribute("id")) ?? ""
+        );
+        await searchInput.press("Enter");
+        await expect(page).toHaveURL(/\?tag=typescript$/);
+        await expect(searchInput).toHaveValue("");
+    });
+
+    test("ignores keys that belong to an IME composition", async ({ page }) => {
+        await page.goto("/blog");
+        const searchInput = page.getByRole("combobox", {
+            name: "Search all blog posts",
+        });
+        await searchInput.fill("circuit");
+
+        for (const init of [{ isComposing: true }, { keyCode: 229 }]) {
+            for (const key of ["ArrowDown", "Enter", "Escape"]) {
+                await searchInput.dispatchEvent("keydown", { key, ...init });
+            }
+        }
+
+        await expect(page.getByRole("listbox")).toBeVisible();
+        await expect(searchInput).not.toHaveAttribute("aria-activedescendant");
+        await expect(page).toHaveURL(/\/blog$/);
+    });
+
+    test("keeps searching while a failed index load is retried", async ({
+        page,
+    }) => {
+        const retry = Promise.withResolvers<void>();
+        let requests = 0;
+        await page.route("**/blog/search-index.json", async (route) => {
+            requests += 1;
+            if (requests === 1) {
+                await route.fulfill({ status: 200, body: "not json" });
+                return;
+            }
+            await retry.promise;
+            await route.continue();
+        });
+        await page.goto("/blog", { waitUntil: "networkidle" });
+        const searchInput = page.getByRole("combobox", {
+            name: "Search all blog posts",
+        });
+        const results = page.getByRole("region", { name: "Blog posts" });
+
+        const failedPreload = page.waitForResponse("**/blog/search-index.json");
+        await searchInput.focus();
+        await (await failedPreload).finished();
+
+        await searchInput.fill("exponential backoff");
+        await searchInput.press("Enter");
+        await expect(page).toHaveURL(/\?q=exponential/);
+        await expect(results.getByText("Searching posts...")).toBeVisible();
+        await expect(results.getByText(/No posts match/i)).toBeHidden();
+
+        retry.resolve();
+        await expect(
+            results.locator(
+                'a[href="/blog/timeouts-rate-limits-and-circuit-breakers"]'
+            )
+        ).toBeVisible();
+    });
+
+    test("resets the highlighted row on Back and refocuses after Clear", async ({
+        page,
+    }) => {
+        await page.goto("/blog");
+        const searchInput = page.getByRole("combobox", {
+            name: "Search all blog posts",
+        });
+        const results = page.getByRole("region", { name: "Blog posts" });
+
+        for (const query of ["circuit", "cache"]) {
+            await searchInput.fill(query);
+            await searchInput.press("Enter");
+            await expect(page).toHaveURL(new RegExp(`q=${query}`));
+        }
+        await searchInput.press("ArrowDown");
+        await searchInput.press("ArrowDown");
+        await expect(searchInput).toHaveAttribute("aria-activedescendant");
+        await page.goBack();
+        await expect(searchInput).toHaveValue("circuit");
+        await expect(searchInput).not.toHaveAttribute("aria-activedescendant");
+
+        await page.getByRole("button", { name: "Clear search" }).click();
+        await expect(searchInput).toHaveValue("");
+        await expect(searchInput).toBeFocused();
+
+        await searchInput.fill("zzzxxyynonexistentquery999");
+        await searchInput.press("Enter");
+        await results.getByRole("button", { name: "Clear search" }).click();
+        await expect(searchInput).toBeFocused();
     });
 
     test("supports pagination across blog pages", async ({ page }) => {
@@ -132,7 +251,7 @@ test.describe("Blog listing and post pages", () => {
     }) => {
         // Cold load with ?q= hydrates input and filtered list
         await page.goto("/blog?q=circuit");
-        const searchInput = page.getByRole("searchbox", {
+        const searchInput = page.getByRole("combobox", {
             name: "Search all blog posts",
         });
         await expect(searchInput).toHaveValue("circuit");

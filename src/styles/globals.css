@@ -171,6 +171,9 @@
         --surface-overlay-hover: rgba(255, 255, 255, 0.08);
         --dot-grid-color: rgba(255, 255, 255, 0.055);
         --hero-light: 14%;
+        --wash-strength: 14%;
+        --wash-strength-emerald: 10%;
+        --glow-strength: 8%;
         --spot-strength: 7%;
         --divider-start: rgba(255, 255, 255, 0.14);
         --divider-mid: rgba(255, 255, 255, 0.06);
@@ -211,6 +214,9 @@
         --surface-overlay-hover: rgba(15, 23, 42, 0.08);
         --dot-grid-color: rgba(15, 23, 42, 0.065);
         --hero-light: 9%;
+        --wash-strength: 11%;
+        --wash-strength-emerald: 8%;
+        --glow-strength: 5%;
         --spot-strength: 5.5%;
         --divider-start: rgba(15, 23, 42, 0.14);
         --divider-mid: rgba(15, 23, 42, 0.06);
@@ -267,6 +273,56 @@
         line-height: 1.6;
     }
 
+    /* Site background: three colour washes, with a grain above the
+       top lights. Both layers are fixed and stay behind all content. */
+    @media screen and (forced-colors: none) {
+        body::after,
+        html::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        body::after {
+            z-index: -2;
+            background:
+                radial-gradient(
+                    60% 55% at 0% 20%,
+                    color-mix(
+                        in srgb,
+                        var(--color-primary) var(--wash-strength),
+                        transparent
+                    ),
+                    transparent 70%
+                ),
+                radial-gradient(
+                    60% 55% at 100% 65%,
+                    color-mix(
+                        in srgb,
+                        var(--color-violet) var(--wash-strength),
+                        transparent
+                    ),
+                    transparent 70%
+                ),
+                radial-gradient(
+                    60% 55% at 10% 100%,
+                    color-mix(
+                        in srgb,
+                        var(--color-secondary) var(--wash-strength-emerald),
+                        transparent
+                    ),
+                    transparent 70%
+                );
+        }
+
+        html::after {
+            z-index: -1;
+            opacity: 0.05;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+    }
+
     body:has(.hero-luminous-text)::before {
         content: "";
         position: absolute;
@@ -287,6 +343,45 @@
                 transparent
             );
         mask-image: linear-gradient(black 32%, transparent);
+    }
+
+    /* A faint top light in the section color on pages with a section header. */
+    body:has([data-page-accent])::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 22rem;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(
+            ellipse 75% 100% at 50% 0%,
+            color-mix(
+                in srgb,
+                var(--page-accent) var(--glow-strength),
+                transparent
+            ),
+            transparent
+        );
+    }
+
+    body:has([data-page-accent="primary"]) {
+        --page-accent: var(--color-primary);
+    }
+
+    body:has([data-page-accent="secondary"]) {
+        --page-accent: var(--color-secondary);
+    }
+
+    body:has([data-page-accent="violet"]) {
+        --page-accent: var(--color-violet);
+    }
+
+    body:has([data-page-accent="rose"]) {
+        --page-accent: var(--color-rose);
+    }
+
+    body:has([data-page-accent="tertiary"]) {
+        --page-accent: var(--color-tertiary);
     }
 
     ::selection {
@@ -319,7 +414,7 @@
     }
 
     h2 {
-        font-size: 1.125rem;
+        font-size: 1.1875rem;
         line-height: 1.3;
         letter-spacing: -0.018em;
     }
@@ -358,7 +453,7 @@
         }
 
         h2 {
-            font-size: 1.25rem;
+            font-size: 1.5rem;
         }
 
         h3 {
@@ -1099,6 +1194,32 @@ samp {
 ::view-transition-new(root) {
     animation-duration: var(--duration-base);
     animation-timing-function: var(--ease-out-expo);
+}
+
+/* Sections below the first screen rise slightly as they scroll into view.
+   Opacity stays untouched so the text is always readable. */
+@keyframes scrollRise {
+    from {
+        transform: translateY(16px);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .scroll-reveal {
+            animation: scrollRise linear both;
+            animation-timeline: view();
+            animation-range: entry 0px entry 160px;
+        }
+    }
+}
+
+/* Appears only if a load outlasts the delay, so fast ones never flash. */
+.reveal-delayed {
+    animation: fadeIn 1ms linear 150ms both;
 }
 
 @keyframes revealUp {

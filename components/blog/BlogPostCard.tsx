@@ -2,14 +2,16 @@ import { HiDocumentText } from "react-icons/hi";
 import { ContentMetadata } from "@/components/ContentMetadata";
 import { PostCard } from "@/components/ui/PostCard";
 import type { BlogPostSummary } from "@/lib/content/blog";
+import type { LeadPlacement } from "@/components/ui/PostCard";
 import { getBlogTagPresentation } from "./blog-tags";
 
 interface BlogPostCardProps {
     post: BlogPostSummary;
     headingAs?: "h2" | "h3" | "h4";
+    lead?: LeadPlacement;
 }
 
-export function BlogPostCard({ post, headingAs }: BlogPostCardProps) {
+export function BlogPostCard({ post, headingAs, lead }: BlogPostCardProps) {
     const tags = post.tags ?? [];
 
     return (
@@ -26,6 +28,7 @@ export function BlogPostCard({ post, headingAs }: BlogPostCardProps) {
             title={post.title}
             excerpt={post.excerpt}
             headingAs={headingAs}
+            lead={lead}
             footer={
                 tags.length > 0 ? (
                     <ContentMetadata

@@ -2,6 +2,20 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.14.0 - 2026-12-24
+
+### Added
+
+- Add a site-wide background of soft colour washes and grain, hidden in print and forced colors.
+- Feature the latest blog post and fold single-post topics behind "More topics".
+- Add a faint section-colored glow and scroll reveals that respect reduced motion.
+
+### Changed
+
+- Make the whole project card open its showcase.
+- Move listing search to a full-width accessible combobox; results change on Enter or a chosen suggestion, without the artificial delay.
+- Give section headings and spacing a clearer hierarchy, and let card titles wrap to two lines.
+
 ## 4.13.7 - 2026-12-23
 
 ### Changed

@@ -9,7 +9,9 @@ This document is the single source of truth for styling decisions in **hamadeh.d
 ## Visual Ideology & Design Philosophy
 
 - **Solid elevated surfaces:** Opaque surfaces with crisp hairline borders and `1px` top specular rims (`0.06` dark / `0.7` light).
-- **Luminous Studio hero:** `body:has(.hero-luminous-text)::before` masks a 22px dot grid and a single top-right Sky light. The layer scrolls away with the homepage hero. `.portrait-bezel` frames portraits in a 1px Sky-to-Violet gradient.
+- **Site background:** `body::after` paints three fixed colour washes on every page, and `html::after` adds a faint grain. No animation or blur; hidden in print and forced colors.
+- **Section glow:** `PageHeader` sets `data-page-accent`, and `body:has(...)::before` paints one faint top light in that color (8% dark / 5% light, 22rem, no dot grid). Blog posts and practice write-ups get no section glow.
+- **Luminous Studio hero:** `body:has(.hero-luminous-text)::before` masks a 22px dot grid and a single top-right Sky light over the site background. The layer scrolls away with the homepage hero. `.portrait-bezel` frames portraits in a 1px Sky-to-Violet gradient.
 - **Section colors:** `components/layout/sections.ts` pairs Projects with Sky, Components with Rose, Blog with Violet, Practice with Emerald and About with Amber. Use `.section-tone` and `data-accent` to color icons, active navigation and row markers. Sky remains the global primary action color. Topic pills stay neutral.
 - **Dual-theme by default:** Dark default with zero-FOUC theme initialization (`lib/theme.ts` + `ThemeToggle.tsx` in the header) and full WCAG 2.1 AA contrast in both dark and light modes.
 - **Zero-JS prose & smooth TOC navigation:** Build-time dual-theme Shiki (`vitesse-dark` + `vitesse-light` via CSS variables) in `src/server/markdown.ts`, double-bezel code frames, rounded table frames with docked legends, accent-tinted Markdown callouts, and a unified `1.5px` vertical TOC guide rail with eased `requestAnimationFrame` smooth scrolling.
@@ -40,7 +42,7 @@ This document is the single source of truth for styling decisions in **hamadeh.d
 
 ## Typography System
 
-Nunito uses 900 for the homepage display, 800 for main page and section headings, and 700 for card titles. Page titles scale from 1.75rem to 2.125rem. The homepage display scales from 2.125rem through 2.75rem to 3.125rem. `.section-kicker` uses the section accent.
+Nunito uses 900 for the homepage display, 800 for main page and section headings, and 700 for card titles. Page titles scale from 1.75rem to 2.125rem and section headings from 1.1875rem to 1.5rem. The homepage display scales from 2.125rem through 2.75rem to 3.125rem. `.section-kicker` uses the section accent.
 
 Loaded locally via `@fontsource` / `@fontsource-variable` and `src/styles/fonts/`:
 
@@ -70,6 +72,10 @@ uvx --from "fonttools[woff]" pyftsubset <in> \
 
 - **Standard curve:** `--ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1)` with `--duration-fast: 150ms` and `--duration-base: 220ms`.
 - **Card spotlight:** Pair `card-hover` with `onPointerMove={handleCardSpotlightMove}` to position the radial highlight using `--spot-x` and `--spot-y` without React state. The handler ignores touch and reduced motion.
+- **Project cards:** The name link stretches over the whole card; only real controls sit above it.
+- **Search:** Typing updates the suggestion combobox only; Enter or a chosen row changes the results. The searching status is revealed after 150ms, so fast loads never flash.
+- **Listing cards:** Titles wrap to two lines and cards show no dates. On `/blog` without a query or topic, each page's first post spans both columns.
+- **Scroll reveals:** `.scroll-reveal` moves a section up 16px with `animation-timeline: view()`, never changing opacity.
 - **Editorial links:** `.editorial-row` reveals a 2px section-colored marker on hover or keyboard focus only.
 - **Reduced motion:** All animations, hover lifts, arrow slides, view transitions, and reading progress bars disable cleanly inside `@media (prefers-reduced-motion: reduce)` and `motion-reduce:*` utilities (verified by `e2e/reduced-motion.e2e.ts`).
 

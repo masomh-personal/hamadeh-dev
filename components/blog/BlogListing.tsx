@@ -29,7 +29,15 @@ export function BlogListing({
     tagCounts,
     search,
 }: BlogListingProps): React.ReactElement {
-    const suggestionIndex = useMemo(() => buildSuggestionIndex(posts), [posts]);
+    const suggestionIndex = useMemo(
+        () =>
+            buildSuggestionIndex(posts, {
+                itemHref: (slug) => `/blog/${slug}`,
+                tagHref: (tag) => getBlogListingPath({ tag }),
+                tagLabel: (tag) => getBlogTagPresentation(tag).text,
+            }),
+        [posts]
+    );
 
     const tagOptions: FilterOption[] = tagCounts.map(({ tag, count }) => {
         const { text } = getBlogTagPresentation(tag);
@@ -50,6 +58,9 @@ export function BlogListing({
             searchInputId="blog-search-input"
             searchLabel="Search all blog posts"
             searchPlaceholder="Search all posts..."
+            searchScope="posts"
+            featureLead
+            foldSingleTopics
             filterAriaLabel="Filter by topic"
             filterAccent="violet"
             filterOptions={tagOptions}
@@ -89,7 +100,9 @@ export function BlogListing({
             pluralNoun="posts"
             searchingMessage="Searching posts..."
             emptyFilterHint="Try a different keyword or browse by topic on the left."
-            renderCard={(post) => <BlogPostCard post={post} />}
+            renderCard={(post, lead) => (
+                <BlogPostCard post={post} lead={lead} />
+            )}
         />
     );
 }

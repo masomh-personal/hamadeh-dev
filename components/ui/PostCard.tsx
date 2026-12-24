@@ -12,6 +12,11 @@ const titleHoverClasses: Record<CardAccent, string> = {
     tertiary: "group-hover:text-tertiary",
 };
 
+/** Set on the wide first card of a listing; `label` names it when shown. */
+export interface LeadPlacement {
+    label?: string;
+}
+
 interface PostCardProps {
     href: string;
     /** Small icon shown beside the reading time. */
@@ -27,6 +32,7 @@ interface PostCardProps {
     footer?: ReactNode;
     /** Heading level for the card title. Defaults to `h2`. */
     headingAs?: "h2" | "h3" | "h4";
+    lead?: LeadPlacement;
 }
 
 /**
@@ -43,6 +49,7 @@ export function PostCard({
     headerTrailing,
     footer,
     headingAs = "h2",
+    lead,
 }: PostCardProps): React.ReactElement {
     const Heading = headingAs;
     const { to, search, hash } = parseInternalHref(href);
@@ -60,6 +67,11 @@ export function PostCard({
                 <div className="flex items-center gap-1.5">
                     {icon}
                     <p className="text-content-muted font-mono text-xs uppercase tracking-wide">
+                        {lead?.label ? (
+                            <span className="font-bold text-heading">
+                                {lead.label} ·{" "}
+                            </span>
+                        ) : null}
                         {formatReadingTime(readingTimeMinutes)}
                     </p>
                 </div>
@@ -67,9 +79,11 @@ export function PostCard({
             </div>
 
             <Heading
-                title={title}
                 className={cn(
-                    "font-heading mt-2 truncate text-xl font-bold text-heading transition-colors duration-200",
+                    "font-heading mt-2 font-bold text-heading transition-colors duration-200",
+                    lead
+                        ? "line-clamp-3 text-2xl md:line-clamp-2 md:text-3xl"
+                        : "line-clamp-2 text-xl",
                     titleHoverClasses[accent]
                 )}
             >

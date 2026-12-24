@@ -43,6 +43,14 @@ test.describe("Reduced motion accessibility", () => {
         expect(spotlight).toBe("none");
     });
 
+    test("skips scroll reveals", async ({ page }) => {
+        await page.goto("/", { waitUntil: "networkidle" });
+        await expect(page.locator(".scroll-reveal").first()).toHaveCSS(
+            "animation-name",
+            "none"
+        );
+    });
+
     test("renders core routes cleanly under reduced motion", async ({
         page,
     }) => {

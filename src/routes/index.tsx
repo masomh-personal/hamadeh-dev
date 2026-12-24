@@ -100,7 +100,7 @@ function HomePage(): React.ReactElement {
             <JsonLd data={jsonLd} />
 
             {/* Portfolio-first Hero */}
-            <PageSection className="grid grid-cols-1 gap-8 md:grid-cols-[1fr_240px] md:items-center">
+            <PageSection className="mb-14 grid grid-cols-1 gap-8 md:mb-20 md:grid-cols-[1fr_240px] md:items-center">
                 <div>
                     <p className="animate-reveal mx-auto flex w-fit items-center gap-2 rounded-full border border-primary/25 bg-primary/5 px-3 py-1 font-mono text-xs font-semibold text-primary md:mx-0">
                         <span
@@ -173,7 +173,7 @@ function HomePage(): React.ReactElement {
                         title="Featured Projects"
                         action="All projects"
                     />
-                    <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
                         {featuredProjects.map((project) => (
                             <ProjectCard
                                 key={project.slug}
@@ -189,7 +189,7 @@ function HomePage(): React.ReactElement {
             {/* Featured Writing */}
             {showcasePosts.length > 0 ? (
                 <PageSection
-                    className="section-tone"
+                    className="section-tone scroll-reveal"
                     data-accent={sections.blog.accent}
                 >
                     <SectionHeading
@@ -198,7 +198,7 @@ function HomePage(): React.ReactElement {
                         action={`View all ${totalPosts} posts`}
                         mobileAction="All posts"
                     />
-                    <ul className="mt-4 divide-y divide-(--border) border-y border-(--border)">
+                    <ul className="mt-5 divide-y divide-(--border) border-y border-(--border)">
                         {showcasePosts.map((post) => (
                             <li key={post.slug}>
                                 <RouterLink
@@ -235,7 +235,7 @@ function HomePage(): React.ReactElement {
             {/* Recent Coding Practice — Editorial Row List */}
             {showcaseProblems.length > 0 ? (
                 <PageSection
-                    className="section-tone"
+                    className="section-tone scroll-reveal"
                     data-accent={sections.practice.accent}
                 >
                     <SectionHeading
@@ -251,7 +251,7 @@ function HomePage(): React.ReactElement {
                         action={`View all ${totalProblems} entries`}
                         mobileAction="All entries"
                     />
-                    <ul className="mt-4 divide-y divide-(--border) border-y border-(--border)">
+                    <ul className="mt-5 divide-y divide-(--border) border-y border-(--border)">
                         {showcaseProblems.map((problem) => {
                             const difficultyVariant =
                                 `leetcode-${problem.difficulty}` as const;
@@ -291,7 +291,7 @@ function HomePage(): React.ReactElement {
             ) : null}
 
             {/* Concise About Strip */}
-            <PageSection>
+            <PageSection className="scroll-reveal">
                 <div
                     className="surface-card card-chrome card-top-rim radius-card p-5 sm:p-6"
                     data-accent={sections.about.accent}
@@ -305,7 +305,7 @@ function HomePage(): React.ReactElement {
                             More about me
                         </ActionChip>
                     </div>
-                    <p className="text-content mt-2.5 text-sm leading-relaxed sm:text-base">
+                    <p className="text-content mt-3 text-sm leading-relaxed sm:text-base">
                         I’m Masom, a Senior Software Engineer at Stord based in
                         Atlanta. I love building software, leading teams and
                         figuring out which problems are actually worth solving.

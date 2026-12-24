@@ -1,15 +1,11 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { LRUCache } from "stellar-ds/lru-cache";
 import {
     type BlogBodyIndex,
     normalizeSearchQuery,
     parseBlogBodyIndex,
 } from "@/lib/blog-search";
-import {
-    type BlogSearchScheduler,
-    createBlogSearchScheduler,
-} from "@/lib/blog-search-scheduler";
 
 const cachedIndexes = new LRUCache<string, BlogBodyIndex>(8);
 const inFlightRequests = new Map<string, Promise<BlogBodyIndex>>();
@@ -27,9 +23,10 @@ async function fetchSearchIndex(indexUrl: string): Promise<BlogBodyIndex> {
         const parsed = parseBlogBodyIndex(payload);
         cachedIndexes.set(indexUrl, parsed);
         return parsed;
-    } catch {
+    } catch (error) {
+        // Lets the next call retry.
         inFlightRequests.delete(indexUrl);
-        return {};
+        throw error;
     }
 }
 
@@ -49,6 +46,18 @@ function loadSearchIndex(indexUrl: string): Promise<BlogBodyIndex> {
     return request;
 }
 
+type BodyIndexState =
+    | { status: "loading" }
+    | { status: "failed" }
+    | { status: "loaded"; index: BlogBodyIndex };
+
+const LOADING: BodyIndexState = { status: "loading" };
+
+function getInitialIndexState(indexUrl: string): BodyIndexState {
+    const index = cachedIndexes.get(indexUrl);
+    return index ? { status: "loaded", index } : LOADING;
+}
+
 interface UseListingSearchOptions {
     /** Static JSON index route, e.g. `/blog/search-index.json`. */
     indexUrl: string;
@@ -65,18 +74,18 @@ interface UseListingSearchOptions {
 export interface UseListingSearchResult {
     inputValue: string;
     bodyIndex: BlogBodyIndex | undefined;
+    /** A query is committed and its body index is still loading. */
     isSearching: boolean;
     handleSearchChange: (nextValue: string) => void;
-    handleSubmitImmediate: (rawValue: string) => void;
-    handleClearSearch: () => void;
+    commitSearch: (rawValue: string) => void;
+    resetInput: () => void;
     ensureBodyIndex: () => void;
 }
 
 /**
  * Shared client search state for URL-driven static listing pages (`/blog`,
- * `/practice`). Handles 400ms debounce and a 650ms minimum searching floor
- * synced with the lazy search-index fetch, plus canceling pending searches
- * when a filter is clicked.
+ * `/practice`). Typing only updates the input; committing writes `?q=` as a new
+ * history entry, and emptying the input resets the listing in place.
  */
 export function useListingSearch({
     indexUrl,
@@ -90,142 +99,64 @@ export function useListingSearch({
     const [inputValue, setInputValue] = useState(urlQuery);
     const [prevUrlQuery, setPrevUrlQuery] = useState(urlQuery);
     const [prevUrlFilter, setPrevUrlFilter] = useState(rawUrlFilter);
-    const [bodyIndex, setBodyIndex] = useState<BlogBodyIndex | undefined>(() =>
-        cachedIndexes.get(indexUrl)
+    const [indexState, setIndexState] = useState(() =>
+        getInitialIndexState(indexUrl)
     );
-    const [isSearching, setIsSearching] = useState(false);
-
-    const indexUrlRef = useRef(indexUrl);
-    const urlQueryRef = useRef(urlQuery);
-    const buildSearchParamsRef = useRef(buildSearchParams);
-    const prevFilterRef = useRef(rawUrlFilter);
-    const schedulerRef = useRef<BlogSearchScheduler | null>(null);
 
     if (urlQuery !== prevUrlQuery || rawUrlFilter !== prevUrlFilter) {
         setPrevUrlQuery(urlQuery);
         setPrevUrlFilter(rawUrlFilter);
         setInputValue(urlQuery);
+        // A new query retries, so an old failure must not look settled.
+        if (urlQuery && indexState.status === "failed") {
+            setIndexState(LOADING);
+        }
     }
 
-    useEffect(() => {
-        indexUrlRef.current = indexUrl;
-        urlQueryRef.current = urlQuery;
-        buildSearchParamsRef.current = buildSearchParams;
-    }, [indexUrl, urlQuery, buildSearchParams]);
-
-    const loadAndStoreBodyIndex = useCallback(async (): Promise<void> => {
-        const targetUrl = indexUrlRef.current;
-        const cached = cachedIndexes.get(targetUrl);
-        if (cached) {
-            setBodyIndex(cached);
-            return;
-        }
-
-        const loaded = await loadSearchIndex(targetUrl);
-        if (indexUrlRef.current === targetUrl) {
-            setBodyIndex(loaded);
-        }
-    }, []);
-
-    const ensureBodyIndex = useCallback(() => {
-        void loadAndStoreBodyIndex();
-    }, [loadAndStoreBodyIndex]);
-
-    const getScheduler = useCallback((): BlogSearchScheduler => {
-        if (!schedulerRef.current) {
-            schedulerRef.current = createBlogSearchScheduler({
-                prepare: loadAndStoreBodyIndex,
-                onSearchingChange: setIsSearching,
-                onCommit: (normalizedQuery) => {
-                    if (normalizedQuery === urlQueryRef.current) {
-                        return;
-                    }
-
-                    void navigate({
-                        to: ".",
-                        search: buildSearchParamsRef.current(
-                            normalizedQuery || null
-                        ),
-                        replace: true,
-                        resetScroll: false,
-                    });
-                },
-            });
-        }
-        return schedulerRef.current;
-    }, [loadAndStoreBodyIndex, navigate]);
+    const ensureBodyIndex = useCallback((): void => {
+        loadSearchIndex(indexUrl).then(
+            (index) => setIndexState({ status: "loaded", index }),
+            // Search falls back to titles, excerpts and tags.
+            () => setIndexState({ status: "failed" })
+        );
+    }, [indexUrl]);
 
     useEffect(() => {
-        getScheduler();
-
-        return () => {
-            schedulerRef.current?.cancel();
-            schedulerRef.current = null;
-        };
-    }, [getScheduler]);
-
-    useEffect(() => {
-        if (prevFilterRef.current !== rawUrlFilter) {
-            prevFilterRef.current = rawUrlFilter;
-            if (!urlQuery) {
-                schedulerRef.current?.cancel();
-            }
-        }
-
-        if (!urlQuery) {
-            return;
-        }
-
-        let cancelled = false;
-        void (async () => {
-            const loaded = await loadSearchIndex(indexUrl);
-            if (!cancelled) {
-                setBodyIndex(loaded);
-            }
-        })();
-
-        return () => {
-            cancelled = true;
-        };
-    }, [urlQuery, rawUrlFilter, indexUrl]);
-
-    const handleSearchChange = useCallback(
-        (nextValue: string) => {
-            setInputValue(nextValue);
+        if (urlQuery) {
             ensureBodyIndex();
-            getScheduler().schedule(normalizeSearchQuery(nextValue));
-        },
-        [ensureBodyIndex, getScheduler]
-    );
+        }
+    }, [urlQuery, ensureBodyIndex]);
 
-    const handleSubmitImmediate = useCallback(
-        (rawValue: string) => {
-            ensureBodyIndex();
-            getScheduler().submitImmediate(normalizeSearchQuery(rawValue));
-        },
-        [ensureBodyIndex, getScheduler]
-    );
-
-    const handleClearSearch = useCallback(() => {
-        schedulerRef.current?.cancel();
-        setInputValue("");
-        if (urlQueryRef.current) {
+    const writeQuery = useCallback(
+        (query: string): void => {
+            if (query === urlQuery) {
+                return;
+            }
             void navigate({
                 to: ".",
-                search: buildSearchParamsRef.current(null),
-                replace: true,
+                search: buildSearchParams(query || null),
+                replace: !query,
                 resetScroll: false,
             });
+        },
+        [urlQuery, buildSearchParams, navigate]
+    );
+
+    const handleSearchChange = (nextValue: string): void => {
+        setInputValue(nextValue);
+        if (!normalizeSearchQuery(nextValue)) {
+            writeQuery("");
         }
-    }, [navigate]);
+    };
 
     return {
         inputValue,
-        bodyIndex,
-        isSearching,
+        bodyIndex:
+            indexState.status === "loaded" ? indexState.index : undefined,
+        isSearching: urlQuery !== "" && indexState.status === "loading",
         handleSearchChange,
-        handleSubmitImmediate,
-        handleClearSearch,
+        commitSearch: (rawValue) => writeQuery(normalizeSearchQuery(rawValue)),
+        resetInput: () => setInputValue(urlQuery),
         ensureBodyIndex,
     };
 }

@@ -12,7 +12,8 @@ import {
 } from "./blog-search";
 import { buildListingPath, paginate } from "./pagination";
 
-export const BLOG_PAGE_SIZE = 12;
+/** One full-width lead card plus twelve in the two-column grid. */
+export const BLOG_PAGE_SIZE = 13;
 
 interface Tagged {
     tags?: string[];

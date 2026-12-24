@@ -1,3 +1,4 @@
+import { useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useSyncExternalStore } from "react";
 import {
     Button,
@@ -9,7 +10,9 @@ import type { CardAccent } from "@/components/ui/Card";
 import type { BlogBodyIndex } from "@/lib/blog-search";
 import type { SearchSuggestionOption } from "@/lib/search-suggestions";
 import { cn } from "@/lib/utils";
-import { SearchEqualizer, SearchInput } from "./SearchInput";
+import { parseInternalHref } from "./component-utils";
+import type { LeadPlacement } from "./PostCard";
+import { SearchInput } from "./SearchInput";
 import { useListingSearch } from "./use-listing-search";
 
 const emptySubscribe = (): (() => void) => () => {};
@@ -38,11 +41,17 @@ interface ContentListingProps<TItem extends { slug: string }> {
     searchInputId: string;
     searchLabel: string;
     searchPlaceholder: string;
+    /** Names what a full search covers, e.g. `posts`. */
+    searchScope: string;
     filterAriaLabel: string;
     filterMarker?: "tag" | "dot";
     /** Section accent for neutral topic filters in the sidebar. */
     filterAccent?: CardAccent;
     filterOptions: FilterOption[];
+    /** Folds single-item topics behind a "More topics" button. */
+    foldSingleTopics?: boolean;
+    /** Widens the first card of each unfiltered page. */
+    featureLead?: boolean;
     /** Resolves filtered + paginated listing data. */
     getListing: (
         query: {
@@ -60,19 +69,19 @@ interface ContentListingProps<TItem extends { slug: string }> {
         q: string | null
     ) => Record<string, string | number | undefined>;
     /** Optional prefix suggestion resolver (e.g. RadixTree autocomplete). */
-    getSuggestions?: (query: string) => SearchSuggestionOption[];
+    getSuggestions: (query: string) => SearchSuggestionOption[];
     resultsAriaLabel: string;
     singularNoun: string;
     pluralNoun: string;
     searchingMessage: string;
     emptyFilterHint: string;
-    renderCard: (item: TItem) => ReactNode;
+    renderCard: (item: TItem, lead?: LeadPlacement) => ReactNode;
 }
 
 /**
- * Shared URL-driven listing layout for `/blog` and `/practice`:
- * sticky search + filter sidebar, live status count, frosted searching pill
- * over a blurred grid, empty-state reset, staggered grid, and pagination.
+ * Shared URL-driven listing layout for `/blog` and `/practice`: full-width
+ * search, sticky topic sidebar, live status count, empty-state reset, staggered
+ * grid, and pagination.
  */
 export function ContentListing<TItem extends { slug: string }>({
     totalItemsCount,
@@ -83,10 +92,13 @@ export function ContentListing<TItem extends { slug: string }>({
     searchInputId,
     searchLabel,
     searchPlaceholder,
+    searchScope,
     filterAriaLabel,
     filterMarker = "tag",
     filterAccent = "primary",
     filterOptions,
+    foldSingleTopics = false,
+    featureLead = false,
     getListing,
     getHeading,
     getFilterHref,
@@ -117,8 +129,8 @@ export function ContentListing<TItem extends { slug: string }>({
         bodyIndex,
         isSearching,
         handleSearchChange,
-        handleSubmitImmediate,
-        handleClearSearch,
+        commitSearch,
+        resetInput,
         ensureBodyIndex,
     } = useListingSearch({
         indexUrl,
@@ -136,135 +148,140 @@ export function ContentListing<TItem extends { slug: string }>({
         bodyIndex
     );
     const heading = getHeading(listing);
+    const navigate = useNavigate();
+    const hasLead =
+        featureLead && !listing.searchQuery && !listing.activeFilter;
+    const clearSearch = (): void => handleSearchChange("");
+
+    function openSuggestion({ href, kind }: SearchSuggestionOption): void {
+        resetInput();
+        void navigate({
+            ...parseInternalHref(href),
+            resetScroll: kind === "title",
+        });
+    }
 
     return (
-        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-8">
-            <aside className="-mx-6 min-w-0 px-6 lg:sticky lg:top-24 lg:-mx-1.5 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto lg:px-1.5 lg:py-1">
-                <div className="relative z-20 mb-3">
-                    <SearchInput
-                        id={searchInputId}
-                        label={searchLabel}
-                        placeholder={searchPlaceholder}
-                        value={inputValue}
-                        onValueChange={handleSearchChange}
-                        onSubmitImmediate={handleSubmitImmediate}
-                        onClear={handleClearSearch}
-                        onPrepareIndex={ensureBodyIndex}
-                        isSearching={isSearching}
-                        suggestions={
-                            getSuggestions
-                                ? getSuggestions(inputValue)
-                                : undefined
-                        }
-                        onSelectSuggestion={handleSubmitImmediate}
-                    />
-                </div>
-                <FilterList
-                    ariaLabel={filterAriaLabel}
-                    marker={filterMarker}
-                    accent={filterAccent}
-                    options={filterOptions}
-                    activeValue={listing.activeFilter}
-                    totalCount={totalItemsCount}
-                    getHref={getFilterHref}
+        <div className="section-tone mt-6" data-accent={filterAccent}>
+            {/* Above the animated cards, below the sticky header. */}
+            <div className="relative z-30 mb-6">
+                <SearchInput
+                    id={searchInputId}
+                    label={searchLabel}
+                    placeholder={searchPlaceholder}
+                    value={inputValue}
+                    onValueChange={handleSearchChange}
+                    onSubmitImmediate={commitSearch}
+                    onClear={clearSearch}
+                    onPrepareIndex={ensureBodyIndex}
+                    suggestions={getSuggestions(inputValue)}
+                    onSelectSuggestion={openSuggestion}
+                    searchScope={searchScope}
                 />
-            </aside>
+            </div>
 
-            <section
-                aria-label={resultsAriaLabel}
-                aria-busy={isSearching || undefined}
-                className="min-w-0"
-            >
-                <p
-                    aria-live="polite"
-                    className={cn(
-                        "mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-widest transition-colors duration-150",
-                        isSearching ? "text-primary" : "text-content-muted"
-                    )}
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-8">
+                <aside className="-mx-6 min-w-0 px-6 lg:sticky lg:top-24 lg:-mx-1.5 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto lg:px-1.5 lg:py-1">
+                    <FilterList
+                        ariaLabel={filterAriaLabel}
+                        marker={filterMarker}
+                        accent={filterAccent}
+                        options={filterOptions}
+                        activeValue={listing.activeFilter}
+                        totalCount={totalItemsCount}
+                        getHref={getFilterHref}
+                        foldSingles={foldSingleTopics}
+                    />
+                </aside>
+
+                <section
+                    aria-label={resultsAriaLabel}
+                    aria-busy={isSearching || undefined}
+                    className="min-w-0"
                 >
-                    {isSearching ? (
-                        <>
-                            <span
-                                aria-hidden="true"
-                                className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary motion-reduce:animate-none"
-                            />
-                            {searchingMessage}
-                        </>
-                    ) : (
-                        `${heading} · ${listing.total} ${listing.total === 1 ? singularNoun : pluralNoun}`
-                    )}
-                </p>
-
-                <div className="relative min-h-40">
-                    <div
-                        className={cn(
-                            "transition-[opacity,filter] duration-200 motion-reduce:transition-none",
-                            isSearching &&
-                                "pointer-events-none opacity-40 blur-[2px]"
-                        )}
+                    <p
+                        aria-live="polite"
+                        className="mb-4 min-h-[1lh] font-mono text-xs uppercase tracking-widest text-content-muted"
                     >
-                        {listing.items.length === 0 ? (
-                            <div className="surface-card radius-card animate-reveal p-8">
-                                <p className="text-content">
-                                    No {pluralNoun} match{" "}
-                                    <span className="font-semibold text-heading">
-                                        &ldquo;{listing.searchQuery}&rdquo;
-                                    </span>
-                                    .
-                                </p>
-                                <p className="text-content-muted mt-1 text-sm">
-                                    {emptyFilterHint}
-                                </p>
-                                <div className="mt-4">
-                                    <Button
-                                        variant="outline"
-                                        size="sm"
-                                        onClick={handleClearSearch}
-                                    >
-                                        Clear search
-                                    </Button>
-                                </div>
-                            </div>
+                        {isSearching ? (
+                            <span className="reveal-delayed">
+                                {searchingMessage}
+                            </span>
                         ) : (
-                            <div
-                                key={`${listing.activeFilter ?? "all"}-${listing.searchQuery}-${listing.page}`}
-                                className="grid grid-cols-1 gap-4 md:grid-cols-2"
-                            >
-                                {listing.items.map((item, index) => (
+                            `${heading} · ${listing.total} ${listing.total === 1 ? singularNoun : pluralNoun}`
+                        )}
+                    </p>
+
+                    {listing.items.length > 0 ? (
+                        <div
+                            key={`${listing.activeFilter ?? "all"}-${listing.searchQuery}-${listing.page}`}
+                            className="grid grid-cols-1 gap-4 md:grid-cols-2"
+                        >
+                            {listing.items.map((item, index) => {
+                                const isLead = hasLead && index === 0;
+                                return (
                                     <div
                                         key={item.slug}
-                                        className="animate-reveal h-full"
+                                        className={cn(
+                                            "animate-reveal h-full",
+                                            isLead && "md:col-span-2"
+                                        )}
                                         style={{
                                             animationDelay: `${Math.min(index, 5) * 25}ms`,
                                         }}
                                     >
-                                        {renderCard(item)}
+                                        {renderCard(
+                                            item,
+                                            isLead
+                                                ? {
+                                                      label:
+                                                          listing.page === 1
+                                                              ? "Latest"
+                                                              : undefined,
+                                                  }
+                                                : undefined
+                                        )}
                                     </div>
-                                ))}
-                            </div>
-                        )}
-
-                        <PaginationNav
-                            className="mt-8"
-                            currentPage={listing.page}
-                            totalPages={listing.totalPages}
-                            getPageHref={(page) => getPageHref(listing, page)}
-                        />
-                    </div>
-
-                    {isSearching ? (
-                        <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 z-10 flex items-start justify-center pt-16 sm:pt-20"
-                        >
-                            <div className="animate-panel-in inline-flex items-center gap-3 rounded-full border border-primary/45 bg-surface-bar px-5 py-2.5 font-heading text-sm font-bold tracking-wide text-heading shadow-elevated">
-                                <SearchEqualizer className="h-4 gap-[2.5px] [&>span]:w-[3px]" />
-                                <span>{searchingMessage}</span>
+                                );
+                            })}
+                        </div>
+                    ) : isSearching ? null : (
+                        <div className="surface-card radius-card animate-reveal p-8">
+                            <p className="text-content">
+                                No {pluralNoun} match{" "}
+                                <span className="font-semibold text-heading">
+                                    &ldquo;{listing.searchQuery}&rdquo;
+                                </span>
+                                .
+                            </p>
+                            <p className="text-content-muted mt-1 text-sm">
+                                {emptyFilterHint}
+                            </p>
+                            <div className="mt-4">
+                                <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => {
+                                        clearSearch();
+                                        document
+                                            .getElementById(searchInputId)
+                                            ?.focus();
+                                    }}
+                                >
+                                    Clear search
+                                </Button>
                             </div>
                         </div>
-                    ) : null}
-                </div>
-            </section>
+                    )}
+
+                    <PaginationNav
+                        className="mt-8"
+                        currentPage={listing.page}
+                        totalPages={listing.totalPages}
+                        getPageHref={(page) => getPageHref(listing, page)}
+                    />
+                </section>
+            </div>
         </div>
     );
 }
