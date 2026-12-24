@@ -9,6 +9,8 @@
 
 Each push to `main` bumps `version` in `package.json` and adds a `CHANGELOG.md` entry. CI creates the
 `vX.Y.Z` tag and GitHub release once checks, build, and E2E pass; never create them by hand.
+Vercel Deployment Checks keep the live domain on the old version until the `Check`, `Build`, and `E2E`
+jobs pass (renaming a job means updating the check in Vercel). **Force Promote** skips them in an emergency.
 
 ## Checks
 

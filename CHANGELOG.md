@@ -7,6 +7,7 @@ Notable changes to hamadeh.dev are documented here by release.
 ### Changed
 
 - Share command names, the pre-push hook, and release flow with the other site; replace Husky with Git's built-in hooks.
+- Keep production on the previous version until checks, build, and browser tests pass.
 
 ## 4.13.6 - 2026-12-23
 
