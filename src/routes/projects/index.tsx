@@ -14,6 +14,7 @@ import {
     buildPageHead,
     SITE_NAME,
 } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 const PROJECT_ROW =
     "section-tone flex flex-col items-start gap-4 border-t border-(--border) pt-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8";
@@ -131,7 +132,10 @@ function ProjectsPage(): React.ReactElement {
                 </div>
             </PageSection>
 
-            <PageSection className={PROJECT_ROW} data-accent="primary">
+            <PageSection
+                className={cn(PROJECT_ROW, "scroll-reveal")}
+                data-accent="primary"
+            >
                 <div>
                     <p className="section-kicker mb-2">Behind this site</p>
                     <h2 className="font-extrabold text-heading">
@@ -152,7 +156,7 @@ function ProjectsPage(): React.ReactElement {
             </PageSection>
 
             {upcomingProjects.length > 0 ? (
-                <PageSection>
+                <PageSection className="scroll-reveal">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <h2 className="font-extrabold text-heading">
                             Up Next / In Progress
@@ -173,7 +177,10 @@ function ProjectsPage(): React.ReactElement {
                 </PageSection>
             ) : null}
 
-            <PageSection className={PROJECT_ROW} data-accent="primary">
+            <PageSection
+                className={cn(PROJECT_ROW, "scroll-reveal")}
+                data-accent="primary"
+            >
                 <div>
                     <p className="section-kicker mb-2">Collaboration</p>
                     <h2 className="font-extrabold text-heading">

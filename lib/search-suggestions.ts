@@ -1,22 +1,32 @@
 import { RadixTree } from "stellar-ds/radix-tree";
 import { normalizeSearchQuery } from "./blog-search";
+import { formatReadingTime } from "./reading-time";
 
 export interface SuggestionSourceItem {
+    slug: string;
     title: string;
+    readingTimeMinutes: number;
     tags?: readonly string[];
+}
+
+/** Routing and labels owned by the listing that builds the index. */
+export interface SuggestionResolvers {
+    itemHref: (slug: string) => string;
+    tagHref: (tag: string) => string;
+    tagLabel: (tag: string) => string;
 }
 
 export type SearchSuggestionKind = "tag" | "title";
 
-export interface SearchSuggestion {
-    label: string;
-    kind: SearchSuggestionKind;
-    weight: number;
-}
-
 export interface SearchSuggestionOption {
     label: string;
     kind: SearchSuggestionKind;
+    href: string;
+    meta?: string;
+}
+
+export interface SearchSuggestion extends SearchSuggestionOption {
+    weight: number;
 }
 
 const MIN_TERM_LENGTH = 2;
@@ -63,33 +73,20 @@ function extractTitleTokens(title: string): string[] {
  * title start, or keyword.
  */
 export function buildSuggestionIndex(
-    items: readonly SuggestionSourceItem[]
+    items: readonly SuggestionSourceItem[],
+    { itemHref, tagHref, tagLabel }: SuggestionResolvers
 ): RadixTree<SearchSuggestion[]> {
     const index = new RadixTree<SearchSuggestion[]>();
 
-    const addEntry = (
-        rawKey: string,
-        label: string,
-        kind: SearchSuggestionKind,
-        weight: number
-    ): void => {
+    const addEntry = (rawKey: string, entry: SearchSuggestion): void => {
         const key = rawKey.trim().toLowerCase();
         if (key.length < MIN_TERM_LENGTH) {
             return;
         }
         const bucket = index.get(key) ?? [];
-        const existingIndex = bucket.findIndex(
-            (entry) =>
-                entry.label.toLowerCase() === label.toLowerCase() &&
-                entry.kind === kind
-        );
-        if (existingIndex >= 0) {
-            const existing = bucket[existingIndex];
-            if (existing && weight > existing.weight) {
-                bucket[existingIndex] = { label, kind, weight };
-            }
-        } else {
-            bucket.push({ label, kind, weight });
+        // Every title and tag has its own href, so it identifies the entry.
+        if (!bucket.some((existing) => existing.href === entry.href)) {
+            bucket.push(entry);
             index.set(key, bucket);
         }
     };
@@ -97,16 +94,30 @@ export function buildSuggestionIndex(
     for (const item of items) {
         const cleanTitle = item.title.trim();
         if (cleanTitle) {
-            addEntry(cleanTitle, cleanTitle, "title", 2);
+            const option = {
+                label: cleanTitle,
+                kind: "title",
+                href: itemHref(item.slug),
+                meta: formatReadingTime(item.readingTimeMinutes),
+            } as const;
+            addEntry(cleanTitle, { ...option, weight: 2 });
             for (const token of extractTitleTokens(cleanTitle)) {
-                addEntry(token, cleanTitle, "title", 1.5);
+                addEntry(token, { ...option, weight: 1.5 });
             }
         }
 
         for (const tag of item.tags ?? []) {
             const cleanTag = tag.trim().toLowerCase();
             if (cleanTag) {
-                addEntry(cleanTag, cleanTag, "tag", 3);
+                const entry = {
+                    label: tagLabel(cleanTag),
+                    kind: "tag",
+                    href: tagHref(cleanTag),
+                    meta: "Topic",
+                    weight: 3,
+                } as const;
+                addEntry(cleanTag, entry);
+                addEntry(cleanTag.replaceAll("-", " "), entry);
             }
         }
     }
@@ -135,13 +146,9 @@ export function getPrefixSuggestions(
     const matches = new Map<string, SearchSuggestion>();
     for (const [, bucket] of index.prefixEntries(normalized)) {
         for (const suggestion of bucket) {
-            if (suggestion.label.toLowerCase() === normalized) {
-                continue;
-            }
-            const dedupeKey = `${suggestion.kind}:${suggestion.label.toLowerCase()}`;
-            const current = matches.get(dedupeKey);
+            const current = matches.get(suggestion.href);
             if (!current || suggestion.weight > current.weight) {
-                matches.set(dedupeKey, suggestion);
+                matches.set(suggestion.href, suggestion);
             }
         }
     }
@@ -149,5 +156,5 @@ export function getPrefixSuggestions(
     return [...matches.values()]
         .sort((a, b) => b.weight - a.weight || a.label.localeCompare(b.label))
         .slice(0, limit)
-        .map(({ label, kind }) => ({ label, kind }));
+        .map(({ weight: _weight, ...option }) => option);
 }

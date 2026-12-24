@@ -434,8 +434,7 @@ function AboutPage(): React.ReactElement {
                 <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
                     <div
                         data-accent="tertiary"
-                        className="surface-card card-chrome card-hover card-top-rim flex flex-col justify-between gap-3 rounded-lg p-4"
-                        onPointerMove={handleCardSpotlightMove}
+                        className="surface-card card-chrome card-top-rim flex flex-col justify-between gap-3 rounded-lg p-4"
                     >
                         <div className="flex items-center justify-between gap-2">
                             <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-heading">

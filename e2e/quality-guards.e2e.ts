@@ -4,12 +4,14 @@ import { assertNoHorizontalOverflow, expect, test } from "./fixtures";
 
 async function waitForFiniteAnimations(page: Page): Promise<void> {
     await page.evaluate(async () => {
+        // Scroll-driven animations never finish, so wait on time-based ones.
         const finite = document
             .getAnimations()
             .filter(
                 (anim) =>
+                    anim.timeline instanceof DocumentTimeline &&
                     anim.effect?.getTiming().iterations !==
-                    Number.POSITIVE_INFINITY
+                        Number.POSITIVE_INFINITY
             );
         await Promise.all(
             finite.map((anim) => anim.finished.catch(() => undefined))
@@ -101,6 +103,56 @@ test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
                 results.violations,
                 `Light-mode Axe violations on ${path}:\n${JSON.stringify(results.violations, null, 2)}`
             ).toEqual([]);
+        }
+    });
+
+    test("passes axe with the search panel open and a row highlighted, in both themes", async ({
+        page,
+    }) => {
+        await page.goto("/blog");
+        for (const theme of ["dark", "light"]) {
+            await page.evaluate(
+                (value) => localStorage.setItem("hamadeh-theme", value),
+                theme
+            );
+            await page.reload();
+            // Dark is the default and sets no attribute.
+            await expect(page.locator('html[data-theme="light"]')).toHaveCount(
+                theme === "light" ? 1 : 0
+            );
+            const search = page.getByRole("combobox", {
+                name: "Search all blog posts",
+            });
+            await search.fill("typescript");
+
+            // The first row is the topic, the second a post title.
+            for (const row of [1, 2]) {
+                await search.press("ArrowDown");
+                await expect(
+                    page.getByRole("option").nth(row - 1)
+                ).toHaveAttribute("aria-selected", "true");
+                await waitForFiniteAnimations(page);
+                // Axe cannot resolve the background behind this floating
+                // panel, so check the matched text takes the row's color.
+                const active = page.locator(
+                    '[role="option"][aria-selected="true"]'
+                );
+                await expect(active.getByText(/^typescript$/i)).toHaveCSS(
+                    "color",
+                    await active.evaluate(
+                        (element) => getComputedStyle(element).color
+                    )
+                );
+
+                const results = await new AxeBuilder({ page })
+                    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+                    .analyze();
+
+                expect(
+                    results.violations,
+                    `Axe violations in ${theme} with row ${row} active:\n${JSON.stringify(results.violations, null, 2)}`
+                ).toEqual([]);
+            }
         }
     });
 

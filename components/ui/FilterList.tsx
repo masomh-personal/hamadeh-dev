@@ -1,6 +1,7 @@
 import { Link as RouterLink } from "@tanstack/react-router";
-import type { CSSProperties } from "react";
+import { type CSSProperties, useState } from "react";
 import { FaTag } from "react-icons/fa6";
+import { HiChevronDown } from "react-icons/hi";
 import { cn } from "@/lib/utils";
 import type { CardAccent } from "./Card";
 import { parseInternalHref } from "./component-utils";
@@ -49,6 +50,8 @@ interface FilterListProps {
     marker?: "tag" | "dot";
     /** Section identity for neutral topic filters (matches listing route accent). */
     accent?: CardAccent;
+    /** Folds options with a count of 1 behind a button when there are 3+. */
+    foldSingles?: boolean;
     className?: string;
 }
 
@@ -79,8 +82,10 @@ export function FilterList({
     orientation = "responsive",
     marker = "tag",
     accent = "primary",
+    foldSingles = false,
     className,
 }: FilterListProps): React.ReactElement | null {
+    const [isExpanded, setIsExpanded] = useState(false);
     const itemNeutralActive = neutralActiveByAccent[accent];
     if (options.length === 0) {
         return null;
@@ -96,6 +101,94 @@ export function FilterList({
         : undefined;
 
     const allHref = parseInternalHref(getHref(null));
+
+    const singles = options.filter(({ count }) => count === 1);
+    const isFoldable =
+        foldSingles &&
+        singles.length >= 3 &&
+        !singles.some(({ value }) => value === activeValue);
+    const primaryOptions = isFoldable
+        ? options.filter(({ count }) => count !== 1)
+        : options;
+    const foldedOptions = isFoldable && isExpanded ? singles : [];
+
+    function renderOption({
+        value,
+        label,
+        color,
+        bgColor,
+        lightColor,
+        lightBgColor,
+        count,
+    }: FilterOption): React.ReactElement {
+        const isActive = value === activeValue;
+        const optionHref = parseInternalHref(getHref(value));
+        const hasCustomColor = Boolean(color && bgColor);
+        const tagVars: FilterTagStyle | undefined =
+            hasCustomColor && color && bgColor
+                ? {
+                      "--tag-color-dark": color,
+                      "--tag-bg-dark": bgColor,
+                      ...(lightColor !== undefined && {
+                          "--tag-color-light": lightColor,
+                      }),
+                      ...(lightBgColor !== undefined && {
+                          "--tag-bg-light": lightBgColor,
+                      }),
+                  }
+                : undefined;
+
+        return (
+            <li key={value} className="contents">
+                <RouterLink
+                    to={optionHref.to}
+                    search={optionHref.search}
+                    hash={optionHref.hash}
+                    preload={false}
+                    resetScroll={false}
+                    aria-current={isActive ? "page" : undefined}
+                    className={cn(
+                        itemBase,
+                        itemLayout,
+                        isActive
+                            ? hasCustomColor
+                                ? "badge-custom-tag"
+                                : itemNeutralActive
+                            : cn(itemIdle, idleLayout)
+                    )}
+                    style={tagVars}
+                >
+                    <span className="inline-flex items-center gap-1.5 transition-transform duration-150 lg:group-hover:translate-x-0.5 motion-reduce:transform-none">
+                        {marker === "tag" ? (
+                            <FaTag
+                                aria-hidden="true"
+                                className={cn(
+                                    "h-2.75 w-2.75 shrink-0",
+                                    hasCustomColor
+                                        ? "filter-marker-color"
+                                        : "opacity-75"
+                                )}
+                            />
+                        ) : (
+                            <span
+                                aria-hidden="true"
+                                className={cn(
+                                    "size-2 shrink-0 rounded-full",
+                                    hasCustomColor
+                                        ? "filter-marker-dot"
+                                        : "bg-current opacity-70"
+                                )}
+                            />
+                        )}
+                        {label}
+                    </span>
+                    <span className={cn(countClasses, "opacity-90")}>
+                        {count}
+                    </span>
+                </RouterLink>
+            </li>
+        );
+    }
 
     return (
         <nav
@@ -142,90 +235,33 @@ export function FilterList({
                         </span>
                     </RouterLink>
                 </li>
-                {options.map(
-                    ({
-                        value,
-                        label,
-                        color,
-                        bgColor,
-                        lightColor,
-                        lightBgColor,
-                        count,
-                    }) => {
-                        const isActive = value === activeValue;
-                        const optionHref = parseInternalHref(getHref(value));
-                        const hasCustomColor = Boolean(color && bgColor);
-                        const tagVars: FilterTagStyle | undefined =
-                            hasCustomColor && color && bgColor
-                                ? {
-                                      "--tag-color-dark": color,
-                                      "--tag-bg-dark": bgColor,
-                                      ...(lightColor !== undefined && {
-                                          "--tag-color-light": lightColor,
-                                      }),
-                                      ...(lightBgColor !== undefined && {
-                                          "--tag-bg-light": lightBgColor,
-                                      }),
-                                  }
-                                : undefined;
-
-                        return (
-                            <li key={value} className="contents">
-                                <RouterLink
-                                    to={optionHref.to}
-                                    search={optionHref.search}
-                                    hash={optionHref.hash}
-                                    preload={false}
-                                    resetScroll={false}
-                                    aria-current={isActive ? "page" : undefined}
-                                    className={cn(
-                                        itemBase,
-                                        itemLayout,
-                                        isActive
-                                            ? hasCustomColor
-                                                ? "badge-custom-tag"
-                                                : itemNeutralActive
-                                            : cn(itemIdle, idleLayout)
-                                    )}
-                                    style={tagVars}
-                                >
-                                    <span className="inline-flex items-center gap-1.5 transition-transform duration-150 lg:group-hover:translate-x-0.5 motion-reduce:transform-none">
-                                        {marker === "tag" ? (
-                                            <FaTag
-                                                aria-hidden="true"
-                                                className={cn(
-                                                    "h-2.75 w-2.75 shrink-0",
-                                                    hasCustomColor
-                                                        ? "filter-marker-color"
-                                                        : "opacity-75"
-                                                )}
-                                            />
-                                        ) : (
-                                            <span
-                                                aria-hidden="true"
-                                                className={cn(
-                                                    "size-2 shrink-0 rounded-full",
-                                                    hasCustomColor
-                                                        ? "filter-marker-dot"
-                                                        : "bg-current opacity-70"
-                                                )}
-                                            />
-                                        )}
-                                        {label}
-                                    </span>
-                                    <span
-                                        className={cn(
-                                            countClasses,
-                                            "opacity-90"
-                                        )}
-                                    >
-                                        {count}
-                                    </span>
-                                </RouterLink>
-                            </li>
-                        );
-                    }
-                )}
+                {primaryOptions.map(renderOption)}
+                {isFoldable ? (
+                    <li className="contents">
+                        <button
+                            type="button"
+                            aria-expanded={isExpanded}
+                            onClick={() => setIsExpanded(!isExpanded)}
+                            className={cn(
+                                itemBase,
+                                itemLayout,
+                                itemIdle,
+                                idleLayout,
+                                "cursor-pointer"
+                            )}
+                        >
+                            More topics ({singles.length})
+                            <HiChevronDown
+                                aria-hidden="true"
+                                className={cn(
+                                    "h-3.5 w-3.5 shrink-0",
+                                    isExpanded && "rotate-180"
+                                )}
+                            />
+                        </button>
+                    </li>
+                ) : null}
+                {foldedOptions.map(renderOption)}
             </ul>
         </nav>
     );

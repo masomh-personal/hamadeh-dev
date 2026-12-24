@@ -142,6 +142,73 @@ describe("Dual-Theme WCAG contrast & neutral tag palette", () => {
         ).toBeGreaterThanOrEqual(4.5);
     });
 
+    test("muted text over the strongest section glow passes AA in both themes", () => {
+        // Alpha matches `--glow-strength` in globals.css: 8% dark, 5% light.
+        for (const [theme, alpha] of [
+            [DARK_THEME, "14"],
+            [LIGHT_THEME, "0d"],
+        ] as const) {
+            for (const accent of [
+                theme.primary,
+                theme.secondary,
+                theme.violet,
+                theme.rose,
+                theme.tertiary,
+            ]) {
+                const glow = compositeHex8OverBackground(
+                    `${accent}${alpha}`,
+                    theme.canvas
+                );
+                expect(contrastRatio(theme.muted, glow)).toBeGreaterThanOrEqual(
+                    4.5
+                );
+            }
+        }
+    });
+
+    test("muted text over the site background passes AA in both themes", () => {
+        // Alphas match globals.css: the wash strengths, and a third of
+        // `--glow-strength`, which is all that reaches the side washes' peaks
+        // from a glow centred on the page.
+        for (const [theme, side, emerald, glowAlpha] of [
+            [DARK_THEME, "24", "1a", "07"],
+            [LIGHT_THEME, "1c", "14", "04"],
+        ] as const) {
+            const backgrounds = [
+                compositeHex8OverBackground(
+                    `${theme.secondary}${emerald}`,
+                    theme.canvas
+                ),
+            ];
+            for (const wash of [theme.primary, theme.violet]) {
+                const washed = compositeHex8OverBackground(
+                    `${wash}${side}`,
+                    theme.canvas
+                );
+                for (const accent of [
+                    theme.primary,
+                    theme.secondary,
+                    theme.violet,
+                    theme.rose,
+                    theme.tertiary,
+                ]) {
+                    backgrounds.push(
+                        compositeHex8OverBackground(
+                            `${accent}${glowAlpha}`,
+                            washed
+                        )
+                    );
+                }
+            }
+
+            for (const background of backgrounds) {
+                expect(
+                    contrastRatio(theme.muted, background)
+                ).toBeGreaterThanOrEqual(4.5);
+            }
+        }
+    });
+
     test("all problem difficulties pass WCAG AA (>= 4.5:1) in dark and light modes", () => {
         for (const difficulty of ["easy", "medium", "hard"] as const) {
             const { color, bgColor, lightColor, lightBgColor } =

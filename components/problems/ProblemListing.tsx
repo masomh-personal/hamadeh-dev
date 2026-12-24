@@ -30,7 +30,12 @@ export function ProblemListing({
     search,
 }: ProblemListingProps): React.ReactElement {
     const suggestionIndex = useMemo(
-        () => buildSuggestionIndex(problems),
+        () =>
+            buildSuggestionIndex(problems, {
+                itemHref: (slug) => `/practice/${slug}`,
+                tagHref: (tag) => getProblemListingPath({ tag }),
+                tagLabel: (tag) => getProblemTagPresentation(tag).text,
+            }),
         [problems]
     );
 
@@ -53,6 +58,8 @@ export function ProblemListing({
             searchInputId="problem-search-input"
             searchLabel="Search all coding practice"
             searchPlaceholder="Search all practice..."
+            searchScope="practice"
+            foldSingleTopics
             filterAriaLabel="Filter by topic"
             filterMarker="tag"
             filterAccent="secondary"

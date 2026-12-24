@@ -3,25 +3,55 @@ import {
     buildSuggestionIndex,
     getPrefixSuggestions,
     type SearchSuggestionOption,
+    type SuggestionResolvers,
 } from "./search-suggestions";
+
+const resolvers: SuggestionResolvers = {
+    itemHref: (slug) => `/blog/${slug}`,
+    tagHref: (tag) => `/blog?tag=${tag}`,
+    tagLabel: (tag) => tag.toUpperCase(),
+};
+
+function buildIndex(
+    items: readonly { title: string; tags?: readonly string[] }[]
+): ReturnType<typeof buildSuggestionIndex> {
+    return buildSuggestionIndex(
+        items.map((item, index) => ({
+            ...item,
+            slug: `post-${index}`,
+            readingTimeMinutes: 4,
+        })),
+        resolvers
+    );
+}
+
+function labels(options: readonly SearchSuggestionOption[]): string[] {
+    return options.map(({ label }) => label);
+}
 
 describe("search-suggestions (RadixTree)", () => {
     describe("Basics", () => {
-        test("returns tag and title prefix matches ranked with tags prioritized", () => {
-            const index = buildSuggestionIndex([
+        test("links tags to their listing and titles to their page, tags first", () => {
+            const index = buildIndex([
                 {
                     title: "TypeScript 7 Native Compiler",
-                    tags: ["typescript", "tooling"],
-                },
-                {
-                    title: "Caching Strategies with LRU",
-                    tags: ["system-design", "dsa"],
+                    tags: ["typescript"],
                 },
             ]);
 
             const expected: SearchSuggestionOption[] = [
-                { label: "typescript", kind: "tag" },
-                { label: "TypeScript 7 Native Compiler", kind: "title" },
+                {
+                    label: "TYPESCRIPT",
+                    kind: "tag",
+                    href: "/blog?tag=typescript",
+                    meta: "Topic",
+                },
+                {
+                    label: "TypeScript 7 Native Compiler",
+                    kind: "title",
+                    href: "/blog/post-0",
+                    meta: "4 min read",
+                },
             ];
             const result = getPrefixSuggestions(index, "typ");
 
@@ -29,46 +59,37 @@ describe("search-suggestions (RadixTree)", () => {
         });
 
         test("matches keywords inside titles via word-token indexing", () => {
-            const index = buildSuggestionIndex([
-                {
-                    title: "Building stellar-ds: Zero-Dependency Data Structures",
-                    tags: ["typescript", "dsa"],
-                },
-                {
-                    title: "Memory Layout and Cache Locality",
-                    tags: ["fundamentals"],
-                },
+            const index = buildIndex([
+                { title: "Building stellar-ds: Data Structures" },
+                { title: "Memory Layout and Cache Locality" },
             ]);
 
-            const expectedStellar: SearchSuggestionOption[] = [
-                {
-                    label: "Building stellar-ds: Zero-Dependency Data Structures",
-                    kind: "title",
-                },
-            ];
-            const expectedCache: SearchSuggestionOption[] = [
-                { label: "Memory Layout and Cache Locality", kind: "title" },
-            ];
+            const expected = ["Memory Layout and Cache Locality"];
+            const result = labels(getPrefixSuggestions(index, "cac"));
 
-            const stellarResult = getPrefixSuggestions(index, "stel");
-            const cacheResult = getPrefixSuggestions(index, "cac");
+            expect(result).toEqual(expected);
+        });
 
-            expect(stellarResult).toEqual(expectedStellar);
-            expect(cacheResult).toEqual(expectedCache);
+        test("finds hyphenated tags typed with spaces", () => {
+            const index = buildIndex([
+                { title: "Queues", tags: ["system-design"] },
+            ]);
+
+            const expected = ["SYSTEM-DESIGN"];
+            const result = labels(getPrefixSuggestions(index, "system design"));
+
+            expect(result).toEqual(expected);
         });
 
         test("respects the limit parameter and trims whitespace/case", () => {
-            const index = buildSuggestionIndex([
+            const index = buildIndex([
                 { title: "SOLID SRP", tags: ["solid"] },
                 { title: "SOLID OCP", tags: ["solid"] },
                 { title: "SOLID LSP", tags: ["solid"] },
             ]);
 
-            const expected: SearchSuggestionOption[] = [
-                { label: "solid", kind: "tag" },
-                { label: "SOLID LSP", kind: "title" },
-            ];
-            const result = getPrefixSuggestions(index, "  SoL  ", 2);
+            const expected = ["SOLID", "SOLID LSP"];
+            const result = labels(getPrefixSuggestions(index, "  SoL  ", 2));
 
             expect(result).toEqual(expected);
         });
@@ -76,31 +97,24 @@ describe("search-suggestions (RadixTree)", () => {
 
     describe("Edge Cases", () => {
         test("returns empty list for short, empty, or unmatched queries", () => {
-            const index = buildSuggestionIndex([
-                { title: "LRU Cache", tags: ["dsa"] },
-            ]);
+            const index = buildIndex([{ title: "LRU Cache", tags: ["dsa"] }]);
 
-            const expected: SearchSuggestionOption[] = [];
-            const emptyResult = getPrefixSuggestions(index, "");
-            const singleCharResult = getPrefixSuggestions(index, "l");
-            const unmatchedResult = getPrefixSuggestions(index, "zzz");
-            const zeroLimitResult = getPrefixSuggestions(index, "lr", 0);
+            const expected: SearchSuggestionOption[][] = [[], [], [], []];
+            const result = [
+                getPrefixSuggestions(index, ""),
+                getPrefixSuggestions(index, "l"),
+                getPrefixSuggestions(index, "zzz"),
+                getPrefixSuggestions(index, "lr", 0),
+            ];
 
-            expect(emptyResult).toEqual(expected);
-            expect(singleCharResult).toEqual(expected);
-            expect(unmatchedResult).toEqual(expected);
-            expect(zeroLimitResult).toEqual(expected);
+            expect(result).toEqual(expected);
         });
 
-        test("omits an exact match identical to the current query", () => {
-            const index = buildSuggestionIndex([
-                { title: "Binary Heap", tags: ["heap"] },
-            ]);
+        test("still offers an item typed in full", () => {
+            const index = buildIndex([{ title: "LRU Cache" }]);
 
-            const expected: SearchSuggestionOption[] = [
-                { label: "Binary Heap", kind: "title" },
-            ];
-            const result = getPrefixSuggestions(index, "heap");
+            const expected = ["LRU Cache"];
+            const result = labels(getPrefixSuggestions(index, "lru cache"));
 
             expect(result).toEqual(expected);
         });
@@ -108,16 +122,11 @@ describe("search-suggestions (RadixTree)", () => {
         test("matches mid-edge prefixes on long path-compressed titles", () => {
             const longTitle =
                 "Building stellar-time: Date, Time, and Scheduling on TC39 Temporal";
-            const index = buildSuggestionIndex([
-                { title: longTitle, tags: ["typescript", "api"] },
-            ]);
+            const index = buildIndex([{ title: longTitle }]);
 
-            const expected: SearchSuggestionOption[] = [
-                { label: longTitle, kind: "title" },
-            ];
-            const result = getPrefixSuggestions(
-                index,
-                "building stellar-time: date, t"
+            const expected = [longTitle];
+            const result = labels(
+                getPrefixSuggestions(index, "building stellar-time: date, t")
             );
 
             expect(result).toEqual(expected);

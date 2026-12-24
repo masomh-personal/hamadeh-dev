@@ -1,8 +1,30 @@
 import { useState } from "react";
 import { SearchInput } from "@/components/ui";
+import {
+    buildSuggestionIndex,
+    getPrefixSuggestions,
+} from "@/lib/search-suggestions";
 import { ShowcaseHeader, ShowcaseStage } from "./ShowcaseStage";
 
+const DEMO_INDEX = buildSuggestionIndex(
+    [
+        {
+            slug: "parse-dont-validate-illegal-states",
+            title: "Parse, Don't Validate: Make Illegal States Unrepresentable",
+            readingTimeMinutes: 6,
+            tags: ["typescript"],
+        },
+    ],
+    {
+        itemHref: (slug) => `/blog/${slug}`,
+        tagHref: (tag) => `/blog?tag=${tag}`,
+        tagLabel: () => "TypeScript",
+    }
+);
+
 export function SearchInputShowcase(): React.ReactElement {
+    const [suggestQuery, setSuggestQuery] = useState("");
+    const [chosen, setChosen] = useState<string | null>(null);
     const [query, setQuery] = useState("");
     const [lastSubmitted, setLastSubmitted] = useState<string | null>(null);
 
@@ -11,7 +33,7 @@ export function SearchInputShowcase(): React.ReactElement {
             <ShowcaseHeader
                 title="Search Input"
                 badge="Keyboard Shortcuts"
-                description="Sidebar search field with keyboard shortcuts (Enter to submit, Escape to clear) and branded inline searching indicators."
+                description="Search field with keyboard shortcuts (Enter to submit, Escape to close then clear), an optional suggestion combobox and inline searching indicators."
             />
 
             <div className="space-y-6">
@@ -39,6 +61,39 @@ export function SearchInputShowcase(): React.ReactElement {
                                     Submitted:{" "}
                                     <span className="font-mono text-heading">
                                         {lastSubmitted}
+                                    </span>
+                                </p>
+                            ) : null}
+                        </div>
+
+                        <div className="space-y-2">
+                            <p className="text-content-muted font-mono text-xs uppercase tracking-widest">
+                                Suggestions
+                            </p>
+                            <SearchInput
+                                label="Suggestions search demo"
+                                placeholder="Try typescript..."
+                                searchScope="posts"
+                                value={suggestQuery}
+                                onValueChange={setSuggestQuery}
+                                onSubmitImmediate={setChosen}
+                                onClear={() => {
+                                    setSuggestQuery("");
+                                    setChosen(null);
+                                }}
+                                suggestions={getPrefixSuggestions(
+                                    DEMO_INDEX,
+                                    suggestQuery
+                                )}
+                                onSelectSuggestion={({ label }) =>
+                                    setChosen(label)
+                                }
+                            />
+                            {chosen ? (
+                                <p className="text-content-muted text-xs">
+                                    Chosen:{" "}
+                                    <span className="font-mono text-heading">
+                                        {chosen}
                                     </span>
                                 </p>
                             ) : null}

@@ -6,7 +6,9 @@ This document explains hamadeh.dev's **Soft Graphite (Dark Default) + Clean Ligh
 
 - **Single source of truth:** Define color and surface tokens in `src/styles/globals.css` (`@theme`, `:root` for dark default, and `:root[data-theme="light"]` for light mode).
 - **Solid opaque surfaces:** Use solid elevated surfaces with crisp hairline borders and subtle top specular highlights (`inset 0 1px 0 rgba(255, 255, 255, 0.06)` in dark mode / `0.7` in light mode).
-- **Homepage atmosphere (`body::before`):** A masked 22px dot grid and one upper-right Sky light (14% dark / 9% light) fade out below the hero. Reading pages keep the plain canvas.
+- **Site background:** A fixed layer on every page holds Sky, Violet and Emerald washes (14%, 14%, 10% dark / 11%, 11%, 8% light) and a 5% grain. It is hidden in print and forced colors.
+- **Homepage atmosphere (`body::before`):** A masked 22px dot grid and one upper-right Sky light (14% dark / 9% light) fade out below the hero.
+- **Section glow:** Pages with a section header get one top light in the section color (`--glow-strength`: 8% dark / 5% light). `theme-contrast.test.ts` checks muted text over it.
 - **Unified neutral tags:** All blog and coding practice topic tags render as calm neutral pills (`border-(--border)`, `bg-(--surface-overlay)`, `text-content-muted`) and highlight with the section accent when active in `FilterList`.
 - **Automated contrast gate:** `components/blog/theme-contrast.test.ts` enforces WCAG AA (`>= 4.5:1`) in **both dark and light modes** for neutral tag pills, active filter pills, difficulty levels, section colors, solid CTAs, and muted metadata, plus `>= 7.0:1` (AAA) for core heading and body copy.
 

@@ -58,6 +58,8 @@ hamadeh.dev uses a consistent layout system with a fixed max-width content conta
 ### Main Content
 
 - **Container**: Applied at page level via `PageContainer` and `PageSection`
+- **Section spacing**: `PageSection` uses `mb-10 md:mb-14`
+- **Listing pages**: Full-width search above the topic sidebar and result grid; topics with one post fold behind "More topics" when there are three or more
 - **Editorial rhythm**: Prefer hairline-separated typographic sections and row lists over nested bordered cards
 
 ## Responsive Behavior

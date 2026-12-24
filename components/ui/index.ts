@@ -13,4 +13,3 @@ export { PostCard } from "./PostCard";
 export type { SearchInputProps, SearchLoadingIndicator } from "./SearchInput";
 export { SearchInput } from "./SearchInput";
 export { Tabs, TabsContent, TabsList, TabsTrigger } from "./Tabs";
-export { useListingSearch } from "./use-listing-search";

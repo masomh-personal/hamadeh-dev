@@ -1,13 +1,11 @@
 import type { ComponentProps, KeyboardEvent } from "react";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { FaMagnifyingGlass, FaTag, FaXmark } from "react-icons/fa6";
 import { HiDocumentText, HiTerminal } from "react-icons/hi";
 import type { SearchSuggestionOption } from "@/lib/search-suggestions";
 import { cn } from "@/lib/utils";
 
 export type SearchLoadingIndicator = "equalizer" | "terminal";
-
-export type SearchInputSuggestion = string | SearchSuggestionOption;
 
 export interface SearchInputProps extends Omit<
     ComponentProps<"input">,
@@ -23,21 +21,20 @@ export interface SearchInputProps extends Omit<
     isSearching?: boolean;
     /** Visual style of the inline searching indicator. */
     loadingIndicator?: SearchLoadingIndicator;
-    /** Optional prefix autocomplete suggestions (e.g. from RadixTree). */
-    suggestions?: readonly SearchInputSuggestion[];
-    onSelectSuggestion?: (suggestion: string) => void;
+    /** Providing this (even empty) turns the input into an ARIA combobox. */
+    suggestions?: readonly SearchSuggestionOption[];
+    onSelectSuggestion?: (suggestion: SearchSuggestionOption) => void;
+    /** Names what the last panel row searches, as in `Search all posts`. */
+    searchScope?: string;
 }
 
 const EQUALIZER_DELAYS_MS = [0, 140, 280] as const;
 
-function normalizeSuggestion(
-    item: SearchInputSuggestion
-): SearchSuggestionOption {
-    if (typeof item === "string") {
-        return { label: item, kind: "title" };
-    }
-    return item;
-}
+const OPTION_CLASS =
+    "group flex w-full cursor-pointer items-center gap-3 border-l-2 px-3 py-2.5 text-left text-sm leading-snug transition-colors";
+const OPTION_ACTIVE_CLASS = "border-primary bg-primary/16 text-heading";
+const OPTION_IDLE_CLASS =
+    "border-transparent text-content hover:border-primary/60 hover:bg-surface-bar hover:text-heading";
 
 function HighlightedLabel({
     label,
@@ -63,13 +60,15 @@ function HighlightedLabel({
     return (
         <>
             {before}
-            <span className="font-semibold text-primary">{match}</span>
+            <span className="font-semibold text-primary group-aria-selected:font-bold group-aria-selected:text-heading">
+                {match}
+            </span>
             {after}
         </>
     );
 }
 
-export function SearchEqualizer({
+function SearchEqualizer({
     className,
 }: {
     className?: string;
@@ -108,9 +107,9 @@ function SearchingIndicator({
 }
 
 /**
- * Compact search input with built-in keyboard shortcuts (Enter to submit
- * immediately, Escape to clear), optional RadixTree prefix suggestion dropdown,
- * and an inline searching indicator that replaces the clear button while searching.
+ * Search input with keyboard shortcuts (Enter to search, Escape to close then
+ * clear), an optional suggestion combobox, and an inline searching indicator
+ * that replaces the clear button while searching.
  */
 export function SearchInput({
     id,
@@ -125,6 +124,7 @@ export function SearchInput({
     loadingIndicator = "equalizer",
     suggestions,
     onSelectSuggestion,
+    searchScope = "results",
     disabled = false,
     className,
     onFocus,
@@ -136,24 +136,53 @@ export function SearchInput({
     const inputId = id ?? generatedId;
     const listboxId = `${inputId}-suggestions`;
     const [isFocused, setIsFocused] = useState(false);
+    const [isDismissed, setIsDismissed] = useState(false);
     const [activeIndex, setActiveIndex] = useState(-1);
+    const [prevValue, setPrevValue] = useState(value);
+    const activeOptionRef = useRef<HTMLButtonElement | null>(null);
 
-    const visibleSuggestions: SearchSuggestionOption[] =
-        isFocused && !disabled && suggestions && suggestions.length > 0
-            ? suggestions.map(normalizeSuggestion)
-            : [];
-    const safeActiveIndex =
-        activeIndex >= visibleSuggestions.length ? -1 : activeIndex;
-
-    function selectSuggestion(suggestion: string): void {
+    // Also covers changes from outside, such as Back and Forward.
+    if (value !== prevValue) {
+        setPrevValue(value);
         setActiveIndex(-1);
-        setIsFocused(false);
-        if (onSelectSuggestion) {
-            onSelectSuggestion(suggestion);
+    }
+
+    const isCombobox = suggestions !== undefined;
+    const query = value.trim();
+    const isOpen =
+        isCombobox && isFocused && !isDismissed && !disabled && query !== "";
+    const options = suggestions ?? [];
+    // The last row, after every suggestion, runs the full search.
+    const rowCount = options.length + 1;
+    const safeActiveIndex = isOpen && activeIndex < rowCount ? activeIndex : -1;
+    const optionId = (index: number): string => `${listboxId}-${index}`;
+
+    useEffect(() => {
+        activeOptionRef.current?.scrollIntoView({ block: "nearest" });
+    }, [safeActiveIndex]);
+
+    function closePanel(): void {
+        setIsDismissed(true);
+        setActiveIndex(-1);
+    }
+
+    function selectRow(index: number): void {
+        closePanel();
+        const suggestion = options[index];
+        if (suggestion) {
+            onSelectSuggestion?.(suggestion);
         } else {
-            onValueChange?.(suggestion);
-            onSubmitImmediate?.(suggestion);
+            onSubmitImmediate?.(value);
         }
+    }
+
+    function moveActive(step: 1 | -1): void {
+        if (!isOpen) {
+            setIsDismissed(false);
+            return;
+        }
+        const from = safeActiveIndex < 0 && step < 0 ? 0 : safeActiveIndex;
+        setActiveIndex((from + step + rowCount) % rowCount);
     }
 
     function handleKeyDown(event: KeyboardEvent<HTMLInputElement>): void {
@@ -161,48 +190,52 @@ export function SearchInput({
         if (event.defaultPrevented) {
             return;
         }
-
-        if (visibleSuggestions.length > 0) {
-            if (event.key === "ArrowDown") {
-                event.preventDefault();
-                setActiveIndex(
-                    (safeActiveIndex + 1) % visibleSuggestions.length
-                );
-                return;
-            }
-            if (event.key === "ArrowUp") {
-                event.preventDefault();
-                setActiveIndex(
-                    safeActiveIndex <= 0
-                        ? visibleSuggestions.length - 1
-                        : safeActiveIndex - 1
-                );
-                return;
-            }
-            if (event.key === "Enter" && safeActiveIndex >= 0) {
-                const chosen = visibleSuggestions[safeActiveIndex];
-                if (chosen !== undefined) {
-                    event.preventDefault();
-                    selectSuggestion(chosen.label);
-                    return;
-                }
-            }
+        // These keys belong to an open IME composition. Safari reports the
+        // Enter that ends one only through key code 229.
+        if (event.nativeEvent.isComposing || event.keyCode === 229) {
+            return;
         }
 
-        if (event.key === "Enter") {
+        if (
+            isCombobox &&
+            query !== "" &&
+            (event.key === "ArrowDown" || event.key === "ArrowUp")
+        ) {
             event.preventDefault();
-            setIsFocused(false);
-            onSubmitImmediate?.(value);
+            moveActive(event.key === "ArrowDown" ? 1 : -1);
+        } else if (event.key === "Enter") {
+            event.preventDefault();
+            selectRow(safeActiveIndex < 0 ? options.length : safeActiveIndex);
         } else if (event.key === "Escape") {
-            if (visibleSuggestions.length > 0) {
+            if (isOpen) {
                 event.preventDefault();
-                setIsFocused(false);
-                setActiveIndex(-1);
+                closePanel();
             } else if (value) {
                 event.preventDefault();
                 onClear?.();
             }
         }
+    }
+
+    function optionProps(index: number): React.ComponentProps<"button"> & {
+        ref: React.Ref<HTMLButtonElement>;
+    } {
+        const isActive = index === safeActiveIndex;
+        return {
+            id: optionId(index),
+            ref: isActive ? activeOptionRef : null,
+            type: "button",
+            role: "option",
+            tabIndex: -1,
+            "aria-selected": isActive,
+            // Keeps focus in the input, so the panel survives until the click.
+            onMouseDown: (event) => event.preventDefault(),
+            onClick: () => selectRow(index),
+            className: cn(
+                OPTION_CLASS,
+                isActive ? OPTION_ACTIVE_CLASS : OPTION_IDLE_CLASS
+            ),
+        };
     }
 
     return (
@@ -212,21 +245,28 @@ export function SearchInput({
             </label>
             <FaMagnifyingGlass
                 aria-hidden="true"
-                className="text-content-muted pointer-events-none absolute top-1/2 left-3 h-3 w-3 -translate-y-1/2"
+                className="text-content-muted pointer-events-none absolute top-6 left-4 h-4 w-4 -translate-y-1/2"
             />
             <input
                 {...props}
                 id={inputId}
                 type="search"
+                role={isCombobox ? "combobox" : undefined}
+                aria-expanded={isCombobox ? isOpen : undefined}
+                aria-controls={isCombobox ? listboxId : undefined}
+                aria-activedescendant={
+                    safeActiveIndex >= 0 ? optionId(safeActiveIndex) : undefined
+                }
                 value={value}
                 disabled={disabled}
                 placeholder={placeholder}
                 autoComplete="off"
                 spellCheck={false}
-                aria-autocomplete={suggestions ? "list" : undefined}
+                aria-autocomplete={isCombobox ? "list" : undefined}
                 aria-busy={isSearching || undefined}
                 onFocus={(event) => {
                     setIsFocused(true);
+                    setIsDismissed(false);
                     onPrepareIndex?.();
                     onFocus?.(event);
                 }}
@@ -237,14 +277,14 @@ export function SearchInput({
                 }}
                 onChange={(event) => {
                     setIsFocused(true);
-                    setActiveIndex(-1);
+                    setIsDismissed(false);
                     onPrepareIndex?.();
                     onValueChange?.(event.target.value);
                 }}
                 onKeyDown={handleKeyDown}
                 className={cn(
-                    "w-full rounded-md border border-(--border) bg-surface-bar py-2 pr-8 pl-8 font-sans text-xs text-heading placeholder:text-content-muted shadow-[inset_0_1px_2px_rgba(0,0,0,0.08)] transition-[border-color,background-color,box-shadow] duration-150",
-                    "hover:border-(--border-strong) focus-visible:border-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/25",
+                    "h-12 w-full rounded-xl border border-(--border) bg-surface pr-12 pl-11 font-sans text-base text-heading shadow-(--shadow-card) placeholder:text-content-muted transition-[border-color,box-shadow] duration-150",
+                    "hover:border-(--border-strong) focus-visible:border-[var(--section-color,var(--color-primary))] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--section-color,var(--color-primary))_40%,transparent)]",
                     "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
                     disabled && "cursor-not-allowed opacity-60"
                 )}
@@ -252,84 +292,90 @@ export function SearchInput({
             {isSearching && !disabled ? (
                 <output
                     aria-label="Searching"
-                    className="pointer-events-none absolute top-1/2 right-1.5 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center"
+                    className="pointer-events-none absolute top-6 right-3 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center"
                 >
                     <SearchingIndicator variant={loadingIndicator} />
                 </output>
             ) : value && !disabled ? (
                 <button
                     type="button"
-                    onClick={() => onClear?.()}
+                    onClick={() => {
+                        onClear?.();
+                        // This button unmounts, which would drop focus.
+                        document.getElementById(inputId)?.focus();
+                    }}
                     aria-label="Clear search"
-                    className="text-content-muted hover:text-content focus-visible:ring-primary/60 absolute top-1/2 right-1.5 inline-flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded transition-colors focus-visible:outline-hidden focus-visible:ring-2"
+                    className="text-content-muted hover:text-content focus-visible:ring-primary/60 absolute top-6 right-3 inline-flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded transition-colors focus-visible:outline-hidden focus-visible:ring-2"
                 >
-                    <FaXmark aria-hidden="true" className="h-3 w-3" />
+                    <FaXmark aria-hidden="true" className="h-4 w-4" />
                 </button>
             ) : null}
 
-            {visibleSuggestions.length > 0 ? (
-                <div className="animate-panel-in shadow-elevated absolute right-0 left-0 z-40 mt-1.5 overflow-hidden rounded-lg border border-primary/45 bg-surface-elevated ring-1 ring-primary/15">
-                    <div className="flex items-center justify-between border-b border-(--border) bg-surface-bar px-2.5 py-1.5 font-mono text-[0.65rem] uppercase tracking-wider text-content-muted">
-                        <span>Suggestions</span>
-                        <span aria-hidden="true">↑↓ ↵</span>
-                    </div>
-                    <ul
+            {isCombobox ? (
+                <>
+                    {/* A native select or datalist cannot render rich rows. */}
+                    {/* oxlint-disable jsx-a11y/prefer-tag-over-role */}
+                    <div
                         id={listboxId}
+                        role="listbox"
                         aria-label="Search suggestions"
-                        className="max-h-64 divide-y divide-(--border)/60 overflow-y-auto py-0.5"
+                        hidden={!isOpen}
+                        className="animate-panel-in shadow-elevated absolute right-0 left-0 z-40 mt-1.5 max-h-[min(26rem,60vh)] overflow-y-auto rounded-xl border border-(--border-strong) bg-surface-elevated py-1"
                     >
-                        {visibleSuggestions.map((suggestion, index) => {
-                            const isActive = index === safeActiveIndex;
-                            const isTag = suggestion.kind === "tag";
-                            return (
-                                <li
-                                    key={`${suggestion.kind}:${suggestion.label}`}
-                                >
-                                    <button
-                                        type="button"
-                                        tabIndex={-1}
-                                        onMouseDown={(event) => {
-                                            event.preventDefault();
-                                            selectSuggestion(suggestion.label);
-                                        }}
-                                        className={cn(
-                                            "flex w-full cursor-pointer items-start gap-2 border-l-2 px-2.5 py-2 text-left text-xs leading-snug transition-colors",
-                                            isActive
-                                                ? "border-primary bg-primary/16 text-heading"
-                                                : "border-transparent text-content hover:border-primary/60 hover:bg-surface-bar hover:text-heading"
-                                        )}
-                                    >
-                                        {isTag ? (
-                                            <FaTag
-                                                aria-hidden="true"
-                                                className="mt-0.5 h-3 w-3 shrink-0 text-secondary"
-                                            />
-                                        ) : (
-                                            <HiDocumentText
-                                                aria-hidden="true"
-                                                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary/80"
-                                            />
-                                        )}
-                                        <span className="min-w-0 flex-1">
-                                            <span
-                                                className={cn(
-                                                    "line-clamp-2 block",
-                                                    isTag &&
-                                                        "font-mono text-[0.72rem] uppercase tracking-wide"
-                                                )}
-                                            >
+                        {isOpen ? (
+                            <>
+                                {options.map((suggestion, index) => {
+                                    const isTag = suggestion.kind === "tag";
+                                    return (
+                                        <button
+                                            key={suggestion.href}
+                                            {...optionProps(index)}
+                                        >
+                                            {isTag ? (
+                                                <FaTag
+                                                    aria-hidden="true"
+                                                    className="h-3.5 w-3.5 shrink-0 text-secondary"
+                                                />
+                                            ) : (
+                                                <HiDocumentText
+                                                    aria-hidden="true"
+                                                    className="h-4 w-4 shrink-0 text-primary"
+                                                />
+                                            )}
+                                            <span className="line-clamp-2 min-w-0 flex-1">
                                                 <HighlightedLabel
                                                     label={suggestion.label}
                                                     query={value}
                                                 />
                                             </span>
-                                        </span>
-                                    </button>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </div>
+                                            {suggestion.meta ? (
+                                                <span className="shrink-0 font-mono text-xs text-content-muted">
+                                                    {suggestion.meta}
+                                                </span>
+                                            ) : null}
+                                        </button>
+                                    );
+                                })}
+                                <button {...optionProps(options.length)}>
+                                    <FaMagnifyingGlass
+                                        aria-hidden="true"
+                                        className="h-3.5 w-3.5 shrink-0 text-content-muted"
+                                    />
+                                    <span className="min-w-0 flex-1 break-words">
+                                        Search all {searchScope} for &ldquo;
+                                        {query}&rdquo;
+                                    </span>
+                                </button>
+                            </>
+                        ) : null}
+                    </div>
+                    {/* oxlint-enable jsx-a11y/prefer-tag-over-role */}
+                    <span className="sr-only" aria-live="polite">
+                        {isOpen
+                            ? `${options.length} ${options.length === 1 ? "suggestion" : "suggestions"}`
+                            : ""}
+                    </span>
+                </>
             ) : null}
         </search>
     );

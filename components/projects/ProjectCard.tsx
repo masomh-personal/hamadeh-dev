@@ -1,3 +1,4 @@
+import { Link as RouterLink } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
     HiBookOpen,
@@ -91,7 +92,7 @@ export function ProjectCard({
                 isUpcoming && "border-dashed opacity-95"
             )}
         >
-            <header className="relative z-10 flex flex-wrap items-start justify-between gap-3">
+            <header className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex min-w-0 items-start gap-3">
                     <span
                         aria-hidden="true"
@@ -113,7 +114,16 @@ export function ProjectCard({
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                             <Heading className="font-heading text-xl font-bold text-heading sm:text-2xl">
-                                {project.name}
+                                {project.href ? (
+                                    <RouterLink
+                                        to={project.href}
+                                        className="after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-(--card-accent) focus-visible:after:ring-inset"
+                                    >
+                                        {project.name}
+                                    </RouterLink>
+                                ) : (
+                                    project.name
+                                )}
                             </Heading>
                             <Badge
                                 text={statusLabel}
@@ -128,9 +138,9 @@ export function ProjectCard({
                 </div>
             </header>
 
-            <div className="hairline-divider relative z-10 my-4" />
+            <div className="hairline-divider my-4" />
 
-            <div className="relative z-10 flex flex-1 flex-col gap-4">
+            <div className="flex flex-1 flex-col gap-4">
                 {!compact ? (
                     <p className="text-content text-sm leading-relaxed sm:text-base">
                         {project.summary}
@@ -180,7 +190,7 @@ export function ProjectCard({
                 ) : null}
 
                 {project.installCommand ? (
-                    <div className="mt-auto flex flex-wrap items-center justify-between gap-2 rounded-lg border border-(--border) bg-surface-bar px-3 py-2 font-mono text-xs text-heading">
+                    <div className="relative z-10 mt-auto flex flex-wrap items-center justify-between gap-2 rounded-lg border border-(--border) bg-surface-bar px-3 py-2 font-mono text-xs text-heading">
                         <span className="inline-flex min-w-0 items-center gap-2 overflow-x-auto">
                             <HiTerminal
                                 aria-hidden="true"
@@ -227,7 +237,7 @@ export function ProjectCard({
             {project.href || project.docsUrl || project.repoUrl ? (
                 <div
                     className={cn(
-                        "relative z-10 mt-5 grid grid-cols-2 items-center gap-2.5 border-t border-(--border) pt-4 [&>a]:justify-center",
+                        "mt-5 grid grid-cols-2 items-center gap-2.5 border-t border-(--border) pt-4 [&>a]:justify-center",
                         compact ? "@min-[26rem]:flex" : "@min-[34rem]:flex"
                     )}
                 >
@@ -235,7 +245,7 @@ export function ProjectCard({
                         <ActionChip
                             href={project.href}
                             accent={project.accent}
-                            className="col-span-2"
+                            className="relative z-10 col-span-2"
                         >
                             Interactive Showcase
                         </ActionChip>
@@ -244,7 +254,7 @@ export function ProjectCard({
                         <ActionChip
                             href={project.caseStudyHref}
                             accent="secondary"
-                            className="col-span-2"
+                            className="relative z-10 col-span-2"
                         >
                             Case Study
                         </ActionChip>
@@ -254,6 +264,7 @@ export function ProjectCard({
                             href={project.docsUrl}
                             accent="neutral"
                             external
+                            className="relative z-10"
                         >
                             <span className="flex items-center gap-1.5">
                                 <HiBookOpen
@@ -269,6 +280,7 @@ export function ProjectCard({
                             href={project.repoUrl}
                             accent="neutral"
                             external
+                            className="relative z-10"
                         >
                             <span className="flex items-center gap-1.5">
                                 <SiGithub
@@ -281,7 +293,7 @@ export function ProjectCard({
                     ) : null}
                 </div>
             ) : (
-                <div className="relative z-10 mt-5 border-t border-(--border) pt-4">
+                <div className="mt-5 border-t border-(--border) pt-4">
                     <p className="font-mono text-xs text-content-muted">
                         In design &amp; prototyping. Interactive showcase and
                         npm release coming soon.

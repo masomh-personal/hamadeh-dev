@@ -96,7 +96,10 @@ export function PageHeader({
 
     if (avatar != null) {
         return (
-            <header className={cn(PAGE_HEADER_BASE_CLASS, className)}>
+            <header
+                data-page-accent={identity?.accent}
+                className={cn(PAGE_HEADER_BASE_CLASS, className)}
+            >
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-[auto_1fr] md:items-start md:gap-6">
                     <div className="shrink-0 place-self-center pr-4 md:place-self-start md:border-r-2 md:border-(--border) md:pr-8">
                         {avatar}
@@ -109,7 +112,10 @@ export function PageHeader({
     }
 
     return (
-        <header className={cn(PAGE_HEADER_BASE_CLASS, className)}>
+        <header
+            data-page-accent={identity?.accent}
+            className={cn(PAGE_HEADER_BASE_CLASS, className)}
+        >
             {content}
             {showDivider ? <hr className="hairline-divider mt-6" /> : null}
         </header>

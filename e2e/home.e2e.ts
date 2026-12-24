@@ -104,6 +104,34 @@ test.describe("Homepage", () => {
         }
     });
 
+    test("an empty part of a project card opens its showcase, but Copy does not", async ({
+        page,
+        context,
+    }) => {
+        await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+        await page.goto("/");
+
+        await page
+            .getByRole("button", {
+                name: "Copy install command for stellar-ds",
+            })
+            .click();
+        await expect(
+            page.getByRole("button", { name: "Copied bun add stellar-ds" })
+        ).toBeVisible();
+        await expect(page).toHaveURL(/\/$/);
+
+        const card = page
+            .getByRole("article")
+            .filter({ has: page.getByRole("heading", { name: "stellar-ds" }) });
+        await card.scrollIntoViewIfNeeded();
+        const box = await card.boundingBox();
+        expect(box).not.toBeNull();
+        // The card's padding holds no content of its own.
+        await page.mouse.click((box?.x ?? 0) + 8, (box?.y ?? 0) + 8);
+        await expect(page).toHaveURL(/\/projects\/stellar-ds$/);
+    });
+
     test("primary CTA links navigate cleanly to projects and about", async ({
         page,
     }) => {

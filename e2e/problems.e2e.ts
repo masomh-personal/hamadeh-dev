@@ -24,42 +24,38 @@ test.describe("Coding Practice listing and detail pages", () => {
         ).toBeVisible();
     });
 
-    test("searches coding practice with searching indicator, URL sync, empty state, and clear", async ({
+    test("searches on commit, opens suggestions, shows the empty state, and clears", async ({
         page,
     }) => {
         await page.goto("/practice");
-
-        const searchInput = page.getByRole("searchbox", {
+        const searchInput = page.getByRole("combobox", {
             name: "Search all coding practice",
         });
+        const results = page.getByRole("region", { name: "Coding practice" });
 
         await searchInput.fill("lru");
-        await expect(
-            page.getByRole("status", { name: "Searching" })
-        ).toBeVisible();
-        await expect(
-            page.getByText("Searching practice...").first()
-        ).toBeVisible();
-
+        await expect(page).toHaveURL(/\/practice$/);
+        await searchInput.press("Enter");
         await expect(page).toHaveURL(/\?q=lru/);
         await expect(
-            page.getByText(/All practice matching "lru"/i)
+            results.getByText(/All practice matching "lru"/i)
         ).toBeVisible();
         await expect(
-            page.locator('a[href="/practice/lru-cache"]')
+            results.locator('a[href="/practice/lru-cache"]')
         ).toBeVisible();
+        await page.goBack();
+        await expect(page).toHaveURL(/\/practice$/);
 
-        // Empty state + Clear search
         await searchInput.fill("zzzxxyynonexistentproblem999");
-        await expect(page).toHaveURL(/\?q=zzzxxyynonexistentproblem999/);
+        await searchInput.press("Enter");
         await expect(page.getByText(/No entries match/i)).toBeVisible();
-
-        await page
-            .getByRole("button", { name: "Clear search" })
-            .first()
-            .click();
+        await results.getByRole("button", { name: "Clear search" }).click();
         await expect(page).toHaveURL(/\/practice$/);
         await expect(searchInput).toHaveValue("");
+
+        await searchInput.fill("lru cache");
+        await page.getByRole("option", { name: /^LRU Cache/ }).click();
+        await expect(page).toHaveURL(/\/practice\/lru-cache$/);
     });
 
     test("supports pagination when multiple coding practice pages exist", async ({
@@ -111,7 +107,7 @@ test.describe("Coding Practice listing and detail pages", () => {
         page,
     }) => {
         await page.goto("/practice?q=lru");
-        const searchInput = page.getByRole("searchbox", {
+        const searchInput = page.getByRole("combobox", {
             name: "Search all coding practice",
         });
         await expect(searchInput).toHaveValue("lru");
