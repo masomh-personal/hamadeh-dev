@@ -101,7 +101,7 @@ export function BlogListing({
             searchingMessage="Searching posts..."
             emptyFilterHint="Try a different keyword or browse by topic on the left."
             renderCard={(post, lead) => (
-                <BlogPostCard post={post} lead={lead} />
+                <BlogPostCard morphTitle post={post} lead={lead} />
             )}
         />
     );

@@ -77,7 +77,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
     ];
 
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-(--border) bg-surface-bar shadow-(--shadow-chrome)">
+        <header className="vt-site-header sticky top-0 z-50 w-full border-b border-(--border) bg-surface-bar shadow-(--shadow-chrome)">
             <nav
                 aria-label="Primary"
                 className="relative mx-auto max-w-6xl px-2 sm:px-3 lg:px-6"

@@ -33,6 +33,24 @@ interface PostCardProps {
     /** Heading level for the card title. Defaults to `h2`. */
     headingAs?: "h2" | "h3" | "h4";
     lead?: LeadPlacement;
+    /**
+     * Morphs the title into the article heading. Leave off where the current
+     * page already has one, because transition names must be unique.
+     */
+    morphTitle?: boolean;
+}
+
+/** Names only the clicked title, so it alone travels to the next page. */
+function markTitle(event: React.MouseEvent<HTMLAnchorElement>): void {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+    }
+    for (const marked of document.querySelectorAll(".vt-post-title")) {
+        marked.classList.remove("vt-post-title");
+    }
+    event.currentTarget
+        .querySelector("[data-card-title]")
+        ?.classList.add("vt-post-title");
 }
 
 /**
@@ -50,6 +68,7 @@ export function PostCard({
     footer,
     headingAs = "h2",
     lead,
+    morphTitle = false,
 }: PostCardProps): React.ReactElement {
     const Heading = headingAs;
     const { to, search, hash } = parseInternalHref(href);
@@ -60,6 +79,7 @@ export function PostCard({
             search={search}
             hash={hash}
             data-accent={accent}
+            onClick={morphTitle ? markTitle : undefined}
             onPointerMove={handleCardSpotlightMove}
             className="surface-card radius-card card-chrome card-hover group flex h-full min-w-0 flex-col p-4 text-content sm:p-5"
         >
@@ -79,6 +99,7 @@ export function PostCard({
             </div>
 
             <Heading
+                data-card-title
                 className={cn(
                     "font-heading mt-2 font-bold text-heading transition-colors duration-200",
                     lead

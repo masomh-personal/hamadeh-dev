@@ -1196,6 +1196,16 @@ samp {
     animation-timing-function: var(--ease-out-expo);
 }
 
+/* The header stays put while the page under it crossfades. */
+@utility vt-site-header {
+    view-transition-name: site-header;
+}
+
+/* Shared by a clicked listing card title and the article heading. */
+@utility vt-post-title {
+    view-transition-name: post-title;
+}
+
 /* Sections below the first screen rise slightly as they scroll into view.
    Opacity stays untouched so the text is always readable. */
 @keyframes scrollRise {

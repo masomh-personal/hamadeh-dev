@@ -100,7 +100,9 @@ export function ProblemListing({
             pluralNoun="entries"
             searchingMessage="Searching practice..."
             emptyFilterHint="Try a different keyword or browse by topic on the left."
-            renderCard={(problem) => <ProblemPostCard problem={problem} />}
+            renderCard={(problem) => (
+                <ProblemPostCard morphTitle problem={problem} />
+            )}
         />
     );
 }

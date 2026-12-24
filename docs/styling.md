@@ -77,6 +77,7 @@ uvx --from "fonttools[woff]" pyftsubset <in> \
 - **Listing cards:** Titles wrap to two lines and cards show no dates. On `/blog` without a query or topic, each page's first post spans both columns.
 - **Scroll reveals:** `.scroll-reveal` moves a section up 16px with `animation-timeline: view()`, never changing opacity.
 - **Editorial links:** `.editorial-row` reveals a 2px section-colored marker on hover or keyboard focus only.
+- **Page transitions:** `src/router.tsx` crossfades path changes and morphs a clicked listing title (`vt-post-title`) into the article heading. Browsers without transition types get none, and an abort caused by navigating mid-transition is ignored (`e2e/transitions.e2e.ts`).
 - **Reduced motion:** All animations, hover lifts, arrow slides, view transitions, and reading progress bars disable cleanly inside `@media (prefers-reduced-motion: reduce)` and `motion-reduce:*` utilities (verified by `e2e/reduced-motion.e2e.ts`).
 
 ---

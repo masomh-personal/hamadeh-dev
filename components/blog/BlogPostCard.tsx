@@ -6,16 +6,23 @@ import type { LeadPlacement } from "@/components/ui/PostCard";
 import { getBlogTagPresentation } from "./blog-tags";
 
 interface BlogPostCardProps {
+    morphTitle?: boolean;
     post: BlogPostSummary;
     headingAs?: "h2" | "h3" | "h4";
     lead?: LeadPlacement;
 }
 
-export function BlogPostCard({ post, headingAs, lead }: BlogPostCardProps) {
+export function BlogPostCard({
+    post,
+    headingAs,
+    lead,
+    morphTitle,
+}: BlogPostCardProps) {
     const tags = post.tags ?? [];
 
     return (
         <PostCard
+            morphTitle={morphTitle}
             href={`/blog/${post.slug}`}
             accent="violet"
             icon={

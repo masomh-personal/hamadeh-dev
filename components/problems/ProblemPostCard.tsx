@@ -6,16 +6,22 @@ import type { ProblemSummary } from "@/lib/content/problems";
 import { getProblemTagPresentation } from "./problem-tags";
 
 interface ProblemPostCardProps {
+    morphTitle?: boolean;
     problem: ProblemSummary;
     headingAs?: "h2" | "h3";
 }
 
-export function ProblemPostCard({ problem, headingAs }: ProblemPostCardProps) {
+export function ProblemPostCard({
+    problem,
+    headingAs,
+    morphTitle,
+}: ProblemPostCardProps) {
     const difficultyVariant = `leetcode-${problem.difficulty}` as const;
     const tags = problem.tags ?? [];
 
     return (
         <PostCard
+            morphTitle={morphTitle}
             href={`/practice/${problem.slug}`}
             accent="secondary"
             icon={

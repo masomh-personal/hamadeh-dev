@@ -2,6 +2,12 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.15.0 - 2026-12-24
+
+### Added
+
+- Crossfade between pages and carry a clicked listing title into its article, in supporting browsers without reduced motion.
+
 ## 4.14.1 - 2026-12-24
 
 ### Changed
