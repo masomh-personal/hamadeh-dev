@@ -1,51 +1,19 @@
 # Release Workflow
 
-Use this checklist when moving a release branch to `main`.
+`main` is live: every push to it deploys on Vercel.
 
 ## Branch Flow
 
-1. Create a short-lived feature or release branch from `main`.
-2. Push the release branch after local verification.
-3. Open a pull request from the release branch to `main`.
-4. Merge only after local checks and GitHub Actions are green.
-5. Let Vercel promote the merged `main` commit to production.
-6. Tag the merge commit `vX.Y.Z` and publish a GitHub release marked Latest, with notes drawn from that
-   version's `CHANGELOG.md` entry. `gh release create vX.Y.Z --target <merge commit sha> --title vX.Y.Z --notes-file <file> --latest`
-   does both in one step. Every merge to `main` gets one.
+- **Small change:** bump the version, commit, and push to `main`.
+- **Big or risky change:** push a feature branch, check the Vercel preview, then merge into `main` and push. No pull request needed.
 
-## Local Pre-PR Checklist
+Each push to `main` bumps `version` in `package.json` and adds a `CHANGELOG.md` entry. CI creates the
+`vX.Y.Z` tag and GitHub release once checks, build, and E2E pass; never create them by hand.
 
-Run these before opening or updating the PR:
+## Checks
 
-```bash
-bun audit
-bun run healthcheck
-bun run build
-bun run test:e2e
-```
-
-The checks cover:
-
-- `bun audit`: verifies the lockfile has no known dependency advisories.
-- `bun run healthcheck`: runs Oxfmt, application and test type checks, Oxlint, content validation, and tests.
-- `bun run build`: verifies the production TanStack Start / Vite build and static prerendering to `dist/client/`.
-- `bun run test:e2e`: runs the Playwright E2E suite against the built app on Desktop and Mobile viewports.
-
-## PR Checklist
-
-Use this as the pull request checklist:
-
-- [ ] Scope is clear and limited to the intended change.
-- [ ] `CHANGELOG.md` describes the release and any required follow-up.
-- [ ] `bun audit` passes with no vulnerabilities.
-- [ ] `bun run healthcheck` passes locally.
-- [ ] `bun run build` passes locally.
-- [ ] `bun run test:e2e` passes locally.
-- [ ] GitHub Actions are green.
-- [ ] Content changes were previewed in the browser when they affect pages, blog posts, or problem posts.
-- [ ] Dependency overrides are explained and treated as temporary security pins.
-- [ ] No generated build artifacts are committed.
-- [ ] After merge: the `vX.Y.Z` tag and GitHub release are published and marked Latest.
+The pre-push hook runs `bun run healthcheck` and `bun run build`. For big or risky changes, also run
+`bun audit` and `bun run test:e2e` before merging.
 
 ## CI Runner Policy
 

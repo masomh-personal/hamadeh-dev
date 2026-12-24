@@ -2,6 +2,12 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.13.6 - 2026-12-23
+
+### Changed
+
+- Push straight to `main` and let CI publish the tag and GitHub release once all checks pass.
+
 ## 4.13.5 - 2026-12-23
 
 ### Changed

@@ -2,7 +2,7 @@ name: CI
 
 on:
     push:
-        branches: [main, next-version]
+        branches-ignore: ["dependabot/**"]
     pull_request:
         branches: [main, next-version]
 
@@ -144,3 +144,28 @@ jobs:
                       playwright-report/
                       test-results/
                   retention-days: 7
+
+    release:
+        name: Release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        needs: e2e
+        permissions:
+            contents: write
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: false
+
+            - name: Tag and publish a GitHub release if the version is new
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  tag="v$(node -p "require('./package.json').version")"
+                  if gh release view "$tag" >/dev/null 2>&1; then
+                      echo "Release $tag already exists; skipping."
+                      exit 0
+                  fi
+                  gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --generate-notes --latest
