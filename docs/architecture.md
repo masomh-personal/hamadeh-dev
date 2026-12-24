@@ -125,7 +125,7 @@ For additional examples and a quick decision guide, see [`docs/typescript-conven
 - Package scripts wrap Oxfmt/Oxlint so hooks and CI use the same commands
 - Pre-commit runs the fast TypeScript check.
 - `scripts/check-staged.ts` remains available as an explicit staged format/lint command.
-- Pre-push and CI run the complete healthcheck and production build.
+- Pre-push and CI run the complete verify and production build.
 
 ### Valibot
 

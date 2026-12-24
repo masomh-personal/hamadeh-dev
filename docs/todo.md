@@ -13,6 +13,8 @@ Lightweight cross-chat task tracker for this repository.
 
 <!-- Keep sorted P0 → P3. Format: - [ ] [PX] Short title — optional context (added YYYY-MM-DD) -->
 
+- [ ] [P3] Evaluate moving from TanStack Start to Astro — one framework for both sites and less client JavaScript; keep React only for interactive parts. Current setup works fine (added 2026-12-23)
+
 ## Waiting / Blocked
 
 <!-- Format: - [ ] [PX] Short title — waiting on <blocker> (added YYYY-MM-DD) -->

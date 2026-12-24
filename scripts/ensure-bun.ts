@@ -15,7 +15,7 @@
  * confusing downstream errors for one instruction.
  *
  * Runs from `preinstall` and from `scripts/check-toolchain.sh`, which together
- * cover installs, dev, builds, commits, pushes, and `bun run healthcheck`.
+ * cover installs, dev, builds, commits, pushes, and `bun run verify`.
  */
 
 import packageJson from "../package.json";

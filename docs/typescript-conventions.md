@@ -15,7 +15,7 @@ This gives us readable component APIs plus flexible type composition.
 
 ## Tooling
 
-- `bun run type-check` and `bun run type-check:tests` both run TypeScript 7 through `tsc --noEmit`.
+- `bun run typecheck` and `bun run typecheck` both run TypeScript 7 through `tsc --noEmit`.
 - TypeScript 7 is installed directly as the project-local `typescript` package. The scripts call `./node_modules/typescript/bin/tsc` so the compiler choice is explicit.
 - Local checks, CI, and production builds all use the same project-local TypeScript 7 compiler.
 - TypeScript 7 still does not expose the old JavaScript compiler API. Tools that import `typescript/lib/typescript.js` need their own compatibility path, but this project does not currently have one.

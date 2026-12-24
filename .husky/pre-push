@@ -1,5 +1,0 @@
-set -e
-
-sh scripts/check-toolchain.sh
-bun run healthcheck
-bun run build

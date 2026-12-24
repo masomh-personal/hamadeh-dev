@@ -83,23 +83,23 @@ bun run start
 
 ## Scripts
 
-| Script                                    | Description                                                                                                 |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `bun run dev`                             | Generate static assets and start the Vite dev server                                                        |
-| `bun run build`                           | Generate static assets and prerender `dist/client/`                                                         |
-| `bun run start`                           | Serve `dist/client/` locally via `scripts/serve-static.ts`                                                  |
-| `bun run generate:assets`                 | Precompile Markdown/Shiki HTML, OG PNGs, RSS, sitemap, robots, and search indexes                           |
-| `bun run healthcheck`                     | Run toolchain guard, `format:check`, `type-check`, `type-check:tests`, `check`, `content:check`, and `test` |
-| `bun run check`                           | Run Oxlint with `--deny-warnings`                                                                           |
-| `bun run check:fix`                       | Auto-fix lint issues and format with Oxfmt                                                                  |
-| `bun run format` / `format:check`         | Format or verify formatting with Oxfmt                                                                      |
-| `bun run type-check` / `type-check:tests` | Run strict TypeScript checks across app code and test suites                                                |
-| `bun run content:check`                   | Validate frontmatter schemas, slugs, headings, code fences, and solution/post parity                        |
-| `bun run test` / `test:coverage`          | Run `bun:test` unit, WCAG contrast, Markdown, and algorithm test suites                                     |
-| `bun run test:e2e`                        | Run Playwright E2E suite across desktop (`1280x800`) and mobile (`390x844`)                                 |
-| `bun run new:problem <url-or-slug>`       | Scaffold a new coding problem workspace in `solutions/<slug>/`                                              |
-| `bun run publish:problem <slug>`          | Publish or refresh `content/problems/<slug>.md` from a tested solution                                      |
-| `bun run clean`                           | Remove generated artifacts and rebuild cleanly                                                              |
+| Script                              | Description                                                                                         |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `bun run dev`                       | Generate static assets and start the Vite dev server                                                |
+| `bun run build`                     | Generate static assets and prerender `dist/client/`                                                 |
+| `bun run start`                     | Serve `dist/client/` locally via `scripts/serve-static.ts`                                          |
+| `bun run generate:assets`           | Precompile Markdown/Shiki HTML, OG PNGs, RSS, sitemap, robots, and search indexes                   |
+| `bun run verify`                    | Run toolchain guard, `format:check`, `typecheck`, `typecheck`, `check`, `content:check`, and `test` |
+| `bun run lint`                      | Run Oxlint with `--deny-warnings`                                                                   |
+| `bun run fix`                       | Auto-fix lint issues and format with Oxfmt                                                          |
+| `bun run format` / `format:check`   | Format or verify formatting with Oxfmt                                                              |
+| `bun run typecheck` / `typecheck`   | Run strict TypeScript checks across app code and test suites                                        |
+| `bun run content:check`             | Validate frontmatter schemas, slugs, headings, code fences, and solution/post parity                |
+| `bun run test` / `test:coverage`    | Run `bun:test` unit, WCAG contrast, Markdown, and algorithm test suites                             |
+| `bun run e2e`                       | Run Playwright E2E suite across desktop (`1280x800`) and mobile (`390x844`)                         |
+| `bun run new:problem <url-or-slug>` | Scaffold a new coding problem workspace in `solutions/<slug>/`                                      |
+| `bun run publish:problem <slug>`    | Publish or refresh `content/problems/<slug>.md` from a tested solution                              |
+| `bun run clean`                     | Remove generated artifacts and rebuild cleanly                                                      |
 
 ---
 
@@ -153,9 +153,8 @@ Add a Markdown file in `content/blog/<slug>.md` with validated frontmatter (`tit
 
 ## Quality Gates & CI
 
-- **Pre-commit (Husky):** Runs the Bun toolchain guard and `tsc --noEmit`.
-- **Pre-push (Husky):** Runs the full `bun run healthcheck` and production `bun run build`.
-- **GitHub Actions (`.github/workflows/ci.yml`):** Runs on pinned `ubuntu-24.04` runners, verifying `healthcheck`, `bun audit`, `bun run build`, and Playwright E2E inside the official Playwright container (keeping the container tag pinned to `@playwright/test`).
+- **Pre-push (`.githooks/`):** Runs `bun run verify` (toolchain guard, format, build, lint, types, content, tests).
+- **GitHub Actions (`.github/workflows/ci.yml`):** Runs on pinned `ubuntu-24.04` runners, verifying `verify`, `bun audit`, `bun run build`, and Playwright E2E inside the official Playwright container (keeping the container tag pinned to `@playwright/test`).
 - **Accessibility & Performance:** Automated `axe-core` WCAG 2.1 AA audits run across core routes and `/components` tabs in both dark and light modes, alongside `prefers-reduced-motion` checks, font-drift guards, and zero horizontal overflow assertions at `390x844`.
 
 ---

@@ -12,8 +12,8 @@ Each push to `main` bumps `version` in `package.json` and adds a `CHANGELOG.md` 
 
 ## Checks
 
-The pre-push hook runs `bun run healthcheck` and `bun run build`. For big or risky changes, also run
-`bun audit` and `bun run test:e2e` before merging.
+The pre-push hook runs `bun run verify`. For big or risky changes, also run
+`bun audit` and `bun run e2e` before merging.
 
 ## CI Runner Policy
 

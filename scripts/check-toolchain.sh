@@ -15,7 +15,7 @@
 # layout, which differ across Linux, macOS, and Windows and are free to change.
 #
 # POSIX sh on purpose. A guard written in TypeScript would be started through
-# the very lookup it exists to validate. Husky already requires sh for hooks, so
+# the very lookup it exists to validate. The git hooks already require sh, so
 # this adds no new dependency.
 #
 # Once Bun has identified itself, the version contract is checked in TypeScript

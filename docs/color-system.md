@@ -58,4 +58,4 @@ Section icons, navigation, listing spotlights and active topic filters follow th
 ## Implementation Rules
 
 - Prefer semantic `@theme` and `:root` tokens (`bg-surface`, `border-(--border)`, `bg-(--surface-overlay)`, `text-primary`) over raw hexes or `border-white/*` so light mode always stays crisp.
-- Run `env bun test` (`theme-contrast.test.ts`) and `env bun run test:e2e` (dark + light `axe-core` WCAG 2.1 AA) after adjusting any color or surface token.
+- Run `bun test` (`theme-contrast.test.ts`) and `bun run e2e` (dark + light `axe-core` WCAG 2.1 AA) after adjusting any color or surface token.

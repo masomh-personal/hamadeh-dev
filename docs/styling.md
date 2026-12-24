@@ -77,6 +77,6 @@ uvx --from "fonttools[woff]" pyftsubset <in> \
 
 ## Verification Checklist
 
-1. `env bun run healthcheck` — `oxfmt`, `tsc --noEmit` (app + tests), `oxlint --deny-warnings`, `content:check`, and `bun test` (including dual-theme WCAG contrast checks).
-2. `env bun run build` — generates static assets + full TanStack Start prerender.
-3. `env bun run test:e2e` — Playwright desktop & mobile (`390x844`) suites including `axe-core` WCAG 2.1 AA audits in **both dark and light modes**, command palette checks, typography/SEO guards, and `prefers-reduced-motion`.
+1. `bun run verify` — `oxfmt`, `tsc --noEmit` (app + tests), `oxlint --deny-warnings`, `content:check`, and `bun test` (including dual-theme WCAG contrast checks).
+2. `bun run build` — generates static assets + full TanStack Start prerender.
+3. `bun run e2e` — Playwright desktop & mobile (`390x844`) suites including `axe-core` WCAG 2.1 AA audits in **both dark and light modes**, command palette checks, typography/SEO guards, and `prefers-reduced-motion`.

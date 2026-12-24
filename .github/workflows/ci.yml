@@ -39,16 +39,9 @@ jobs:
 
             - name: Install dependencies
               run: bun install --frozen-lockfile
-              env:
-                  HUSKY: 0
 
-            # src/generated/ and src/routeTree.gen.ts are gitignored; run the
-            # build so generated data and route types exist before type-check.
-            - name: Generate static assets and route types
-              run: bun run build
-
-            - name: Healthcheck
-              run: bun run healthcheck
+            - name: Verify
+              run: bun run verify
 
             - name: Audit dependencies
               run: bun audit
@@ -79,8 +72,6 @@ jobs:
 
             - name: Install dependencies
               run: bun install --frozen-lockfile
-              env:
-                  HUSKY: 0
 
             - name: Build
               run: bun run build
@@ -123,8 +114,6 @@ jobs:
 
             - name: Install dependencies
               run: bun install --frozen-lockfile
-              env:
-                  HUSKY: 0
 
             - name: Download static build artifact
               uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -133,7 +122,7 @@ jobs:
                   path: dist/client
 
             - name: Run E2E tests
-              run: bun run test:e2e
+              run: bun run e2e
 
             - name: Upload Playwright failure artifacts
               if: ${{ !cancelled() && failure() }}
