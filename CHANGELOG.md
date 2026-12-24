@@ -2,6 +2,12 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## 4.14.1 - 2026-12-24
+
+### Changed
+
+- Document that branches are checked locally because Vercel builds no previews, and complete the 4.14.0 notes.
+
 ## 4.14.0 - 2026-12-24
 
 ### Added
@@ -13,6 +19,7 @@ Notable changes to hamadeh.dev are documented here by release.
 ### Changed
 
 - Make the whole project card open its showcase.
+- Stop the Email card on About from looking clickable.
 - Move listing search to a full-width accessible combobox; results change on Enter or a chosen suggestion, without the artificial delay.
 - Give section headings and spacing a clearer hierarchy, and let card titles wrap to two lines.
 

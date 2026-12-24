@@ -5,7 +5,7 @@
 ## Branch Flow
 
 - **Small change:** bump the version, commit, and push to `main`.
-- **Big or risky change:** push a feature branch, check the Vercel preview, then merge into `main` and push. No pull request needed.
+- **Big or risky change:** push a feature branch, check it locally (`bun run build`, then `bun run start`), then merge into `main` and push. No pull request needed. Vercel builds no branch previews: the project's Ignored Build Step skips everything except production.
 
 Each push to `main` bumps `version` in `package.json` and adds a `CHANGELOG.md` entry. CI creates the
 `vX.Y.Z` tag and GitHub release once checks, build, and E2E pass; never create them by hand.
