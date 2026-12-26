@@ -21,4 +21,6 @@ Lightweight cross-chat task tracker for this repository.
 
 ## Completed
 
+- [x] [P2] Publish the reviewed changelog entry as GitHub release notes (done 2026-12-25)
+
 <!-- Format: - [x] [PX] Short title (done YYYY-MM-DD). Prune items older than 30 days when editing. -->

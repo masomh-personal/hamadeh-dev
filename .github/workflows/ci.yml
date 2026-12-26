@@ -152,9 +152,23 @@ jobs:
               env:
                   GH_TOKEN: ${{ github.token }}
               run: |
-                  tag="v$(node -p "require('./package.json').version")"
+                  VERSION=$(node -p "require('./package.json').version")
+                  tag="v$VERSION"
                   if gh release view "$tag" >/dev/null 2>&1; then
                       echo "Release $tag already exists; skipping."
                       exit 0
                   fi
-                  gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --generate-notes --latest
+                  notes="$RUNNER_TEMP/release-notes.md"
+                  awk -v version="$VERSION" '
+                      /^## / {
+                          if (found) exit
+                          found = ($2 == "[" version "]" || $2 == version) && $3 == "-"
+                          next
+                      }
+                      found
+                  ' CHANGELOG.md > "$notes"
+                  if ! grep -Eq '^- [^[:space:]]' "$notes"; then
+                      echo "::error file=CHANGELOG.md::Missing or empty entry for $VERSION. Add a bullet under ## [$VERSION] - YYYY-MM-DD."
+                      exit 1
+                  fi
+                  gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes-file "$notes" --latest
