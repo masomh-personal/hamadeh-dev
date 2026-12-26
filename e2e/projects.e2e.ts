@@ -1,6 +1,31 @@
 import { assertNoHorizontalOverflow, expect, test } from "./fixtures";
 
-test.describe("Projects hub and stellar library showcases", () => {
+const LIBRARY_PAGES = [
+    {
+        name: "stellar-ds",
+        pitch: "The data structures JavaScript doesn't ship. Typed, with zero dependencies.",
+        uses: [
+            "Keeping a cache from growing forever",
+            "Always running the most urgent job first",
+            "Finding everything that starts with what someone typed",
+            "Spotting overlapping bookings",
+        ],
+        examples: ["new LRUCache", "new PriorityQueue"],
+    },
+    {
+        name: "stellar-time",
+        pitch: "Appointment slots, business deadlines and recurring schedules, built on Temporal.",
+        uses: [
+            "Finding a time everyone is free, across time zones",
+            "Promising a reply within four business hours",
+            "Running recurring meetings and cron jobs",
+            "Handling the hour that happens twice when clocks change",
+        ],
+        examples: ["eachAvailableSlot", "addBusinessHours"],
+    },
+];
+
+test.describe("Projects hub and stellar library pages", () => {
     test("finds the site case study and searches for Temporal from it", async ({
         page,
     }) => {
@@ -23,7 +48,7 @@ test.describe("Projects hub and stellar library showcases", () => {
         ).toBeVisible();
     });
 
-    test("opens the stellar-ds case study and links to the cache demo", async ({
+    test("opens the stellar-ds case study and links to the examples", async ({
         page,
     }) => {
         await page.goto("/projects");
@@ -37,12 +62,12 @@ test.describe("Projects hub and stellar library showcases", () => {
             page.getByRole("heading", { name: "Why I built stellar-ds" })
         ).toBeVisible();
         await assertNoHorizontalOverflow(page);
-        await page.getByRole("link", { name: "Try the cache demo" }).click();
+        await page.getByRole("link", { name: "See examples" }).click();
         await expect(page).toHaveURL(/\/projects\/stellar-ds$/);
-        await expect(page.getByRole("tabpanel")).toContainText("LRUCache");
+        await expect(page.getByRole("main")).toContainText("LRUCache");
     });
 
-    test("opens the stellar-time case study and reproduces the repeated hour", async ({
+    test("opens the stellar-time case study and links to the examples", async ({
         page,
     }) => {
         await page.goto("/projects");
@@ -58,9 +83,19 @@ test.describe("Projects hub and stellar library showcases", () => {
             page.getByRole("heading", { name: "Why I built stellar-time" })
         ).toBeVisible();
         await assertNoHorizontalOverflow(page);
-        await page.getByRole("link", { name: "Try the DST demo" }).click();
-        await page.getByRole("button", { name: "Fall-Back Fold" }).click();
-        await expect(page.getByRole("tabpanel")).toContainText("ambiguous");
+        await page.getByRole("link", { name: "See examples" }).click();
+        await expect(page).toHaveURL(/\/projects\/stellar-time$/);
+        await expect(page.getByRole("main")).toContainText("addBusinessHours");
+    });
+
+    test("shows each library's own logo on its page", async ({ page }) => {
+        for (const name of ["stellar-ds", "stellar-time"]) {
+            await page.goto(`/projects/${name}`);
+            const logo = page.locator(`h1 img[src="/branding/${name}.svg"]`);
+
+            await expect(logo).toBeVisible();
+            await expect(logo).not.toHaveJSProperty("naturalWidth", 0);
+        }
     });
 
     test("renders /projects hub with both stellar-ds and stellar-time active cards", async ({
@@ -97,141 +132,64 @@ test.describe("Projects hub and stellar library showcases", () => {
 
         await assertNoHorizontalOverflow(page);
 
-        await page
-            .getByRole("link", { name: "Interactive Showcase" })
-            .first()
-            .click();
+        await page.getByRole("link", { name: "Learn more" }).first().click();
         await expect(page).toHaveURL(/\/projects\/stellar-ds$/);
         await expect(
             page.getByRole("heading", { level: 1, name: "stellar-ds" })
         ).toBeVisible();
     });
 
-    test("renders /projects/stellar-ds with slim header, 5 flagship demos, and searchable 27-structure catalog", async ({
-        page,
-    }) => {
-        await page.goto("/projects/stellar-ds");
+    for (const library of LIBRARY_PAGES) {
+        test(`renders /projects/${library.name} with its copy, examples and links`, async ({
+            page,
+        }) => {
+            await page.goto(`/projects/${library.name}`);
+            const main = page.getByRole("main");
 
-        await expect(
-            page.getByRole("heading", { level: 1, name: "stellar-ds" })
-        ).toBeVisible();
+            await expect(
+                main.getByRole("heading", { level: 1, name: library.name })
+            ).toBeVisible();
+            await expect(main.getByText(library.pitch)).toBeVisible();
+            for (const name of ["What it's for", "Why I made it", "Examples"]) {
+                await expect(
+                    main.getByRole("heading", { level: 2, name })
+                ).toBeVisible();
+            }
+            await expect(main.getByRole("listitem")).toHaveText(library.uses);
 
-        // Flagship demo 1: Cache Eviction
-        await expect(
-            page.getByRole("heading", {
-                level: 3,
-                name: "LRUCache vs LFUCache",
-            })
-        ).toBeVisible();
-        await page
-            .getByRole("button", { name: /Run Scan Pollution Demo/i })
-            .click();
-        await expect(page.getByText(/LFU kept "user:ada" hot/i)).toBeVisible();
+            const examples = main.locator("pre");
+            await expect(examples).toHaveCount(library.examples.length);
+            for (const [index, text] of library.examples.entries()) {
+                await expect(examples.nth(index)).toContainText(text);
+            }
 
-        // Flagship demo 2: Graph v2 (A* + Kruskal MST + Topo)
-        await page.getByRole("tab", { name: "Graph v2" }).click();
-        await expect(
-            page.getByRole("heading", { level: 3, name: "Graph Algorithms" })
-        ).toBeVisible();
-        await page.getByRole("button", { name: "Kruskal MST (v2)" }).click();
-        await expect(
-            page.getByText(/minimumSpanningTree\(undirected\):/i)
-        ).toBeVisible();
+            const docsUrl = `https://${library.name}.hamadeh.dev`;
+            await expect(
+                main.getByRole("link", { name: "Docs", exact: true })
+            ).toHaveAttribute("href", docsUrl);
+            await expect(
+                main.getByRole("link", { name: `${library.name} docs` })
+            ).toHaveAttribute("href", docsUrl);
+            await expect(
+                main.getByRole("link", { name: "GitHub" })
+            ).toHaveAttribute(
+                "href",
+                `https://github.com/masomh-personal/${library.name}`
+            );
+            await expect(
+                main.getByRole("link", { name: "npm" })
+            ).toHaveAttribute(
+                "href",
+                `https://www.npmjs.com/package/${library.name}`
+            );
+            await expect(
+                main.getByRole("link", { name: "Read the full story" })
+            ).toHaveAttribute("href", `/projects/${library.name}/case-study`);
+            await expect(main.getByRole("tablist")).toHaveCount(0);
 
-        // Flagship demo 3: Prefix Routing (v2 RadixTree)
-        await page.getByRole("tab", { name: "Prefix Routing" }).click();
-        await expect(
-            page.getByRole("heading", { level: 3, name: "RadixTree" })
-        ).toBeVisible();
-        await expect(
-            page.getByText(/\/api\/v2\/users -> users-v2/)
-        ).toBeVisible();
-
-        // Flagship demo 4: Interval Tree (v2)
-        await page.getByRole("tab", { name: "Interval Tree" }).click();
-        await expect(
-            page.getByRole("heading", { level: 3, name: "IntervalTree" })
-        ).toBeVisible();
-
-        // Flagship demo 5: Probabilistic (v2 CountMinSketch + BloomFilter)
-        await page.getByRole("tab", { name: "Probabilistic" }).click();
-        await expect(
-            page.getByRole("heading", {
-                level: 3,
-                name: "CountMinSketch & BloomFilter",
-            })
-        ).toBeVisible();
-
-        // Searchable & expandable API Catalog
-        await expect(
-            page.getByRole("heading", { level: 2, name: "API Catalog" })
-        ).toBeVisible();
-        const filterInput = page.getByRole("searchbox", {
-            name: /Filter structures/i,
+            await assertNoHorizontalOverflow(page);
         });
-        await filterInput.fill("BiMap");
-        await expect(page.getByText("stellar-ds/bi-map")).toBeVisible();
-        await expect(page.getByText("stellar-ds/lru-cache")).toHaveCount(0);
-        await page.getByRole("button", { name: /BiMap/i }).click();
-        await expect(page.getByText(/When to use it/i)).toBeVisible();
-
-        await assertNoHorizontalOverflow(page);
-    });
-
-    test("renders /projects/stellar-time with slim header, 5 flagship demos, and searchable 12-subpath catalog", async ({
-        page,
-    }) => {
-        await page.goto("/projects/stellar-time");
-
-        await expect(
-            page.getByRole("heading", { level: 1, name: "stellar-time" })
-        ).toBeVisible();
-
-        // Flagship demo 1: DST Traps
-        await expect(
-            page.getByRole("heading", {
-                level: 3,
-                name: "DST Wall-Clock Classification",
-            })
-        ).toBeVisible();
-        await expect(
-            page.getByText('status: "skipped"', { exact: true })
-        ).toBeVisible();
-
-        await page.getByRole("button", { name: /Fall-Back Fold/i }).click();
-        await expect(page.getByText('status: "ambiguous"')).toBeVisible();
-
-        // Flagship demo 2: Free-Busy & v2 eachInterval
-        await page.getByRole("tab", { name: "Free-Busy" }).click();
-        await expect(
-            page.getByText(/subtractAll\(work, booked\)/i)
-        ).toBeVisible();
-        await expect(page.getByText(/2026-02-28 → 2026-03-31/)).toBeVisible();
-
-        // Flagship demo 3: Business SLA (v2 subtractBusinessHours & nextWorkingTime)
-        await page.getByRole("tab", { name: "Business SLA" }).click();
-        await expect(page.getByText(/SLA Due/i)).toBeVisible();
-        await expect(page.getByText(/v2 subtractBusinessHours/i)).toBeVisible();
-
-        // Flagship demo 4: RRULE & Cron (v2 Vixie AND)
-        await page.getByRole("tab", { name: "RRULE & Cron" }).click();
-        await expect(page.getByText(/toRRule\(rule\):/i)).toBeVisible();
-
-        // Flagship demo 5: Format & Calendar (strict parse + v2 localeWeekSettings + formatCalendarRelative)
-        await page.getByRole("tab", { name: "Format & Calendar" }).click();
-        await expect(page.getByText(/Rejected with RangeError/i)).toBeVisible();
-        await expect(page.getByText(/FY2027 Q1/i).first()).toBeVisible();
-
-        // Searchable API Catalog
-        const filterInput = page.getByRole("searchbox", {
-            name: /Filter modules/i,
-        });
-        await filterInput.fill("probe");
-        await expect(page.getByText("stellar-time/probe")).toBeVisible();
-        await expect(page.getByText("stellar-time/cron")).toHaveCount(0);
-
-        await assertNoHorizontalOverflow(page);
-    });
+    }
 
     test("switches between stellar-ds and stellar-time in blog SidebarProjectPromo", async ({
         page,

@@ -2,6 +2,25 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## [4.16.0] - 2026-12-25
+
+### Added
+
+- Show each library's own logo on its cards, pages, case studies and the blog sidebar.
+
+### Changed
+
+- Replace the library demos and API catalogs with short pages that say why each library exists and what it's for, with tested examples and links to the docs.
+- Explain each library on the home and Projects cards.
+- Use one content width on every page, with the back button beside the title.
+- Upgrade `stellar-ds` and `stellar-time` to 2.3.0.
+
+### Removed
+
+- Remove the `temporal-polyfill` dependency, which only the demos used.
+
+[Full Changelog](https://github.com/masomh-personal/hamadeh-dev/compare/v4.15.1...v4.16.0)
+
 ## [4.15.1] - 2026-12-25
 
 ### Maintenance

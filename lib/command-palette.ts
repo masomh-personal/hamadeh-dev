@@ -104,8 +104,8 @@ export const DEFAULT_COMMAND_PAGES: readonly CommandIndexPageEntry[] = [
     {
         href: "/projects",
         title: "Projects",
-        subtitle: "Shipped open-source TypeScript libraries and workbenches",
-        keywords: ["projects", "open-source", "libraries", "work", "showcase"],
+        subtitle: "Shipped open-source TypeScript libraries",
+        keywords: ["projects", "open-source", "libraries", "work"],
     },
     {
         href: "/blog",
@@ -202,10 +202,7 @@ export function buildCommandItems(
             title: project.name,
             subtitle: project.tagline,
             href: project.href ?? "/projects",
-            keywords: [
-                project.slug,
-                ...project.focusAreas.map((area) => area.toLowerCase()),
-            ],
+            keywords: [project.slug, ...project.keywords],
         }));
 
     const projectItems: CommandItem[] = projects.map((project) => ({
@@ -216,7 +213,7 @@ export function buildCommandItems(
         href: project.href,
         action: "navigate",
         keywords: project.keywords,
-        meta: "Showcase",
+        meta: "Library",
         priority: 100,
     }));
 

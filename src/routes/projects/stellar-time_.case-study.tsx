@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ProjectCaseStudy } from "@/components/projects/ProjectCaseStudy";
 import { ActionChip } from "@/components/ui";
+import { STELLAR_TIME } from "@/lib/projects";
 import { buildPageHead } from "@/lib/site";
 
 const title = "Why I built stellar-time";
@@ -22,10 +23,11 @@ function StellarTimeCaseStudy(): React.ReactElement {
         <ProjectCaseStudy
             title={title}
             description={description}
+            logo={STELLAR_TIME.logo}
             actions={
                 <>
                     <ActionChip href="/projects/stellar-time" accent="primary">
-                        Try the DST demo
+                        See examples
                     </ActionChip>
                     <ActionChip
                         href="https://stellar-time.hamadeh.dev"
@@ -97,8 +99,7 @@ function StellarTimeCaseStudy(): React.ReactElement {
                 The catch is that your runtime needs Temporal. I left the
                 polyfill out of stellar-time so apps that already have native
                 support don’t have to ship it. That puts the compatibility check
-                on the app. The playground on this site does exactly that and
-                loads the polyfill only if your browser needs it.
+                on the app.
             </p>
         </ProjectCaseStudy>
     );

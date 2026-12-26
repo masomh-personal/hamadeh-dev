@@ -4,49 +4,20 @@ import {
     HiBookOpen,
     HiCheck,
     HiClipboardCopy,
-    HiClock,
-    HiCube,
 } from "react-icons/hi";
 import { ActionChip } from "@/components/ui";
-import { getProjectBySlug } from "@/lib/projects";
+import {
+    getLibraryProjects,
+    type LibraryProject,
+    STELLAR_DS,
+} from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
 interface SidebarProjectPromoProps {
     accent?: "primary" | "secondary";
 }
 
-type PromoSlug = "stellar-ds" | "stellar-time";
-
-const PROMO_META: Record<
-    PromoSlug,
-    {
-        shortLabel: string;
-        subtitle: string;
-        blurb: string;
-        defaultInstall: string;
-        defaultHref: string;
-        icon: typeof HiCube;
-    }
-> = {
-    "stellar-ds": {
-        shortLabel: "stellar-ds",
-        subtitle: "27 TypeScript DS · 0 deps",
-        blurb: "Pure-ESM, tree-shakeable data structures built for Node, Bun, and browsers.",
-        defaultInstall: "bun add stellar-ds",
-        defaultHref: "/projects/stellar-ds",
-        icon: HiCube,
-    },
-    "stellar-time": {
-        shortLabel: "stellar-time",
-        subtitle: "12 Temporal Modules · 0 deps",
-        blurb: "DST-safe formatting, intervals, business SLAs, RRULEs, and cron on Stage 4 Temporal.",
-        defaultInstall: "bun add stellar-time",
-        defaultHref: "/projects/stellar-time",
-        icon: HiClock,
-    },
-};
-
-const PROMO_SLUGS: readonly PromoSlug[] = ["stellar-ds", "stellar-time"];
+const PROMO_PROJECTS = getLibraryProjects();
 
 /**
  * Compact dual-library editorial CTA rendered beneath the "On This Page"
@@ -56,7 +27,8 @@ const PROMO_SLUGS: readonly PromoSlug[] = ["stellar-ds", "stellar-time"];
 export function SidebarProjectPromo(
     _props: SidebarProjectPromoProps
 ): React.ReactElement | null {
-    const [activeSlug, setActiveSlug] = useState<PromoSlug>("stellar-ds");
+    const [activeProject, setActiveProject] =
+        useState<LibraryProject>(STELLAR_DS);
     const [copied, setCopied] = useState(false);
     const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
         undefined
@@ -70,17 +42,10 @@ export function SidebarProjectPromo(
         };
     }, []);
 
-    const project = getProjectBySlug(activeSlug);
-    if (!project) {
-        return null;
-    }
+    const installCmd = activeProject.installCommand;
 
-    const meta = PROMO_META[activeSlug];
-    const Icon = meta.icon;
-    const installCmd = project.installCommand ?? meta.defaultInstall;
-
-    const handleSelectSlug = (slug: PromoSlug): void => {
-        setActiveSlug(slug);
+    const handleSelectProject = (project: LibraryProject): void => {
+        setActiveProject(project);
         setCopied(false);
     };
 
@@ -118,15 +83,15 @@ export function SidebarProjectPromo(
                 aria-label="Switch open-source library"
                 className="mt-2.5 grid grid-cols-2 gap-1 rounded-md border border-(--border) bg-surface-bar p-0.5"
             >
-                {PROMO_SLUGS.map((slug) => {
-                    const isActive = activeSlug === slug;
+                {PROMO_PROJECTS.map((project) => {
+                    const isActive = activeProject.slug === project.slug;
                     return (
                         <button
-                            key={slug}
+                            key={project.slug}
                             type="button"
                             role="tab"
                             aria-selected={isActive}
-                            onClick={() => handleSelectSlug(slug)}
+                            onClick={() => handleSelectProject(project)}
                             className={cn(
                                 "cursor-pointer truncate rounded px-1.5 py-1 font-mono text-[0.625rem] font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60",
                                 isActive
@@ -134,7 +99,7 @@ export function SidebarProjectPromo(
                                     : "border border-transparent text-content-muted hover:text-heading"
                             )}
                         >
-                            {PROMO_META[slug].shortLabel}
+                            {project.name}
                         </button>
                     );
                 })}
@@ -145,20 +110,20 @@ export function SidebarProjectPromo(
                     aria-hidden="true"
                     className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-(--border) bg-(--surface-overlay) text-primary"
                 >
-                    <Icon className="h-3.5 w-3.5" />
+                    <img
+                        src={activeProject.logo}
+                        alt=""
+                        width={18}
+                        height={18}
+                    />
                 </span>
-                <div className="min-w-0">
-                    <p className="font-heading truncate text-sm font-bold text-heading">
-                        {project.name}
-                    </p>
-                    <p className="font-mono text-[0.625rem] text-content-muted">
-                        {meta.subtitle}
-                    </p>
-                </div>
+                <p className="font-heading min-w-0 truncate text-sm font-bold text-heading">
+                    {activeProject.name}
+                </p>
             </div>
 
             <p className="text-content-muted mt-2.5 text-xs leading-relaxed">
-                {meta.blurb}
+                {activeProject.tagline}
             </p>
 
             <div className="mt-3 flex items-center justify-between gap-1.5 rounded-md border border-(--border) bg-surface-bar px-2 py-1.5 font-mono text-[0.65rem] text-heading">
@@ -169,7 +134,7 @@ export function SidebarProjectPromo(
                     aria-label={
                         copied
                             ? "Copied install command"
-                            : `Copy ${project.name} install command`
+                            : `Copy ${activeProject.name} install command`
                     }
                     className="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded border border-transparent text-content-muted transition-colors hover:border-(--border-strong) hover:text-heading focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
                 >
@@ -189,30 +154,28 @@ export function SidebarProjectPromo(
 
             <div className="mt-3 flex flex-col gap-2">
                 <ActionChip
-                    href={project.href ?? meta.defaultHref}
+                    href={activeProject.href}
                     accent="primary"
                     className="w-full justify-center text-[0.7rem]"
                 >
-                    Try Live Lab
+                    Learn more
                 </ActionChip>
-                {project.docsUrl ? (
-                    <a
-                        href={project.docsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap py-1 font-mono text-[0.6875rem] text-content-muted no-underline transition-colors hover:text-primary hover:no-underline focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
-                    >
-                        <HiBookOpen
-                            aria-hidden="true"
-                            className="h-3.5 w-3.5 shrink-0"
-                        />
-                        <span>API Docs</span>
-                        <HiArrowRight
-                            aria-hidden="true"
-                            className="h-3 w-3 shrink-0 opacity-75"
-                        />
-                    </a>
-                ) : null}
+                <a
+                    href={activeProject.docsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap py-1 font-mono text-[0.6875rem] text-content-muted no-underline transition-colors hover:text-primary hover:no-underline focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
+                >
+                    <HiBookOpen
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 shrink-0"
+                    />
+                    <span>API Docs</span>
+                    <HiArrowRight
+                        aria-hidden="true"
+                        className="h-3 w-3 shrink-0 opacity-75"
+                    />
+                </a>
             </div>
         </aside>
     );

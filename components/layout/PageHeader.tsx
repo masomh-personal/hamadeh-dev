@@ -4,6 +4,8 @@ import { sections, type SiteSection } from "./sections";
 
 interface PageHeaderProps {
     section?: SiteSection;
+    /** Image path shown beside the title instead of the section icon */
+    logo?: string;
     /** Monospace eyebrow kicker rendered above the title */
     eyebrow?: string;
     /** Main page title (h1) */
@@ -18,8 +20,10 @@ interface PageHeaderProps {
     titleSize?: "default" | "large";
     /** Extra class for the description paragraph */
     descriptionClassName?: string;
-    /** Whether to show the Back to Home link (default true) */
+    /** Whether to show the back link (default true) */
     showBackLink?: boolean;
+    /** Where the back link goes (default Home) */
+    backLink?: { href: string; label: string };
     /** Optional actions (e.g. buttons/links). Rendered below the description inside the main content flow. */
     actions?: React.ReactNode;
     /** Whether to render a subtle divider below the header content */
@@ -34,6 +38,7 @@ const PAGE_HEADER_BASE_CLASS = "mb-8 md:mb-10";
 
 export function PageHeader({
     section,
+    logo,
     eyebrow,
     title,
     avatar,
@@ -42,6 +47,7 @@ export function PageHeader({
     titleSize = "default",
     descriptionClassName,
     showBackLink = true,
+    backLink = { href: "/", label: "Back to Home" },
     actions,
     showDivider = false,
 }: PageHeaderProps) {
@@ -61,19 +67,17 @@ export function PageHeader({
                         "flex items-center gap-3 text-center md:text-left"
                     )}
                 >
-                    {Icon && (
+                    {logo ? (
+                        <img src={logo} alt="" width={40} height={40} />
+                    ) : Icon ? (
                         <span className="section-icon" aria-hidden="true">
                             <Icon className="size-5" />
                         </span>
-                    )}
+                    ) : null}
                     {title}
                 </h1>
                 {showBackLink ? (
-                    <BackButton
-                        href="/"
-                        label="Back to Home"
-                        className="shrink-0"
-                    />
+                    <BackButton {...backLink} className="shrink-0" />
                 ) : null}
             </div>
             {description != null && (

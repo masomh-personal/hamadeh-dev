@@ -102,17 +102,17 @@ export async function loadProblemDetailData(
     return mod.default;
 }
 
-export interface ProjectShowcaseSnippets {
-    demos: Record<string, string>;
-    catalog: Record<string, string>;
+/** Shiki-highlighted source of each example on a library page. */
+export interface LibraryExamplesData {
+    examples: string[];
 }
 
-export async function loadStellarDsSnippets(): Promise<ProjectShowcaseSnippets> {
+export async function loadStellarDsExamples(): Promise<LibraryExamplesData> {
     const mod = await import("../generated/projects/stellar-ds.json");
-    return mod.default as ProjectShowcaseSnippets;
+    return mod.default as LibraryExamplesData;
 }
 
-export async function loadStellarTimeSnippets(): Promise<ProjectShowcaseSnippets> {
+export async function loadStellarTimeExamples(): Promise<LibraryExamplesData> {
     const mod = await import("../generated/projects/stellar-time.json");
-    return mod.default as ProjectShowcaseSnippets;
+    return mod.default as LibraryExamplesData;
 }

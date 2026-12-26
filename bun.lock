@@ -15,10 +15,9 @@
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "react-icons": "^5.7.0",
-        "stellar-ds": "^2.0.2",
-        "stellar-time": "^2.0.2",
+        "stellar-ds": "^2.3.0",
+        "stellar-time": "^2.3.0",
         "tailwind-merge": "^3.7.3",
-        "temporal-polyfill": "^1.0.9",
         "valibot": "^1.6.0",
       },
       "devDependencies": {
@@ -763,9 +762,9 @@
 
     "srvx": ["srvx@1.0.11", "", { "bin": { "srvx": "./bin/srvx.mjs" } }, "sha512-EiQ9BorpHby+cp3qjYhQ/zIV4TYW7MrFqj20c64nkpScOpSC5Vx66kvmonm61q4oWm3dlk94KpWFntbo9sLVmg=="],
 
-    "stellar-ds": ["stellar-ds@2.0.2", "", {}, "sha512-goOLIkl2WrHD0RvqROmTIV6E7wkuJlpACYrg/ll6MDiosOINP6VxuX7h8SxEl3aWagaAiQ6tM9Jm2T5GM6uydA=="],
+    "stellar-ds": ["stellar-ds@2.3.0", "", {}, "sha512-LtlHt8W7rsOB9iZ+frJfj1c/wNkYlGysNKPxpKzZazUuyZRzqVdy04b4XQeCSxpMGJy2qNV1t6ayEqAGSRL13g=="],
 
-    "stellar-time": ["stellar-time@2.0.2", "", {}, "sha512-dSbXyMEAKxmP508X/Dro50WhvlMfz0Zo460pMqT4TW2Bq+qZbMoMnwFNwyI0lJ+XGOhkWFpR6uiNR0cB2taKVA=="],
+    "stellar-time": ["stellar-time@2.3.0", "", {}, "sha512-sNNHERjdjDdV3DWhK2gR+QVBBCBhvqjzNlIWS1SYW0TRWHX7z/I5nSxb7cPXwJkhtKXYoig/vh8pJGN4LlL9tw=="],
 
     "string.prototype.codepointat": ["string.prototype.codepointat@0.2.1", "", {}, "sha512-2cBVCj6I4IOvEnjgO/hWqXjqBGsY+zwPmHl12Srk9IXSZ56Jwwmy+66XO5Iut/oQVR7t5ihYdLB0GMa4alEUcg=="],
 
@@ -776,12 +775,6 @@
     "tailwindcss": ["tailwindcss@4.3.5", "", {}, "sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ=="],
 
     "tapable": ["tapable@2.3.6", "", {}, "sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA=="],
-
-    "temporal-polyfill": ["temporal-polyfill@1.0.9", "", { "dependencies": { "temporal-spec": "1.0.1", "temporal-utils": "1.0.5" } }, "sha512-DPZZyb4Q8fwVUtWCN0Ugj4ZEHC0BfNHJxqRkNKpCSC9A0m7KowVRBz6mq8SjVvafMG+f7y8uioOICCNmj+j84Q=="],
-
-    "temporal-spec": ["temporal-spec@1.0.1", "", {}, "sha512-wxVoanmDeavXie1vu2JaQ3WIc3JZnWAOYFBsJyATaVsXsycKYUflGsyBmrRSnoCpZJpwPyr38VpgSUlQ8CbFxg=="],
-
-    "temporal-utils": ["temporal-utils@1.0.5", "", {}, "sha512-8gRTzLbYDO3e4riWZ+wbKQ70Q8A5j8EI7fpSPgni151f/dDg26mPwfin1d/xk0TssDGuPE3hNfUwWsZf9DZi3A=="],
 
     "tiny-inflate": ["tiny-inflate@1.0.3", "", {}, "sha512-pkY1fj1cKHb2seWDy0B16HeWyczlJA9/WW3u3c4z/NiWDsO3DOU5D7nhTLE9CF0yXv/QZFY7sEJmj24dK+Rrqw=="],
 
