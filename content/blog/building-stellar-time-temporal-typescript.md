@@ -66,7 +66,6 @@ I wanted `stellar-time@1.0.1` running in real code on `hamadeh.dev`, not just in
 
 1. **Build-time RSS and sitemap dates.** The static asset generator runs in Bun (which has native Stage 4 `Temporal`), using `stellar-time/parse` and `stellar-time/format` to emit `<pubDate>` in `rss.xml` and `<lastmod>` in `sitemap.xml` with zero client bundle cost.
 2. **Chronological post sorting.** Homepage recency selection compares `publishedAt` dates through `stellar-time/compare` (`compareTemporal`) instead of raw string comparison.
-3. **A live browser playground for all 12 subpaths.** Over on the [`stellar-time` project showcase](/projects/stellar-time), you can test token formatting, strict rollover rejection, `monthGrid` fiscal calendars, DST wall-clock classification, free-busy `subtractAll`, business-hour SLAs, `RRULE` expansion, and cron next runs directly in your browser. It checks `hasTemporalSupport()` first and only lazy-loads `temporal-polyfill` if your browser lacks native Stage 4 `Temporal`.
 
 ## Testing and Honest Tradeoffs
 
@@ -83,4 +82,4 @@ Building `stellar-time` reinforced a few lessons about modern TypeScript librari
 - Surface DST ambiguity and invalid calendar dates explicitly instead of silently rolling them over.
 - Gate polyfills behind runtime capability probes so modern runtimes pay zero overhead.
 
-You can try all 12 modules live in the [interactive `stellar-time` showcase](/projects/stellar-time) or read the full API reference at [stellar-time.hamadeh.dev](https://stellar-time.hamadeh.dev).
+You can see what it's for on the [`stellar-time` project page](/projects/stellar-time) or read the full API reference at [stellar-time.hamadeh.dev](https://stellar-time.hamadeh.dev).

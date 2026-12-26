@@ -15,6 +15,7 @@
  * - src/generated/{home,blog-listing,problems-listing}.json
  * - src/generated/blog/<slug>.json
  * - src/generated/problems/<slug>.json
+ * - src/generated/projects/<slug>.json
  */
 
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -38,13 +39,8 @@ import { getAllBlogPosts, getAllProblems } from "@/lib/mdx";
 import { renderOgImagePng } from "@/lib/og";
 import { getProblemTagCounts } from "@/lib/problem-listing";
 import { splitProblemSections } from "@/lib/problem-markdown";
-import { getProjectRoutes, PROJECTS } from "@/lib/projects";
+import { getLibraryProjects, getProjectRoutes, PROJECTS } from "@/lib/projects";
 import { selectMostRecent } from "@/lib/recent-content";
-import { STELLAR_DS_DEMOS, STELLAR_STRUCTURES } from "@/lib/stellar-ds-catalog";
-import {
-    STELLAR_TIME_DEMOS,
-    STELLAR_TIME_SUBPATHS,
-} from "@/lib/stellar-time-catalog";
 import { absoluteUrl, AUTHOR_EMAIL, AUTHOR_NAME, SITE_NAME } from "@/lib/site";
 import {
     renderMarkdownToHtml,
@@ -53,6 +49,7 @@ import {
 
 const PUBLIC_DIR = join(process.cwd(), "public");
 const GENERATED_DIR = join(process.cwd(), "src", "generated");
+const EXAMPLES_DIR = join(process.cwd(), "lib", "library-examples");
 
 const FEATURED_POST_SLUGS = [
     "system-architecture-in-the-age-of-ai",
@@ -266,10 +263,7 @@ async function generateStaticAssets(): Promise<void> {
             title: project.name,
             subtitle: project.tagline,
             href: project.href ?? "/projects",
-            keywords: [
-                project.slug,
-                ...project.focusAreas.map((area) => area.toLowerCase()),
-            ],
+            keywords: [project.slug, ...project.keywords],
         })),
         posts: posts.map((post) => ({
             slug: post.slug,
@@ -394,62 +388,24 @@ async function generateStaticAssets(): Promise<void> {
                 })
             );
         }),
-        (async () => {
-            const [demoEntries, catalogEntries] = await Promise.all([
-                Promise.all(
-                    STELLAR_DS_DEMOS.map(async (item) => {
-                        const html = await renderMarkdownToHtml(
-                            `\`\`\`typescript\n${item.snippet}\n\`\`\``
-                        );
-                        return [item.id, html] as const;
-                    })
-                ),
-                Promise.all(
-                    STELLAR_STRUCTURES.map(async (item) => {
-                        const html = await renderMarkdownToHtml(
-                            `\`\`\`typescript\n${item.example}\n\`\`\``
-                        );
-                        return [item.id, html] as const;
-                    })
-                ),
-            ]);
-            await writeFileEnsured(
-                GENERATED_DIR,
-                "projects/stellar-ds.json",
-                JSON.stringify({
-                    demos: Object.fromEntries(demoEntries),
-                    catalog: Object.fromEntries(catalogEntries),
+        ...getLibraryProjects().map(async (project) => {
+            const examples = await Promise.all(
+                project.examples.map(async (name) => {
+                    const source = await readFile(
+                        join(EXAMPLES_DIR, `${name}.ts`),
+                        "utf-8"
+                    );
+                    return renderMarkdownToHtml(
+                        `\`\`\`typescript\n${source}\`\`\``
+                    );
                 })
             );
-        })(),
-        (async () => {
-            const [demoEntries, catalogEntries] = await Promise.all([
-                Promise.all(
-                    STELLAR_TIME_DEMOS.map(async (item) => {
-                        const html = await renderMarkdownToHtml(
-                            `\`\`\`typescript\n${item.snippet}\n\`\`\``
-                        );
-                        return [item.id, html] as const;
-                    })
-                ),
-                Promise.all(
-                    STELLAR_TIME_SUBPATHS.map(async (item) => {
-                        const html = await renderMarkdownToHtml(
-                            `\`\`\`typescript\n${item.example}\n\`\`\``
-                        );
-                        return [item.id, html] as const;
-                    })
-                ),
-            ]);
             await writeFileEnsured(
                 GENERATED_DIR,
-                "projects/stellar-time.json",
-                JSON.stringify({
-                    demos: Object.fromEntries(demoEntries),
-                    catalog: Object.fromEntries(catalogEntries),
-                })
+                `projects/${project.slug}.json`,
+                JSON.stringify({ examples })
             );
-        })(),
+        }),
     ]);
 
     const ogJobs: Array<{

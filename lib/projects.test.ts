@@ -22,7 +22,7 @@ describe("projects registry", () => {
             expect(upcoming).toEqual([]);
         });
 
-        test("includes the hub, showcases and case studies in project routes", () => {
+        test("includes the hub, library pages and case studies in project routes", () => {
             const expected = [
                 "/projects",
                 "/projects/stellar-ds",

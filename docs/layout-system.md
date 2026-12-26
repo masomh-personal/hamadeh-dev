@@ -29,7 +29,7 @@ hamadeh.dev uses a consistent layout system with a fixed max-width content conta
 
 ### Standard Max Width
 
-- **Desktop**: `max-w-6xl` (1152px); article pages with a sticky TOC sidebar widen to `max-w-[78rem]`
+- **Desktop**: `max-w-6xl` (1152px) on every page, matching the header and footer. Do not override the width per page; long-form text stays readable by sharing the row with a sidebar
 - **Padding**: `px-6` (24px horizontal padding)
 - **Centering**: `mx-auto` (auto horizontal margins)
 

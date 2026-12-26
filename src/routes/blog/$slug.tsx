@@ -151,7 +151,7 @@ function BlogPostPage(): React.ReactElement {
     );
 
     return (
-        <PageContainer className={hasSidebar ? "max-w-[78rem]" : undefined}>
+        <PageContainer>
             <ReadingProgressBar />
             <JsonLd data={jsonLd} />
 

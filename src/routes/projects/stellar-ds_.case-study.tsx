@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ProjectCaseStudy } from "@/components/projects/ProjectCaseStudy";
 import { ActionChip } from "@/components/ui";
+import { STELLAR_DS } from "@/lib/projects";
 import { buildPageHead } from "@/lib/site";
 
 const title = "Why I built stellar-ds";
@@ -22,10 +23,11 @@ function StellarDsCaseStudy(): React.ReactElement {
         <ProjectCaseStudy
             title={title}
             description={description}
+            logo={STELLAR_DS.logo}
             actions={
                 <>
                     <ActionChip href="/projects/stellar-ds" accent="primary">
-                        Try the cache demo
+                        See examples
                     </ActionChip>
                     <ActionChip
                         href="https://stellar-ds.hamadeh.dev"

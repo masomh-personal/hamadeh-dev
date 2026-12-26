@@ -104,7 +104,19 @@ test.describe("Homepage", () => {
         }
     });
 
-    test("an empty part of a project card opens its showcase, but Copy does not", async ({
+    test("project cards say why each library exists and what it is for", async ({
+        page,
+    }) => {
+        await page.goto("/");
+
+        const card = page
+            .getByRole("article")
+            .filter({ has: page.getByRole("heading", { name: "stellar-ds" }) });
+        await expect(card).toContainText("Java's Collections Framework");
+        await expect(card).toContainText("Spotting overlapping bookings");
+    });
+
+    test("an empty part of a project card opens its page, but Copy does not", async ({
         page,
         context,
     }) => {
@@ -124,11 +136,8 @@ test.describe("Homepage", () => {
         const card = page
             .getByRole("article")
             .filter({ has: page.getByRole("heading", { name: "stellar-ds" }) });
-        await card.scrollIntoViewIfNeeded();
-        const box = await card.boundingBox();
-        expect(box).not.toBeNull();
         // The card's padding holds no content of its own.
-        await page.mouse.click((box?.x ?? 0) + 8, (box?.y ?? 0) + 8);
+        await card.click({ position: { x: 8, y: 8 } });
         await expect(page).toHaveURL(/\/projects\/stellar-ds$/);
     });
 

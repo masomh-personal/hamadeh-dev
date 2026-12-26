@@ -45,7 +45,7 @@ export const Route = createFileRoute("/projects/")({
         buildPageHead({
             title: "Projects",
             description:
-                "Open-source TypeScript libraries and interactive engineering showcases built by Masom Hamadeh, including stellar-ds and stellar-time.",
+                "Open-source TypeScript libraries built by Masom Hamadeh, including stellar-ds and stellar-time.",
             path: "/projects",
         }),
     component: ProjectsPage,
@@ -83,7 +83,7 @@ function ProjectsPage(): React.ReactElement {
                 section="projects"
                 eyebrow="Open Source"
                 title="Projects"
-                description="Open-source libraries and tools I build in the open. Each project focuses on CS fundamentals, clean modern TypeScript syntax, predictable performance, and zero-dependency reliability, with live interactive showcases so you can feel how they behave before installing."
+                description="Open-source libraries and tools I build in the open. Each project focuses on CS fundamentals, clean modern TypeScript syntax, predictable performance, and zero-dependency reliability."
                 showDivider
             />
 

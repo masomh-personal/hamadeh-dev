@@ -134,6 +134,24 @@ describe("Command Palette Engine", () => {
             ).toBe(true);
         });
 
+        test("finds stellar-time by 'temporal' from the built-in projects", () => {
+            const index = buildCommandIndex(buildCommandItems(null));
+
+            const expected = "project:stellar-time";
+            const result = searchCommands(index, "temporal")[0]?.id;
+
+            expect(result).toBe(expected);
+        });
+
+        test("finds stellar-time by the search-only 'wrapper' keyword", () => {
+            const index = buildCommandIndex(buildCommandItems(null));
+
+            const expected = "project:stellar-time";
+            const result = searchCommands(index, "zero wrapper classes")[0]?.id;
+
+            expect(result).toBe(expected);
+        });
+
         test("returns empty array for non-matching query or non-positive limit", () => {
             const items = buildCommandItems(SAMPLE_PAYLOAD);
             const index = buildCommandIndex(items);

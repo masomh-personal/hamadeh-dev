@@ -4,13 +4,12 @@ import {
     HiBookOpen,
     HiCheck,
     HiClipboardCopy,
-    HiClock,
     HiCube,
     HiSparkles,
     HiTerminal,
 } from "react-icons/hi";
 import { SiGithub } from "react-icons/si";
-import { ContentMetadata } from "@/components/ContentMetadata";
+import { InlineCodeText } from "@/components/projects/InlineCodeText";
 import { ActionChip, Badge } from "@/components/ui";
 import { handleCardSpotlightMove } from "@/components/ui/component-utils";
 import type { ProjectEntry, ProjectStatus } from "@/lib/projects";
@@ -105,8 +104,13 @@ export function ProjectCard({
                     >
                         {isUpcoming ? (
                             <HiSparkles className="h-4 w-4" />
-                        ) : project.slug === "stellar-time" ? (
-                            <HiClock className="h-5 w-5" />
+                        ) : project.logo ? (
+                            <img
+                                src={project.logo}
+                                alt=""
+                                width={24}
+                                height={24}
+                            />
                         ) : (
                             <HiCube className="h-5 w-5" />
                         )}
@@ -132,7 +136,7 @@ export function ProjectCard({
                             />
                         </div>
                         <p className="text-content-muted mt-1 text-sm leading-relaxed">
-                            {compact ? project.compactSummary : project.tagline}
+                            {project.tagline}
                         </p>
                     </div>
                 </div>
@@ -141,52 +145,32 @@ export function ProjectCard({
             <div className="hairline-divider my-4" />
 
             <div className="flex flex-1 flex-col gap-4">
-                {!compact ? (
-                    <p className="text-content text-sm leading-relaxed sm:text-base">
-                        {project.summary}
+                {project.story ? (
+                    <p className="text-sm leading-relaxed text-content">
+                        <InlineCodeText text={project.story} />
                     </p>
                 ) : null}
 
-                {project.stats ? (
-                    <dl className="grid grid-cols-[1fr_1.15fr_1fr] divide-x divide-(--border) py-1 text-center sm:grid-cols-3">
-                        {project.stats.map(({ label, value }) => (
-                            <div
-                                key={label}
-                                className="flex flex-col gap-1 px-1"
-                            >
-                                <dt className="text-xs leading-snug text-balance text-content-muted sm:text-sm">
-                                    {label}
-                                </dt>
-                                <dd className="order-first font-heading text-lg font-extrabold text-(--card-accent) tabular-nums sm:text-xl">
-                                    {value}
-                                </dd>
-                            </div>
-                        ))}
-                    </dl>
-                ) : null}
-
-                {!compact ? (
-                    <>
-                        <ul className="text-content space-y-2 text-sm">
-                            {project.highlights.map((highlight) => (
+                {project.uses ? (
+                    <div>
+                        <p className="font-mono text-xs font-bold uppercase tracking-wider text-content-muted">
+                            What it&apos;s for
+                        </p>
+                        <ul className="mt-2 space-y-1.5 text-sm text-content">
+                            {project.uses.map((use) => (
                                 <li
-                                    key={highlight}
+                                    key={use}
                                     className="flex items-start gap-2.5"
                                 >
                                     <span
                                         aria-hidden="true"
                                         className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--card-accent)"
                                     />
-                                    <span>{highlight}</span>
+                                    <span>{use}</span>
                                 </li>
                             ))}
                         </ul>
-
-                        <ContentMetadata
-                            label="Project features"
-                            items={project.focusAreas}
-                        />
-                    </>
+                    </div>
                 ) : null}
 
                 {project.installCommand ? (
@@ -247,7 +231,7 @@ export function ProjectCard({
                             accent={project.accent}
                             className="relative z-10 col-span-2"
                         >
-                            Interactive Showcase
+                            Learn more
                         </ActionChip>
                     ) : null}
                     {!compact && project.caseStudyHref ? (
@@ -295,8 +279,8 @@ export function ProjectCard({
             ) : (
                 <div className="mt-5 border-t border-(--border) pt-4">
                     <p className="font-mono text-xs text-content-muted">
-                        In design &amp; prototyping. Interactive showcase and
-                        npm release coming soon.
+                        In design &amp; prototyping. Project page and npm
+                        release coming soon.
                     </p>
                 </div>
             )}

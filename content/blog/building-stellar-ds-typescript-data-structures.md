@@ -58,7 +58,6 @@ So on this site, I put `stellar-ds` to work in two places right away:
 
 1. **Prefix autocomplete on `/blog` and `/practice`.** Both search inputs build a `TrieMap` from titles and tags so prefix suggestions resolve in O(m + k) as you type.
 2. **Bounded client caching.** The search index loader uses `LRUCache` instead of an unbounded `Map` so client memory stays capped by design.
-3. **An interactive playground for all 18 structures.** Over on the [`stellar-ds` project showcase](/projects/stellar-ds), every structure runs live in the browser directly from its ESM subpath export. You can watch `LRUCache` and `LFUCache` react side-by-side to scan pollution, trace Dijkstra on a weighted service graph, tune a `BloomFilter`, or tweak a `SegmentTree` range query in real time.
 
 Running the published `stellar-ds@1.0.1` package inside a real TanStack Start + Vite 8 + TypeScript 7 app immediately validated package exports, `.d.ts` resolution, and tree-shaking in a way unit tests alone never fully capture.
 
@@ -77,4 +76,4 @@ Building `stellar-ds` sharpened how I think about API boundaries, package hygien
 - Compose higher-level structures (`Queue`, `TreeSet`, `BloomFilter`, `LFUCache`, `dijkstra`) from smaller primitives instead of duplicating logic.
 - Test your library inside a real app from the packed tarball before calling it ready.
 
-If you want to poke at all 18 structures live in the browser, head over to the [interactive `stellar-ds` showcase](/projects/stellar-ds) or browse the [full documentation](https://stellar-ds.hamadeh.dev).
+If you want to see what it's for, start with the [`stellar-ds` project page](/projects/stellar-ds) or browse the [full documentation](https://stellar-ds.hamadeh.dev).
