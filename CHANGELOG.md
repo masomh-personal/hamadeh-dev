@@ -2,7 +2,16 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
-## [4.16.1] - 2026-12-26
+## [4.16.1] - 2026-12-27
+
+### Security
+
+- Remove unsafe link and image URLs, such as `javascript:`, from compiled Markdown.
+
+### Added
+
+- License the code under MIT. Writing, photos, and branding stay all rights reserved.
+- Include the SIL Open Font License text with the Hasklig font files.
 
 ### Documentation
 

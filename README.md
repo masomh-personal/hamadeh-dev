@@ -151,4 +151,6 @@ Every variable is optional. Copy `.env.local.example` to `.env.local` to overrid
 
 [hamadeh.dev/about](https://hamadeh.dev/about) · [LinkedIn](https://www.linkedin.com/in/masomh/) · [GitHub](https://github.com/masomh-personal)
 
-© Masom Hamadeh. All rights reserved.
+## License
+
+The code is released under the [MIT License](LICENSE). Articles, write-ups, photos, and branding are [not covered](content/LICENSE.md) and remain all rights reserved. Bundled fonts keep their own licenses; Hasklig is under the [SIL Open Font License](src/styles/fonts/Hasklig-OFL.txt).
