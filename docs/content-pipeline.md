@@ -63,7 +63,7 @@ A problem post needs a `# Problem` heading: the page layout splits on it.
 - Copy buttons on code blocks and anchor links on `h2` to `h4` headings. `h2` headings form the table of contents.
 - Callouts with `> [!NOTE]`, `TIP`, `IMPORTANT`, `WARNING`, or `CAUTION`.
 - A standalone italic line directly after a table becomes its legend.
-- Raw HTML is dropped. URL schemes are not filtered, so only publish trusted content.
+- Raw HTML is dropped. Links may use `http`, `https`, `mailto`, or a relative URL, and images `http`, `https`, or a relative one. Other URLs are removed, leaving the text.
 
 ## Compilation
 

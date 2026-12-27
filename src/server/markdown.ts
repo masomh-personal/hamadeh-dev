@@ -66,6 +66,14 @@ const SHIKI_CONTRAST_OVERRIDES: Record<string, string> = {
 
 const HEADING_TAGS = new Set(["h2", "h3", "h4"]);
 
+const SAFE_URL_PROTOCOLS = [
+    ["href", new Set(["http:", "https:", "mailto:"])],
+    ["src", new Set(["http:", "https:"])],
+] as const;
+
+// Lets relative URLs be checked; it never appears in the output.
+const URL_CHECK_BASE = "https://relative.invalid";
+
 const CALLOUT_ALERTS = {
     NOTE: { label: "Note", accent: "primary" },
     TIP: { label: "Tip", accent: "secondary" },
@@ -119,6 +127,27 @@ function extractCodeLanguage(preNode: Element): string | undefined {
           : "";
     const match = /\blanguage-(\w+)\b/.exec(classes);
     return match?.[1] && match[1] !== "text" ? match[1] : undefined;
+}
+
+function isSafeUrl(url: string, protocols: ReadonlySet<string>): boolean {
+    try {
+        return protocols.has(new URL(url, URL_CHECK_BASE).protocol);
+    } catch {
+        return false;
+    }
+}
+
+function rehypeSafeUrls() {
+    return (tree: Root): void => {
+        visit(tree, "element", (node: Element) => {
+            for (const [property, protocols] of SAFE_URL_PROTOCOLS) {
+                const url = node.properties[property];
+                if (typeof url === "string" && !isSafeUrl(url, protocols)) {
+                    delete node.properties[property];
+                }
+            }
+        });
+    };
 }
 
 function rehypeHeadingAnchors() {
@@ -605,6 +634,7 @@ function createProcessor() {
         .use(remarkParse)
         .use(remarkGfm)
         .use(remarkRehype)
+        .use(rehypeSafeUrls)
         .use(rehypeHeadingAnchors)
         .use(rehypeShiki, {
             themes: {
@@ -652,8 +682,8 @@ function getProcessor() {
 }
 
 /**
- * Compiles Markdown into sanitized, dual-theme Shiki-highlighted HTML with
- * heading anchors, double-bezel code frames, rounded table frames, and
+ * Compiles Markdown into sanitized (no raw HTML or unsafe URL schemes),
+ * dual-theme Shiki-highlighted HTML with heading anchors, double-bezel code frames, rounded table frames, and
  * accent-tinted callouts, and extracts top-level `h2` headings for TOC rails.
  */
 export async function renderMarkdownWithHeadings(

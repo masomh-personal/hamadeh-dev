@@ -76,3 +76,54 @@ describe("renderMarkdownToHtml", () => {
         expect(quoteHtml).toContain('data-accent="violet"');
     });
 });
+
+describe("URL scheme filtering", () => {
+    describe("Basics", () => {
+        test("keeps web, mail, relative and fragment links", async () => {
+            const expected = [
+                "https://example.com",
+                "http://example.com",
+                "mailto:hi@example.com",
+                "/blog",
+                "../about",
+                "#summary",
+            ];
+            const result = await renderMarkdownToHtml(
+                expected.map((url) => `[link](${url})`).join(" ")
+            );
+
+            for (const url of expected) {
+                expect(result).toContain(`href="${url}"`);
+            }
+        });
+
+        test("removes script and data URLs but keeps the text", async () => {
+            const expected = '<p><a>run</a> <img alt="pixel"></p>';
+            const result = await renderMarkdownToHtml(
+                "[run](javascript:alert(1)) ![pixel](data:text/html,x)"
+            );
+
+            expect(result).toBe(expected);
+        });
+    });
+
+    describe("Edge Cases", () => {
+        test("catches disguised, autolinked and referenced schemes", async () => {
+            const expected = /(?:href|src)=/;
+            const result = await renderMarkdownToHtml(
+                [
+                    "[a](JaVaScRiPt:alert(1))",
+                    "[b](&#106;avascript:alert(1))",
+                    "<javascript:alert(1)>",
+                    "[c][ref]",
+                    "[d](vbscript:msgbox)",
+                    "![e](mailto:hi@example.com)",
+                    "",
+                    "[ref]: javascript:alert(1)",
+                ].join("\n")
+            );
+
+            expect(result).not.toMatch(expected);
+        });
+    });
+});
