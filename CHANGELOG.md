@@ -2,6 +2,20 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## [4.17.0] - 2026-12-27
+
+### Added
+
+- Show each use on the `stellar-ds` and `stellar-time` pages as a scenario: the structure or function, what you'd do without it, and a tested example.
+- Add examples for prefix search, overlapping bookings, recurring schedules, and the repeated hour when clocks change.
+
+### Changed
+
+- Redesign both library pages with a summary of what each package guarantees, a longer story, and a closing link to the docs.
+- State on the `stellar-time` page that it needs `Temporal`, built in or polyfilled.
+
+[Full Changelog](https://github.com/masomh-personal/hamadeh-dev/compare/v4.16.1...v4.17.0)
+
 ## [4.16.1] - 2026-12-27
 
 ### Security

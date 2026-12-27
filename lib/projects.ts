@@ -26,6 +26,44 @@ export interface ProjectEntry {
     story?: string;
 }
 
+/** One problem a library solves, shown with the code that solves it. */
+export interface LibraryScenario {
+    /** The structures or functions the example is about, as imported. */
+    apis: readonly string[];
+    use: string;
+    /** What you would write without the library. */
+    instead: string;
+    /** What the example does. */
+    result: string;
+    note?: string;
+    /** File name in `lib/library-examples/`, without the extension. */
+    example: string;
+}
+
+/** True of every published library. */
+export const LIBRARY_GUARANTEES = [
+    {
+        id: "dependencies",
+        title: "Zero dependencies",
+        detail: "Nothing else comes with it",
+    },
+    {
+        id: "imports",
+        title: "Small imports",
+        detail: "Take only what you use",
+    },
+    {
+        id: "provenance",
+        title: "npm provenance",
+        detail: "Published straight from CI",
+    },
+    {
+        id: "license",
+        title: "MIT licensed",
+        detail: "Free for commercial use",
+    },
+] as const;
+
 /** A published library with its own page. */
 export interface LibraryProject extends ProjectEntry {
     href: string;
@@ -38,9 +76,47 @@ export interface LibraryProject extends ProjectEntry {
     pageTitle: string;
     uses: readonly string[];
     story: string;
-    /** File names in `lib/library-examples/`, without the extension. */
+    /** File names in `lib/library-examples/`, one per scenario. */
     examples: readonly string[];
+    /** Continues `story` on the library page only. May mark code with backticks. */
+    storyDetail: string;
+    /** What a project needs before it can use the library. */
+    requirement?: string;
+    /** One per entry in `uses`, in the same order. */
+    scenarios: readonly LibraryScenario[];
 }
+
+const STELLAR_DS_SCENARIOS: readonly LibraryScenario[] = [
+    {
+        apis: ["LRUCache"],
+        use: "Keeping a cache from growing forever",
+        instead: "Tracking what was used last and evicting by hand.",
+        result: "Ada was read recently, so Alan makes room for Grace.",
+        example: "lru-cache",
+    },
+    {
+        apis: ["PriorityQueue"],
+        use: "Always running the most urgent job first",
+        instead: "Sorting the array again after every insert.",
+        result: "The card is charged before the newsletter goes out.",
+        example: "priority-queue",
+    },
+    {
+        apis: ["RadixTree"],
+        use: "Finding everything that starts with what someone typed",
+        instead: "Checking every key on every keystroke.",
+        result: "Typing “ca” finds the cart and the catalog, not checkout.",
+        note: "The search on this site runs on it. Press ⌘K or Ctrl+K to try it.",
+        example: "prefix-search",
+    },
+    {
+        apis: ["IntervalMultiMap"],
+        use: "Spotting overlapping bookings",
+        instead: "Comparing each new booking with every other one.",
+        result: "A clash is caught, and back-to-back meetings are fine.",
+        example: "overlapping-bookings",
+    },
+];
 
 export const STELLAR_DS: LibraryProject = {
     slug: "stellar-ds",
@@ -64,15 +140,45 @@ export const STELLAR_DS: LibraryProject = {
         "slsa provenance",
     ],
     pageTitle: "stellar-ds: Typed Data Structures for TypeScript",
-    uses: [
-        "Keeping a cache from growing forever",
-        "Always running the most urgent job first",
-        "Finding everything that starts with what someone typed",
-        "Spotting overlapping bookings",
-    ],
+    uses: STELLAR_DS_SCENARIOS.map((scenario) => scenario.use),
     story: "`Array`, `Map` and `Set` cover most of what I need. Then a cache needs a size limit, and suddenly I'm writing an eviction policy in the middle of a feature about user profiles. I missed having something like Java's Collections Framework in TypeScript, so I built it.",
-    examples: ["lru-cache", "priority-queue"],
+    storyDetail:
+        "The bar for adding a structure is one question: when would I actually use this at work? If I couldn't answer it, it stayed out. I also wanted swapping one for another to be easy, so moving from an LRU cache to an LFU one keeps the same `get` and `set` calls.",
+    examples: STELLAR_DS_SCENARIOS.map((scenario) => scenario.example),
+    scenarios: STELLAR_DS_SCENARIOS,
 };
+
+const STELLAR_TIME_SCENARIOS: readonly LibraryScenario[] = [
+    {
+        apis: ["eachAvailableSlot"],
+        use: "Finding a time everyone is free, across time zones",
+        instead:
+            "Converting every calendar to one time zone and hunting for gaps.",
+        result: "New York and London first overlap at 9:00 New York time.",
+        example: "available-slots",
+    },
+    {
+        apis: ["addBusinessHours"],
+        use: "Promising a reply within four business hours",
+        instead: "Special-casing weekends, holidays and closing time.",
+        result: "A Thursday 4 p.m. ticket is due Monday at noon, after the holiday weekend.",
+        example: "business-hours",
+    },
+    {
+        apis: ["parseRecurrenceSet", "parseCron"],
+        use: "Running recurring meetings and cron jobs",
+        instead: "Expanding repeat rules and cron strings yourself.",
+        result: "The cancelled meeting is skipped, and the job next runs on Monday at 9:00.",
+        example: "recurring-schedules",
+    },
+    {
+        apis: ["classifyWallTime"],
+        use: "Handling the hour that happens twice when clocks change",
+        instead: "Silently getting one of the two, maybe the wrong one.",
+        result: "1:30 comes back as ambiguous, with both options, so you can ask.",
+        example: "repeated-hour",
+    },
+];
 
 export const STELLAR_TIME: LibraryProject = {
     slug: "stellar-time",
@@ -97,14 +203,13 @@ export const STELLAR_TIME: LibraryProject = {
         "slsa provenance",
     ],
     pageTitle: "stellar-time: Scheduling Built on Temporal",
-    uses: [
-        "Finding a time everyone is free, across time zones",
-        "Promising a reply within four business hours",
-        "Running recurring meetings and cron jobs",
-        "Handling the hour that happens twice when clocks change",
-    ],
+    uses: STELLAR_TIME_SCENARIOS.map((scenario) => scenario.use),
     story: "You book a pickup for 1:30 a.m. on the night the clocks go back. Which 1:30 did you mean? `Temporal` gives JavaScript the right building blocks, but I still wanted help with the scheduling questions on top. I also didn't want another date class to convert in and out of.",
-    examples: ["available-slots", "business-hours"],
+    storyDetail:
+        "Most bookings have exactly one right answer. The awkward ones have two, or none, and I don't think a date library should guess for you. `classifyWallTime` tells you which case you've got, and what happens next stays your call.",
+    requirement: "Needs `Temporal`, built into your runtime or polyfilled.",
+    examples: STELLAR_TIME_SCENARIOS.map((scenario) => scenario.example),
+    scenarios: STELLAR_TIME_SCENARIOS,
 };
 
 const LIBRARY_PROJECTS: readonly LibraryProject[] = [STELLAR_DS, STELLAR_TIME];

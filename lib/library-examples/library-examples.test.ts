@@ -3,7 +3,11 @@ import { getLibraryProjects } from "../projects";
 import { firstSlot, slots } from "./available-slots";
 import { replyBy } from "./business-hours";
 import { hasAda, hasAlan } from "./lru-cache";
+import { backToBack, clashes } from "./overlapping-bookings";
+import { matches } from "./prefix-search";
 import { nextJob } from "./priority-queue";
+import { meetings, nextRun } from "./recurring-schedules";
+import { offsets, status } from "./repeated-hour";
 
 describe("library page examples", () => {
     describe("Basics", () => {
@@ -19,6 +23,20 @@ describe("library page examples", () => {
             const result = nextJob;
 
             expect(result).toBe(expected);
+        });
+
+        test("finds only the keys that start with the typed text", () => {
+            const expected = ["Browse catalog", "Open cart"];
+            const result = matches.toSorted();
+
+            expect(result).toEqual(expected);
+        });
+
+        test("flags an overlap but not a back-to-back booking", () => {
+            const expected = { clashes: true, backToBack: false };
+            const result = { clashes, backToBack };
+
+            expect(result).toEqual(expected);
         });
 
         test("finds the first slot when both offices are open", () => {
@@ -63,6 +81,47 @@ describe("library page examples", () => {
     });
 
     describe("Edge Cases", () => {
+        test("reports both readings of the repeated hour", () => {
+            const expected = {
+                status: "ambiguous" as const,
+                offsets: ["-04:00", "-05:00"],
+            };
+            const result = { status, offsets };
+
+            expect(result).toEqual(expected);
+        });
+
+        test("skips the cancelled meeting and the weekend", () => {
+            const expected = {
+                meetings: ["2026-01-06", "2026-02-03", "2026-02-17"],
+                nextRun: "2026-06-15T09:00:00-04:00[America/New_York]",
+            };
+            const result = { meetings, nextRun };
+
+            expect(result).toEqual(expected);
+        });
+
+        test("imports the structure or function each scenario names", async () => {
+            const imports = getLibraryProjects()
+                .flatMap((project) => project.scenarios)
+                .flatMap(({ apis, example }) =>
+                    apis.map((api) => ({ api, example }))
+                );
+            const expected = imports.map(() => true);
+            const result = await Promise.all(
+                imports.map(async ({ api, example }) => {
+                    const source = await Bun.file(
+                        `${import.meta.dir}/${example}.ts`
+                    ).text();
+                    return new RegExp(`import \\{[^}]*\\b${api}\\b`).test(
+                        source
+                    );
+                })
+            );
+
+            expect(result).toEqual(expected);
+        });
+
         test("has a source file for every example a library page lists", async () => {
             const names = getLibraryProjects().flatMap(
                 (project) => project.examples

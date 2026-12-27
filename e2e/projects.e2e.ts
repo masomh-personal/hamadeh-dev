@@ -10,7 +10,12 @@ const LIBRARY_PAGES = [
             "Finding everything that starts with what someone typed",
             "Spotting overlapping bookings",
         ],
-        examples: ["new LRUCache", "new PriorityQueue"],
+        examples: [
+            "new LRUCache",
+            "new PriorityQueue",
+            "new RadixTree",
+            "new IntervalMultiMap",
+        ],
     },
     {
         name: "stellar-time",
@@ -21,7 +26,12 @@ const LIBRARY_PAGES = [
             "Running recurring meetings and cron jobs",
             "Handling the hour that happens twice when clocks change",
         ],
-        examples: ["eachAvailableSlot", "addBusinessHours"],
+        examples: [
+            "eachAvailableSlot",
+            "addBusinessHours",
+            "parseRecurrenceSet",
+            "classifyWallTime",
+        ],
     },
 ];
 
@@ -150,12 +160,14 @@ test.describe("Projects hub and stellar library pages", () => {
                 main.getByRole("heading", { level: 1, name: library.name })
             ).toBeVisible();
             await expect(main.getByText(library.pitch)).toBeVisible();
-            for (const name of ["What it's for", "Why I made it", "Examples"]) {
+            for (const name of ["What it's for", "Why I made it", "Try it"]) {
                 await expect(
                     main.getByRole("heading", { level: 2, name })
                 ).toBeVisible();
             }
-            await expect(main.getByRole("listitem")).toHaveText(library.uses);
+            await expect(main.getByRole("heading", { level: 3 })).toHaveText(
+                library.uses
+            );
 
             const examples = main.locator("pre");
             await expect(examples).toHaveCount(library.examples.length);
