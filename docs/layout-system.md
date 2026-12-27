@@ -10,7 +10,7 @@ hamadeh.dev uses a consistent layout system with a fixed max-width content conta
 ┌─────────────────────────────────────────┐
 │ Header (full-width background)          │
 │  ┌─────────────────────────────────┐   │
-│  │ Logo | 4 Links | Search ⌘K | UI │   │
+│  │ Logo | 5 Links | Search ⌘K | UI │   │
 │  └─────────────────────────────────┘   │
 ├─────────────────────────────────────────┤
 │ Main (full-width background)            │
@@ -64,9 +64,10 @@ hamadeh.dev uses a consistent layout system with a fixed max-width content conta
 
 ## Responsive Behavior
 
-- **Mobile (`< 640px`):** Single-column layout, compact search icon button + `ThemeToggle` + `MobileMenu`
-- **Tablet (`640px – 1024px`):** 2-column grids where appropriate
-- **Desktop (`> 1024px`):** Full `max-w-6xl` layout with sticky sidebar rails on listing and detail routes
+- **Header below `56rem`:** Compact search icon button, `ThemeToggle`, and `MobileMenu` replace the inline links
+- **Small (`< 640px`):** Single-column layout
+- **Medium (`640px – 1024px`):** 2-column grids where appropriate
+- **Large (`≥ 1024px`):** Full `max-w-6xl` layout with sticky sidebar rails on listing and detail routes
 
 ## Related Files
 

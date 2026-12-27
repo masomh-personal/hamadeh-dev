@@ -45,5 +45,14 @@ Keep dependency updates small and easy to review. If an override is needed for a
 security advisory, document why it exists and remove it once upstream dependencies no longer need
 it.
 
+Current exceptions:
+
+- **`postcss-selector-parser` override:** `@tailwindcss/typography` pins a vulnerable version
+  exactly. Remove the override once the plugin depends on a fixed release.
+- **TanStack hold:** `@tanstack/react-router` stays at 1.171.0 and `@tanstack/react-start` at
+  1.170.1, so do not run a plain `bun update`. Newer releases cause React error #418 on unknown URLs
+  ([TanStack/router#9112](https://github.com/TanStack/router/issues/9112)); the 404 tests in
+  `e2e/static-routes.e2e.ts` catch it. Lift the hold once a release fixes it.
+
 The current quality gate intentionally avoids extra permanent tooling unless it pays for itself.
 Use one-off checks like `bunx knip` for cleanup investigations before adding new dev dependencies.

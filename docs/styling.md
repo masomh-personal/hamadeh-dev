@@ -20,7 +20,7 @@ This document is the single source of truth for styling decisions in **hamadeh.d
 
 ## Hybrid Tailwind v4 Architecture (`src/styles/globals.css`)
 
-1. **`@theme`:** Design tokens exposed as Tailwind utilities (`--color-primary`, `--color-secondary`, `--color-tertiary`, `--color-danger`, `--color-surface`, `--color-surface-bar`, `--color-surface-elevated`, `--font-heading`, `--font-body`, `--font-baloo`, `--font-mono`).
+1. **`@theme`:** Design tokens exposed as Tailwind utilities (`--color-primary`, `--color-secondary`, `--color-tertiary`, `--color-violet`, `--color-rose`, `--color-danger`, `--color-surface`, `--color-surface-bar`, `--color-surface-elevated`, `--font-heading`, `--font-body`, `--font-baloo`, `--font-mono`).
 2. **`@layer base`:** `:root` (dark default) and `:root[data-theme="light"]` semantic variables (`--background`, `--heading`, `--foreground`, `--muted-foreground`, `--border`, `--border-subtle`, `--border-strong`, `--specular-top`, `--surface-overlay`, `--shadow-card`, `--shadow-elevated`), subtle ambient canvas, `::selection`, and heading/body font defaults.
 3. **`@utility`:** Composable surface (`surface-card`, `surface-stage`), `hairline-divider`, and quiet clickable `.card-hover` utilities.
 4. **Component JSX:** Local layout, spacing, and composition via `cn()`.
@@ -84,6 +84,5 @@ uvx --from "fonttools[woff]" pyftsubset <in> \
 
 ## Verification Checklist
 
-1. `bun run verify` — `oxfmt`, `tsc --noEmit` (app + tests), `oxlint --deny-warnings`, `content:check`, and `bun test` (including dual-theme WCAG contrast checks).
-2. `bun run build` — generates static assets + full TanStack Start prerender.
-3. `bun run e2e` — Playwright desktop & mobile (`390x844`) suites including `axe-core` WCAG 2.1 AA audits in **both dark and light modes**, command palette checks, typography/SEO guards, and `prefers-reduced-motion`.
+1. `bun run verify` — format check, production build, lint, type check, content check, and `bun test` (including dual-theme WCAG contrast checks).
+2. `bun run e2e` — Playwright desktop & mobile (`390x844`) suites including `axe-core` WCAG 2.1 AA audits in **both dark and light modes**, command palette checks, typography/SEO guards, and `prefers-reduced-motion`.

@@ -2,6 +2,14 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## [4.16.1] - 2026-12-26
+
+### Documentation
+
+- Bring the README and project docs up to date with the current site.
+
+[Full Changelog](https://github.com/masomh-personal/hamadeh-dev/compare/v4.16.0...v4.16.1)
+
 ## [4.16.0] - 2026-12-25
 
 ### Added

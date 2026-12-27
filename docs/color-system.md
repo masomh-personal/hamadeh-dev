@@ -18,7 +18,7 @@ This document explains hamadeh.dev's **Soft Graphite (Dark Default) + Clean Ligh
 
 | Token               | Dark Hex  | Light Hex | Utility / CSS Var                     | Usage                                                  |
 | ------------------- | --------- | --------- | ------------------------------------- | ------------------------------------------------------ |
-| **Canvas**          | `#1f2024` | `#ffffff` | `--background`                        | Page canvas with homepage-only texture                 |
+| **Canvas**          | `#1f2024` | `#ffffff` | `--background`                        | Page canvas behind the site washes and grain           |
 | **Bar**             | `#24252a` | `#f7f8fb` | `bg-surface-bar`                      | Sticky header, footer, inputs, tab lists               |
 | **Surface**         | `#282a30` | `#f7f8fb` | `bg-surface` / `.surface-card`        | Cards and elevated containers (`1px` top specular rim) |
 | **Elevated**        | `#30323a` | `#eef1f6` | `bg-surface-elevated`                 | Elevated controls and stat tiles                       |
@@ -43,7 +43,7 @@ Section icons, navigation, listing spotlights and active topic filters follow th
 | **Primary (Sky)**       | `#8ecae6` (`text-primary`)   | `#2e6a8e` (`text-primary`)   | `#2e6a8e` (`bg-primary-solid`, `5.89:1`)   | Projects, primary CTAs, links                             |
 | **Secondary (Emerald)** | `#95d5b2` (`text-secondary`) | `#286e52` (`text-secondary`) | `#286e52` (`bg-secondary-solid`, `6.10:1`) | Practice, live status, copy confirmation, `easy`          |
 | **Rose**                | `#f5aecb` (`text-rose`)      | `#98365f` (`text-rose`)      | —                                          | Components showcase                                       |
-| **Violet**              | `#c4b5fd` (`text-violet`)    | `#6d48b6` (`text-violet`)    | —                                          | Blog, stellar-time                                        |
+| **Violet**              | `#c4b5fd` (`text-violet`)    | `#6d48b6` (`text-violet`)    | `#6d48b6` (`bg-violet-solid`)              | Blog, stellar-time                                        |
 | **Tertiary (Amber)**    | `#ecc98e` (`text-tertiary`)  | `#824c0f` (`text-tertiary`)  | `#9a5b13` (`bg-tertiary-solid`, `5.41:1`)  | About, inline code, warning callouts, `medium` difficulty |
 | **Danger (Coral)**      | `#f29ca3` (`text-danger`)    | `#9e3540` (`text-danger`)    | `#9e3540` (`bg-danger-solid`, `6.91:1`)    | Destructive actions, errors, `hard` difficulty            |
 
