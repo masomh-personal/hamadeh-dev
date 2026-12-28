@@ -81,6 +81,7 @@ The prerendered HTML is readable on its own; JavaScript adds navigation and inte
 - `vercel.json` sends a Content Security Policy that loads everything from `'self'`, plus HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, and `Permissions-Policy`. `scripts/serve-static.ts` mirrors these locally.
 - `script-src` allows `'unsafe-inline'` for the theme script and TanStack Start's bootstrap scripts.
 - There are no third-party scripts, fonts, or embeds. Adding one means widening the policy on purpose.
+- Vercel Web Analytics counts page views without cookies. It loads from the site's own domain, so the policy needs no exception, and only Vercel production builds include it (`VITE_TRACKS_VISITS` in `vite.config.ts`).
 - Raw HTML in Markdown is dropped. Links keep only `http`, `https`, `mailto`, and relative URLs; images keep only `http`, `https`, and relative ones.
 - `VITE_` variables are public. Never put a secret in one.
 - Problem scaffolding validates fetched data and slugs before writing files.

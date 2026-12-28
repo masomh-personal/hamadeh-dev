@@ -2,6 +2,14 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## [4.18.0] - 2026-12-28
+
+### Added
+
+- Count page views with Vercel Web Analytics, without cookies and on the live site only.
+
+[Full Changelog](https://github.com/masomh-personal/hamadeh-dev/compare/v4.17.0...v4.18.0)
+
 ## [4.17.0] - 2026-12-27
 
 ### Added

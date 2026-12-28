@@ -6,6 +6,7 @@ import {
     Scripts,
     useRouter,
 } from "@tanstack/react-router";
+import { Analytics } from "@vercel/analytics/react";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { HiArrowLeft, HiHome } from "react-icons/hi";
@@ -165,6 +166,7 @@ function RootDocument({
                     isOpen={isCommandPaletteOpen}
                     onOpenChange={setIsCommandPaletteOpen}
                 />
+                {import.meta.env.VITE_TRACKS_VISITS && <Analytics />}
                 <Scripts />
             </body>
         </html>

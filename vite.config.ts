@@ -66,6 +66,10 @@ export default defineConfig({
         tsconfigPaths: true,
     },
     define: {
+        // Only Vercel production serves the analytics script; elsewhere it 404s.
+        "import.meta.env.VITE_TRACKS_VISITS": JSON.stringify(
+            process.env.VERCEL_ENV === "production"
+        ),
         "import.meta.env.VITE_APP_VERSION": JSON.stringify(appVersion),
         "import.meta.env.VITE_GIT_BRANCH": JSON.stringify(branch),
         "import.meta.env.VITE_GIT_SHA": JSON.stringify(sha),
