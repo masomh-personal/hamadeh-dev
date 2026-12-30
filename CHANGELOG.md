@@ -2,6 +2,15 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## [4.19.1] - 2026-12-29
+
+### Maintenance
+
+- Turn off Dependabot version updates. Dependencies are reviewed by hand, and CI still runs `bun audit`.
+- Update Vite, Shiki, Oxlint, Satori and the Radix slot and tabs packages to their latest compatible releases.
+
+[Full Changelog](https://github.com/masomh-personal/hamadeh-dev/compare/v4.19.0...v4.19.1)
+
 ## [4.19.0] - 2026-12-29
 
 ### Added
