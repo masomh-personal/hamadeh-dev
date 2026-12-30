@@ -52,7 +52,7 @@ Output: 9
 
 Start with the one sentence that is the whole problem: the water on top of any bar is capped by `min(maxLeft, maxRight)`, where those are the tallest bars to the left and right of it. Subtract the bar's own height and you have the water it holds.
 
-The brute force version computes those two maxima by scanning outward from every index. That is O(n^2), and at `n = 20000` it is too slow. You can precompute prefix and suffix maxima into two arrays to get O(n) time, but that costs O(n) space.
+The brute force version computes those two maxima by scanning outward from every index. That is O(n²), and at `n = 20000` it is too slow. You can precompute prefix and suffix maxima into two arrays to get O(n) time, but that costs O(n) space.
 
 The two-pointer version gets you O(n) time and O(1) space. Put `left` at the start and `right` at the end, and track the running `maxLeft` and `maxRight` as you walk them toward each other. The trick is deciding which pointer to move.
 

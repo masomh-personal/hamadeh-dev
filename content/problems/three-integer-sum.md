@@ -3,7 +3,7 @@ title: "3Sum"
 slug: "three-integer-sum"
 source: "leetcode"
 difficulty: "medium"
-timeComplexity: "O(n^2)"
+timeComplexity: "O(n²)"
 spaceComplexity: "O(n)"
 excerpt: "Given an integer array, return all unique triplets where the three values sum to zero."
 publishedAt: "2026-05-14"
@@ -46,7 +46,7 @@ Output: [[0,0,0]]
 
 ## Approach
 
-The brute force version checks every possible triplet. That is simple, but it costs O(n^3), which is too slow for `nums.length <= 1000`.
+The brute force version checks every possible triplet. That is simple, but it costs O(n³), which is too slow for `nums.length <= 1000`.
 
 Sorting gives the array structure. Once values are in ascending order, we can fix one value and solve the remaining two-value problem with two pointers.
 
@@ -114,11 +114,11 @@ export function threeSum(nums: number[]): number[][] {
 
 Sorting also gives us a binary search option. We can fix two values, compute the third value needed to reach zero, then binary search the remaining suffix for that target.
 
-That approach is useful to understand because it uses the same sorted-array structure, but it runs in O(n^2 log n). The two-pointer version is better here because each anchor scans the remaining range once, giving O(n^2) time with simpler duplicate handling.
+That approach is useful to understand because it uses the same sorted-array structure, but it runs in O(n² log n). The two-pointer version is better here because each anchor scans the remaining range once, giving O(n²) time with simpler duplicate handling.
 
 ## Complexity
 
-- **Time O(n^2):** sorting costs O(n log n), then each anchor runs a linear two-pointer scan. The O(n^2) scan dominates.
+- **Time O(n²):** sorting costs O(n log n), then each anchor runs a linear two-pointer scan. The O(n²) scan dominates.
 - **Space O(n):** the sorted copy stores all input values. The returned triplets are output space.
 
 ## Test Coverage
@@ -137,4 +137,4 @@ The test suite validates:
 
 ## Wrap Up
 
-3Sum becomes manageable once the array is sorted. Fix one value, solve the remaining pair with two pointers, and skip duplicates at the anchor and pointer levels. That gives a readable O(n^2) solution with unique triplets and no extra serialization step.
+3Sum becomes manageable once the array is sorted. Fix one value, solve the remaining pair with two pointers, and skip duplicates at the anchor and pointer levels. That gives a readable O(n²) solution with unique triplets and no extra serialization step.
