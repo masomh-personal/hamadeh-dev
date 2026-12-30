@@ -163,7 +163,11 @@ test.describe("Homepage", () => {
         ).toBeVisible();
 
         await page.goto("/");
-        await page.getByRole("link", { name: "More about me" }).click();
+        // The section rises 16px as it scrolls in. Scroll first, so the click
+        // is aimed at where the link comes to rest.
+        const aboutLink = page.getByRole("link", { name: "More about me" });
+        await aboutLink.scrollIntoViewIfNeeded();
+        await aboutLink.click();
         await expect(page).toHaveURL(/\/about$/);
         await expect(
             page.getByRole("heading", { level: 1, name: "About Me" })
