@@ -2,7 +2,6 @@ name: CI
 
 on:
     push:
-        branches-ignore: ["dependabot/**"]
     pull_request:
         branches: [main, next-version]
 
