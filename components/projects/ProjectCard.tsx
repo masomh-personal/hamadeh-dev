@@ -40,6 +40,22 @@ const ACCENT_ICON_CLASSES = {
     tertiary: "border-tertiary/30 bg-tertiary/12 text-tertiary",
 } as const;
 
+function ProjectMark({
+    isUpcoming,
+    logo,
+}: {
+    isUpcoming: boolean;
+    logo: ProjectEntry["logo"];
+}): React.ReactElement {
+    if (isUpcoming) {
+        return <HiSparkles className="h-4 w-4" />;
+    }
+    if (logo) {
+        return <img src={logo} alt="" width={24} height={24} />;
+    }
+    return <HiCube className="h-5 w-5" />;
+}
+
 export function ProjectCard({
     project,
     headingAs = "h3",
@@ -102,18 +118,10 @@ export function ProjectCard({
                                 : ACCENT_ICON_CLASSES[project.accent]
                         )}
                     >
-                        {isUpcoming ? (
-                            <HiSparkles className="h-4 w-4" />
-                        ) : project.logo ? (
-                            <img
-                                src={project.logo}
-                                alt=""
-                                width={24}
-                                height={24}
-                            />
-                        ) : (
-                            <HiCube className="h-5 w-5" />
-                        )}
+                        <ProjectMark
+                            isUpcoming={isUpcoming}
+                            logo={project.logo}
+                        />
                     </span>
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">

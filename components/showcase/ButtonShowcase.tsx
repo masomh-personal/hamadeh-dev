@@ -27,6 +27,12 @@ const VARIANTS: readonly PlaygroundVariant[] = [
 ];
 const SIZES: readonly PlaygroundSize[] = ["xs", "sm", "md", "lg"];
 
+const PREVIEW_ICONS: Record<PlaygroundIconMode, React.ReactNode> = {
+    none: undefined,
+    left: <HiCode />,
+    right: <HiArrowRight />,
+};
+
 const pillBase =
     "cursor-pointer rounded border px-2.5 py-1 font-mono text-xs transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60";
 const pillActive = "border-primary/50 bg-primary/15 text-primary font-semibold";
@@ -161,14 +167,7 @@ export function ButtonShowcase() {
                             <Button
                                 variant={variant}
                                 size={size}
-                                icon={
-                                    iconMode ===
-                                    "none" ? undefined : iconMode === "left" ? (
-                                        <HiCode />
-                                    ) : (
-                                        <HiArrowRight />
-                                    )
-                                }
+                                icon={PREVIEW_ICONS[iconMode]}
                                 iconPosition={
                                     iconMode === "right" ? "right" : "left"
                                 }

@@ -137,6 +137,9 @@ export function FilterList({
                       }),
                   }
                 : undefined;
+        const activeClass = hasCustomColor
+            ? "badge-custom-tag"
+            : itemNeutralActive;
 
         return (
             <li key={value} className="contents">
@@ -150,11 +153,7 @@ export function FilterList({
                     className={cn(
                         itemBase,
                         itemLayout,
-                        isActive
-                            ? hasCustomColor
-                                ? "badge-custom-tag"
-                                : itemNeutralActive
-                            : cn(itemIdle, idleLayout)
+                        isActive ? activeClass : cn(itemIdle, idleLayout)
                     )}
                     style={tagVars}
                 >

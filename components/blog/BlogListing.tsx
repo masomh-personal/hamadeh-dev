@@ -76,13 +76,15 @@ export function BlogListing({
                     activeFilter: res.activeTag,
                 };
             }}
-            getHeading={(listing) =>
-                listing.searchQuery
-                    ? `All posts matching "${listing.searchQuery}"`
-                    : listing.activeFilter
-                      ? getBlogTagPresentation(listing.activeFilter).text
-                      : "All posts"
-            }
+            getHeading={(listing) => {
+                if (listing.searchQuery) {
+                    return `All posts matching "${listing.searchQuery}"`;
+                }
+                if (listing.activeFilter) {
+                    return getBlogTagPresentation(listing.activeFilter).text;
+                }
+                return "All posts";
+            }}
             getFilterHref={(tag) => getBlogListingPath({ tag })}
             getPageHref={(listing, page) =>
                 getBlogListingPath({

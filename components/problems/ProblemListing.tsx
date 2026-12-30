@@ -76,13 +76,15 @@ export function ProblemListing({
                     activeFilter: res.activeTag,
                 };
             }}
-            getHeading={(listing) =>
-                listing.searchQuery
-                    ? `All practice matching "${listing.searchQuery}"`
-                    : listing.activeFilter
-                      ? getProblemTagPresentation(listing.activeFilter).text
-                      : "All practice"
-            }
+            getHeading={(listing) => {
+                if (listing.searchQuery) {
+                    return `All practice matching "${listing.searchQuery}"`;
+                }
+                if (listing.activeFilter) {
+                    return getProblemTagPresentation(listing.activeFilter).text;
+                }
+                return "All practice";
+            }}
             getFilterHref={(tag) => getProblemListingPath({ tag })}
             getPageHref={(listing, page) =>
                 getProblemListingPath({

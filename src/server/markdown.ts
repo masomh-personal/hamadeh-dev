@@ -107,6 +107,13 @@ function getLanguageLabel(language: string): string {
         : language;
 }
 
+function joinClassNames(className: unknown): string {
+    if (Array.isArray(className)) {
+        return className.join(" ");
+    }
+    return typeof className === "string" ? className : "";
+}
+
 function extractCodeLanguage(preNode: Element): string | undefined {
     const dataLang =
         preNode.properties?.["data-language"] ??
@@ -119,12 +126,7 @@ function extractCodeLanguage(preNode: Element): string | undefined {
         (child): child is Element =>
             child.type === "element" && child.tagName === "code"
     );
-    const className = codeChild?.properties?.className;
-    const classes = Array.isArray(className)
-        ? className.join(" ")
-        : typeof className === "string"
-          ? className
-          : "";
+    const classes = joinClassNames(codeChild?.properties?.className);
     const match = /\blanguage-(\w+)\b/.exec(classes);
     return match?.[1] && match[1] !== "text" ? match[1] : undefined;
 }
@@ -150,6 +152,13 @@ function rehypeSafeUrls() {
     };
 }
 
+function toClassList(className: unknown): string[] {
+    if (Array.isArray(className)) {
+        return className.map(String);
+    }
+    return typeof className === "string" ? className.split(/\s+/) : [];
+}
+
 function rehypeHeadingAnchors() {
     return (tree: Root, file: { data: Record<string, unknown> }): void => {
         const allocateId = createHeadingIdAllocator();
@@ -170,12 +179,7 @@ function rehypeHeadingAnchors() {
                 headings.push({ id, text: headingText });
             }
 
-            const existingClass: unknown = node.properties?.className;
-            const classes = Array.isArray(existingClass)
-                ? existingClass.map(String)
-                : typeof existingClass === "string"
-                  ? existingClass.split(/\s+/)
-                  : [];
+            const classes = toClassList(node.properties?.className);
 
             node.properties = {
                 ...node.properties,

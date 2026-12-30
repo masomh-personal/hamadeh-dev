@@ -1,4 +1,9 @@
 {
     "$schema": "./node_modules/oxlint/configuration_schema.json",
-    "plugins": ["react", "unicorn", "typescript", "oxc", "jsx-a11y"]
+    "plugins": ["react", "unicorn", "typescript", "oxc", "jsx-a11y"],
+    "rules": {
+        "no-else-return": "error",
+        "no-lonely-if": "error",
+        "no-nested-ternary": "error"
+    }
 }

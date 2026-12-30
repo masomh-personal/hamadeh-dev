@@ -161,6 +161,74 @@ export function ContentListing<TItem extends { slug: string }>({
         });
     }
 
+    function renderResults(): ReactNode {
+        if (listing.items.length > 0) {
+            return (
+                <div
+                    key={`${listing.activeFilter ?? "all"}-${listing.searchQuery}-${listing.page}`}
+                    className="grid grid-cols-1 gap-4 md:grid-cols-2"
+                >
+                    {listing.items.map((item, index) => {
+                        const isLead = hasLead && index === 0;
+                        return (
+                            <div
+                                key={item.slug}
+                                className={cn(
+                                    "animate-reveal h-full",
+                                    isLead && "md:col-span-2"
+                                )}
+                                style={{
+                                    animationDelay: `${Math.min(index, 5) * 25}ms`,
+                                }}
+                            >
+                                {renderCard(
+                                    item,
+                                    isLead
+                                        ? {
+                                              label:
+                                                  listing.page === 1
+                                                      ? "Latest"
+                                                      : undefined,
+                                          }
+                                        : undefined
+                                )}
+                            </div>
+                        );
+                    })}
+                </div>
+            );
+        }
+        if (isSearching) {
+            return null;
+        }
+        return (
+            <div className="surface-card radius-card animate-reveal p-8">
+                <p className="text-content">
+                    No {pluralNoun} match{" "}
+                    <span className="font-semibold text-heading">
+                        &ldquo;{listing.searchQuery}&rdquo;
+                    </span>
+                    .
+                </p>
+                <p className="text-content-muted mt-1 text-sm">
+                    {emptyFilterHint}
+                </p>
+                <div className="mt-4">
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                            clearSearch();
+                            document.getElementById(searchInputId)?.focus();
+                        }}
+                    >
+                        Clear search
+                    </Button>
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div className="section-tone mt-6" data-accent={filterAccent}>
             {/* Above the animated cards, below the sticky header. */}
@@ -212,67 +280,7 @@ export function ContentListing<TItem extends { slug: string }>({
                         )}
                     </p>
 
-                    {listing.items.length > 0 ? (
-                        <div
-                            key={`${listing.activeFilter ?? "all"}-${listing.searchQuery}-${listing.page}`}
-                            className="grid grid-cols-1 gap-4 md:grid-cols-2"
-                        >
-                            {listing.items.map((item, index) => {
-                                const isLead = hasLead && index === 0;
-                                return (
-                                    <div
-                                        key={item.slug}
-                                        className={cn(
-                                            "animate-reveal h-full",
-                                            isLead && "md:col-span-2"
-                                        )}
-                                        style={{
-                                            animationDelay: `${Math.min(index, 5) * 25}ms`,
-                                        }}
-                                    >
-                                        {renderCard(
-                                            item,
-                                            isLead
-                                                ? {
-                                                      label:
-                                                          listing.page === 1
-                                                              ? "Latest"
-                                                              : undefined,
-                                                  }
-                                                : undefined
-                                        )}
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    ) : isSearching ? null : (
-                        <div className="surface-card radius-card animate-reveal p-8">
-                            <p className="text-content">
-                                No {pluralNoun} match{" "}
-                                <span className="font-semibold text-heading">
-                                    &ldquo;{listing.searchQuery}&rdquo;
-                                </span>
-                                .
-                            </p>
-                            <p className="text-content-muted mt-1 text-sm">
-                                {emptyFilterHint}
-                            </p>
-                            <div className="mt-4">
-                                <Button
-                                    variant="outline"
-                                    size="sm"
-                                    onClick={() => {
-                                        clearSearch();
-                                        document
-                                            .getElementById(searchInputId)
-                                            ?.focus();
-                                    }}
-                                >
-                                    Clear search
-                                </Button>
-                            </div>
-                        </div>
-                    )}
+                    {renderResults()}
 
                     <PaginationNav
                         className="mt-8"

@@ -188,13 +188,19 @@ export function Badge({
             ? DIFFICULTY_LEVELS[variant as keyof typeof DIFFICULTY_LEVELS]
             : null;
     const hasCustomBlogTagColor = isBlogTag && Boolean(tagColor);
-    const resolvedToneClasses = hasCustomBlogTagColor
-        ? "badge-custom-tag"
-        : isBlogTag
-          ? "border-(--border) bg-(--surface-overlay) text-content-muted"
-          : difficultyMeta
-            ? difficultyMeta.capsuleClasses
-            : colorClassesByTone[tone][baseToneByVariant[variant]];
+    const resolveToneClasses = (): string => {
+        if (hasCustomBlogTagColor) {
+            return "badge-custom-tag";
+        }
+        if (isBlogTag) {
+            return "border-(--border) bg-(--surface-overlay) text-content-muted";
+        }
+        if (difficultyMeta) {
+            return difficultyMeta.capsuleClasses;
+        }
+        return colorClassesByTone[tone][baseToneByVariant[variant]];
+    };
+    const resolvedToneClasses = resolveToneClasses();
     const isTagVariant = isBlogTag || variant.startsWith("tag-");
     const resolvedStyle = getBlogTagInlineStyle(
         isBlogTag,

@@ -16,6 +16,8 @@ import {
 } from "@/components/markdown/TableOfContents";
 import { SidebarProjectPromo } from "@/components/projects/SidebarProjectPromo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import type { SeriesNavigation } from "@/lib/blog-listing";
+import type { BlogPostSummary } from "@/lib/content/blog";
 import { absoluteUrl, AUTHOR_NAME, buildPageHead } from "@/lib/site";
 import { hasBlogSlug, loadBlogDetailData } from "@/src/data/content";
 
@@ -54,6 +56,117 @@ function formatSeriesLinkLabel(title: string, partNumber: number): string {
     const subtitle =
         colonIndex !== -1 ? title.slice(colonIndex + 2).trim() : title;
     return `Part ${partNumber}: ${subtitle}`;
+}
+
+function SeriesPagerCards({
+    previous,
+    next,
+    currentIndex,
+}: Pick<
+    SeriesNavigation<BlogPostSummary>,
+    "previous" | "next" | "currentIndex"
+>): React.ReactElement | null {
+    if (previous && next) {
+        return (
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <RouterLink
+                    to="/blog/$slug"
+                    params={{
+                        slug: previous.slug,
+                    }}
+                    className="surface-card card-hover group flex flex-col rounded-lg p-3.5"
+                >
+                    <span className="text-content-muted inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide">
+                        <HiArrowLeft
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transform-none"
+                        />
+                        Previous
+                    </span>
+                    <span className="font-heading mt-1 text-sm font-semibold text-heading transition-colors duration-150 group-hover:text-primary">
+                        {previous.title}
+                    </span>
+                </RouterLink>
+                <RouterLink
+                    to="/blog/$slug"
+                    params={{ slug: next.slug }}
+                    className="surface-card card-hover group flex flex-col rounded-lg p-3.5 text-right"
+                >
+                    <span className="text-content-muted inline-flex items-center justify-end gap-1.5 font-mono text-xs uppercase tracking-wide">
+                        Next
+                        <HiArrowRight
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                        />
+                    </span>
+                    <span className="font-heading mt-1 text-sm font-semibold text-heading transition-colors duration-150 group-hover:text-primary">
+                        {next.title}
+                    </span>
+                </RouterLink>
+            </div>
+        );
+    }
+    if (next) {
+        return (
+            <div className="mt-4">
+                <RouterLink
+                    to="/blog/$slug"
+                    params={{ slug: next.slug }}
+                    className="surface-card card-hover group flex items-center justify-between gap-4 rounded-lg p-4"
+                >
+                    <div className="min-w-0">
+                        <span className="text-content-muted font-mono text-xs uppercase tracking-wide">
+                            Up Next · Part {currentIndex + 2}
+                        </span>
+                        <p className="font-heading mt-1 text-sm font-semibold text-heading transition-colors duration-150 group-hover:text-primary">
+                            {next.title}
+                        </p>
+                    </div>
+                    <HiArrowRight
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 text-primary transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                    />
+                </RouterLink>
+            </div>
+        );
+    }
+    if (previous) {
+        return (
+            <div className="mt-4">
+                <RouterLink
+                    to="/blog/$slug"
+                    params={{
+                        slug: previous.slug,
+                    }}
+                    className="surface-card card-hover group flex items-center justify-between gap-4 rounded-lg p-4"
+                >
+                    <HiArrowLeft
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 text-primary transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transform-none"
+                    />
+                    <div className="min-w-0 text-right">
+                        <span className="text-content-muted font-mono text-xs uppercase tracking-wide">
+                            Previous · Part {currentIndex}
+                        </span>
+                        <p className="font-heading mt-1 text-sm font-semibold text-heading transition-colors duration-150 group-hover:text-primary">
+                            {previous.title}
+                        </p>
+                    </div>
+                </RouterLink>
+            </div>
+        );
+    }
+    return null;
+}
+
+function getSeriesSegmentClass(index: number, currentIndex: number): string {
+    if (index === currentIndex) {
+        return "h-1.5 w-6 rounded-full bg-primary";
+    }
+    if (index < currentIndex) {
+        return "h-1.5 w-4 rounded-full bg-primary/45";
+    }
+    return "h-1.5 w-4 rounded-full bg-(--border)";
 }
 
 function BlogPostPage(): React.ReactElement {
@@ -195,105 +308,21 @@ function BlogPostPage(): React.ReactElement {
                                         (_, index) => (
                                             <span
                                                 key={index}
-                                                className={
-                                                    index ===
+                                                className={getSeriesSegmentClass(
+                                                    index,
                                                     seriesNav.currentIndex
-                                                        ? "h-1.5 w-6 rounded-full bg-primary"
-                                                        : index <
-                                                            seriesNav.currentIndex
-                                                          ? "h-1.5 w-4 rounded-full bg-primary/45"
-                                                          : "h-1.5 w-4 rounded-full bg-(--border)"
-                                                }
+                                                )}
                                             />
                                         )
                                     )}
                                 </div>
                             </div>
 
-                            {seriesNav.previous && seriesNav.next ? (
-                                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                                    <RouterLink
-                                        to="/blog/$slug"
-                                        params={{
-                                            slug: seriesNav.previous.slug,
-                                        }}
-                                        className="surface-card card-hover group flex flex-col rounded-lg p-3.5"
-                                    >
-                                        <span className="text-content-muted inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide">
-                                            <HiArrowLeft
-                                                aria-hidden="true"
-                                                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transform-none"
-                                            />
-                                            Previous
-                                        </span>
-                                        <span className="font-heading mt-1 text-sm font-semibold text-heading transition-colors duration-150 group-hover:text-primary">
-                                            {seriesNav.previous.title}
-                                        </span>
-                                    </RouterLink>
-                                    <RouterLink
-                                        to="/blog/$slug"
-                                        params={{ slug: seriesNav.next.slug }}
-                                        className="surface-card card-hover group flex flex-col rounded-lg p-3.5 text-right"
-                                    >
-                                        <span className="text-content-muted inline-flex items-center justify-end gap-1.5 font-mono text-xs uppercase tracking-wide">
-                                            Next
-                                            <HiArrowRight
-                                                aria-hidden="true"
-                                                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
-                                            />
-                                        </span>
-                                        <span className="font-heading mt-1 text-sm font-semibold text-heading transition-colors duration-150 group-hover:text-primary">
-                                            {seriesNav.next.title}
-                                        </span>
-                                    </RouterLink>
-                                </div>
-                            ) : seriesNav.next ? (
-                                <div className="mt-4">
-                                    <RouterLink
-                                        to="/blog/$slug"
-                                        params={{ slug: seriesNav.next.slug }}
-                                        className="surface-card card-hover group flex items-center justify-between gap-4 rounded-lg p-4"
-                                    >
-                                        <div className="min-w-0">
-                                            <span className="text-content-muted font-mono text-xs uppercase tracking-wide">
-                                                Up Next · Part{" "}
-                                                {seriesNav.currentIndex + 2}
-                                            </span>
-                                            <p className="font-heading mt-1 text-sm font-semibold text-heading transition-colors duration-150 group-hover:text-primary">
-                                                {seriesNav.next.title}
-                                            </p>
-                                        </div>
-                                        <HiArrowRight
-                                            aria-hidden="true"
-                                            className="h-4 w-4 shrink-0 text-primary transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
-                                        />
-                                    </RouterLink>
-                                </div>
-                            ) : seriesNav.previous ? (
-                                <div className="mt-4">
-                                    <RouterLink
-                                        to="/blog/$slug"
-                                        params={{
-                                            slug: seriesNav.previous.slug,
-                                        }}
-                                        className="surface-card card-hover group flex items-center justify-between gap-4 rounded-lg p-4"
-                                    >
-                                        <HiArrowLeft
-                                            aria-hidden="true"
-                                            className="h-4 w-4 shrink-0 text-primary transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transform-none"
-                                        />
-                                        <div className="min-w-0 text-right">
-                                            <span className="text-content-muted font-mono text-xs uppercase tracking-wide">
-                                                Previous · Part{" "}
-                                                {seriesNav.currentIndex}
-                                            </span>
-                                            <p className="font-heading mt-1 text-sm font-semibold text-heading transition-colors duration-150 group-hover:text-primary">
-                                                {seriesNav.previous.title}
-                                            </p>
-                                        </div>
-                                    </RouterLink>
-                                </div>
-                            ) : null}
+                            <SeriesPagerCards
+                                previous={seriesNav.previous}
+                                next={seriesNav.next}
+                                currentIndex={seriesNav.currentIndex}
+                            />
                         </nav>
                     ) : null}
                 </div>

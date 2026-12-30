@@ -238,6 +238,39 @@ export function SearchInput({
         };
     }
 
+    function renderTrailingControl(): React.ReactElement | null {
+        if (disabled) {
+            return null;
+        }
+        if (isSearching) {
+            return (
+                <output
+                    aria-label="Searching"
+                    className="pointer-events-none absolute top-6 right-3 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center"
+                >
+                    <SearchingIndicator variant={loadingIndicator} />
+                </output>
+            );
+        }
+        if (!value) {
+            return null;
+        }
+        return (
+            <button
+                type="button"
+                onClick={() => {
+                    onClear?.();
+                    // This button unmounts, which would drop focus.
+                    document.getElementById(inputId)?.focus();
+                }}
+                aria-label="Clear search"
+                className="text-content-muted hover:text-content focus-visible:ring-primary/60 absolute top-6 right-3 inline-flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded transition-colors focus-visible:outline-hidden focus-visible:ring-2"
+            >
+                <FaXmark aria-hidden="true" className="h-4 w-4" />
+            </button>
+        );
+    }
+
     return (
         <search className={cn("relative block", className)}>
             <label htmlFor={inputId} className="sr-only">
@@ -289,27 +322,7 @@ export function SearchInput({
                     disabled && "cursor-not-allowed opacity-60"
                 )}
             />
-            {isSearching && !disabled ? (
-                <output
-                    aria-label="Searching"
-                    className="pointer-events-none absolute top-6 right-3 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center"
-                >
-                    <SearchingIndicator variant={loadingIndicator} />
-                </output>
-            ) : value && !disabled ? (
-                <button
-                    type="button"
-                    onClick={() => {
-                        onClear?.();
-                        // This button unmounts, which would drop focus.
-                        document.getElementById(inputId)?.focus();
-                    }}
-                    aria-label="Clear search"
-                    className="text-content-muted hover:text-content focus-visible:ring-primary/60 absolute top-6 right-3 inline-flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded transition-colors focus-visible:outline-hidden focus-visible:ring-2"
-                >
-                    <FaXmark aria-hidden="true" className="h-4 w-4" />
-                </button>
-            ) : null}
+            {renderTrailingControl()}
 
             {isCombobox ? (
                 <>

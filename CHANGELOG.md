@@ -2,6 +2,14 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## [4.18.1] - 2026-12-29
+
+### Maintenance
+
+- Replace nested ternaries with early returns, and add lint rules that keep conditionals flat.
+
+[Full Changelog](https://github.com/masomh-personal/hamadeh-dev/compare/v4.18.0...v4.18.1)
+
 ## [4.18.0] - 2026-12-28
 
 ### Added

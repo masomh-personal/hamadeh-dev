@@ -1,3 +1,4 @@
+import type { IconType } from "react-icons";
 import { cn } from "@/lib/utils";
 import { BackButton } from "./BackButton";
 import { sections, type SiteSection } from "./sections";
@@ -36,6 +37,26 @@ const titleSizeClasses = {
 };
 const PAGE_HEADER_BASE_CLASS = "mb-8 md:mb-10";
 
+function TitleMark({
+    logo,
+    Icon,
+}: {
+    logo: string | undefined;
+    Icon: IconType | undefined;
+}): React.ReactElement | null {
+    if (logo) {
+        return <img src={logo} alt="" width={40} height={40} />;
+    }
+    if (!Icon) {
+        return null;
+    }
+    return (
+        <span className="section-icon" aria-hidden="true">
+            <Icon className="size-5" />
+        </span>
+    );
+}
+
 export function PageHeader({
     section,
     logo,
@@ -67,13 +88,7 @@ export function PageHeader({
                         "flex items-center gap-3 text-center md:text-left"
                     )}
                 >
-                    {logo ? (
-                        <img src={logo} alt="" width={40} height={40} />
-                    ) : Icon ? (
-                        <span className="section-icon" aria-hidden="true">
-                            <Icon className="size-5" />
-                        </span>
-                    ) : null}
+                    <TitleMark logo={logo} Icon={Icon} />
                     {title}
                 </h1>
                 {showBackLink ? (

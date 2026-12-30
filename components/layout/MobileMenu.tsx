@@ -117,6 +117,9 @@ export function MobileMenu({ items }: MobileMenuProps) {
                                 isNavRouteActive(activePathname, item.href);
                             const usesSectionTone =
                                 !item.external && item.accent !== undefined;
+                            const activeClass = usesSectionTone
+                                ? "border-(--section-color)/28 bg-(--section-color)/10 text-(--section-color)"
+                                : "border-primary/28 bg-primary/10 text-primary";
 
                             return (
                                 <Link
@@ -138,11 +141,9 @@ export function MobileMenu({ items }: MobileMenuProps) {
                                         "mx-0 w-full rounded-md border px-3 py-2 text-sm no-underline hover:no-underline transition-[color,background-color,border-color] duration-150",
                                         usesSectionTone &&
                                             "section-tone text-xs font-extrabold uppercase tracking-wider",
-                                        isActive && usesSectionTone
-                                            ? "border-(--section-color)/28 bg-(--section-color)/10 text-(--section-color)"
-                                            : isActive
-                                              ? "border-primary/28 bg-primary/10 text-primary"
-                                              : "border-transparent text-content-muted hover:border-(--border) hover:bg-(--surface-overlay) hover:text-heading"
+                                        isActive
+                                            ? activeClass
+                                            : "border-transparent text-content-muted hover:border-(--border) hover:bg-(--surface-overlay) hover:text-heading"
                                     )}
                                     aria-current={isActive ? "page" : undefined}
                                 >
