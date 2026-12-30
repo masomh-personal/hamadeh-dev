@@ -49,8 +49,8 @@ function loadOgFonts() {
             "files"
         );
         fontsPromise = Promise.all([
-            readFile(join(fontDir, "baloo-2-latin-400-normal.woff")),
-            readFile(join(fontDir, "baloo-2-latin-700-normal.woff")),
+            readFile(join(fontDir, "baloo-2-latin-400-normal.woff2")),
+            readFile(join(fontDir, "baloo-2-latin-700-normal.woff2")),
         ]).then(([regular, bold]) => [
             {
                 name: "Baloo 2",

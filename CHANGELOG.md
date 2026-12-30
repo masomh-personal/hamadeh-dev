@@ -2,6 +2,15 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## [4.19.2] - 2026-12-30
+
+### Maintenance
+
+- Upgrade the Nunito and Baloo 2 font packages to version 6. Share images now read the WOFF2 files, since version 6 drops WOFF.
+- Upgrade Oxfmt to 0.85. No files needed reformatting.
+
+[Full Changelog](https://github.com/masomh-personal/hamadeh-dev/compare/v4.19.1...v4.19.2)
+
 ## [4.19.1] - 2026-12-29
 
 ### Maintenance
