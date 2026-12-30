@@ -21,6 +21,7 @@ import {
 import { AUTHOR_EMAIL } from "@/lib/site";
 import { getResolvedTheme, setTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
+import { sections } from "./sections";
 
 let cachedPayload: CommandIndexPayload | null = null;
 let inflightRequest: Promise<CommandIndexPayload | null> | null = null;
@@ -71,6 +72,33 @@ function isEditableElement(target: EventTarget | null): boolean {
         tag === "TEXTAREA" ||
         tag === "SELECT" ||
         target.isContentEditable
+    );
+}
+
+const SECTION_BY_HREF: Partial<
+    Record<string, (typeof sections)[keyof typeof sections]>
+> = {
+    "/projects": sections.projects,
+    "/components": sections.components,
+    "/blog": sections.blog,
+    "/practice": sections.practice,
+    "/about": sections.about,
+};
+
+/** A section page shows that section's icon and color. */
+function ItemIcon({ item }: { item: CommandItem }): React.ReactElement {
+    const section = item.href ? SECTION_BY_HREF[item.href] : undefined;
+    if (!section) {
+        return <CategoryIcon category={item.category} />;
+    }
+
+    const Icon = section.icon;
+    return (
+        <Icon
+            aria-hidden="true"
+            data-accent={section.accent}
+            className="section-tone h-4 w-4 shrink-0 text-(--section-color)"
+        />
     );
 }
 
@@ -447,9 +475,7 @@ export function CommandPalette({
                                                 )}
                                             >
                                                 <span className="flex min-w-0 items-center gap-2.5">
-                                                    <CategoryIcon
-                                                        category={item.category}
-                                                    />
+                                                    <ItemIcon item={item} />
                                                     <span className="min-w-0">
                                                         <span
                                                             className={cn(
