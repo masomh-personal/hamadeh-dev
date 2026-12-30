@@ -2,6 +2,28 @@
 
 Notable changes to hamadeh.dev are documented here by release.
 
+## [4.19.0] - 2026-12-29
+
+### Added
+
+- Highlight the current section in the table of contents on blog posts and practice write-ups.
+- Show a code sample beside each library card on `/projects`.
+- Show each section's icon and color in search results.
+
+### Changed
+
+- Make articles easier to read with larger text, a narrower column and more space between sections.
+- Color pagination, the table of contents and the reading progress bar by section.
+- Left-align page headers and drop "Back to Home" from top-level pages.
+- Write Big O exponents as superscripts.
+
+### Fixed
+
+- Make the topic filter and table of contents focus rings visible enough in light mode.
+- Line up the logo with page content, and tidy the spacing above the footer and on article pages.
+
+[Full Changelog](https://github.com/masomh-personal/hamadeh-dev/compare/v4.18.1...v4.19.0)
+
 ## [4.18.1] - 2026-12-29
 
 ### Maintenance
