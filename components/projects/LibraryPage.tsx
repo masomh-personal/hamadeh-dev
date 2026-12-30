@@ -211,7 +211,7 @@ function ScenarioBody({
                     <div className="mt-5">
                         <ActionChip
                             href={project.caseStudyHref}
-                            accent="secondary"
+                            accent={project.accent}
                         >
                             Read the full story
                         </ActionChip>

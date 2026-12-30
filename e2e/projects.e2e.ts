@@ -149,6 +149,64 @@ test.describe("Projects hub and stellar library pages", () => {
         ).toBeVisible();
     });
 
+    test("shows a copyable code sample on each /projects card", async ({
+        page,
+        context,
+    }) => {
+        await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+        await page.goto("/projects");
+
+        for (const [name, text] of [
+            ["stellar-ds", "new LRUCache"],
+            ["stellar-time", "classifyWallTime"],
+        ] as const) {
+            const card = page.getByRole("article").filter({
+                has: page.getByRole("heading", { name }),
+            });
+            await expect(card.locator("pre")).toContainText(text);
+            // The card link covers the card, so the button must sit above it.
+            await card.getByRole("button", { name: "Copy code" }).click();
+            await expect(
+                card.getByRole("button", { name: "Copied", exact: true })
+            ).toBeVisible();
+            await expect(page).toHaveURL(/\/projects$/);
+        }
+        await assertNoHorizontalOverflow(page);
+    });
+
+    test("wraps the card code samples from 320px to 1440px", async ({
+        page,
+    }) => {
+        await page.goto("/projects");
+        const samples = page.locator("article pre code");
+        await expect(samples).toHaveCount(2);
+
+        for (const width of [320, 390, 640, 1024, 1280, 1440]) {
+            await page.setViewportSize({ width, height: 900 });
+            const hiddenWidths = await samples.evaluateAll((elements) =>
+                elements.map(
+                    (element) => element.scrollWidth - element.clientWidth
+                )
+            );
+
+            expect(hiddenWidths, `Sideways scroll at ${width}px`).toEqual([
+                0, 0,
+            ]);
+            await assertNoHorizontalOverflow(page);
+
+            const overflowingLinks = await page
+                .getByRole("article")
+                .getByRole("link", { name: "GitHub" })
+                .evaluateAll((links) =>
+                    links.map((link) => {
+                        const row = link.parentElement;
+                        return row ? row.scrollWidth - row.clientWidth : 0;
+                    })
+                );
+            expect(overflowingLinks, `Link rows at ${width}px`).toEqual([0, 0]);
+        }
+    });
+
     for (const library of LIBRARY_PAGES) {
         test(`renders /projects/${library.name} with its copy, examples and links`, async ({
             page,

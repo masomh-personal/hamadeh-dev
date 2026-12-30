@@ -9,6 +9,7 @@ import {
     HiTerminal,
 } from "react-icons/hi";
 import { SiGithub } from "react-icons/si";
+import { RichMarkdownContent } from "@/components/markdown/RichMarkdownContent";
 import { InlineCodeText } from "@/components/projects/InlineCodeText";
 import { ActionChip, Badge } from "@/components/ui";
 import { handleCardSpotlightMove } from "@/components/ui/component-utils";
@@ -19,6 +20,8 @@ interface ProjectCardProps {
     project: ProjectEntry;
     headingAs?: "h2" | "h3";
     compact?: boolean;
+    /** Highlighted HTML of a code sample, shown beside the copy on wide screens. */
+    sample?: string;
 }
 
 const STATUS_BADGE_VARIANT = {
@@ -60,6 +63,7 @@ export function ProjectCard({
     project,
     headingAs = "h3",
     compact = false,
+    sample,
 }: ProjectCardProps): React.ReactElement {
     const Heading = headingAs;
     const isUpcoming = project.status === "in-progress";
@@ -152,146 +156,166 @@ export function ProjectCard({
 
             <div className="hairline-divider my-4" />
 
-            <div className="flex flex-1 flex-col gap-4">
-                {project.story ? (
-                    <p className="text-sm leading-relaxed text-content">
-                        <InlineCodeText text={project.story} />
-                    </p>
-                ) : null}
+            <div
+                className={cn(
+                    "flex flex-1 flex-col",
+                    sample &&
+                        "lg:grid lg:grid-cols-[minmax(0,10fr)_minmax(0,11fr)] lg:gap-6"
+                )}
+            >
+                <div className="flex min-w-0 flex-1 flex-col">
+                    <div className="flex flex-1 flex-col gap-4">
+                        {project.story ? (
+                            <p className="text-sm leading-relaxed text-content">
+                                <InlineCodeText text={project.story} />
+                            </p>
+                        ) : null}
 
-                {project.uses ? (
-                    <div>
-                        <p className="font-mono text-xs font-bold uppercase tracking-wider text-content-muted">
-                            What it&apos;s for
-                        </p>
-                        <ul className="mt-2 space-y-1.5 text-sm text-content">
-                            {project.uses.map((use) => (
-                                <li
-                                    key={use}
-                                    className="flex items-start gap-2.5"
+                        {project.uses ? (
+                            <div>
+                                <p className="font-mono text-xs font-bold uppercase tracking-wider text-content-muted">
+                                    What it&apos;s for
+                                </p>
+                                <ul className="mt-2 space-y-1.5 text-sm text-content">
+                                    {project.uses.map((use) => (
+                                        <li
+                                            key={use}
+                                            className="flex items-start gap-2.5"
+                                        >
+                                            <span
+                                                aria-hidden="true"
+                                                className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--card-accent)"
+                                            />
+                                            <span>{use}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ) : null}
+
+                        {project.installCommand ? (
+                            <div className="relative z-10 mt-auto flex flex-wrap items-center justify-between gap-2 rounded-lg border border-(--border) bg-surface-bar px-3 py-2 font-mono text-xs text-heading">
+                                <span className="inline-flex min-w-0 items-center gap-2 overflow-x-auto">
+                                    <HiTerminal
+                                        aria-hidden="true"
+                                        className="h-3.5 w-3.5 shrink-0 text-content-muted"
+                                    />
+                                    <code className="whitespace-nowrap">
+                                        $ {project.installCommand}
+                                    </code>
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={handleCopyInstall}
+                                    aria-label={
+                                        copied
+                                            ? `Copied ${project.installCommand}`
+                                            : `Copy install command for ${project.name}`
+                                    }
+                                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded border border-(--border) bg-surface px-2 py-1 text-[0.6875rem] font-semibold text-content-muted transition-colors hover:border-(--border-strong) hover:text-heading focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
                                 >
-                                    <span
-                                        aria-hidden="true"
-                                        className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-(--card-accent)"
-                                    />
-                                    <span>{use}</span>
-                                </li>
-                            ))}
-                        </ul>
+                                    {copied ? (
+                                        <>
+                                            <HiCheck
+                                                aria-hidden="true"
+                                                className="h-3.5 w-3.5 text-secondary"
+                                            />
+                                            <span className="text-secondary">
+                                                Copied
+                                            </span>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <HiClipboardCopy
+                                                aria-hidden="true"
+                                                className="h-3.5 w-3.5"
+                                            />
+                                            <span>Copy</span>
+                                        </>
+                                    )}
+                                </button>
+                            </div>
+                        ) : null}
                     </div>
-                ) : null}
 
-                {project.installCommand ? (
-                    <div className="relative z-10 mt-auto flex flex-wrap items-center justify-between gap-2 rounded-lg border border-(--border) bg-surface-bar px-3 py-2 font-mono text-xs text-heading">
-                        <span className="inline-flex min-w-0 items-center gap-2 overflow-x-auto">
-                            <HiTerminal
-                                aria-hidden="true"
-                                className="h-3.5 w-3.5 shrink-0 text-content-muted"
-                            />
-                            <code className="whitespace-nowrap">
-                                $ {project.installCommand}
-                            </code>
-                        </span>
-                        <button
-                            type="button"
-                            onClick={handleCopyInstall}
-                            aria-label={
-                                copied
-                                    ? `Copied ${project.installCommand}`
-                                    : `Copy install command for ${project.name}`
-                            }
-                            className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded border border-(--border) bg-surface px-2 py-1 text-[0.6875rem] font-semibold text-content-muted transition-colors hover:border-(--border-strong) hover:text-heading focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
-                        >
-                            {copied ? (
-                                <>
-                                    <HiCheck
-                                        aria-hidden="true"
-                                        className="h-3.5 w-3.5 text-secondary"
-                                    />
-                                    <span className="text-secondary">
-                                        Copied
-                                    </span>
-                                </>
-                            ) : (
-                                <>
-                                    <HiClipboardCopy
-                                        aria-hidden="true"
-                                        className="h-3.5 w-3.5"
-                                    />
-                                    <span>Copy</span>
-                                </>
+                    {project.href || project.docsUrl || project.repoUrl ? (
+                        <div
+                            className={cn(
+                                "mt-5 grid grid-cols-2 items-center gap-2.5 border-t border-(--border) pt-4 [&>a]:justify-center",
+                                compact
+                                    ? "@min-[26rem]:flex"
+                                    : "@min-[34rem]:flex",
+                                sample && "flex-wrap"
                             )}
-                        </button>
+                        >
+                            {project.href ? (
+                                <ActionChip
+                                    href={project.href}
+                                    accent={project.accent}
+                                    className="relative z-10 col-span-2"
+                                >
+                                    Learn more
+                                </ActionChip>
+                            ) : null}
+                            {!compact && project.caseStudyHref ? (
+                                <ActionChip
+                                    href={project.caseStudyHref}
+                                    accent={project.accent}
+                                    className="relative z-10 col-span-2"
+                                >
+                                    Case Study
+                                </ActionChip>
+                            ) : null}
+                            {project.docsUrl ? (
+                                <ActionChip
+                                    href={project.docsUrl}
+                                    accent="neutral"
+                                    external
+                                    className="relative z-10"
+                                >
+                                    <span className="flex items-center gap-1.5">
+                                        <HiBookOpen
+                                            aria-hidden="true"
+                                            className="h-3.5 w-3.5"
+                                        />
+                                        <span>Docs</span>
+                                    </span>
+                                </ActionChip>
+                            ) : null}
+                            {project.repoUrl ? (
+                                <ActionChip
+                                    href={project.repoUrl}
+                                    accent="neutral"
+                                    external
+                                    className="relative z-10"
+                                >
+                                    <span className="flex items-center gap-1.5">
+                                        <SiGithub
+                                            aria-hidden="true"
+                                            className="h-3.5 w-3.5"
+                                        />
+                                        <span>GitHub</span>
+                                    </span>
+                                </ActionChip>
+                            ) : null}
+                        </div>
+                    ) : (
+                        <div className="mt-5 border-t border-(--border) pt-4">
+                            <p className="font-mono text-xs text-content-muted">
+                                In design &amp; prototyping. Project page and
+                                npm release coming soon.
+                            </p>
+                        </div>
+                    )}
+                </div>
+
+                {/* Above the card link so copy and scroll keep working. */}
+                {sample ? (
+                    <div className="relative z-10 mt-5 min-w-0 lg:mt-0 lg:self-start [&_[data-code-block]]:my-0 [&_pre_code]:wrap-anywhere [&_pre_code]:whitespace-pre-wrap">
+                        <RichMarkdownContent html={sample} />
                     </div>
                 ) : null}
             </div>
-
-            {project.href || project.docsUrl || project.repoUrl ? (
-                <div
-                    className={cn(
-                        "mt-5 grid grid-cols-2 items-center gap-2.5 border-t border-(--border) pt-4 [&>a]:justify-center",
-                        compact ? "@min-[26rem]:flex" : "@min-[34rem]:flex"
-                    )}
-                >
-                    {project.href ? (
-                        <ActionChip
-                            href={project.href}
-                            accent={project.accent}
-                            className="relative z-10 col-span-2"
-                        >
-                            Learn more
-                        </ActionChip>
-                    ) : null}
-                    {!compact && project.caseStudyHref ? (
-                        <ActionChip
-                            href={project.caseStudyHref}
-                            accent="secondary"
-                            className="relative z-10 col-span-2"
-                        >
-                            Case Study
-                        </ActionChip>
-                    ) : null}
-                    {project.docsUrl ? (
-                        <ActionChip
-                            href={project.docsUrl}
-                            accent="neutral"
-                            external
-                            className="relative z-10"
-                        >
-                            <span className="flex items-center gap-1.5">
-                                <HiBookOpen
-                                    aria-hidden="true"
-                                    className="h-3.5 w-3.5"
-                                />
-                                <span>Docs</span>
-                            </span>
-                        </ActionChip>
-                    ) : null}
-                    {project.repoUrl ? (
-                        <ActionChip
-                            href={project.repoUrl}
-                            accent="neutral"
-                            external
-                            className="relative z-10"
-                        >
-                            <span className="flex items-center gap-1.5">
-                                <SiGithub
-                                    aria-hidden="true"
-                                    className="h-3.5 w-3.5"
-                                />
-                                <span>GitHub</span>
-                            </span>
-                        </ActionChip>
-                    ) : null}
-                </div>
-            ) : (
-                <div className="mt-5 border-t border-(--border) pt-4">
-                    <p className="font-mono text-xs text-content-muted">
-                        In design &amp; prototyping. Project page and npm
-                        release coming soon.
-                    </p>
-                </div>
-            )}
         </article>
     );
 }

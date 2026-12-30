@@ -6,7 +6,12 @@ import { PageSection } from "@/components/layout/PageSection";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ActionChip } from "@/components/ui";
-import { getActiveProjects, getUpcomingProjects } from "@/lib/projects";
+import {
+    getActiveProjects,
+    getUpcomingProjects,
+    STELLAR_DS,
+    STELLAR_TIME,
+} from "@/lib/projects";
 import {
     absoluteUrl,
     AUTHOR_EMAIL,
@@ -15,6 +20,10 @@ import {
     SITE_NAME,
 } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import {
+    loadStellarDsExamples,
+    loadStellarTimeExamples,
+} from "@/src/data/content";
 
 const PROJECT_ROW =
     "section-tone flex flex-col items-start gap-4 border-t border-(--border) pt-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8";
@@ -40,7 +49,23 @@ const ENGINEERING_PILLARS = [
     },
 ] as const;
 
+/** One highlighted library example per project card, keyed by project slug. */
+async function loadCardSamples(): Promise<Partial<Record<string, string>>> {
+    const [stellarDs, stellarTime] = await Promise.all([
+        loadStellarDsExamples(),
+        loadStellarTimeExamples(),
+    ]);
+    const stellarDsIndex = STELLAR_DS.examples.indexOf("lru-cache");
+    const stellarTimeIndex = STELLAR_TIME.examples.indexOf("repeated-hour");
+
+    return {
+        [STELLAR_DS.slug]: stellarDs.examples[stellarDsIndex],
+        [STELLAR_TIME.slug]: stellarTime.examples[stellarTimeIndex],
+    };
+}
+
 export const Route = createFileRoute("/projects/")({
+    loader: () => loadCardSamples(),
     head: () =>
         buildPageHead({
             title: "Projects",
@@ -52,6 +77,7 @@ export const Route = createFileRoute("/projects/")({
 });
 
 function ProjectsPage(): React.ReactElement {
+    const cardSamples = Route.useLoaderData();
     const activeProjects = getActiveProjects();
     const upcomingProjects = getUpcomingProjects();
 
@@ -127,6 +153,7 @@ function ProjectsPage(): React.ReactElement {
                             key={project.slug}
                             project={project}
                             headingAs="h3"
+                            sample={cardSamples[project.slug]}
                         />
                     ))}
                 </div>
@@ -148,7 +175,7 @@ function ProjectsPage(): React.ReactElement {
                 </div>
                 <ActionChip
                     href="/projects/hamadeh-dev/case-study"
-                    accent="secondary"
+                    accent="primary"
                     className="self-center lg:self-auto"
                 >
                     Read the case study
