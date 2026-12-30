@@ -36,7 +36,7 @@ This document explains hamadeh.dev's **Soft Graphite (Dark Default) + Clean Ligh
 
 ## Section & Semantic Palette
 
-Section icons, navigation, listing spotlights and active topic filters follow their section. Global actions stay Sky and difficulty badges keep their semantic colors.
+Section icons, navigation, listing spotlights, active topic filters, the current pagination page, command palette page icons, and the table of contents, heading spotlight and reading progress bar on articles follow their section. Previous and Next stay neutral outline buttons. Case study links use their library's accent. Global actions stay Sky and difficulty badges keep their semantic colors.
 
 | Role                    | Dark Accent                  | Light Accent                 | Solid CTA Fill (White Text)                | Usage                                                     |
 | ----------------------- | ---------------------------- | ---------------------------- | ------------------------------------------ | --------------------------------------------------------- |

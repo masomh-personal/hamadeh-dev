@@ -1,18 +1,11 @@
 import { useEffect, useRef } from "react";
-import { cn } from "@/lib/utils";
-
-interface ReadingProgressBarProps {
-    variant?: "primary" | "secondary";
-}
 
 /**
  * Lightweight GPU-composited scroll progress indicator tucked beneath the
  * sticky header. Uses passive listeners + rAF so it works across all browsers
  * and never creates finite CSSAnimation instances that block animation checks.
  */
-export function ReadingProgressBar({
-    variant = "primary",
-}: ReadingProgressBarProps): React.ReactElement {
+export function ReadingProgressBar(): React.ReactElement {
     const barRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -63,13 +56,6 @@ export function ReadingProgressBar({
     }, []);
 
     return (
-        <div
-            ref={barRef}
-            aria-hidden="true"
-            className={cn(
-                "reading-progress-bar",
-                variant === "secondary" && "reading-progress-bar-secondary"
-            )}
-        />
+        <div ref={barRef} aria-hidden="true" className="reading-progress-bar" />
     );
 }

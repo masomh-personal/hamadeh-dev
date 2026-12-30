@@ -4,67 +4,29 @@ import { HiChevronDown } from "react-icons/hi";
 import { cn } from "@/lib/utils";
 import type { TocHeading } from "@/src/server/markdown";
 
-export type TocAccent = "primary" | "secondary";
-
 interface TableOfContentsProps {
     headings: readonly TocHeading[];
-    accent?: TocAccent;
     title?: string;
     header?: ReactNode;
     footer?: ReactNode;
 }
 
-const ACCENT_STYLES: Record<
-    TocAccent,
-    {
-        eyebrow: string;
-        activeLink: string;
-        activeOrb: string;
-        focusRing: string;
-        badge: string;
-        spotlightClass: string;
-    }
-> = {
-    primary: {
-        eyebrow: "text-content-muted",
-        activeLink: "text-primary font-semibold",
-        activeOrb:
-            "scale-100 bg-primary opacity-100 shadow-[0_0_0_3px_var(--background)]",
-        focusRing: "focus-visible:ring-primary/60",
-        badge: "border-(--border) bg-(--surface-overlay) text-content-muted",
-        spotlightClass: "heading-spotlight",
-    },
-    secondary: {
-        eyebrow: "text-content-muted",
-        activeLink: "text-primary font-semibold",
-        activeOrb:
-            "scale-100 bg-primary opacity-100 shadow-[0_0_0_3px_var(--background)]",
-        focusRing: "focus-visible:ring-primary/60",
-        badge: "border-(--border) bg-(--surface-overlay) text-content-muted",
-        spotlightClass: "heading-spotlight",
-    },
-};
-
-const SPOTLIGHT_CLASSES = [
-    "heading-spotlight",
-    "heading-spotlight-secondary",
-] as const;
+const FOCUS_RING_CLASS = "focus-visible:ring-(--section-color)";
 
 let spotlightCleanupTimer: ReturnType<typeof setTimeout> | undefined;
 let activeScrollCancel: (() => void) | undefined;
 
-function triggerHeadingSpotlight(target: HTMLElement, accent: TocAccent): void {
-    const spotlightClass = ACCENT_STYLES[accent].spotlightClass;
-    target.classList.remove(...SPOTLIGHT_CLASSES);
+function triggerHeadingSpotlight(target: HTMLElement): void {
+    target.classList.remove("heading-spotlight");
     // Force reflow so rapid consecutive clicks replay the CSS arrival highlight.
     void target.offsetWidth;
-    target.classList.add(spotlightClass);
+    target.classList.add("heading-spotlight");
 
     if (spotlightCleanupTimer !== undefined) {
         clearTimeout(spotlightCleanupTimer);
     }
     spotlightCleanupTimer = setTimeout(() => {
-        target.classList.remove(...SPOTLIGHT_CLASSES);
+        target.classList.remove("heading-spotlight");
         spotlightCleanupTimer = undefined;
     }, 1600);
 }
@@ -141,7 +103,6 @@ function smoothScrollToTarget(target: HTMLElement, onArrive: () => void): void {
 function navigateToSection(
     event: MouseEvent<HTMLAnchorElement>,
     headingId: string,
-    accent: TocAccent,
     onSelect?: (id: string) => void,
     clickLockUntilRef?: MutableRefObject<number>
 ): void {
@@ -168,7 +129,7 @@ function navigateToSection(
 
     smoothScrollToTarget(target, () => {
         window.history.replaceState(null, "", `#${headingId}`);
-        triggerHeadingSpotlight(target, accent);
+        triggerHeadingSpotlight(target);
     });
 }
 
@@ -259,12 +220,11 @@ function useActiveHeadingId(headings: readonly TocHeading[]): {
 
 /**
  * Sticky desktop right-rail table of contents with a unified 1.5px vertical
- * guide rail, centered glowing active orb (zero double borders), tight
+ * guide rail, highlighted current section, tight
  * vertical rhythm, deterministic scroll-spy, and smooth arrival spotlight.
  */
 export function TableOfContents({
     headings,
-    accent = "primary",
     title = "On this page",
     header,
     footer,
@@ -278,22 +238,15 @@ export function TableOfContents({
         return null;
     }
 
-    const styles = ACCENT_STYLES[accent];
-
     return (
-        <aside className="hidden lg:sticky lg:top-24 lg:-mx-1.5 lg:flex lg:max-h-[calc(100dvh-7rem)] lg:flex-col lg:self-start lg:px-1.5 lg:py-1">
+        <aside className="hidden lg:sticky lg:top-22 lg:-mx-1.5 lg:flex lg:max-h-[calc(100dvh-7rem)] lg:flex-col lg:self-start lg:px-1.5 lg:pb-1">
             {header ? <div className="shrink-0">{header}</div> : null}
             {hasToc ? (
                 <nav
                     aria-label="On this page"
                     className="min-h-0 flex-1 overflow-y-auto px-1"
                 >
-                    <p
-                        className={cn(
-                            "font-mono text-[0.72rem] font-bold uppercase tracking-[0.1em]",
-                            styles.eyebrow
-                        )}
-                    >
+                    <p className="font-mono text-[0.72rem] font-bold uppercase tracking-[0.1em] text-content-muted">
                         {title}
                     </p>
                     <ul className="relative mt-2.5 ml-1.5 border-l-[1.5px] border-(--border)">
@@ -301,22 +254,18 @@ export function TableOfContents({
                             const isActive = activeId === heading.id;
                             return (
                                 <li key={heading.id} className="relative">
-                                    <span
-                                        aria-hidden="true"
-                                        className={cn(
-                                            "pointer-events-none absolute -left-[4.75px] top-1/2 size-2 -translate-y-1/2 rounded-full transition-[opacity,transform,box-shadow] duration-200 ease-(--ease-out-expo) motion-reduce:transition-none",
-                                            isActive
-                                                ? styles.activeOrb
-                                                : "scale-60 opacity-0"
-                                        )}
-                                    />
+                                    {isActive ? (
+                                        <span
+                                            aria-hidden="true"
+                                            className="pointer-events-none absolute inset-y-0 -left-[1.5px] w-[3px] bg-(--section-color)"
+                                        />
+                                    ) : null}
                                     <a
                                         href={`#${heading.id}`}
                                         onClick={(event) =>
                                             navigateToSection(
                                                 event,
                                                 heading.id,
-                                                accent,
                                                 setActiveId,
                                                 clickLockUntilRef
                                             )
@@ -324,16 +273,21 @@ export function TableOfContents({
                                         aria-current={
                                             isActive ? "location" : undefined
                                         }
+                                        data-label={heading.text}
                                         className={cn(
-                                            "block rounded-r-md py-1.5 pr-2 pl-4 text-[0.8125rem] leading-snug transition-colors duration-150",
+                                            "grid rounded-r-md py-1.5 pr-2 pl-4 text-[0.8125rem] leading-snug transition-colors duration-150 motion-reduce:transition-none",
+                                            // A hidden semibold copy holds the active height, so items never move.
+                                            "after:invisible after:font-semibold after:content-[attr(data-label)] after:[grid-area:1/1]",
                                             "focus-visible:outline-hidden focus-visible:ring-2",
-                                            styles.focusRing,
+                                            FOCUS_RING_CLASS,
                                             isActive
-                                                ? styles.activeLink
+                                                ? "bg-(--section-color)/(--active-strength) font-semibold text-(--section-color)"
                                                 : "font-medium text-content-muted hover:text-heading"
                                         )}
                                     >
-                                        {heading.text}
+                                        <span className="[grid-area:1/1]">
+                                            {heading.text}
+                                        </span>
                                     </a>
                                 </li>
                             );
@@ -352,7 +306,6 @@ export function TableOfContents({
  */
 export function MobileTableOfContents({
     headings,
-    accent = "primary",
     title = "On this page",
 }: Omit<TableOfContentsProps, "header" | "footer">): React.ReactElement | null {
     const detailsRef = useRef<HTMLDetailsElement>(null);
@@ -360,8 +313,6 @@ export function MobileTableOfContents({
     if (headings.length < 2) {
         return null;
     }
-
-    const styles = ACCENT_STYLES[accent];
 
     return (
         <details
@@ -371,24 +322,14 @@ export function MobileTableOfContents({
             <summary
                 className={cn(
                     "flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 text-sm font-semibold text-heading select-none focus-visible:rounded-lg focus-visible:outline-hidden focus-visible:ring-2 [&::-webkit-details-marker]:hidden",
-                    styles.focusRing
+                    FOCUS_RING_CLASS
                 )}
             >
                 <span className="inline-flex items-center gap-2">
-                    <span
-                        className={cn(
-                            "font-mono text-xs font-bold uppercase tracking-[0.09em]",
-                            styles.eyebrow
-                        )}
-                    >
+                    <span className="font-mono text-xs font-bold uppercase tracking-[0.09em] text-content-muted">
                         {title}
                     </span>
-                    <span
-                        className={cn(
-                            "rounded border px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold tabular-nums",
-                            styles.badge
-                        )}
-                    >
+                    <span className="rounded border border-(--border) bg-(--surface-overlay) px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold text-content-muted tabular-nums">
                         {headings.length} sections
                     </span>
                 </span>
@@ -407,18 +348,14 @@ export function MobileTableOfContents({
                             <a
                                 href={`#${heading.id}`}
                                 onClick={(event) => {
-                                    navigateToSection(
-                                        event,
-                                        heading.id,
-                                        accent
-                                    );
+                                    navigateToSection(event, heading.id);
                                     if (detailsRef.current) {
                                         detailsRef.current.open = false;
                                     }
                                 }}
                                 className={cn(
                                     "flex items-baseline gap-2 py-0.5 text-sm text-content-muted transition-colors hover:text-heading focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2",
-                                    styles.focusRing
+                                    FOCUS_RING_CLASS
                                 )}
                             >
                                 <span className="font-mono text-xs text-content-muted tabular-nums">

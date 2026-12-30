@@ -8,6 +8,7 @@ import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { BlogPostHeader } from "@/components/blog/BlogPostHeader";
 import { BackButton } from "@/components/layout/BackButton";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { sections } from "@/components/layout/sections";
 import { ReadingProgressBar } from "@/components/layout/ReadingProgressBar";
 import { RichMarkdownContent } from "@/components/markdown/RichMarkdownContent";
 import {
@@ -253,7 +254,7 @@ function BlogPostPage(): React.ReactElement {
     ) : null;
 
     const sidebarHeader = (
-        <div className="mb-4">
+        <div className="mb-4 flex flex-col">
             <BackButton
                 href="/blog"
                 label="Back to Blog"
@@ -265,99 +266,97 @@ function BlogPostPage(): React.ReactElement {
 
     return (
         <PageContainer>
-            <ReadingProgressBar />
-            <JsonLd data={jsonLd} />
+            <div className="section-tone" data-accent={sections.blog.accent}>
+                <ReadingProgressBar />
+                <JsonLd data={jsonLd} />
 
-            <div
-                className={
-                    hasSidebar
-                        ? "lg:grid lg:grid-cols-[minmax(0,1fr)_230px] lg:items-start lg:gap-8"
-                        : undefined
-                }
-            >
-                <div className="min-w-0">
-                    <article className="surface-card radius-card p-6 md:p-10">
-                        <BlogPostHeader
-                            post={post}
-                            hideBackButtonOnDesktop={hasSidebar}
-                        />
-                        <MobileTableOfContents
-                            headings={headings}
-                            accent="primary"
-                        />
-                        <RichMarkdownContent html={html} />
-                    </article>
-
-                    {seriesNav ? (
-                        <nav
-                            aria-label={`${seriesNav.series} series navigation`}
-                            className="surface-card radius-card mt-6 p-5 md:p-6"
-                        >
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                <p className="text-content-muted font-mono text-xs uppercase tracking-widest">
-                                    Series: {seriesNav.series} · Part{" "}
-                                    {seriesNav.currentIndex + 1} of{" "}
-                                    {seriesNav.total}
-                                </p>
-                                <div
-                                    aria-hidden="true"
-                                    className="flex items-center gap-1"
-                                >
-                                    {Array.from(
-                                        { length: seriesNav.total },
-                                        (_, index) => (
-                                            <span
-                                                key={index}
-                                                className={getSeriesSegmentClass(
-                                                    index,
-                                                    seriesNav.currentIndex
-                                                )}
-                                            />
-                                        )
-                                    )}
-                                </div>
-                            </div>
-
-                            <SeriesPagerCards
-                                previous={seriesNav.previous}
-                                next={seriesNav.next}
-                                currentIndex={seriesNav.currentIndex}
+                <div
+                    className={
+                        hasSidebar
+                            ? "lg:grid lg:grid-cols-[minmax(0,1fr)_230px] lg:items-start lg:gap-8"
+                            : undefined
+                    }
+                >
+                    <div className="min-w-0">
+                        <article className="surface-card radius-card p-6 md:p-10">
+                            <BlogPostHeader
+                                post={post}
+                                hideBackButtonOnDesktop={hasSidebar}
                             />
-                        </nav>
+                            <MobileTableOfContents headings={headings} />
+                            <RichMarkdownContent html={html} />
+                        </article>
+
+                        {seriesNav ? (
+                            <nav
+                                aria-label={`${seriesNav.series} series navigation`}
+                                className="surface-card radius-card mt-6 p-5 md:p-6"
+                            >
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <p className="text-content-muted font-mono text-xs uppercase tracking-widest">
+                                        Series: {seriesNav.series} · Part{" "}
+                                        {seriesNav.currentIndex + 1} of{" "}
+                                        {seriesNav.total}
+                                    </p>
+                                    <div
+                                        aria-hidden="true"
+                                        className="flex items-center gap-1"
+                                    >
+                                        {Array.from(
+                                            { length: seriesNav.total },
+                                            (_, index) => (
+                                                <span
+                                                    key={index}
+                                                    className={getSeriesSegmentClass(
+                                                        index,
+                                                        seriesNav.currentIndex
+                                                    )}
+                                                />
+                                            )
+                                        )}
+                                    </div>
+                                </div>
+
+                                <SeriesPagerCards
+                                    previous={seriesNav.previous}
+                                    next={seriesNav.next}
+                                    currentIndex={seriesNav.currentIndex}
+                                />
+                            </nav>
+                        ) : null}
+                    </div>
+
+                    {hasSidebar ? (
+                        <TableOfContents
+                            headings={headings}
+                            header={sidebarHeader}
+                            footer={
+                                <>
+                                    {seriesOverviewCard}
+                                    <SidebarProjectPromo accent="primary" />
+                                </>
+                            }
+                        />
                     ) : null}
                 </div>
 
-                {hasSidebar ? (
-                    <TableOfContents
-                        headings={headings}
-                        accent="primary"
-                        header={sidebarHeader}
-                        footer={
-                            <>
-                                {seriesOverviewCard}
-                                <SidebarProjectPromo accent="primary" />
-                            </>
-                        }
-                    />
+                {relatedPosts.length > 0 ? (
+                    <section aria-label="Related posts" className="mt-8">
+                        <h2 className="font-extrabold text-heading">
+                            Related Posts
+                        </h2>
+                        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+                            {relatedPosts.map((related) => (
+                                <BlogPostCard
+                                    key={related.slug}
+                                    post={related}
+                                    headingAs="h3"
+                                />
+                            ))}
+                        </div>
+                    </section>
                 ) : null}
             </div>
-
-            {relatedPosts.length > 0 ? (
-                <section aria-label="Related posts" className="mt-8">
-                    <h2 className="font-extrabold text-heading">
-                        Related Posts
-                    </h2>
-                    <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-                        {relatedPosts.map((related) => (
-                            <BlogPostCard
-                                key={related.slug}
-                                post={related}
-                                headingAs="h3"
-                            />
-                        ))}
-                    </div>
-                </section>
-            ) : null}
         </PageContainer>
     );
 }

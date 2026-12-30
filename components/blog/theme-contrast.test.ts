@@ -209,6 +209,43 @@ describe("Dual-Theme WCAG contrast & neutral tag palette", () => {
         }
     });
 
+    test("the current table of contents item passes AA in both themes", () => {
+        // Alphas match globals.css: `--active-strength` (12% dark, 8% light)
+        // and the wash strengths behind the sidebar.
+        for (const [theme, highlight, side, emerald] of [
+            [DARK_THEME, "1f", "24", "1a"],
+            [LIGHT_THEME, "14", "1c", "14"],
+        ] as const) {
+            const washes = [
+                `${theme.primary}${side}`,
+                `${theme.violet}${side}`,
+                `${theme.secondary}${emerald}`,
+            ];
+            for (const accent of [
+                theme.primary,
+                theme.secondary,
+                theme.violet,
+                theme.rose,
+                theme.tertiary,
+            ]) {
+                for (const wash of washes) {
+                    const washed = compositeHex8OverBackground(
+                        wash,
+                        theme.canvas
+                    );
+                    const highlighted = compositeHex8OverBackground(
+                        `${accent}${highlight}`,
+                        washed
+                    );
+
+                    expect(
+                        contrastRatio(accent, highlighted)
+                    ).toBeGreaterThanOrEqual(4.5);
+                }
+            }
+        }
+    });
+
     test("all problem difficulties pass WCAG AA (>= 4.5:1) in dark and light modes", () => {
         for (const difficulty of ["easy", "medium", "hard"] as const) {
             const { color, bgColor, lightColor, lightBgColor } =

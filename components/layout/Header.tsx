@@ -80,7 +80,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
         <header className="vt-site-header sticky top-0 z-50 w-full border-b border-(--border) bg-surface-bar shadow-(--shadow-chrome)">
             <nav
                 aria-label="Primary"
-                className="relative mx-auto max-w-6xl px-2 sm:px-3 lg:px-6"
+                className="relative mx-auto max-w-6xl px-6"
             >
                 <div className="flex h-16 items-center justify-between gap-1.5 sm:gap-2 lg:gap-4">
                     <Logo size="default" />

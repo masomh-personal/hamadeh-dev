@@ -5,7 +5,8 @@ interface PageContainerProps {
     className?: string;
 }
 
-const PAGE_CONTAINER_BASE_CLASS = "mx-auto w-full max-w-6xl px-6 py-4 md:py-6";
+const PAGE_CONTAINER_BASE_CLASS =
+    "mx-auto w-full max-w-6xl px-6 pt-4 pb-10 md:pt-6 md:pb-14";
 
 export function PageContainer({ children, className }: PageContainerProps) {
     return (

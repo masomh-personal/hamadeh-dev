@@ -63,7 +63,7 @@ const neutralActiveByAccent: Record<CardAccent, string> = {
 };
 
 const itemBase =
-    "group inline-flex shrink-0 snap-start items-center gap-2 rounded-full border px-3 py-2 font-baloo text-xs font-semibold uppercase leading-none tracking-[0.03em] whitespace-nowrap transition-[color,background-color,border-color] duration-150 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--section-color)_60%,transparent)] focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
+    "group inline-flex shrink-0 snap-start items-center gap-2 rounded-full border px-3 py-2 font-baloo text-xs font-semibold uppercase leading-none tracking-[0.03em] whitespace-nowrap transition-[color,background-color,border-color] duration-150 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--section-color) focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)";
 const itemIdle =
     "border-(--border) bg-(--surface-overlay) text-content-muted hover:border-(--border-strong) hover:bg-(--surface-overlay-hover) hover:text-heading";
 const countClasses = "text-[0.8125rem] leading-none font-bold tabular-nums";

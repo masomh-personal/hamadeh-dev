@@ -1,5 +1,5 @@
 import { Link as RouterLink } from "@tanstack/react-router";
-import { HiArrowLeft, HiArrowRight, HiBan } from "react-icons/hi";
+import { HiArrowLeft, HiArrowRight } from "react-icons/hi";
 import { cn } from "@/lib/utils";
 import { Button } from "./Button";
 import { parseInternalHref } from "./component-utils";
@@ -80,10 +80,10 @@ export function PaginationNav({
                                 ? getPageHref(currentPage - 1)
                                 : undefined
                         }
-                        variant={hasPrevious ? "secondary" : "outline"}
+                        variant="outline"
                         size="xs"
                         disabled={!hasPrevious}
-                        icon={hasPrevious ? <HiArrowLeft /> : <HiBan />}
+                        icon={<HiArrowLeft />}
                         iconPosition="left"
                         enforceMinWidth={false}
                         className={cn(
@@ -129,7 +129,7 @@ export function PaginationNav({
                                     itemBase,
                                     itemSize,
                                     isCurrent
-                                        ? "border border-primary/45 bg-primary/14 text-primary font-bold"
+                                        ? "border border-(--section-color,var(--color-primary))/45 bg-(--section-color,var(--color-primary))/14 text-(--section-color,var(--color-primary)) font-bold"
                                         : cn(
                                               itemInteractive,
                                               "text-content-muted"
@@ -147,10 +147,10 @@ export function PaginationNav({
                         href={
                             hasNext ? getPageHref(currentPage + 1) : undefined
                         }
-                        variant={hasNext ? "tertiary" : "outline"}
+                        variant="outline"
                         size="xs"
                         disabled={!hasNext}
-                        icon={hasNext ? <HiArrowRight /> : <HiBan />}
+                        icon={<HiArrowRight />}
                         iconPosition="right"
                         enforceMinWidth={false}
                         className={cn(buttonPadding, !hasNext && disabledDim)}

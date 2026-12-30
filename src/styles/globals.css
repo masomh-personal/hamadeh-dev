@@ -175,6 +175,7 @@
         --wash-strength-emerald: 10%;
         --glow-strength: 8%;
         --spot-strength: 7%;
+        --active-strength: 12%;
         --divider-start: rgba(255, 255, 255, 0.14);
         --divider-mid: rgba(255, 255, 255, 0.06);
         --shadow-card:
@@ -218,6 +219,7 @@
         --wash-strength-emerald: 8%;
         --glow-strength: 5%;
         --spot-strength: 5.5%;
+        --active-strength: 8%;
         --divider-start: rgba(15, 23, 42, 0.14);
         --divider-mid: rgba(15, 23, 42, 0.06);
         --shadow-card:
@@ -869,8 +871,14 @@
 }
 
 .prose.prose-content {
-    font-size: 0.9375rem;
+    font-size: 1.0625rem;
     line-height: 1.75;
+}
+
+/* Keeps running text near 85 characters per line. Code blocks, tables and
+   callouts keep the full column. */
+.prose.prose-content :where(p, ul, ol, blockquote) {
+    max-width: 44rem;
 }
 
 .prose.prose-content
@@ -886,7 +894,7 @@
 }
 
 .prose.prose-content :where(h2):not(:where([class~="not-prose"] *)) {
-    margin-top: 1.35rem;
+    margin-top: 2.75rem;
     margin-bottom: 0.65rem;
     padding-bottom: 0.5rem;
     font-size: 1.45rem;
@@ -937,11 +945,6 @@
     margin-bottom: 1.6rem;
 }
 
-/* Problem detail pages have a custom header above markdown content. */
-.problem-post-content .prose.prose-content > :first-child {
-    margin-top: 0;
-}
-
 .problem-post-intro
     .prose.prose-content
     :where(p, ol, ul):not(:where([class~="not-prose"] *)) {
@@ -956,7 +959,8 @@
     margin-bottom: 0.15rem;
 }
 
-.problem-post-intro .prose.prose-content > :first-child {
+/* Stays after the margin rules above, which have the same specificity. */
+.prose.prose-content > :first-child {
     margin-top: 0;
 }
 
@@ -1092,6 +1096,8 @@
 /* Quiet inline code pill: neutral surface tint + warm-amber text + crisp hairline */
 .prose code:not(pre code) {
     overflow-wrap: anywhere;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
     border: 1px solid var(--border);
     background: var(--surface-overlay);
     color: var(--color-tertiary);
@@ -1277,11 +1283,7 @@ samp {
     transform-origin: left center;
     transform: scaleX(0);
     will-change: transform;
-    background-color: var(--color-primary);
-}
-
-.reading-progress-bar-secondary {
-    background-color: var(--color-primary);
+    background-color: var(--section-color, var(--color-primary));
 }
 
 @keyframes headingSpotlight {
@@ -1299,8 +1301,8 @@ samp {
     }
 }
 
-.prose.prose-content :is(h2, h3, h4).heading-spotlight::before,
-.prose.prose-content :is(h2, h3, h4).heading-spotlight-secondary::before {
+.prose.prose-content :is(h2, h3, h4).heading-spotlight::before {
+    --spotlight-color: var(--section-color, var(--color-primary));
     content: "";
     position: absolute;
     inset: -0.3rem -0.65rem 0.15rem -0.65rem;
@@ -1308,30 +1310,15 @@ samp {
     border-radius: 0.5rem;
     pointer-events: none;
     animation: headingSpotlight 1.5s var(--ease-out-expo) forwards;
-}
-
-.prose.prose-content :is(h2, h3, h4).heading-spotlight::before {
-    border-left: 3px solid var(--color-primary);
+    border-left: 3px solid var(--spotlight-color);
     background: linear-gradient(
         90deg,
-        color-mix(in srgb, var(--color-primary) 20%, transparent),
-        color-mix(in srgb, var(--color-primary) 6%, transparent) 55%,
+        color-mix(in srgb, var(--spotlight-color) 20%, transparent),
+        color-mix(in srgb, var(--spotlight-color) 6%, transparent) 55%,
         transparent
     );
     box-shadow: 0 0 24px -6px
-        color-mix(in srgb, var(--color-primary) 32%, transparent);
-}
-
-.prose.prose-content :is(h2, h3, h4).heading-spotlight-secondary::before {
-    border-left: 3px solid var(--color-secondary);
-    background: linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--color-secondary) 20%, transparent),
-        color-mix(in srgb, var(--color-secondary) 6%, transparent) 55%,
-        transparent
-    );
-    box-shadow: 0 0 24px -6px
-        color-mix(in srgb, var(--color-secondary) 32%, transparent);
+        color-mix(in srgb, var(--spotlight-color) 32%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1361,8 +1348,7 @@ samp {
         animation: none;
     }
 
-    .prose.prose-content :is(h2, h3, h4).heading-spotlight::before,
-    .prose.prose-content :is(h2, h3, h4).heading-spotlight-secondary::before {
+    .prose.prose-content :is(h2, h3, h4).heading-spotlight::before {
         animation: none;
         opacity: 0;
     }

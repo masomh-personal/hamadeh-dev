@@ -11,7 +11,7 @@ export function PaginationShowcase() {
             <ShowcaseHeader
                 title="Pagination"
                 badge="URL-Driven"
-                description="Server-rendered nav used on listing pages. Previous and Next use Button variants; page slots are inline links with active highlighting and smart ellipsis for large ranges."
+                description="Server-rendered nav used on listing pages. Previous and Next are neutral outline buttons; page slots are inline links that highlight the current page in the section color, with smart ellipsis for large ranges."
             />
 
             <div className="space-y-6">

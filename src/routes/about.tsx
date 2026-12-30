@@ -352,13 +352,13 @@ function AboutPage(): React.ReactElement {
                                     )}
                                 </p>
                             </div>
-                            <p className="text-content mt-2 leading-relaxed">
+                            <p className="text-content mt-2 max-w-3xl leading-relaxed">
                                 {item.summary}
                             </p>
                             {item.details?.map((detail) => (
                                 <p
                                     key={detail}
-                                    className="text-content mt-2 leading-relaxed"
+                                    className="text-content mt-2 max-w-3xl leading-relaxed"
                                 >
                                     {detail}
                                 </p>

@@ -14,7 +14,7 @@ This document is the single source of truth for styling decisions in **hamadeh.d
 - **Luminous Studio hero:** `body:has(.hero-luminous-text)::before` masks a 22px dot grid and a single top-right Sky light over the site background. The layer scrolls away with the homepage hero. `.portrait-bezel` frames portraits in a 1px Sky-to-Violet gradient.
 - **Section colors:** `components/layout/sections.ts` pairs Projects with Sky, Components with Rose, Blog with Violet, Practice with Emerald and About with Amber. Use `.section-tone` and `data-accent` to color icons, active navigation and row markers. Sky remains the global primary action color. Topic pills stay neutral.
 - **Dual-theme by default:** Dark default with zero-FOUC theme initialization (`lib/theme.ts` + `ThemeToggle.tsx` in the header) and full WCAG 2.1 AA contrast in both dark and light modes.
-- **Zero-JS prose & smooth TOC navigation:** Build-time dual-theme Shiki (`vitesse-dark` + `vitesse-light` via CSS variables) in `src/server/markdown.ts`, double-bezel code frames, rounded table frames with docked legends, accent-tinted Markdown callouts, and a unified `1.5px` vertical TOC guide rail with eased `requestAnimationFrame` smooth scrolling.
+- **Zero-JS prose & smooth TOC navigation:** Build-time dual-theme Shiki (`vitesse-dark` + `vitesse-light` via CSS variables) in `src/server/markdown.ts`, double-bezel code frames, rounded table frames with docked legends, accent-tinted Markdown callouts, and a unified `1.5px` vertical TOC guide rail with eased `requestAnimationFrame` smooth scrolling. The current section has a section-color bar on the rail over a soft tint (`--active-strength`: 12% dark / 8% light).
 
 ---
 
@@ -64,7 +64,11 @@ uvx --from "fonttools[woff]" pyftsubset <in> \
   --layout-features='*' --flavor=woff2 --output-file=<out>
 ```
 
-> **Guardrail:** `e2e/quality-guards.e2e.ts` checks Nunito page titles, Baloo 2 card excerpts and body-sized prose (`0.9375rem`).
+### Article Reading
+
+Article prose (blog posts, practice write-ups and case studies) is `1.0625rem` (17px). Paragraphs, lists and blockquotes stop at `44rem`, left aligned, while code blocks, tables and callouts keep the full column. `h2` opens a section with `2.75rem` of space, and the first block of an article has no top margin.
+
+> **Guardrail:** `e2e/quality-guards.e2e.ts` checks Nunito page titles, Baloo 2 card excerpts and 17px prose.
 
 ---
 
@@ -72,7 +76,8 @@ uvx --from "fonttools[woff]" pyftsubset <in> \
 
 - **Standard curve:** `--ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1)` with `--duration-fast: 150ms` and `--duration-base: 220ms`.
 - **Card spotlight:** Pair `card-hover` with `onPointerMove={handleCardSpotlightMove}` to position the radial highlight using `--spot-x` and `--spot-y` without React state. The handler ignores touch and reduced motion.
-- **Project cards:** The name link stretches over the whole card; only real controls sit above it.
+- **Project cards:** The name link stretches over the whole card; only real controls sit above it. On `/projects`, the code sample wraps long lines instead of scrolling sideways. Library pages and articles still scroll.
+- **Focus rings:** Rings that use the section color stay opaque, so they hold 3:1 in light mode.
 - **Search:** Typing updates the suggestion combobox only; Enter or a chosen row changes the results. The searching status is revealed after 150ms, so fast loads never flash.
 - **Listing cards:** Titles wrap to two lines and cards show no dates. On `/blog` without a query or topic, each page's first post spans both columns.
 - **Scroll reveals:** `.scroll-reveal` moves a section up 16px with `animation-timeline: view()`, never changing opacity.

@@ -19,6 +19,55 @@ async function waitForFiniteAnimations(page: Page): Promise<void> {
     });
 }
 
+/** Contrast of the focused element's ring against the light surface color. */
+async function measureFocusRingContrast(page: Page): Promise<number> {
+    return page.evaluate(() => {
+        const element = document.activeElement;
+        if (!element?.matches(":focus-visible")) {
+            throw new Error("No element has keyboard focus");
+        }
+        const ring =
+            getComputedStyle(element).getPropertyValue("--tw-ring-color");
+        const surface = getComputedStyle(
+            document.documentElement
+        ).getPropertyValue("--color-surface");
+        const context = document.createElement("canvas").getContext("2d");
+        if (!context) {
+            throw new Error("Canvas is unavailable");
+        }
+
+        // Painting one color over another also flattens any transparency.
+        function paint(
+            canvas: CanvasRenderingContext2D,
+            color: string
+        ): number {
+            canvas.fillStyle = color;
+            canvas.fillRect(0, 0, 1, 1);
+            const [red = 0, green = 0, blue = 0] = canvas.getImageData(
+                0,
+                0,
+                1,
+                1
+            ).data;
+            const [r = 0, g = 0, b = 0] = [red, green, blue].map((channel) => {
+                const srgb = channel / 255;
+                return srgb <= 0.04045
+                    ? srgb / 12.92
+                    : ((srgb + 0.055) / 1.055) ** 2.4;
+            });
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        }
+
+        const surfaceLuminance = paint(context, surface);
+        const ringLuminance = paint(context, ring);
+        const lighter = Math.max(surfaceLuminance, ringLuminance);
+        const darker = Math.min(surfaceLuminance, ringLuminance);
+        return (lighter + 0.05) / (darker + 0.05);
+    });
+}
+
+const PROSE_FONT_SIZE_PX = 17;
+
 const ROUTE_OUTLINE_CASES = [
     { path: "/", hasProse: false },
     { path: "/projects", hasProse: false },
@@ -164,9 +213,6 @@ test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
 
             const metrics = await page.evaluate((checkProse) => {
                 const h1Count = document.querySelectorAll("h1").length;
-                const bodyFontSize = Number.parseFloat(
-                    window.getComputedStyle(document.body).fontSize
-                );
                 const cardExcerpts = Array.from(
                     document.querySelectorAll("a p.font-body")
                 ).map((el) => window.getComputedStyle(el).fontFamily);
@@ -210,7 +256,6 @@ test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
                     h1Count,
                     headingFont: getComputedStyle(document.querySelector("h1")!)
                         .fontFamily,
-                    bodyFontSize,
                     cardExcerpts,
                     proseParagraphFonts,
                     proseParagraphMinSize,
@@ -233,16 +278,16 @@ test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
                 }
                 if (metrics.proseParagraphMinSize !== null) {
                     expect(metrics.proseParagraphMinSize).toBe(
-                        metrics.bodyFontSize
+                        PROSE_FONT_SIZE_PX
                     );
                 }
                 if (metrics.proseParagraphMaxSize !== null) {
                     expect(metrics.proseParagraphMaxSize).toBe(
-                        metrics.bodyFontSize
+                        PROSE_FONT_SIZE_PX
                     );
                 }
                 if (metrics.proseListMaxSize !== null) {
-                    expect(metrics.proseListMaxSize).toBe(metrics.bodyFontSize);
+                    expect(metrics.proseListMaxSize).toBe(PROSE_FONT_SIZE_PX);
                 }
             }
         }
@@ -250,6 +295,118 @@ test.describe("Quality, Accessibility, Typography & SEO Guards", () => {
         await page.goto("/components");
         await page.getByRole("tab", { name: /Blog/i }).click();
         expect(await page.locator("h1").count()).toBe(1);
+    });
+
+    test("drops the top margin of the first block in an article", async ({
+        page,
+    }) => {
+        for (const path of [
+            "/practice/three-integer-sum",
+            "/projects/hamadeh-dev/case-study",
+        ]) {
+            await page.goto(path);
+            const firstBlock = page
+                .locator(".prose-content > :first-child")
+                .first();
+
+            await expect(firstBlock).toHaveCSS("margin-top", "0px");
+        }
+    });
+
+    test("keeps the table of contents focus ring at 3:1 or more in light mode", async ({
+        page,
+        isMobile,
+    }) => {
+        await page.addInitScript(() =>
+            localStorage.setItem("hamadeh-theme", "light")
+        );
+
+        for (const path of [
+            "/blog/parse-dont-validate-illegal-states",
+            "/practice/three-integer-sum",
+        ]) {
+            await page.goto(path);
+            // Arrive by keyboard, so that :focus-visible applies.
+            if (isMobile) {
+                await page.locator("summary").focus();
+                await page.keyboard.press("Enter");
+            } else {
+                await page
+                    .getByRole("navigation", { name: "On this page" })
+                    .getByRole("link")
+                    .first()
+                    .focus();
+            }
+            await page.keyboard.press("Tab");
+
+            const ratio = await measureFocusRingContrast(page);
+
+            expect(ratio, `Focus ring on ${path}`).toBeGreaterThanOrEqual(3);
+
+            if (!isMobile) {
+                await page.keyboard.press("Shift+Tab");
+                await expect(page.locator(":focus")).toHaveAttribute(
+                    "aria-current",
+                    "location"
+                );
+                const activeRatio = await measureFocusRingContrast(page);
+
+                expect(activeRatio).toBeGreaterThanOrEqual(3);
+            }
+        }
+    });
+
+    test("keeps the topic filter focus ring at 3:1 or more in light mode", async ({
+        page,
+    }) => {
+        await page.addInitScript(() =>
+            localStorage.setItem("hamadeh-theme", "light")
+        );
+
+        for (const path of ["/blog", "/practice"]) {
+            await page.goto(path);
+            await page
+                .getByRole("navigation", { name: "Filter by topic" })
+                .getByRole("link")
+                .first()
+                .focus();
+            await page.keyboard.press("Tab");
+
+            const ratio = await measureFocusRingContrast(page);
+
+            expect(ratio, `Focus ring on ${path}`).toBeGreaterThanOrEqual(3);
+        }
+    });
+
+    test("highlights the current section without moving the other items", async ({
+        page,
+        isMobile,
+    }) => {
+        test.skip(isMobile, "The sidebar is desktop only");
+
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await page.goto("/blog/parse-dont-validate-illegal-states");
+        const links = page
+            .getByRole("navigation", { name: "On this page" })
+            .getByRole("link");
+        const target = links.nth(3);
+        await expect(target).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+        await expect(target).toHaveCSS("transition-property", "none");
+        const heightsBefore = await links.evaluateAll((elements) =>
+            elements.map((element) => element.getBoundingClientRect().height)
+        );
+
+        await target.click();
+
+        await expect(target).toHaveAttribute("aria-current", "location");
+        await expect(target).not.toHaveCSS(
+            "background-color",
+            "rgba(0, 0, 0, 0)"
+        );
+        const heightsAfter = await links.evaluateAll((elements) =>
+            elements.map((element) => element.getBoundingClientRect().height)
+        );
+        expect(heightsAfter).toEqual(heightsBefore);
     });
 
     test("ships complete SEO metadata, JSON-LD, noindex on /components & /404, and single avatar preload", async ({
